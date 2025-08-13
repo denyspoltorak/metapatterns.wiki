@@ -14,18 +14,18 @@
 
 <span style="color:green">Licensed under Creative Commons Attribution 4\.0 International</span>
 
-### You’ll find inside
+## You’ll find inside
 
 - A structured collection of [architectural patterns](https://en.wikipedia.org/wiki/Architectural_pattern) with hundreds of NoUML diagrams\.
-- Technology\-agnostic knowledge distilled from a multitude of [sources](Part_7_Appendices/Appendix_B_Books_referenced_.md#appendix-b-books-referenced)\.
+- Technology\-agnostic knowledge distilled from a multitude of [sources](Appendix_B_Books_referenced_#appendix-b-books-referenced)\.
 - [Deconstruction](https://tvtropes.org/pmwiki/pmwiki.php/Main/GenreDeconstruction) of software architecture into its basic principles\.
 
 
-### Opentowork
+## Opentowork
 
 I am looking for a good job\. Embedded or high load C / C\+\+\. B2B from Ukraine\. I can gather a team\.
 
-### This book needs examples
+## This book needs examples
 
 Several readers told me that the patterns and principles should be illustrated with examples of their use in real\-world systems\. I cannot write them on my own because the scope of the book is much wider than my professional experience\.
 
@@ -33,5 +33,5 @@ I am looking for both inline explanations about individual patterns \(see blocks
 
 Please consider sharing your experience as a co\-author of a future version of this book\.
 
-### Short table of contents
+## Short table of contents
 

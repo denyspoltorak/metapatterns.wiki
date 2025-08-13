@@ -1,11 +1,11 @@
 # Part 2\. Basic Metapatterns
 
-Basic metapatterns are both common stand\-alone architectures and building blocks for more complex systems\. They include the single\-component *Monolithic* architecture and the results of its division along each of the [coordinate axes](Metapatterns.md#the-system-of-coordinates), namely *abstractness*, *subdomain*, and *sharding*:
+Basic metapatterns are both common stand\-alone architectures and building blocks for more complex systems\. They include the single\-component *Monolithic* architecture and the results of its division along each of the [coordinate axes](Metapatterns#the-system-of-coordinates), namely *abstractness*, *subdomain*, and *sharding*:
 
 <details>
 <summary>
 
-#### [Monolith](Part_2_Basic_Metapatterns/Monolith.md#monolith)
+### [Monolith](Monolith#monolith)
 </summary>
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Contents/Monolith.png" alt="Monolith" width=100% align="middle"/>
@@ -15,10 +15,11 @@ Basic metapatterns are both common stand\-alone architectures and building block
 *<ins>Includes</ins>*: Reactor, Proactor, and Half\-Sync/Half\-Async\.
 
 </details>
+
 <details>
 <summary>
 
-#### [Shards](Part_2_Basic_Metapatterns/Shards.md#shards)
+### [Shards](Shards#shards)
 </summary>
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Contents/Shards.png" alt="Shards" width=100% align="middle"/>
@@ -28,10 +29,11 @@ Basic metapatterns are both common stand\-alone architectures and building block
 *<ins>Includes</ins>*: Shards and Amazon Cells, Replicas, Pool of Stateless Instances, and Create on Demand\.
 
 </details>
+
 <details>
 <summary>
 
-#### [Layers](Part_2_Basic_Metapatterns/Layers.md#layers)
+### [Layers](Layers#layers)
 </summary>
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Contents/Layers.png" alt="Layers" width=100% align="middle"/>
@@ -41,10 +43,11 @@ Basic metapatterns are both common stand\-alone architectures and building block
 *<ins>Includes</ins>*: Layers and Tiers\.
 
 </details>
+
 <details>
 <summary>
 
-#### [Services](Part_2_Basic_Metapatterns/Services.md#services)
+### [Services](Services#services)
 </summary>
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Contents/Services.png" alt="Services" width=93% align="middle"/>
@@ -54,10 +57,11 @@ Basic metapatterns are both common stand\-alone architectures and building block
 *<ins>Includes</ins>*: Service\-Based Architecture, Modular Monolith \(Modulith\), Microservices, Device Drivers, and Actors\.
 
 </details>
+
 <details>
 <summary>
 
-#### [Pipeline](Part_2_Basic_Metapatterns/Pipeline.md#pipeline)
+### [Pipeline](Pipeline#pipeline)
 </summary>
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Contents/Pipeline.png" alt="Pipeline" width=100% align="middle"/>

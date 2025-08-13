@@ -5,7 +5,7 @@ There are several patterns with no system\-wide layers\. Some of them incorporat
 <details>
 <summary>
 
-#### [Layered Services](Part_4_Fragmented_Metapatterns/Layered_Services.md#layered-services)
+### [Layered Services](Layered_Services#layered-services)
 </summary>
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Contents/Layered Services.png" alt="Layered Services" width=100% align="middle"/>
@@ -15,10 +15,11 @@ There are several patterns with no system\-wide layers\. Some of them incorporat
 *<ins>Includes</ins>*: Orchestrated Three\-Layered Services, Choreographed Two\-Layered Services, Command Query Responsibility Segregation \(CQRS\)\.
 
 </details>
+
 <details>
 <summary>
 
-#### [Polyglot Persistence](Part_4_Fragmented_Metapatterns/Polyglot_Persistence.md#polyglot-persistence)
+### [Polyglot Persistence](Polyglot_Persistence#polyglot-persistence)
 </summary>
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Contents/Polyglot Persistence.png" alt="Polyglot Persistence" width=100% align="middle"/>
@@ -28,10 +29,11 @@ There are several patterns with no system\-wide layers\. Some of them incorporat
 *<ins>Includes</ins>*: specialized databases, private and shared databases, data file, Content Delivery Network \(CDN\); read\-only replica, Reporting Database, CQRS View Database, Memory Image, Query Service, search index, historical data, Cache\-Aside\.
 
 </details>
+
 <details>
 <summary>
 
-#### [Backends for Frontends](Part_4_Fragmented_Metapatterns/Backends_for_Frontends_BFF_.md#backends-for-frontends-bff)
+### [Backends for Frontends](Backends_for_Frontends_BFF_#backends-for-frontends-bff)
 </summary>
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Contents/Backends for Frontends.png" alt="Backends for Frontends" width=100% align="middle"/>
@@ -41,10 +43,11 @@ There are several patterns with no system\-wide layers\. Some of them incorporat
 *<ins>Includes</ins>*: Layered Microservice Architecture\.
 
 </details>
+
 <details>
 <summary>
 
-#### [Service\-Oriented Architecture](Part_4_Fragmented_Metapatterns/Service_Oriented_Architecture_SOA_.md#serviceoriented-architecture-soa)
+### [Service\-Oriented Architecture](Service_Oriented_Architecture_SOA_#serviceoriented-architecture-soa)
 </summary>
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Contents/Service-Oriented Architecture.png" alt="Service-Oriented Architecture" width=100% align="middle"/>
@@ -54,10 +57,11 @@ There are several patterns with no system\-wide layers\. Some of them incorporat
 *<ins>Includes</ins>*: Segmented Architecture; distributed monolith, enterprise SOA\.
 
 </details>
+
 <details>
 <summary>
 
-#### [Hierarchy](Part_4_Fragmented_Metapatterns/Hierarchy.md#hierarchy)
+### [Hierarchy](Hierarchy#hierarchy)
 </summary>
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Contents/Hierarchy.png" alt="Hierarchy" width=100% align="middle"/>

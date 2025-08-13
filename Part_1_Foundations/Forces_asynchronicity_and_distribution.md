@@ -1,16 +1,16 @@
-## Forces, asynchronicity, and distribution
+# Forces, asynchronicity, and distribution
 
 Many systems rely on asynchronous communication between their components or are distributed over a network\. Why is dividing a system into modules or classes then not enough in real life?
 
-### Requirements and forces
+## Requirements and forces
 
-Any software is built to meet a set of \(explicit or implicit\) *requirements*\. As a bare minimum, you as a programmer must have at least a vague vision of how your software is expected to operate\. At the most, business analysts bring you volumes of incomprehensible documentation they wrote for the sole purpose of forcing you to practice \[[DDD](Part_7_Appendices/Appendix_B_Books_referenced_.md#appendix-b-books-referenced)\]\.
+Any software is built to meet a set of \(explicit or implicit\) *requirements*\. As a bare minimum, you as a programmer must have at least a vague vision of how your software is expected to operate\. At the most, business analysts bring you volumes of incomprehensible documentation they wrote for the sole purpose of forcing you to practice \[[DDD](Appendix_B_Books_referenced_#appendix-b-books-referenced)\]\.
 
 Some requirements are *functional*, others are *non\-functional*\.
 
 *Functional requirements* describe what the system must do: a night vision device must be able to represent heat radiation as a video stream; a multiplayer game must create a shared virtual world for users to interact with over a network; a tool for formatting floppies … er, formats floppies\.
 
-[*Non\-functional requirements*](https://en.wikipedia.org/wiki/Non-functional_requirement), also known as *forces*, define expected properties of the system and are known to drive architectural decisions \[[POSA1](Part_7_Appendices/Appendix_B_Books_referenced_.md#peaa), [POSA5](Part_7_Appendices/Appendix_B_Books_referenced_.md#posa4)\]\. They may be formulated or implied: our game should be fast enough and stable enough\. A medical application should be extremely well\-tested\. An online shop should provide an easy way to add new goods\. Notice all those “fast enough”, “stable enough”, “well”, and “easy” terms on the wishlist\. Sometimes they form an [SLA](https://en.wikipedia.org/wiki/Service-level_agreement) with numbers: your service should be available 99\.999% of the time\.
+*[Non\-functional requirements](https://en.wikipedia.org/wiki/Non-functional_requirement)*, also known as *forces*, define expected properties of the system and are known to drive architectural decisions \[[POSA1](Appendix_B_Books_referenced_#peaa), [POSA5](Appendix_B_Books_referenced_#posa4)\]\. They may be formulated or implied: our game should be fast enough and stable enough\. A medical application should be extremely well\-tested\. An online shop should provide an easy way to add new goods\. Notice all those “fast enough”, “stable enough”, “well”, and “easy” terms on the wishlist\. Sometimes they form an [SLA](https://en.wikipedia.org/wiki/Service-level_agreement) with numbers: your service should be available 99\.999% of the time\.
 
 Let’s take an example\.
 
@@ -24,7 +24,7 @@ Here we see how non\-functional requirements – namely, latency, bandwidth and 
 
 Another example is the choice of programming language: you can quickly write your system in Java or Python sacrificing its performance or you can spend much more time with C or C\+\+ and manual optimization to achieve top performance at the cost of development speed\.
 
-### Conflicting forces
+## Conflicting forces
 
 We see that forces influence architecture\. That becomes way more interesting when a system is shaped by conflicting forces – the ones that, though opposing each other, still need to be met by the architecture\.
 
@@ -34,17 +34,17 @@ Remember how old Windows used to freeze on formatting a floppy or when it encoun
 
 The system implements the function it was made for – it formats floppies\. However, while the low\-level module is busy interacting with the hardware, all the modules above it have no chance to run because they have called the driver and are waiting for it to return\. The modules are there, with the code separated into bounded contexts \(the UI does not need to care about sectors and FATs\) but all of them share non\-functional properties – latency in this case\. Either the UI is responsive or the floppy driver runs a long\-running action\. We need the UI and the driver to execute independently\.
 
-### Asynchronous communication
+## Asynchronous communication
 
 If the modules cannot communicate directly \(call each other and wait for the results returned\) how should they interact? Through an intermediary where one of the modules leaves a message for another\. Such an intermediary may be a message queue, a pub/sub channel, or even a data record in shared memory\. The sender posts its message and continues its routine tasks\. The receiver checks for incoming messages whenever it has a free time slot\. Behold multithreading in action\!
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Intro/Floppy-Async.png" alt="Floppy-Async" width=99% align="middle"/>
 
-### Distribution
+## Distribution
 
 Once modules run independently, we can separate them into processes and even distribute the processes over multiple computers\. That is required to address fault tolerance and high availability and solve conflicts around scaling or locality\.
 
-Consider a web site\. Most of them follow [*Three\-Tier Architecture*](https://en.wikipedia.org/wiki/Multitier_architecture#Three-tier_architecture):
+Consider a web site\. Most of them follow *[Three\-Tier Architecture](https://en.wikipedia.org/wiki/Multitier_architecture#Three-tier_architecture)*:
 
 - A *frontend* runs in users’ browsers\.
 - A *backend* runs on the business owner’s servers\.
@@ -78,7 +78,7 @@ Here reliability conflicts with accuracy: a human operator makes an accurate est
 
 A similar pattern can be found with robotics, drones or even computer hardware \(e\.g\. a HDD\): dedicated peripheral controllers supervise their managed devices in real time while a more powerful but less interactive central processor drives the system as a whole\.
 
-### The goods and the price
+## The goods and the price
 
 Let’s review what we found out\.
 

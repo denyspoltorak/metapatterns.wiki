@@ -1,4 +1,4 @@
-## Appendix G\. Glossary\.
+# Appendix G\. Glossary\.
 
 *Abstractness* – the scope of information that a *concept* operates\. Highly abstract *concepts* describe the *system’s* behavior in less words\.
 
@@ -114,7 +114,7 @@
 
 *Operational complexity* – see *integration complexity*\.
 
-*Orchestration* – a kind of *workflow* where a single dedicated *component* \(*Orchestrator*\) makes use of \(usually multiple\) less *abstract components*\. *Facade* \[[GoF](Part_7_Appendices/Appendix_B_Books_referenced_.md#fsa)\] is a good example\.
+*Orchestration* – a kind of *workflow* where a single dedicated *component* \(*Orchestrator*\) makes use of \(usually multiple\) less *abstract components*\. *Facade* \[[GoF](Appendix_B_Books_referenced_#fsa)\] is a good example\.
 
 *Output* – *actions* or data that a *system* produces\.
 

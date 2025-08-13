@@ -1,11 +1,11 @@
-## Four kinds of software
+# Four kinds of software
 
 Software products vary in their goals which, surprisingly, determine their structure and operation\. The main features of software make a fuzzy continuous space rather than a strict set of well\-defined classification options\. Let’s examine two of its dimensions:
 
 <details>
 <summary>
 
-#### Source of inputs
+### Source of inputs
 </summary>
 
 Some systems receive their inputs from users via text commands or UI controls, often mediated by a network protocol\. Such inputs are highly meaningful, structured and compact – processing a single user command often invokes a larger part of the program’s functionality\.
@@ -13,10 +13,11 @@ Some systems receive their inputs from users via text commands or UI controls, o
 Another kind of system deals with binary data or signals that come from hardware\. Those input sources have low informational payload – a digitized movie is orders of magnitude larger than a book written in a human language and still omits many details of the original text\. Raw inputs often require context \(the program’s state\) to understand their meaning: the same sequence of bits may be treated as a part of a video, audio, executable file or archive – and the correct interpretation is known only from the command your program is running and the name and header of the file it is processing\.
 
 </details>
+
 <details>
 <summary>
 
-#### Latency constraints
+### Latency constraints
 </summary>
 
 Programs that control hardware or interface with users need to respond to their inputs in real time\. Milliseconds of delay result in any kind of bad stuff that ranges from negative reviews and lost business opportunities to lost human lives \(which are the same from the business PoV\)\. That kind of software can never block its execution or run long calculations and has to keep all the data involved in memory\.
@@ -28,7 +29,8 @@ Those dimensions make four corner cases that vary in architectural styles:
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/4Kinds/4 Kinds.png" alt="4 Kinds" width=100% align="middle"/>
 
 </details>
-### Control \(real\-time, hardware input\)
+
+## Control \(real\-time, hardware input\)
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/4Kinds/Control - main.png" alt="Control - main" width=100% align="middle"/>
 
@@ -36,7 +38,7 @@ A *control* application supervises several hardware or software interfaces with 
 
 - A fly\-by\-wire program receives readings from the airplane’s sensors and adjusts its [actuators](https://en.wikipedia.org/wiki/Actuator) to keep the vehicle on its course, which is the invariant\.
 - When a telephony gateway receives an outgoing call request from one of the devices that it manages, it checks the dialed number, initiates an incoming call to a matching interface, and connects a voice channel between the devices as soon as the destination accepts the call\. The invariant is that calls live in pairs: if a call comes in, it is to be rejected or a derived call should go out of the device\.
-- A [*Container Orchestrator*](Part_5_Implementation_Metapatterns/Microkernel.md#virtualizer-hypervisor-container-orchestrator-distributed-runtime) checks the health of the services it manages and restarts any one which is slow to respond to its keep\-alive request, making sure that all the services are online\.
+- A *[Container Orchestrator](Microkernel#virtualizer-hypervisor-container-orchestrator-distributed-runtime)* checks the health of the services it manages and restarts any one which is slow to respond to its keep\-alive request, making sure that all the services are online\.
 
 
 As a control software must react quickly, it has no time to read from storage or obtain from other components the data it needs to make decisions\. Thus it has to build and maintain in its memory a *model* of the system it controls:
@@ -60,55 +62,58 @@ After the compensating action is initiated, the model is updated accordingly, an
 - The container will have been restarted successfully and will be serving user requests\.
 
 
-The flow of changes through the system is **M**\-shaped: it starts as a low\-level event, gets interpreted by a hardware driver or protocol stack, and goes up to an [*Orchestrator*](Part_3_Extension_Metapatterns/Orchestrator.md#orchestrator), which updates its model and decides if there should be any reaction, which would then go all the way down to the same or another low\-level interface\.
+The flow of changes through the system is **M**\-shaped: it starts as a low\-level event, gets interpreted by a hardware driver or protocol stack, and goes up to an *[Orchestrator](Orchestrator#orchestrator)*, which updates its model and decides if there should be any reaction, which would then go all the way down to the same or another low\-level interface\.
 
 <details>
 <summary>
 
-#### Variants
+### Variants
 </summary>
 
 At the architectural level, control systems are [event\-driven](https://en.wikipedia.org/wiki/Event-driven_programming) – their components communicate by messages\. There are several architectures I am aware of:
 
-- [*Monolith*](Part_2_Basic_Metapatterns/Monolith.md#monolith) is the simplest and fastest implementation, usually tiny enough to run everything in a single [super loop](https://blog.mbedded.ninja/programming/design-patterns/how-to-write-super-loops-in-firmware/)\.
-- Plain \([*choreographed*](Part_1_Foundations/Arranging_communication.md#choreography)\) [*Actors*](Part_2_Basic_Metapatterns/Services.md#actors) fit systems of trivial logic but massive scale, like messenger backends\. Each actor models the component \(remote device or user\) it interacts with, and there is no global model except for a registry of actors\.
-- [*Orchestrated](Part_1_Foundations/Arranging_communication.md#orchestration) [modules*](Part_2_Basic_Metapatterns/Services.md#asynchronous-modules-modular-monolith-modulith-embedded-actors) are a better solution for complicated \([*cohesive*](Part_1_Foundations/Modules_and_complexity.md#coupling-and-cohesion)\) systems that need centralized management\. The [*Orchestrator*](Part_3_Extension_Metapatterns/Orchestrator.md#orchestrator) contains the whole system’s model and integration logic\.
-- A [*Hierarchical Orchestrator*](Part_4_Fragmented_Metapatterns/Hierarchy.md#topdown-hierarchy-orchestrator-of-orchestrators-presentationabstractioncontrol-pac-hierarchical-modelviewcontroller-hmvc) can manage even more complex systems\. The *Orchestrator* may run synchronously with polymorphic specialized components or asynchronously\. In the last case each sub\-orchestrator reacts independently based on its own model but also sends a notification to the high\-level component which builds a global strategy and programs the smaller models of sub\-orchestrators\.
+- *[Monolith](Monolith#monolith)* is the simplest and fastest implementation, usually tiny enough to run everything in a single [super loop](https://blog.mbedded.ninja/programming/design-patterns/how-to-write-super-loops-in-firmware/)\.
+- Plain \(*[choreographed](Arranging_communication#choreography)*\) *[Actors](Services#actors)* fit systems of trivial logic but massive scale, like messenger backends\. Each actor models the component \(remote device or user\) it interacts with, and there is no global model except for a registry of actors\.
+- *[Orchestrated](Arranging_communication#orchestration) [modules](Services#asynchronous-modules-modular-monolith-modulith-embedded-actors)* are a better solution for complicated \(*[cohesive](Modules_and_complexity#coupling-and-cohesion)*\) systems that need centralized management\. The *[Orchestrator](Orchestrator#orchestrator)* contains the whole system’s model and integration logic\.
+- A *[Hierarchical Orchestrator](Hierarchy#topdown-hierarchy-orchestrator-of-orchestrators-presentationabstractioncontrol-pac-hierarchical-modelviewcontroller-hmvc)* can manage even more complex systems\. The *Orchestrator* may run synchronously with polymorphic specialized components or asynchronously\. In the last case each sub\-orchestrator reacts independently based on its own model but also sends a notification to the high\-level component which builds a global strategy and programs the smaller models of sub\-orchestrators\.
 
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/4Kinds/Control - variants.png" alt="Control - variants" width=100% align="middle"/>
 
 </details>
+
 <details>
 <summary>
 
-#### Patterns
+### Patterns
 </summary>
 
 The following patterns are prominent in control software:
 
-- [*Actors*](Part_2_Basic_Metapatterns/Services.md#actors) – partitioning the domain into self\-consistent asynchronous entities allows fine control over the order of execution of system activities, provided that we run a [preemptive scheduler](https://micrium.atlassian.net/wiki/spaces/osiiidoc/pages/131347/Preemptive+Scheduling) \(from [POSIX real\-time threads](https://man7.org/linux/man-pages/man7/sched.7.html) or [RTOS](https://en.wikipedia.org/wiki/Real-time_operating_system)\) – we can assign top priority to reading data from communication interfaces \(which would quickly overflow if the data is not retrieved\), make reacting to events a bit less urgent, and still have leftovers of our CPU time for such long\-running tasks as file access or strategic planning\.
-- [*Proactor*](Part_2_Basic_Metapatterns/Monolith.md#proactor-one-thread-many-tasks) \[[POSA2](Part_7_Appendices/Appendix_B_Books_referenced_.md#posa1), [POSA4](Part_7_Appendices/Appendix_B_Books_referenced_.md#posa3)\] – almost every component is single\-threaded, reactive, and non\-blocking, which makes the system very responsive\. The downside is being unable to represent a multi\-step scenario as a single function, which is usually unimportant as no predefined scenario ever survives event\-driven reality unshattered\. Following a planned path leads directly to your grave\. Proceed stepwise, checking for dangers every millisecond, being ready to jump away from any approaching trouble\.
-- *Mediator* \[[GoF](Part_7_Appendices/Appendix_B_Books_referenced_.md#fsa)\] \(a kind of [*Orchestrator*](Part_3_Extension_Metapatterns/Orchestrator.md#orchestrator)\) – when you rely on information from and manage several devices or interfaces, you need a single entity that knows what is going on, makes informed decisions and dispatches commands to be executed\. It integrates all the lower\-level components into a coherent system\. It is a *Mediator*\.
-- [*Hexagonal Architecture*](Part_5_Implementation_Metapatterns/Hexagonal_Architecture.md#hexagonal-architecture) – hardware components quickly become obsolete, and if you want your software to survive for a decade, you must be able to change them at will\. And if you want to run, test, and debug your code on your desktop, you often need to [stub](https://martinfowler.com/articles/mocksArentStubs.html) or [mock the hardware](https://stackoverflow.com/questions/38745542/unit-testing-application-interface-to-hardware-to-mock-or-not)\.
-- [*Hierarchy*](Part_4_Fragmented_Metapatterns/Hierarchy.md#hierarchy) – if you manage a variety of interfaces that have the same role \(telephony protocols, account providers, or payment systems\) you want to make them polymorphic towards your main application logic\. In other cases, like [IIoT](https://en.wikipedia.org/wiki/Industrial_internet_of_things), you may need to start reacting immediately with little precision and correct your actions after you have spent more time on better planning, which is achieved through a hierarchy of feedback loops\.
+- *[Actors](Services#actors)* – partitioning the domain into self\-consistent asynchronous entities allows fine control over the order of execution of system activities, provided that we run a [preemptive scheduler](https://micrium.atlassian.net/wiki/spaces/osiiidoc/pages/131347/Preemptive+Scheduling) \(from [POSIX real\-time threads](https://man7.org/linux/man-pages/man7/sched.7.html) or [RTOS](https://en.wikipedia.org/wiki/Real-time_operating_system)\) – we can assign top priority to reading data from communication interfaces \(which would quickly overflow if the data is not retrieved\), make reacting to events a bit less urgent, and still have leftovers of our CPU time for such long\-running tasks as file access or strategic planning\.
+- *[Proactor](Monolith#proactor-one-thread-many-tasks)* \[[POSA2](Appendix_B_Books_referenced_#posa1), [POSA4](Appendix_B_Books_referenced_#posa3)\] – almost every component is single\-threaded, reactive, and non\-blocking, which makes the system very responsive\. The downside is being unable to represent a multi\-step scenario as a single function, which is usually unimportant as no predefined scenario ever survives event\-driven reality unshattered\. Following a planned path leads directly to your grave\. Proceed stepwise, checking for dangers every millisecond, being ready to jump away from any approaching trouble\.
+- *Mediator* \[[GoF](Appendix_B_Books_referenced_#fsa)\] \(a kind of *[Orchestrator](Orchestrator#orchestrator)*\) – when you rely on information from and manage several devices or interfaces, you need a single entity that knows what is going on, makes informed decisions and dispatches commands to be executed\. It integrates all the lower\-level components into a coherent system\. It is a *Mediator*\.
+- *[Hexagonal Architecture](Hexagonal_Architecture#hexagonal-architecture)* – hardware components quickly become obsolete, and if you want your software to survive for a decade, you must be able to change them at will\. And if you want to run, test, and debug your code on your desktop, you often need to [stub](https://martinfowler.com/articles/mocksArentStubs.html) or [mock the hardware](https://stackoverflow.com/questions/38745542/unit-testing-application-interface-to-hardware-to-mock-or-not)\.
+- *[Hierarchy](Hierarchy#hierarchy)* – if you manage a variety of interfaces that have the same role \(telephony protocols, account providers, or payment systems\) you want to make them polymorphic towards your main application logic\. In other cases, like [IIoT](https://en.wikipedia.org/wiki/Industrial_internet_of_things), you may need to start reacting immediately with little precision and correct your actions after you have spent more time on better planning, which is achieved through a hierarchy of feedback loops\.
 
 
 </details>
+
 <details>
 <summary>
 
-#### Implementation
+### Implementation
 </summary>
 
-In the code we may \(or may not\) see *State* \[[GoF](Part_7_Appendices/Appendix_B_Books_referenced_.md#fsa)\] \(aka *Objects for States* \[[POSA4](Part_7_Appendices/Appendix_B_Books_referenced_.md#posa3)\]\) close to hardware or protocol interfaces, but the higher\-level logic is likely to depend on multiple parameters which would make too many combinations to write down as state classes, thus it tends to be coded as a decision tree instead\.
+In the code we may \(or may not\) see *State* \[[GoF](Appendix_B_Books_referenced_#fsa)\] \(aka *Objects for States* \[[POSA4](Appendix_B_Books_referenced_#posa3)\]\) close to hardware or protocol interfaces, but the higher\-level logic is likely to depend on multiple parameters which would make too many combinations to write down as state classes, thus it tends to be coded as a decision tree instead\.
 
 System components \(*Actors*\) have private in\-memory data and communicate only by messages\. They are usually single\-threaded and non\-blocking \(*Proactor*\) – this way, the only locks in the system are those protecting the *actors*’ message queues and the global memory manager, which don’t contain anything complicated to block on for a noticeable time\. And as nothing ever blocks, the whole system is extremely responsive\.
 
-Messages may be dispatched through multilevel index arrays or *Visitors* \[[GoF](Part_7_Appendices/Appendix_B_Books_referenced_.md#fsa)\]\. Message queues may be shared \(a queue per thread priority\) or private \(a queue per component\)\. With shared queues the destination of a message must either be resolvable from its type \(when there is a single instance of every kind of system component\) or stored in the message’s header\.
+Messages may be dispatched through multilevel index arrays or *Visitors* \[[GoF](Appendix_B_Books_referenced_#fsa)\]\. Message queues may be shared \(a queue per thread priority\) or private \(a queue per component\)\. With shared queues the destination of a message must either be resolvable from its type \(when there is a single instance of every kind of system component\) or stored in the message’s header\.
 
 </details>
-### Interactive \(soft real\-time, user input\)
+
+## Interactive \(soft real\-time, user input\)
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/4Kinds/Interactive - main.png" alt="Interactive - main" width=100% align="middle"/>
 
@@ -119,12 +124,12 @@ An *interactive* software deals with users who expect it to provide immediate fe
 - UI of embedded devices, such as clocks or air conditioning systems\.
 
 
-The user interface layer \([*Separated Presentation*](Part_5_Implementation_Metapatterns/Hexagonal_Architecture.md#examples--separated-presentation)\) receives input \(mouse, keyboard, or touchscreen events\), interprets it as a user action based on the current application’s *state* \(pressing enter in a text editor may break a line of text in two, begin a new line or even activate a menu item\), forwards the action to the lower levels of the software and displays any feedback received, producing a **U**\-shaped flow\.
+The user interface layer \(*[Separated Presentation](Hexagonal_Architecture#examples--separated-presentation)*\) receives input \(mouse, keyboard, or touchscreen events\), interprets it as a user action based on the current application’s *state* \(pressing enter in a text editor may break a line of text in two, begin a new line or even activate a menu item\), forwards the action to the lower levels of the software and displays any feedback received, producing a **U**\-shaped flow\.
 
 <details>
 <summary>
 
-#### Variants
+### Variants
 </summary>
 
 Interactive systems vary in a couple of ways:
@@ -134,33 +139,35 @@ Interactive systems vary in a couple of ways:
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/4Kinds/Interactive - variants 1.png" alt="Interactive - variants 1" width=100% align="middle"/>
 
-- There may be dedicated modules for processing user input and output \([*MVC* family](Part_5_Implementation_Metapatterns/Hexagonal_Architecture.md#modelviewcontroller-mvc-actiondomainresponder-adr-resourcemethodrepresentation-rmr-model-2-mvc2-game-development-engine) of patterns\) or both may pass through the same stack of components \([*MVP* family](Part_5_Implementation_Metapatterns/Hexagonal_Architecture.md#modelviewpresenter-mvp-modelviewadapter-mva-modelviewviewmodel-mvvm-model-1-mvc1-documentview)\)\. The asymmetric approach deals with raw controller input, which is what most games need, while the bidirectional flow operates UI widgets provided by the host OS or GUI framework\.
+- There may be dedicated modules for processing user input and output \(*[MVC* family](Hexagonal_Architecture#modelviewcontroller-mvc-actiondomainresponder-adr-resourcemethodrepresentation-rmr-model-2-mvc2-game-development-engine) of patterns\) or both may pass through the same stack of components \(*[MVP* family](Hexagonal_Architecture#modelviewpresenter-mvp-modelviewadapter-mva-modelviewviewmodel-mvvm-model-1-mvc1-documentview)\)\. The asymmetric approach deals with raw controller input, which is what most games need, while the bidirectional flow operates UI widgets provided by the host OS or GUI framework\.
 
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/4Kinds/Interactive - variants 2.png" alt="Interactive - variants 2" width=100% align="middle"/>
 
 </details>
+
 <details>
 <summary>
 
-#### Patterns
+### Patterns
 </summary>
 
 You will likely encounter:
 
-- [*Separated Presentation*](Part_5_Implementation_Metapatterns/Hexagonal_Architecture.md#examples--separated-presentation) – the business logic is unaware of the implementation of the UI layer, though this may not be the case with some games that rely on *game development frameworks*\. This pattern is usually implemented by:
-  - [*Model\-View\-Presenter*](Part_5_Implementation_Metapatterns/Hexagonal_Architecture.md#modelviewpresenter-mvp-modelviewadapter-mva-modelviewviewmodel-mvvm-model-1-mvc1-documentview) \(MVP\) – two input layers, namely: *view* which receives input and shows output and *presenter* which translates between the business logic, called *model*, and the view\.
-  - [*Model\-View\-ViewModel*](Part_5_Implementation_Metapatterns/Hexagonal_Architecture.md#modelviewpresenter-mvp-modelviewadapter-mva-modelviewviewmodel-mvvm-model-1-mvc1-documentview) \(MVVM\) also has two layers, but the intermediate *ViewModel* [binds](https://en.wikipedia.org/wiki/Data_binding) to the view and bears its state\.
-  - [*Model\-View\-Controller*](Part_5_Implementation_Metapatterns/Hexagonal_Architecture.md#modelviewcontroller-mvc-actiondomainresponder-adr-resourcemethodrepresentation-rmr-model-2-mvc2-game-development-engine) \(MVC\) \[[POSA1](Part_7_Appendices/Appendix_B_Books_referenced_.md#peaa), [POSA4](Part_7_Appendices/Appendix_B_Books_referenced_.md#posa3)\] separates the input \(*controller*\) from the output \(*view*\)\.
-- *State* \[[GoF](Part_7_Appendices/Appendix_B_Books_referenced_.md#fsa)\], subclassed by \[[POSA4](Part_7_Appendices/Appendix_B_Books_referenced_.md#posa3)\] into *Objects for States*, *Methods for States*, and *Collections for States*, is prominent in games, though it may not always be implemented explicitly\.
-- *Flyweight*, *Command*, *Observer* and many other \[[GoF](Part_7_Appendices/Appendix_B_Books_referenced_.md#fsa)\] patterns originated with desktop software and [may often appear](https://gameprogrammingpatterns.com/contents.html) in games\.
+- *[Separated Presentation](Hexagonal_Architecture#examples--separated-presentation)* – the business logic is unaware of the implementation of the UI layer, though this may not be the case with some games that rely on *game development frameworks*\. This pattern is usually implemented by:
+  - *[Model\-View\-Presenter](Hexagonal_Architecture#modelviewpresenter-mvp-modelviewadapter-mva-modelviewviewmodel-mvvm-model-1-mvc1-documentview)* \(MVP\) – two input layers, namely: *view* which receives input and shows output and *presenter* which translates between the business logic, called *model*, and the view\.
+  - *[Model\-View\-ViewModel](Hexagonal_Architecture#modelviewpresenter-mvp-modelviewadapter-mva-modelviewviewmodel-mvvm-model-1-mvc1-documentview)* \(MVVM\) also has two layers, but the intermediate *ViewModel* [binds](https://en.wikipedia.org/wiki/Data_binding) to the view and bears its state\.
+  - *[Model\-View\-Controller](Hexagonal_Architecture#modelviewcontroller-mvc-actiondomainresponder-adr-resourcemethodrepresentation-rmr-model-2-mvc2-game-development-engine)* \(MVC\) \[[POSA1](Appendix_B_Books_referenced_#peaa), [POSA4](Appendix_B_Books_referenced_#posa3)\] separates the input \(*controller*\) from the output \(*view*\)\.
+- *State* \[[GoF](Appendix_B_Books_referenced_#fsa)\], subclassed by \[[POSA4](Appendix_B_Books_referenced_#posa3)\] into *Objects for States*, *Methods for States*, and *Collections for States*, is prominent in games, though it may not always be implemented explicitly\.
+- *Flyweight*, *Command*, *Observer* and many other \[[GoF](Appendix_B_Books_referenced_#fsa)\] patterns originated with desktop software and [may often appear](https://gameprogrammingpatterns.com/contents.html) in games\.
 
 
 </details>
+
 <details>
 <summary>
 
-#### Implementation
+### Implementation
 </summary>
 
 The presentation layer may be called into by the desktop environment or it may run in a dedicated thread, for example, to play animations\.
@@ -170,7 +177,8 @@ The business logic is likely to rely on its own threads, at least for long\-runn
 The presentation would usually subscribe to updates from the business logic\.
 
 </details>
-### Streaming \(continuous, raw data input\)
+
+## Streaming \(continuous, raw data input\)
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/4Kinds/Streaming - main.png" alt="Streaming - main" width=100% align="middle"/>
 
@@ -179,49 +187,52 @@ A *streaming* system processes a long sequence of similar events or data packets
 - Each party in an audio call or video conference deals with incoming and outgoing media streams\. For example, incoming audio stream processing involves: saving audio packets to a [jitter buffer](https://bloggeek.me/webrtcglossary/jitter-buffer/) to restore their order, [compensation for lost packets](https://en.wikipedia.org/wiki/Packet_loss_concealment), decoding, equalization, and playback\. Outgoing audio passes through the following steps: [echo suppression or cancelation](https://en.wikipedia.org/wiki/Echo_suppression_and_cancellation), noise reduction, equalization, encoding, adding network headers, and sending packets to the network\.
 - An image recognition system applies a [long sequence of transformations](https://keras.io/examples/vision/image_classification_from_scratch/#build-a-model) to every input image\.
 - Hardware often works with streams\. For example, a [CPU instruction pipeline](https://en.wikipedia.org/wiki/Instruction_pipelining) comprises at least: instruction fetching, instruction decoding and register fetching, execution, memory access, and register writeback\. High\-end processors may have up to 20 stages\.
-- Many UNIX command\-line tools process streams of lines of text, allowing for complex text processing by chaining pre\-existing utilities \[[DDIA](Part_7_Appendices/Appendix_B_Books_referenced_.md#ddd)\]\.
+- Many UNIX command\-line tools process streams of lines of text, allowing for complex text processing by chaining pre\-existing utilities \[[DDIA](Appendix_B_Books_referenced_#ddd)\]\.
 
 
-Streaming usually passes data through a chain of transformations \([*pipeline*](Part_2_Basic_Metapatterns/Pipeline.md#pipeline)\) which differ in functionality but stay at about the same level of abstractness – there are no managers or hierarchy\. Such a **–**\-shaped structure allows for all the specialized components to deal with their chunks of the stream in parallel, which increases the system’s throughput but suffers from moderate to high latency\.
+Streaming usually passes data through a chain of transformations \(*[pipeline](Pipeline#pipeline)*\) which differ in functionality but stay at about the same level of abstractness – there are no managers or hierarchy\. Such a **–**\-shaped structure allows for all the specialized components to deal with their chunks of the stream in parallel, which increases the system’s throughput but suffers from moderate to high latency\.
 
 <details>
 <summary>
 
-#### Variants
+### Variants
 </summary>
 
-As stream\-processing [*Pipelines*](Part_2_Basic_Metapatterns/Pipeline.md#pipeline) can exploit multiple CPU cores and specialized hardware, they are found everywhere from lowest\-level firmware to large\-scale distributed systems\. \[[DDIA](Part_7_Appendices/Appendix_B_Books_referenced_.md#ddd)\] classifies them into:
+As stream\-processing *[Pipelines](Pipeline#pipeline)* can exploit multiple CPU cores and specialized hardware, they are found everywhere from lowest\-level firmware to large\-scale distributed systems\. \[[DDIA](Appendix_B_Books_referenced_#ddd)\] classifies them into:
 
-- [*Stream processing*](Part_2_Basic_Metapatterns/Pipeline.md#stream-processing-nearline-system), where the pipeline is always alive waiting for more input to come\.
-- [*Batch processing*](Part_2_Basic_Metapatterns/Pipeline.md#batch-processing-offline-system), where the pipeline runs till it finishes processing an input file\.
+- *[Stream processing](Pipeline#stream-processing-nearline-system)*, where the pipeline is always alive waiting for more input to come\.
+- *[Batch processing](Pipeline#batch-processing-offline-system)*, where the pipeline runs till it finishes processing an input file\.
 
 
 </details>
+
 <details>
 <summary>
 
-#### Patterns
+### Patterns
 </summary>
 
-- [*Pipes and Filters*](Part_2_Basic_Metapatterns/Pipeline.md#pipes-and-filters-workflow-system) \[[POSA1](Part_7_Appendices/Appendix_B_Books_referenced_.md#peaa), [POSA4](Part_7_Appendices/Appendix_B_Books_referenced_.md#posa3)\] is *the* stream processing pattern that describes pipelines: the system is built of *filters* \(individual data processing steps\) connected through *pipes* \(data channels\)\.
+- *[Pipes and Filters](Pipeline#pipes-and-filters-workflow-system)* \[[POSA1](Appendix_B_Books_referenced_#peaa), [POSA4](Appendix_B_Books_referenced_#posa3)\] is *the* stream processing pattern that describes pipelines: the system is built of *filters* \(individual data processing steps\) connected through *pipes* \(data channels\)\.
 
 
-- [*Choreographed Event\-Driven Architecture*](Part_2_Basic_Metapatterns/Pipeline.md#choreographed-broker-topology-eventdriven-architecture-eda-event-collaboration) \(EDA\) \[[SAP](Part_7_Appendices/Appendix_B_Books_referenced_.md#sahp), [FSA](Part_7_Appendices/Appendix_B_Books_referenced_.md#eip), [DDS](Part_7_Appendices/Appendix_B_Books_referenced_.md#ddia)\] and [*Data Mesh*](Part_2_Basic_Metapatterns/Pipeline.md#data-mesh) \[[LDDD](Part_7_Appendices/Appendix_B_Books_referenced_.md#gof), [SAHP](Part_7_Appendices/Appendix_B_Books_referenced_.md#posa5)\] are tree\-like pipelines that process streams of domain events or data, correspondingly\.
+- *[Choreographed Event\-Driven Architecture](Pipeline#choreographed-broker-topology-eventdriven-architecture-eda-event-collaboration)* \(EDA\) \[[SAP](Appendix_B_Books_referenced_#sahp), [FSA](Appendix_B_Books_referenced_#eip), [DDS](Appendix_B_Books_referenced_#ddia)\] and *[Data Mesh](Pipeline#data-mesh)* \[[LDDD](Appendix_B_Books_referenced_#gof), [SAHP](Appendix_B_Books_referenced_#posa5)\] are tree\-like pipelines that process streams of domain events or data, correspondingly\.
 
 
-\[[EIP](Part_7_Appendices/Appendix_B_Books_referenced_.md#deds)\] is full of patterns for the distributed processing of event streams\.
+\[[EIP](Appendix_B_Books_referenced_#deds)\] is full of patterns for the distributed processing of event streams\.
 
 </details>
+
 <details>
 <summary>
 
-#### Implementation
+### Implementation
 </summary>
 
 Every filter is likely to run in its own thread and be unaware of other filters – it only knows where to pull its input from and push its output into\. One common challenge is to [slow down](https://medium.com/@beeindian04/back-pressure-in-data-pipeline-bdc25c6c1d79) a too fast data producer or scale data consumers when too much intermediate data accumulates in the pipe between them\.
 
 </details>
-### Computational \(single run, user input\)
+
+## Computational \(single run, user input\)
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/4Kinds/Computational - main.png" alt="Computational - main" width=100% align="middle"/>
 
@@ -237,29 +248,31 @@ In each case the application starts with parsing \(interpreting\) its input, pro
 <details>
 <summary>
 
-#### Variants
+### Variants
 </summary>
 
 Some computational systems are single\-use with a hard\-coded task \(calculation of Pi\) while others can execute a variety of user scenarios \(script interpreters\)\.
 
 </details>
+
 <details>
 <summary>
 
-#### Patterns
+### Patterns
 </summary>
 
 Long\-running programs with user input are probably the most common, ancient, and well\-studied kind of software, which also inspired many design patterns\. Those of special significance are:
 
-- [*Interpreter*](Part_5_Implementation_Metapatterns/Microkernel.md#interpreter-script-domainspecific-language-dsl) \[[GoF](Part_7_Appendices/Appendix_B_Books_referenced_.md#fsa)\] that supports very complex user commands\.
-- *Facade* \[[GoF](Part_7_Appendices/Appendix_B_Books_referenced_.md#fsa)\] or [*Process Manager*](Part_3_Extension_Metapatterns/Orchestrator.md#process-manager-orchestrator) \[[EIP](Part_7_Appendices/Appendix_B_Books_referenced_.md#deds)\] \(kinds of [*Orchestrator*](Part_3_Extension_Metapatterns/Orchestrator.md#orchestrator)\) that executes a user command as a sequence of calls to lower\-level components\.
+- *[Interpreter](Microkernel#interpreter-script-domainspecific-language-dsl)* \[[GoF](Appendix_B_Books_referenced_#fsa)\] that supports very complex user commands\.
+- *Facade* \[[GoF](Appendix_B_Books_referenced_#fsa)\] or *[Process Manager](Orchestrator#process-manager-orchestrator)* \[[EIP](Appendix_B_Books_referenced_#deds)\] \(kinds of *[Orchestrator](Orchestrator#orchestrator)*\) that executes a user command as a sequence of calls to lower\-level components\.
 
 
 </details>
+
 <details>
 <summary>
 
-#### Implementation
+### Implementation
 </summary>
 
 You likely have some kind of *parser* \(complex for SQL or very simple for command\-line parameters\) that transforms user input into a [syntax tree](https://en.wikipedia.org/wiki/Abstract_syntax_tree) or a set of flags, correspondingly\. Then there is a kind of *main loop* which iteratively executes actions, pre\-defined or encoded in the parsed tree, until an *exit condition* is met or the entire input has been processed\.
@@ -269,14 +282,15 @@ Any calls to external components \(OS or libraries\) are likely to be blocking a
 Parts of computations may be offloaded to [SIMD](https://en.wikipedia.org/wiki/Single_instruction,_multiple_data) or [GPU](https://en.wikipedia.org/wiki/Graphics_processing_unit)/[TPU](https://en.wikipedia.org/wiki/Tensor_Processing_Unit) because that greatly speeds up number crunching which is often characteristic of long\-running calculations\.
 
 </details>
-### Mixed cases
+
+## Mixed cases
 
 Most real\-life software is too complex to fit the classification outlined above\. It tends to merge the paradigms either by mixing them to find a middle ground or by implementing two or three of them at once\. Let’s inspect a few random examples to see how that happens:
 
 <details>
 <summary>
 
-#### Camera
+### Camera
 </summary>
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/4Kinds/Camera.png" alt="Camera" width=100% align="middle"/>
@@ -289,10 +303,11 @@ A digital camera incorporates subsystems of different kinds:
 
 
 </details>
+
 <details>
 <summary>
 
-#### 3D action game
+### 3D action game
 </summary>
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/4Kinds/3D action.png" alt="3D action" width=100% align="middle"/>
@@ -300,27 +315,28 @@ A digital camera incorporates subsystems of different kinds:
 Games with 3D graphics often bypass the host OS’ [desktop environment](https://en.wikipedia.org/wiki/Desktop_environment) and access the underlying hardware drivers to achieve fine control and improved performance\. Such applications, though pretending to be interactive software driven by user input, strongly resemble control systems by polling hardware with fixed frequency \(the game’s frame rate\)\.
 
 </details>
+
 <details>
 <summary>
 
-#### SQL database
+### SQL database
 </summary>
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/4Kinds/Database.png" alt="Database" width=100% align="middle"/>
 
 SQL databases support several kinds of user commands:
 
-- [*Data definition*](https://en.wikipedia.org/wiki/Data_definition_language) and [*data control](https://en.wikipedia.org/wiki/Data_control_language) languages* \(*DDL* / *DCL*\) manage the database’s metadata: table definitions and user permissions, correspondingly\.
-- [*Data manipulation*](https://en.wikipedia.org/wiki/Data_manipulation_language) and [*data query](https://en.wikipedia.org/wiki/Data_query_language) languages* \(*DML* / *DQL*\) write to and read from the tables\.
-- [*Procedural language*](https://neon.tech/postgresql/postgresql-plpgsql/introduction-to-postgresql-stored-procedures) \(*PL*\) programs user\-defined functions \(*stored procedures*\)\.
+- *[Data definition](https://en.wikipedia.org/wiki/Data_definition_language)* and *[data control](https://en.wikipedia.org/wiki/Data_control_language) languages* \(*DDL* / *DCL*\) manage the database’s metadata: table definitions and user permissions, correspondingly\.
+- *[Data manipulation](https://en.wikipedia.org/wiki/Data_manipulation_language)* and *[data query](https://en.wikipedia.org/wiki/Data_query_language) languages* \(*DML* / *DQL*\) write to and read from the tables\.
+- *[Procedural language](https://neon.tech/postgresql/postgresql-plpgsql/introduction-to-postgresql-stored-procedures)* \(*PL*\) programs user\-defined functions \(*stored procedures*\)\.
 
 
 Each kind of command is processed in a unique way:
 
 - When the parser recognizes a DDL or DCL request, it calls a corresponding method that reads or modifies the metadata\. If a table is to be altered, the action will either lock the table for the duration of operation or require a complicated workaround to allow other sessions to access the table while it is being restructured\.
 - DML or DQL input is compiled into a tree of elementary operations \(reads, conditions, joins, etc\.\) which is then passed to the *query optimizer* to be rearranged into a linear sequence of operations that accounts for table sizes and index types\. The execution of the resulting *pipeline* depends on its type:
-  - As a *query* \(DQL\) does not change anything, it merely [reserves a virtual *snapshot*](https://en.wikipedia.org/wiki/Multiversion_concurrency_control) of the current state of the tables, runs the compiled pipeline on the *snapshot* \(probably taking quite a while\), streams the output to the client and, finally, releases the snapshot\.
-  - *Commands* \(*DML*\) modify data, thus they involve a few extra steps\. A snapshot is allocated as well, however, now it is writable, storing all the changes to the database the command’s pipeline makes\. Every change is also written to a [*Write\-Ahead Log*](https://en.wikipedia.org/wiki/Write-ahead_logging) \(*WAL*\) [*buffer*](https://stackoverflow.com/questions/39879754/wal-buffers-fills-before-the-transaction-commits)\. When the pipeline or a wrapping transaction completes, the database engine ensures that the data changed in the snapshot is still unchanged in the main database\. In case of a conflict the snapshot and WAL buffer are dropped, a new snapshot is allocated on top of the conflicting changes in the main storage, and the command is re\-applied\. As soon as there are no conflicts, the WAL buffer is flushed to the *WAL file*, which is the single source of truth for the database’s crash recovery\. After that the changes from the snapshot are integrated into the main data storage, marking any updated data structures as *dirty*\. The snapshot and WAL buffer are released, the command returns the number of rows it changed to the user, and another background thread lazily flushes the dirty data to the file system or network storage\.
+  - As a *query* \(DQL\) does not change anything, it merely [reserves a virtual *snapshot](https://en.wikipedia.org/wiki/Multiversion_concurrency_control)* of the current state of the tables, runs the compiled pipeline on the *snapshot* \(probably taking quite a while\), streams the output to the client and, finally, releases the snapshot\.
+  - *Commands* \(*DML*\) modify data, thus they involve a few extra steps\. A snapshot is allocated as well, however, now it is writable, storing all the changes to the database the command’s pipeline makes\. Every change is also written to a *[Write\-Ahead Log](https://en.wikipedia.org/wiki/Write-ahead_logging)* \(*WAL*\) *[buffer](https://stackoverflow.com/questions/39879754/wal-buffers-fills-before-the-transaction-commits)*\. When the pipeline or a wrapping transaction completes, the database engine ensures that the data changed in the snapshot is still unchanged in the main database\. In case of a conflict the snapshot and WAL buffer are dropped, a new snapshot is allocated on top of the conflicting changes in the main storage, and the command is re\-applied\. As soon as there are no conflicts, the WAL buffer is flushed to the *WAL file*, which is the single source of truth for the database’s crash recovery\. After that the changes from the snapshot are integrated into the main data storage, marking any updated data structures as *dirty*\. The snapshot and WAL buffer are released, the command returns the number of rows it changed to the user, and another background thread lazily flushes the dirty data to the file system or network storage\.
 
 
 *Snapshotting* \([MVCC](https://en.wikipedia.org/wiki/Multiversion_concurrency_control)\) allows long\-running queries \([OLAP](https://en.wikipedia.org/wiki/Online_analytical_processing)\) to return consistent data \(without reporting any concurrent changes from commands\) and commands \([OLTP](https://en.wikipedia.org/wiki/Online_transaction_processing)\) to commit with [no need to lock](https://en.wikipedia.org/wiki/Optimistic_concurrency_control) database records\.
@@ -335,10 +351,11 @@ Here we have:
 - A long\-running main application that deals with multiple user requests that often need to be executed quickly, like in *interactive* applications\.
 
 
-\[[DDIA](Part_7_Appendices/Appendix_B_Books_referenced_.md#ddd)\] is dedicated to the implementation of databases, which are indeed way more complex and varied than what I outlined above\.
+\[[DDIA](Appendix_B_Books_referenced_#ddd)\] is dedicated to the implementation of databases, which are indeed way more complex and varied than what I outlined above\.
 
 </details>
-### Summary
+
+## Summary
 
 We can discern four kinds of systems that differ in their goals, architecture, and code:
 

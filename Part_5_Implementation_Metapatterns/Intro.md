@@ -5,7 +5,7 @@ There are patterns that describe implementation of components:
 <details>
 <summary>
 
-#### [Plugins](Part_5_Implementation_Metapatterns/Plugins.md#plugins)
+### [Plugins](Plugins#plugins)
 </summary>
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Contents/Plugins.png" alt="Plugins" width=100% align="middle"/>
@@ -15,10 +15,11 @@ The *Plugins* pattern is about separating a system’s main logic from the custo
 *<ins>Includes</ins>*: Plug\-In Architecture, Addons, Strategy, Hooks\.
 
 </details>
+
 <details>
 <summary>
 
-#### [Hexagonal Architecture](Part_5_Implementation_Metapatterns/Hexagonal_Architecture.md#hexagonal-architecture)
+### [Hexagonal Architecture](Hexagonal_Architecture#hexagonal-architecture)
 </summary>
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Contents/Hexagonal Architecture.png" alt="Hexagonal Architecture" width=100% align="middle"/>
@@ -28,10 +29,11 @@ The *Plugins* pattern is about separating a system’s main logic from the custo
 *<ins>Includes</ins>*: Ports and Adapters, Onion Architecture, Clean Architecture; Model\-View\-Presenter \(MVP\), Model\-View\-ViewModel \(MVVM\), Model\-View\-Controller \(MVC\), and Action\-Domain\-Responder \(ADR\)\.
 
 </details>
+
 <details>
 <summary>
 
-#### [Microkernel](Part_5_Implementation_Metapatterns/Microkernel.md#microkernel)
+### [Microkernel](Microkernel#microkernel)
 </summary>
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Contents/Microkernel.png" alt="Microkernel" width=100% align="middle"/>
@@ -41,10 +43,11 @@ This is another derivation of *Plugins*, with a rudimentary *core* component whi
 *<ins>Includes</ins>*: operating system, software framework, virtualizer, distributed runtime, interpreter, configuration file, Saga Engine, AUTOSAR Classic Platform\.
 
 </details>
+
 <details>
 <summary>
 
-#### [Mesh](Part_5_Implementation_Metapatterns/Mesh.md#mesh)
+### [Mesh](Mesh#mesh)
 </summary>
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Contents/Mesh.png" alt="Mesh" width=100% align="middle"/>

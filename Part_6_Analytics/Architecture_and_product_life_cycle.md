@@ -1,11 +1,11 @@
-## Architecture and product life cycle
+# Architecture and product life cycle
 
 In my practice, a product’s architecture changes over its lifetime\. For a R&D, when there is nobody with relevant experience on the team, it starts small, gradually gains flexibility through fragmentation, grows and restructures itself according to the ever\-changing domain knowledge and business requirements, then it solidifies as the project matures and dies to performance optimizations and loss of experience as main programmers leave\. In more mundane projects the first stages may be omitted, as little research needs to be done, and oftentimes a project is canceled way before its architecture succumbs under its own weight\. Anyway, let’s observe the full life cycle\.
 
 <details>
 <summary>
 
-#### Infancy \(proof of concept\) – Monolith
+### Infancy \(proof of concept\) – Monolith
 </summary>
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-1.png" alt="Lifecycle-1" width=100% align="middle"/>
@@ -13,74 +13,81 @@ In my practice, a product’s architecture changes over its lifetime\. For a R&D
 A project in an unknown domain starts humble and small, likely as a proof of concept\. You need to write quickly to check your ideas about how the domain works without investing much time – as you may oftentimes be wrong here or there, making you rethink and rewrite\.
 
 </details>
+
 <details>
 <summary>
 
-#### Childhood \(prototype\) – Layers
+### Childhood \(prototype\) – Layers
 </summary>
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-2.png" alt="Lifecycle-2" width=89% align="middle"/>
 
-When you have the thing working, you may start reflecting on the rules and the code you wrote\. What belongs where, what can be subject to change, which tests will you need? At this point you clearly see the levels of abstractness: the high\-level *application* \(integration, orchestration\) logic, the lower\-level *domain* \(business\) rules, and the generic *infrastructure* \[[DDD](Part_7_Appendices/Appendix_B_Books_referenced_.md#appendix-b-books-referenced)\]\. Now that you know better the whats and the hows, you divide the code \(either old or rewritten from scratch\) into [*Layers*](Part_2_Basic_Metapatterns/Layers.md#layers) or [*Hexagonal Architecture*](Part_5_Implementation_Metapatterns/Hexagonal_Architecture.md#hexagonal-architecture) to make it both structured and flexible, still without heavy development overhead caused by interfaces between subdomains\.
+When you have the thing working, you may start reflecting on the rules and the code you wrote\. What belongs where, what can be subject to change, which tests will you need? At this point you clearly see the levels of abstractness: the high\-level *application* \(integration, orchestration\) logic, the lower\-level *domain* \(business\) rules, and the generic *infrastructure* \[[DDD](Appendix_B_Books_referenced_#appendix-b-books-referenced)\]\. Now that you know better the whats and the hows, you divide the code \(either old or rewritten from scratch\) into *[Layers](Layers#layers)* or *[Hexagonal Architecture](Hexagonal_Architecture#hexagonal-architecture)* to make it both structured and flexible, still without heavy development overhead caused by interfaces between subdomains\.
 
 </details>
+
 <details>
 <summary>
 
-#### Youth \(development of features\) – fragmented architectures
+### Youth \(development of features\) – fragmented architectures
 </summary>
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-3.png" alt="Lifecycle-3" width=100% align="middle"/>
 
-As you acquire domain experience, you start discerning subdomains \(or *bounded contexts* \[[DDD](Part_7_Appendices/Appendix_B_Books_referenced_.md#appendix-b-books-referenced)\]\) and isolating them to reduce the [complexity](Part_1_Foundations/Modules_and_complexity.md#modules-and-complexity) of your code\. The layered structure turns into a system of subdomain\-dedicated components: [modules](Part_2_Basic_Metapatterns/Services.md#synchronous-modules-modular-monolith-modulith), [services](Part_2_Basic_Metapatterns/Services.md#distributed-services-servicebased-architecture-spacebased-architecture-microservices), [device drivers](Part_2_Basic_Metapatterns/Services.md#inexact-device-drivers) – whatever you used to name them throughout your career\. The actual architecture follows the structure of the domain, with [*Layered Services*](Part_4_Fragmented_Metapatterns/Layered_Services.md#layered-services), [*Orchestrated Services*](Part_3_Extension_Metapatterns/Orchestrator.md#orchestrator), and [*Top\-Down Hierarchy*](Part_4_Fragmented_Metapatterns/Hierarchy.md#topdown-hierarchy-orchestrator-of-orchestrators-presentationabstractioncontrol-pac-hierarchical-modelviewcontroller-hmvc) among common examples\. The fragmentation of the system enables development by multiple teams with diverse technologies and styles, reduces ripple effect of changes, and helps testability\. However, use cases for the system as a whole become harder to understand and fix – if only because they traverse the parts of the code owned by multiple teams – which is not extremely bad given you have enough humanpower to do the work\.
+As you acquire domain experience, you start discerning subdomains \(or *bounded contexts* \[[DDD](Appendix_B_Books_referenced_#appendix-b-books-referenced)\]\) and isolating them to reduce the [complexity](Modules_and_complexity#modules-and-complexity) of your code\. The layered structure turns into a system of subdomain\-dedicated components: [modules](Services#synchronous-modules-modular-monolith-modulith), [services](Services#distributed-services-servicebased-architecture-spacebased-architecture-microservices), [device drivers](Services#inexact-device-drivers) – whatever you used to name them throughout your career\. The actual architecture follows the structure of the domain, with *[Layered Services](Layered_Services#layered-services)*, *[Orchestrated Services](Orchestrator#orchestrator)*, and *[Top\-Down Hierarchy](Hierarchy#topdown-hierarchy-orchestrator-of-orchestrators-presentationabstractioncontrol-pac-hierarchical-modelviewcontroller-hmvc)* among common examples\. The fragmentation of the system enables development by multiple teams with diverse technologies and styles, reduces ripple effect of changes, and helps testability\. However, use cases for the system as a whole become harder to understand and fix – if only because they traverse the parts of the code owned by multiple teams – which is not extremely bad given you have enough humanpower to do the work\.
 
 </details>
+
 <details>
 <summary>
 
-#### Adulthood \(production\) – ad\-hoc composition
+### Adulthood \(production\) – ad\-hoc composition
 </summary>
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-4.png" alt="Lifecycle-4" width=100% align="middle"/>
 
-As the product enters the market, its development tends to slow down with more attention given to corner cases and user experience\. Some \(often the most active\) people are going to get bored and leave the project, while your understanding of the domain changes again based on user experience and real\-life business needs \[[DDD](Part_7_Appendices/Appendix_B_Books_referenced_.md#appendix-b-books-referenced)\]\. You may find that some of the components which you have designed as independent become strongly coupled, and you are lucky if they are small enough to be merged together – this is where the fragmentation from the previous stage pays off\. Other parts of the system may outgrow the comfort zone of programmers and need to be subdivided\. The architecture becomes asymmetrical and pragmatic\.
+As the product enters the market, its development tends to slow down with more attention given to corner cases and user experience\. Some \(often the most active\) people are going to get bored and leave the project, while your understanding of the domain changes again based on user experience and real\-life business needs \[[DDD](Appendix_B_Books_referenced_#appendix-b-books-referenced)\]\. You may find that some of the components which you have designed as independent become strongly coupled, and you are lucky if they are small enough to be merged together – this is where the fragmentation from the previous stage pays off\. Other parts of the system may outgrow the comfort zone of programmers and need to be subdivided\. The architecture becomes asymmetrical and pragmatic\.
 
 </details>
+
 <details>
 <summary>
 
-#### Old age \(support\) – back to Layers
+### Old age \(support\) – back to Layers
 </summary>
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-5.png" alt="Lifecycle-5" width=54% align="middle"/>
 
-When active development ceases, you lose even more people and funding as you drift into the support phase\. You are unlikely to retain your best programmers – you’ll get novices or even an outsourced team instead\. They will struggle to retain the structure of the system – with its mass of hacks from the previous years – against progressively more weird requests from the business and customers whose natural desires have already been satisfied\. That will cause many more hacks to be added – and components coupled or merged for the hacks to land – bringing the architecture back to [*Layers*](Part_2_Basic_Metapatterns/Layers.md#layers), though this time heavily oversized *layers*\.
+When active development ceases, you lose even more people and funding as you drift into the support phase\. You are unlikely to retain your best programmers – you’ll get novices or even an outsourced team instead\. They will struggle to retain the structure of the system – with its mass of hacks from the previous years – against progressively more weird requests from the business and customers whose natural desires have already been satisfied\. That will cause many more hacks to be added – and components coupled or merged for the hacks to land – bringing the architecture back to *[Layers](Layers#layers)*, though this time heavily oversized *layers*\.
 
 </details>
+
 <details>
 <summary>
 
-#### Death \(the ultimate release\) – Monolith
+### Death \(the ultimate release\) – Monolith
 </summary>
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-6.png" alt="Lifecycle-6" width=55% align="middle"/>
 
-If the project is allowed to die, it may still have a chance of a final release which aims at improving performance and leaving a golden standard for the generations of users to come\. Heavy optimizations will likely require merging the layers to avoid all kinds of communication overhead, reverting the system back to [*Monolith*](Part_2_Basic_Metapatterns/Monolith.md#monolith)\.
+If the project is allowed to die, it may still have a chance of a final release which aims at improving performance and leaving a golden standard for the generations of users to come\. Heavy optimizations will likely require merging the layers to avoid all kinds of communication overhead, reverting the system back to *[Monolith](Monolith#monolith)*\.
 
 </details>
+
 <details>
 <summary>
 
-#### So it goes
+### So it goes
 </summary>
 
 Even though I have observed the cycle of architecture expanding and collapsing in embedded software, I believe that these forces apply to most kinds of systems\. First you need to go quickly and interfaces are a burden\. Then you need the extra flexibility that they provide to reserve space for future design changes\. And as the flow of changes ceases, you may optimize the flexibility away to make programming easier and the code smaller and faster\. However, the last transition is not always applicable: a distributed system will oppose compacting if it was written in diverse programming languages or needs specialized hardware setups for proper operation\.
 
 </details>
+
 <details>
 <summary>
 
-#### Going back in time
+### Going back in time
 </summary>
 
 It can happen that you need to step back through the life cycle – for example, when the domain itself changes drastically: a new standard emerges or the management decides that your application for washing machines fits coffee machines pretty well, as they are basically doing the same things: heating water, adding powder, and stirring – but you have never wrote software for coffee machines before, thus you are back to the R&D phase\. 
