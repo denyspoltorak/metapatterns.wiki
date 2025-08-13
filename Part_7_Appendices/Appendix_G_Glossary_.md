@@ -1,188 +1,188 @@
 ## Appendix G\. Glossary\.
 
-_Abstractness_ – the scope of information that a _concept_ operates\. Highly abstract _concepts_ describe the _system’s_ behavior in less words\.
+*Abstractness* – the scope of information that a *concept* operates\. Highly abstract *concepts* describe the *system’s* behavior in less words\.
 
-_Action_ – an act of a _system_ that changes its environment\.
+*Action* – an act of a *system* that changes its environment\.
 
-_API_ \(_application programming interface_\) – a set of _methods_ or _messages_ that a _component_ exposes to its _clients_\.
+*API* \(*application programming interface*\) – a set of *methods* or *messages* that a *component* exposes to its *clients*\.
 
-_Application_ – the most _abstract_ layer that usually _integrates components_ of a less _abstract_ layer\.
+*Application* – the most *abstract* layer that usually *integrates components* of a less *abstract* layer\.
 
-_Architectural pattern_ – a way to structure a _system_ or a part of a _system_ to achieve desirable properties \(address a set of _forces_\)\.
+*Architectural pattern* – a way to structure a *system* or a part of a *system* to achieve desirable properties \(address a set of *forces*\)\.
 
-_Architectural style_ – see _architecture_\.
+*Architectural style* – see *architecture*\.
 
-_Architecture_ – the structure of a system\. It comprises _components_ and their _interactions_\.
+*Architecture* – the structure of a system\. It comprises *components* and their *interactions*\.
 
-_ASS diagram_ – a _structural diagram_ with _abstraction_, _subdomain_ and _sharding_ for coordinates\.
+*ASS diagram* – a *structural diagram* with *abstraction*, *subdomain* and *sharding* for coordinates\.
 
-_Asynchronous communication_ – the mode of _communication_ when the sender of the _request message_ does not stop the execution of its _scenario_ to wait for the confirmation message\.
+*Asynchronous communication* – the mode of *communication* when the sender of the *request message* does not stop the execution of its *scenario* to wait for the confirmation message\.
 
-_Attack surface_ – the amount of _components_ and functionality that faces an external network \(potentially exposed to hackers\)\.
+*Attack surface* – the amount of *components* and functionality that faces an external network \(potentially exposed to hackers\)\.
 
-_Availability_ – the percentage of time that the _system_ is operational \(satisfies its _users_\)\.
+*Availability* – the percentage of time that the *system* is operational \(satisfies its *users*\)\.
 
-_Bounded context_ – a subset of _requirements_ and code that shares a set of _concepts_\. Usually consists of internals of a _component_ and _APIs_ of all the _components_ it uses\.
+*Bounded context* – a subset of *requirements* and code that shares a set of *concepts*\. Usually consists of internals of a *component* and *APIs* of all the *components* it uses\.
 
-_Business logic_ – the thing that _users_ pay for\. It is the heart of the business and is usually the largest part of the _project_\. You cannot buy _business logic_, only _implement_ it\. _Business logic_ comprises _use cases_ and _business rules_\.
+*Business logic* – the thing that *users* pay for\. It is the heart of the business and is usually the largest part of the *project*\. You cannot buy *business logic*, only *implement* it\. *Business logic* comprises *use cases* and *business rules*\.
 
-_Business rules_ – _domain concepts_ and their relations\. They make the low\-level half of _business logic_\.
+*Business rules* – *domain concepts* and their relations\. They make the low\-level half of *business logic*\.
 
-_Choreography_ – a kind of _workflow_ in which _components_ that belong to the same level of _abstractness_ cooperate to implement a _use case_\.
+*Choreography* – a kind of *workflow* in which *components* that belong to the same level of *abstractness* cooperate to implement a *use case*\.
 
-_Client_ – an external _component_ or _system_ that makes use of a _component_ or _system_ in question\.
+*Client* – an external *component* or *system* that makes use of a *component* or *system* in question\.
 
-_Cohesion_ – the density of logical connections between entities inside a _component_\.
+*Cohesion* – the density of logical connections between entities inside a *component*\.
 
-_Colocated_ – running in the same address space \(process\) on the same hardware\.
+*Colocated* – running in the same address space \(process\) on the same hardware\.
 
-_Communication_ – transfer of data or signals in a _system_\.
+*Communication* – transfer of data or signals in a *system*\.
 
-_Complexity_ – the cognitive load caused by the quantity of entities \(_concepts_ or _modules_\) and their relations that a programmer needs to operate\.
+*Complexity* – the cognitive load caused by the quantity of entities \(*concepts* or *modules*\) and their relations that a programmer needs to operate\.
 
-_Component_ – an encapsulated part of a _system_\. It exposes an _API_ to the system's _clients_ and/or other _components_ of the _system_\.
+*Component* – an encapsulated part of a *system*\. It exposes an *API* to the system's *clients* and/or other *components* of the *system*\.
 
-_Concept_ – a notion of an element of a _system's_ behavior, usually present in _requirements_\.
+*Concept* – a notion of an element of a *system's* behavior, usually present in *requirements*\.
 
-_Contract_ – the informal rules for the behavior of a _component_ expected by its _clients_\.
+*Contract* – the informal rules for the behavior of a *component* expected by its *clients*\.
 
-_Control_ – a kind of system that supervises physical entities or external programs\.
+*Control* – a kind of system that supervises physical entities or external programs\.
 
-_Coupling_ – the density of logical connections between _components_\.
+*Coupling* – the density of logical connections between *components*\.
 
-_Cross\-cutting concern_ – a functionality that should be present in multiple _components_\.
+*Cross\-cutting concern* – a functionality that should be present in multiple *components*\.
 
-_Debugging_ – trying to force the _system_ to behave correctly from the user’s point of view\.
+*Debugging* – trying to force the *system* to behave correctly from the user’s point of view\.
 
-_Deployment_ – uploading a _component_ to the hardware that will execute it\.
+*Deployment* – uploading a *component* to the hardware that will execute it\.
 
-_Design_ – planning for the best way to write code\.
+*Design* – planning for the best way to write code\.
 
-_Design_ – see _architecture_\.
+*Design* – see *architecture*\.
 
-_Design space_ – the multitude of possible ways to _design_ a given project\.
+*Design space* – the multitude of possible ways to *design* a given project\.
 
-_Development_ – building a _project_ for its _users_\. Usually involves intermixed _design_, _implementation_, _debugging_ and _testing_ phases\.
+*Development* – building a *project* for its *users*\. Usually involves intermixed *design*, *implementation*, *debugging* and *testing* phases\.
 
-_Distributed_ – spread over multiple computers that _communicate_ via a network\.
+*Distributed* – spread over multiple computers that *communicate* via a network\.
 
-_Domain_ – the whole of knowledge \(including _requirements_\) that is needed to build a _system_\.
+*Domain* – the whole of knowledge \(including *requirements*\) that is needed to build a *system*\.
 
-_Domain_ – the middle layer of a _system_ that contains its _business rules_\.
+*Domain* – the middle layer of a *system* that contains its *business rules*\.
 
-_Event_ – a signal that carries some meaning for a _system_ or _component_\. _Events_ may carry data\.
+*Event* – a signal that carries some meaning for a *system* or *component*\. *Events* may carry data\.
 
-_Fault tolerance_ – the ability of a _system_ to remain \(at least partially\) operational if one or more of its _components_ fail \(become inaccessible due to a hang, crash or a hardware failure\)\.
+*Fault tolerance* – the ability of a *system* to remain \(at least partially\) operational if one or more of its *components* fail \(become inaccessible due to a hang, crash or a hardware failure\)\.
 
-_Forces_ – expected properties of a _system_ \(such as its stability or response time\) which are crucial for the _system_ to be built, _deployed_ and used successfully\.
+*Forces* – expected properties of a *system* \(such as its stability or response time\) which are crucial for the *system* to be built, *deployed* and used successfully\.
 
-_Functional requirements_ – the _requirements_ that describe _inputs_ and _outputs_ of a _system_, but not its _performance_ or stability\.
+*Functional requirements* – the *requirements* that describe *inputs* and *outputs* of a *system*, but not its *performance* or stability\.
 
-_Global use case_ – a _use case_ that involves most of the _components_ of a _system_\. Such _scenarios_ are strongly affected by the _system’s_ structure\.
+*Global use case* – a *use case* that involves most of the *components* of a *system*\. Such *scenarios* are strongly affected by the *system’s* structure\.
 
-_Implementation_ – the process of writing code\.
+*Implementation* – the process of writing code\.
 
-_Implementation_ – internals of a _component_\.
+*Implementation* – internals of a *component*\.
 
-_Infrastructure_ – the lowest layer of a _system_ that provides general\-purpose functionality \(tools\) to its upper layers\.
+*Infrastructure* – the lowest layer of a *system* that provides general\-purpose functionality \(tools\) to its upper layers\.
 
-_Input_ – _events_ or data that a _system_ reacts to\.
+*Input* – *events* or data that a *system* reacts to\.
 
-_Integration_ – see _orchestration_\.
+*Integration* – see *orchestration*\.
 
-_Integration complexity_ – the _complexity_ of understanding how individual _components interact_ to make a _system_\.
+*Integration complexity* – the *complexity* of understanding how individual *components interact* to make a *system*\.
 
-_Interactions_ – the kinds and routes of _communication_ between _components_ of a _system_\.
+*Interactions* – the kinds and routes of *communication* between *components* of a *system*\.
 
-_Interface_ – see _API_\.
+*Interface* – see *API*\.
 
-_Latency_ – the delay between a _system’s_ receiving _input_ and producing a corresponding _output_\.
+*Latency* – the delay between a *system’s* receiving *input* and producing a corresponding *output*\.
 
-_Layers_ – _components_ of a _system_ partitioned by the level of _abstraction_\.
+*Layers* – *components* of a *system* partitioned by the level of *abstraction*\.
 
-_Messaging_ – communication by sending short pieces of data\.
+*Messaging* – communication by sending short pieces of data\.
 
-_Method call_ – invocation of an _interface_ method \(or procedure\) of a _component_ by another _component_\.
+*Method call* – invocation of an *interface* method \(or procedure\) of a *component* by another *component*\.
 
-_Metapattern_ – a cluster of _patterns_ that have similar _structural diagrams_ and address related issues\.
+*Metapattern* – a cluster of *patterns* that have similar *structural diagrams* and address related issues\.
 
-_Module_ – a _colocated_ \(in\-process\) _component_\.
+*Module* – a *colocated* \(in\-process\) *component*\.
 
-_Non\-functional requirements_ \(_NFR_s\) – see _forces_\.
+*Non\-functional requirements* \(*NFR*s\) – see *forces*\.
 
-_Notification_ – an _event_ that one _component_ sends to another _component_\(s\) to inform them of some change\.
+*Notification* – an *event* that one *component* sends to another *component*\(s\) to inform them of some change\.
 
-_Operational complexity_ – see _integration complexity_\.
+*Operational complexity* – see *integration complexity*\.
 
-_Orchestration_ – a kind of _workflow_ where a single dedicated _component_ \(_Orchestrator_\) makes use of \(usually multiple\) less _abstract components_\. _Facade_ \[[GoF](../Part_7_Appendices/Appendix_B_Books_referenced_.md#fsa)\] is a good example\.
+*Orchestration* – a kind of *workflow* where a single dedicated *component* \(*Orchestrator*\) makes use of \(usually multiple\) less *abstract components*\. *Facade* \[[GoF](Part_7_Appendices/Appendix_B_Books_referenced_.md#fsa)\] is a good example\.
 
-_Output_ – _actions_ or data that a _system_ produces\.
+*Output* – *actions* or data that a *system* produces\.
 
-_Pattern_ – a documented approach \(blueprint\) for solving a recurrent programming issue\.
+*Pattern* – a documented approach \(blueprint\) for solving a recurrent programming issue\.
 
-_Pattern Language_ – a set of interrelated _patterns_ intended to cover most aspects of _designing systems_ in a target _domain_\.
+*Pattern Language* – a set of interrelated *patterns* intended to cover most aspects of *designing systems* in a target *domain*\.
 
-_Performance_ – a measure of a _system_’s _throughput_, _latency_ and _resource_ consumption\.
+*Performance* – a measure of a *system*’s *throughput*, *latency* and *resource* consumption\.
 
-_Persistent data_ – data which survives rebooting the software\.
+*Persistent data* – data which survives rebooting the software\.
 
-_Pipeline_ – a set of _components_ for stepwise _processing_ of data\.
+*Pipeline* – a set of *components* for stepwise *processing* of data\.
 
-_Processing_ – transformation of _input_ data into _output_ data\.
+*Processing* – transformation of *input* data into *output* data\.
 
-_Project_ – the process of making a _system_\.
+*Project* – the process of making a *system*\.
 
-_Pub/sub \(publish/subscribe\)_ – a mode of _communication_ when one _component_ \(_subscriber_\) receives a subset of _notifications_ from another _component_ \(_publisher_\)\. It is the _subscriber_ that chooses which _notifications_ it is interested in\.
+*Pub/sub \(publish/subscribe\)* – a mode of *communication* when one *component* \(*subscriber*\) receives a subset of *notifications* from another *component* \(*publisher*\)\. It is the *subscriber* that chooses which *notifications* it is interested in\.
 
-_Qualities_ – the properties which a _component_ or \(sub\)_system_ manifests to satisfy _forces_\.
+*Qualities* – the properties which a *component* or \(sub\)*system* manifests to satisfy *forces*\.
 
-_Real\-time_ – a _force_ that requires the _system_ to respond to incoming _events_ immediately\.
+*Real\-time* – a *force* that requires the *system* to respond to incoming *events* immediately\.
 
-_Request/confirmation_ – a pair of _messages_ between two _components_ \(Requestor and Executor\)\. The _request_ describes an _action_ that the requestor wants the executor to run \(R =\> E\)\. The _confirmation_ describes the results of the execution \(R \<= E\)\.
+*Request/confirmation* – a pair of *messages* between two *components* \(Requestor and Executor\)\. The *request* describes an *action* that the requestor wants the executor to run \(R =\> E\)\. The *confirmation* describes the results of the execution \(R \<= E\)\.
 
-_Requirements_ – a set of rules that describe the correct \(expected\) behavior of the _system_\.
+*Requirements* – a set of rules that describe the correct \(expected\) behavior of the *system*\.
 
-_Resources_ – CPU, memory, network bandwidth and other stuff that costs money\.
+*Resources* – CPU, memory, network bandwidth and other stuff that costs money\.
 
-_Scaling_ – ability to increase _throughput_ of a system by providing it with more _resources_\.
+*Scaling* – ability to increase *throughput* of a system by providing it with more *resources*\.
 
-_Scenario_ – see _use case_\.
+*Scenario* – see *use case*\.
 
-_Service_ – a _distributed component_\.
+*Service* – a *distributed component*\.
 
-_Services_ – _components_ of a _system_ partitioned by _subdomain_\.
+*Services* – *components* of a *system* partitioned by *subdomain*\.
 
-_Sharding_ – deploying multiple instances of a _component_\.
+*Sharding* – deploying multiple instances of a *component*\.
 
-_Single point of failure_ – a software or hardware _component_ which if fails makes the entire _system_ non\-operational\. High\-_availability systems_ should avoid _single points of failure_\.
+*Single point of failure* – a software or hardware *component* which if fails makes the entire *system* non\-operational\. High\-*availability systems* should avoid *single points of failure*\.
 
-_SPI_ \(_service provider interface_\) – a set of _methods_ or _messages_ that a _component_ expects to be supported by the _components_ it uses\.
+*SPI* \(*service provider interface*\) – a set of *methods* or *messages* that a *component* expects to be supported by the *components* it uses\.
 
-_State_ – data that a _component_ keeps between processing its _inputs_\.
+*State* – data that a *component* keeps between processing its *inputs*\.
 
-_Structural diagram_ – a graphical representation of the structure of a \(sub\-\)_system_ that shows _components_ and their _interactions_\.
+*Structural diagram* – a graphical representation of the structure of a \(sub\-\)*system* that shows *components* and their *interactions*\.
 
-_Stub_ – a very simple _implementation_ of a _module_ that allows other _components_ that use it to run without starting the original _module_\. _Stubs_ are used to _implement modules_ concurrently or _test_ them in isolation\.
+*Stub* – a very simple *implementation* of a *module* that allows other *components* that use it to run without starting the original *module*\. *Stubs* are used to *implement modules* concurrently or *test* them in isolation\.
 
-_Subdomain_ – a distinct _cohesive_ part of _domain_ knowledge\.
+*Subdomain* – a distinct *cohesive* part of *domain* knowledge\.
 
-_Synchronous communication_ – the mode of communication when the _requesting component_ waits for results of its _request_ to another _component_ before continuing to run its _task_\.
+*Synchronous communication* – the mode of communication when the *requesting component* waits for results of its *request* to another *component* before continuing to run its *task*\.
 
-_System_ – a self\-sufficient set of _communicating components_ that were brought together or _implemented_ to satisfy its _users_ \(by running _use cases_\)\.
+*System* – a self\-sufficient set of *communicating components* that were brought together or *implemented* to satisfy its *users* \(by running *use cases*\)\.
 
-_Task_ – a high\-level sequence of execution steps\. Similar to _use case_ or _scenario_\.
+*Task* – a high\-level sequence of execution steps\. Similar to *use case* or *scenario*\.
 
-_Team_ – a few programmers and testers that work on a _component_\. Teams of more than 5 members lose productivity to communication overhead\.
+*Team* – a few programmers and testers that work on a *component*\. Teams of more than 5 members lose productivity to communication overhead\.
 
-_Testing_ – checking how satisfactorily the _system_ behaves\.
+*Testing* – checking how satisfactorily the *system* behaves\.
 
-_Throughput_ – the amount of data a _system_ can _process_ per unit of time\.
+*Throughput* – the amount of data a *system* can *process* per unit of time\.
 
-_Use case_ – a behavior expected by _system_’s users\. A _system_ is _implemented_ to run _use cases_\. _Use cases_ are the high\-level half of _business logic_\.
+*Use case* – a behavior expected by *system*’s users\. A *system* is *implemented* to run *use cases*\. *Use cases* are the high\-level half of *business logic*\.
 
-_User_ – a human that uses a _system_ and usually pays well if satisfied with its behavior\.
+*User* – a human that uses a *system* and usually pays well if satisfied with its behavior\.
 
-_Vendor lock\-in_ – a pitfall when a _system_ relies on an external provider so much that it is impossible to change the provider\. It is similar to falling prey to a monopoly\.
+*Vendor lock\-in* – a pitfall when a *system* relies on an external provider so much that it is impossible to change the provider\. It is similar to falling prey to a monopoly\.
 
-_Workflow_ – a sequence of actions \(_messages_ or _method calls_\) required to _implement_ a _use case_\.
+*Workflow* – a sequence of actions \(*messages* or *method calls*\) required to *implement* a *use case*\.
 

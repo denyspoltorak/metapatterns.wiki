@@ -1,6 +1,6 @@
 ## Arranging communication
 
-As a project grows, it tends to become subdivided into services, modules, or whatever you call the components that match its subdomains \(or _bounded contexts_, if you prefer the \[[DDD](../Part_7_Appendices/Appendix_B_Books_referenced_.md#appendix-b-books-referenced)\] convention\)\. Still, there remain system\-wide use cases that require collaboration from many or all of the system’s parts – otherwise the components don’t make a single system\. Let’s see how they can be integrated\.
+As a project grows, it tends to become subdivided into services, modules, or whatever you call the components that match its subdomains \(or *bounded contexts*, if you prefer the \[[DDD](Part_7_Appendices/Appendix_B_Books_referenced_.md#appendix-b-books-referenced)\] convention\)\. Still, there remain system\-wide use cases that require collaboration from many or all of the system’s parts – otherwise the components don’t make a single system\. Let’s see how they can be integrated\.
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Communication/Monolith to Services.png" alt="Monolith to Services" width=100% align="middle"/>
 
@@ -8,12 +8,15 @@ As integration is not unique to distributed systems – it is present even in sm
 
 ### Programming and architectural paradigms
 
-Sharing a database is the greatest sin when you architect [_Microservices_](../Part_2_Basic_Metapatterns/Services.md#microservices) yet [_Space\-Based Architecture_](../Part_5_Implementation_Metapatterns/Mesh.md#spacebased-architecture) is built around shared data\. How do these approaches coexist? Do _Microservices_ make any sense if blatantly violating their rules still results in successful projects?
+Sharing a database is the greatest sin when you architect [*Microservices*](Part_2_Basic_Metapatterns/Services.md#microservices) yet [*Space\-Based Architecture*](Part_5_Implementation_Metapatterns/Mesh.md#spacebased-architecture) is built around shared data\. How do these approaches coexist? Do *Microservices* make any sense if blatantly violating their rules still results in successful projects?
 
 Another programming paradox holds a clue\. There was C\. Then there came C\+\+ to kill C\. Then we’ve got Rust to kill C\+\+\. Now we have C, C\+\+, and Rust, all of them alive and kickin’\.
 
 <details>
-<summary>#### Technologies are specialized</summary>
+<summary>
+
+#### Technologies are specialized
+</summary>
 
 When a new technology emerges, it must show its superiority over existing mature methods\. In most cases that is achieved by specialization\. Is a car superior to a donkey? It depends\. Probably yes, when there are good roads, plenty of gas and spare parts\. A car is narrowly specialized, thus some areas have successfully adopted cars, while others still rely on donkeys\.
 
@@ -21,75 +24,90 @@ The same holds true for programming languages and architectures\. C is good when
 
 Let’s turn our attention to your average code\. It often mixes together:
 
-- _Object\-oriented_ programming that divides the application into a tree of loosely interacting pieces\.
-- _Functional_ programming, with the output of one function becoming the input to another, [method chaining](https://en.wikipedia.org/wiki/Method_chaining) included\.
-- _Procedural_ programming, where multiple functions access the same set of data, which also happens inside classes whose many methods operate their private data members\.
+- *Object\-oriented* programming that divides the application into a tree of loosely interacting pieces\.
+- *Functional* programming, with the output of one function becoming the input to another, [method chaining](https://en.wikipedia.org/wiki/Method_chaining) included\.
+- *Procedural* programming, where multiple functions access the same set of data, which also happens inside classes whose many methods operate their private data members\.
 
 
 Each [programming paradigm](https://en.wikipedia.org/wiki/Programming_paradigm) fits its own kind of tasks\. Moreover, the same three approaches reemerge at the system level:
 
 </details>
 <details>
-<summary>#### Object\-oriented \(centralized, shared nothing\) paradigm – orchestration</summary>
+<summary>
+
+#### Object\-oriented \(centralized, shared nothing\) paradigm – orchestration
+</summary>
 
 Almost every software project is too complex for a programmer to keep all the details of its requirements and implementation in their mind\. Notwithstanding, those details must be written down and run as code\.
 
-The good old way out of the trouble is called [_divide and conquer_](https://en.wikipedia.org/wiki/Divide-and-conquer_algorithm)\. The global task is divided into several subtasks, and each subtask is subdivided again and again – till the resulting pieces are either simple enough to solve directly or [too messy](../Part_1_Foundations/Modules_and_complexity.md#modules-and-complexity) to allow for further subdivision\. Basically, we need to split our domain’s _control_, _logic_, and _data_ into a single hierarchy of moderately sized components\.
+The good old way out of the trouble is called [*divide and conquer*](https://en.wikipedia.org/wiki/Divide-and-conquer_algorithm)\. The global task is divided into several subtasks, and each subtask is subdivided again and again – till the resulting pieces are either simple enough to solve directly or [too messy](Part_1_Foundations/Modules_and_complexity.md#modules-and-complexity) to allow for further subdivision\. Basically, we need to split our domain’s *control*, *logic*, and *data* into a single hierarchy of moderately sized components\.
 
-We have heard a lot about keeping _logic and data_ together: an object \(or actor, or module, or service – no matter what you call it\) must own its data to assure its consistency and hide the complexity of the component’s internals from its users\. If the encapsulation of an object's data is violated, the object’s code can neither trust nor restructure it\. On the other hand, if the data is bound to the logic that deals with it, the entire thing becomes a useful black box one does not need to look into to operate\.
+We have heard a lot about keeping *logic and data* together: an object \(or actor, or module, or service – no matter what you call it\) must own its data to assure its consistency and hide the complexity of the component’s internals from its users\. If the encapsulation of an object's data is violated, the object’s code can neither trust nor restructure it\. On the other hand, if the data is bound to the logic that deals with it, the entire thing becomes a useful black box one does not need to look into to operate\.
 
-Adding _control_ to the blend is more subtle, but no less crucial than the encapsulation discussed above\. If an object commands another thing to do something, it must receive the result of the delegated action to know how to proceed with its own task\. Returning control after the action is conducted enables separation of high\-level supervising \(orchestration, integration\) logic from low\-level algorithms which it drives, adding depth to the structure\.
+Adding *control* to the blend is more subtle, but no less crucial than the encapsulation discussed above\. If an object commands another thing to do something, it must receive the result of the delegated action to know how to proceed with its own task\. Returning control after the action is conducted enables separation of high\-level supervising \(orchestration, integration\) logic from low\-level algorithms which it drives, adding depth to the structure\.
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Communication/Paradigms - Object-oriented.png" alt="Paradigms - Object-oriented" width=100% align="middle"/>
 
-The ability to address complex domains by reducing the whole to self\-contained pieces makes object\-oriented design ubiquitous\. This paradigm, when applied to distributed systems, gives birth to [_Microservices_](../Part_2_Basic_Metapatterns/Services.md#microservices), [_Orchestrated Services_](../Part_3_Extension_Metapatterns/Orchestrator.md#orchestrator), and [_Service\-Oriented Architecture_](../Part_4_Fragmented_Metapatterns/Service_Oriented_Architecture_SOA_.md#serviceoriented-architecture-soa)\.
+The ability to address complex domains by reducing the whole to self\-contained pieces makes object\-oriented design ubiquitous\. This paradigm, when applied to distributed systems, gives birth to [*Microservices*](Part_2_Basic_Metapatterns/Services.md#microservices), [*Orchestrated Services*](Part_3_Extension_Metapatterns/Orchestrator.md#orchestrator), and [*Service\-Oriented Architecture*](Part_4_Fragmented_Metapatterns/Service_Oriented_Architecture_SOA_.md#serviceoriented-architecture-soa)\.
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Communication/Paradigms - Object-oriented - Variants.png" alt="Paradigms - Object-oriented - Variants" width=100% align="middle"/>
 
 </details>
 <details>
-<summary>#### Functional \(decentralized, streaming\) paradigm – choreography</summary>
+<summary>
 
-Sometimes you don’t need that level of fine\-tuning for the behavior of the system you build – it operates as an [assembly line](https://en.wikipedia.org/wiki/Assembly_line) with high throughput and little variance: its logic is made of steps that resemble work stations along a [conveyor belt](https://en.wikipedia.org/wiki/Conveyor_belt) through which identically structured pieces of data flow, just like goods on the belt\. In that case there is very little to control: if an item is good, it goes further, otherwise it just falls off the line\. Here the _control_ resides in the graph of connections_,_ the domain _logic_ is subdivided, while the _data_ is copied between the components\.
+#### Functional \(decentralized, streaming\) paradigm – choreography
+</summary>
+
+Sometimes you don’t need that level of fine\-tuning for the behavior of the system you build – it operates as an [assembly line](https://en.wikipedia.org/wiki/Assembly_line) with high throughput and little variance: its logic is made of steps that resemble work stations along a [conveyor belt](https://en.wikipedia.org/wiki/Conveyor_belt) through which identically structured pieces of data flow, just like goods on the belt\. In that case there is very little to control: if an item is good, it goes further, otherwise it just falls off the line\. Here the *control* resides in the graph of connections*,* the domain *logic* is subdivided, while the *data* is copied between the components\.
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Communication/Paradigms - Functional.png" alt="Paradigms - Functional" width=100% align="middle"/>
 
-Functional or pipelined design is famous for its simplicity and high performance as the majority of processing steps can be scaled\. However, its straightforward application lacks the depth needed for handling complex processes, which would translate into webs of relations between hundreds of functions present at the same level of design\. It is also inefficient for choose\-your\-own\-adventure\-style \([_control_](../Part_1_Foundations/Four_kinds_of_software.md#control-realtime-hardware-input)\) systems where too many too short conveyor belts would be required, negating the paradigm’s benefits\. And it may not be the right tool for making small changes in large sets of data as you’ll likely need to copy the whole dataset between the constituent functions\.
+Functional or pipelined design is famous for its simplicity and high performance as the majority of processing steps can be scaled\. However, its straightforward application lacks the depth needed for handling complex processes, which would translate into webs of relations between hundreds of functions present at the same level of design\. It is also inefficient for choose\-your\-own\-adventure\-style \([*control*](Part_1_Foundations/Four_kinds_of_software.md#control-realtime-hardware-input)\) systems where too many too short conveyor belts would be required, negating the paradigm’s benefits\. And it may not be the right tool for making small changes in large sets of data as you’ll likely need to copy the whole dataset between the constituent functions\.
 
-In distributed systems the functional paradigm is disguised as [_Choreographed Event\-Driven Architecture_](../Part_2_Basic_Metapatterns/Pipeline.md#choreographed-broker-topology-eventdriven-architecture-eda-event-collaboration), [_Data Mesh_](../Part_2_Basic_Metapatterns/Pipeline.md#data-mesh), and various [batch or stream](../Part_2_Basic_Metapatterns/Pipeline.md#variants-by-scheduling) processing \[[DDIA](../Part_7_Appendices/Appendix_B_Books_referenced_.md#ddd)\] [_Pipelines_](../Part_2_Basic_Metapatterns/Pipeline.md#pipes-and-filters-workflow-system)\.
+In distributed systems the functional paradigm is disguised as [*Choreographed Event\-Driven Architecture*](Part_2_Basic_Metapatterns/Pipeline.md#choreographed-broker-topology-eventdriven-architecture-eda-event-collaboration), [*Data Mesh*](Part_2_Basic_Metapatterns/Pipeline.md#data-mesh), and various [batch or stream](Part_2_Basic_Metapatterns/Pipeline.md#variants-by-scheduling) processing \[[DDIA](Part_7_Appendices/Appendix_B_Books_referenced_.md#ddd)\] [*Pipelines*](Part_2_Basic_Metapatterns/Pipeline.md#pipes-and-filters-workflow-system)\.
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Communication/Paradigms - Functional - Variants.png" alt="Paradigms - Functional - Variants" width=100% align="middle"/>
 
 </details>
 <details>
-<summary>#### Procedural \(data\-centric\) paradigm – shared data</summary>
+<summary>
+
+#### Procedural \(data\-centric\) paradigm – shared data
+</summary>
 
 The final approach is integration through data\. There are cases where the domain data and business logic differ in structure – you cannot divide your project into objects because each of the many pieces of its logic needs to access several \(seemingly unrelated\) parts of its data\.
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Communication/Paradigms - Data-centric.png" alt="Paradigms - Data-centric" width=100% align="middle"/>
 
-In the data\-centric paradigm _logic_ and _data_ are structured independently\. In procedural programming, like in object\-oriented paradigm, _control_ is implemented inside the logic, making the logic layer hierarchical \(_orchestrated_\)\. Another, much less common, option relies on _Observer_ \[[GoF](../Part_7_Appendices/Appendix_B_Books_referenced_.md#fsa)\] to provide data change notifications, resulting in decentralized \(_choreographed_\) application logic:
+In the data\-centric paradigm *logic* and *data* are structured independently\. In procedural programming, like in object\-oriented paradigm, *control* is implemented inside the logic, making the logic layer hierarchical \(*orchestrated*\)\. Another, much less common, option relies on *Observer* \[[GoF](Part_7_Appendices/Appendix_B_Books_referenced_.md#fsa)\] to provide data change notifications, resulting in decentralized \(*choreographed*\) application logic:
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Communication/Paradigms - Data-centric - Notifications.png" alt="Paradigms - Data-centric - Notifications" width=100% align="middle"/>
 
-The data\-centric approach works well for moderately\-sized projects with a stable data model \(like reservation of seats in trains or game of chess\)\. The best\-known distributed data\-centric architectures include [_Services with a Shared Database_](../Part_3_Extension_Metapatterns/Shared_Repository.md#shared-database-integration-database-data-domain-database-of-servicebased-architecture) and [_Space\-Based Architecture_](../Part_3_Extension_Metapatterns/Shared_Repository.md#data-grid-of-spacebased-architecture-sba-replicated-cache-distributed-cache)\.
+The data\-centric approach works well for moderately\-sized projects with a stable data model \(like reservation of seats in trains or game of chess\)\. The best\-known distributed data\-centric architectures include [*Services with a Shared Database*](Part_3_Extension_Metapatterns/Shared_Repository.md#shared-database-integration-database-data-domain-database-of-servicebased-architecture) and [*Space\-Based Architecture*](Part_3_Extension_Metapatterns/Shared_Repository.md#data-grid-of-spacebased-architecture-sba-replicated-cache-distributed-cache)\.
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Communication/Paradigms - Data-centric - Variants.png" alt="Paradigms - Data-centric - Variants" width=100% align="middle"/>
 
 </details>
 <details>
-<summary>#### Composite cases</summary>
+<summary>
+
+#### Composite cases
+</summary>
 
 The three programming paradigms tend to collaborate:
 
 - An ordinary class is object\-oriented on the outside but procedural inside: each of its methods can access any of its private data members\. Moreover, code inside methods may chain function calls, locally applying the functional paradigm\.
-- [_Cell\-Based Architecture_](../Part_4_Fragmented_Metapatterns/Hierarchy.md#indepth-hierarchy-cellbased-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services) tends to use _choreography_ \(pub/sub\) between _Cells_ \[[DEDS](../Part_7_Appendices/Appendix_B_Books_referenced_.md#dds)\] and _orchestration_ or communication via a _shared database_ inside them\.
-- A system of [_Services_](../Part_2_Basic_Metapatterns/Services.md#services) \(or [_Space\-Based Architecture_](../Part_3_Extension_Metapatterns/Combined_Component.md#middleware-of-spacebased-architecture)\) may be integrated through both [_Orchestrator_](../Part_3_Extension_Metapatterns/Orchestrator.md#orchestrator) and [_Shared Database_](../Part_3_Extension_Metapatterns/Shared_Repository.md#shared-database-integration-database-data-domain-database-of-servicebased-architecture) \(or _processing grid_ and [_data grid_](../Part_3_Extension_Metapatterns/Shared_Repository.md#data-grid-of-spacebased-architecture-sba-replicated-cache-distributed-cache), correspondingly\)\.
+- [*Cell\-Based Architecture*](Part_4_Fragmented_Metapatterns/Hierarchy.md#indepth-hierarchy-cellbased-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services) tends to use *choreography* \(pub/sub\) between *Cells* \[[DEDS](Part_7_Appendices/Appendix_B_Books_referenced_.md#dds)\] and *orchestration* or communication via a *shared database* inside them\.
+- A system of [*Services*](Part_2_Basic_Metapatterns/Services.md#services) \(or [*Space\-Based Architecture*](Part_3_Extension_Metapatterns/Combined_Component.md#middleware-of-spacebased-architecture)\) may be integrated through both [*Orchestrator*](Part_3_Extension_Metapatterns/Orchestrator.md#orchestrator) and [*Shared Database*](Part_3_Extension_Metapatterns/Shared_Repository.md#shared-database-integration-database-data-domain-database-of-servicebased-architecture) \(or *processing grid* and [*data grid*](Part_3_Extension_Metapatterns/Shared_Repository.md#data-grid-of-spacebased-architecture-sba-replicated-cache-distributed-cache), correspondingly\)\.
 
 
 </details>
 <details>
-<summary>#### Reality is more complex</summary>
+<summary>
+
+#### Reality is more complex
+</summary>
 
 We have reviewed a few cases directly supported by common programming languages\. However, there is a wide variety of possible combinations of \(at least\) the following dimensions, each making a unique programming paradigm:
 
@@ -106,13 +124,16 @@ Some of the combinations look impossible or impractical, others are narrowly spe
 
 </details>
 <details>
-<summary>#### Summary</summary>
+<summary>
+
+#### Summary
+</summary>
 
 We have deconstructed the most common programming paradigms into their driving forces and shown how those forces shape distributed architectures:
 
-- An object\-oriented system relies on hierarchical decomposition of a complex domain, just like _SOA_ and _Orchestrated \(Micro\-\)Services_ do\.
-- Functional programming streams data through a sequence of transformations, which is the idea behind _Choreographed Event\-Driven Architecture_ and _Data Mesh_\.
-- Procedural style lets any piece of logic access the entire project’s data, resembling _Space\-Based Architecture_ and _Services with a Shared Database_\.
+- An object\-oriented system relies on hierarchical decomposition of a complex domain, just like *SOA* and *Orchestrated \(Micro\-\)Services* do\.
+- Functional programming streams data through a sequence of transformations, which is the idea behind *Choreographed Event\-Driven Architecture* and *Data Mesh*\.
+- Procedural style lets any piece of logic access the entire project’s data, resembling *Space\-Based Architecture* and *Services with a Shared Database*\.
 
 
 Now let’s examine each of these approaches in depth:
@@ -120,26 +141,29 @@ Now let’s examine each of these approaches in depth:
 </details>
 ### Orchestration
 
-The most straightforward way to integrate services is to add a coordinating layer \([_Orchestrator_](../Part_3_Extension_Metapatterns/Orchestrator.md#orchestrator)\) on top of them:
+The most straightforward way to integrate services is to add a coordinating layer \([*Orchestrator*](Part_3_Extension_Metapatterns/Orchestrator.md#orchestrator)\) on top of them:
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Communication/Services to Orchestrator.png" alt="Services to Orchestrator" width=100% align="middle"/>
 
-The good thing is that your _Orchestrator_ has explicit code for every use case it covers and every running scenario gets an associated thread, coroutine, or object so that you are able to attach to the _Orchestrator_ and debug any use case step by step\. Nor do you have to worry about keeping the state of the services consistent as they are passive with all the changes in the system being driven by the _Orchestrator_\. 
+The good thing is that your *Orchestrator* has explicit code for every use case it covers and every running scenario gets an associated thread, coroutine, or object so that you are able to attach to the *Orchestrator* and debug any use case step by step\. Nor do you have to worry about keeping the state of the services consistent as they are passive with all the changes in the system being driven by the *Orchestrator*\. 
 
 Orchestration is the default approach for single\-process \(desktop\) applications where it is faster to call into an orchestrated module and return than to send it a message\. However, in distributed systems orchestration doubles the communication overhead \(when compared to [choreography](#choreography) or [shared data](#shared-data)\) as every method call into an orchestrated service uses two messages: request and confirmation\.
 
 <details>
-<summary>#### Roles</summary>
+<summary>
 
-In a backend which serves client requests an _Orchestrator_ takes the role of _Facade_ \[[GoF](../Part_7_Appendices/Appendix_B_Books_referenced_.md#fsa)\] – a module that provides and implements a high\-level interface for a multicomponent system\. It sends requests to the underlying services and waits for their confirmations – the mode of action that can be wrapped in an [_RPC_](https://en.wikipedia.org/wiki/Remote_procedure_call) \(_remote procedure call_\)\. The state of each scenario that the facade runs resides in the associated thread’s or coroutine’s call stack \(for [_Reactor_](../Part_2_Basic_Metapatterns/Monolith.md#singlethreaded-reactor-one-thread-one-task) \[[POSA2](../Part_7_Appendices/Appendix_B_Books_referenced_.md#posa1)\] or [_Half\-Sync/Half\-Async_](../Part_2_Basic_Metapatterns/Monolith.md#inexact-halfsynchalfasync-coroutines-or-fibers) \[[POSA2](../Part_7_Appendices/Appendix_B_Books_referenced_.md#posa1)\] implementations, correspondingly\) or in a dedicated object \(for [_Proactor_](../Part_2_Basic_Metapatterns/Monolith.md#proactor-one-thread-many-tasks) \[[POSA2](../Part_7_Appendices/Appendix_B_Books_referenced_.md#posa1)\]\)\.
+#### Roles
+</summary>
+
+In a backend which serves client requests an *Orchestrator* takes the role of *Facade* \[[GoF](Part_7_Appendices/Appendix_B_Books_referenced_.md#fsa)\] – a module that provides and implements a high\-level interface for a multicomponent system\. It sends requests to the underlying services and waits for their confirmations – the mode of action that can be wrapped in an [*RPC*](https://en.wikipedia.org/wiki/Remote_procedure_call) \(*remote procedure call*\)\. The state of each scenario that the facade runs resides in the associated thread’s or coroutine’s call stack \(for [*Reactor*](Part_2_Basic_Metapatterns/Monolith.md#singlethreaded-reactor-one-thread-one-task) \[[POSA2](Part_7_Appendices/Appendix_B_Books_referenced_.md#posa1)\] or [*Half\-Sync/Half\-Async*](Part_2_Basic_Metapatterns/Monolith.md#inexact-halfsynchalfasync-coroutines-or-fibers) \[[POSA2](Part_7_Appendices/Appendix_B_Books_referenced_.md#posa1)\] implementations, correspondingly\) or in a dedicated object \(for [*Proactor*](Part_2_Basic_Metapatterns/Monolith.md#proactor-one-thread-many-tasks) \[[POSA2](Part_7_Appendices/Appendix_B_Books_referenced_.md#posa1)\]\)\.
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Communication/Facade.png" alt="Facade" width=100% align="middle"/>
 
-A _Facade_ also supports querying the services in parallel and collecting the data returned into a single message through the _Splitter_ and _Aggregator_ patterns of \[[EIP](../Part_7_Appendices/Appendix_B_Books_referenced_.md#deds)\]\. That reduces latency \(and resource consumption as the whole task is completed faster\) for [scatter or gather](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/scatter-gather.html) requests when compared to sequential execution\.
+A *Facade* also supports querying the services in parallel and collecting the data returned into a single message through the *Splitter* and *Aggregator* patterns of \[[EIP](Part_7_Appendices/Appendix_B_Books_referenced_.md#deds)\]\. That reduces latency \(and resource consumption as the whole task is completed faster\) for [scatter or gather](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/scatter-gather.html) requests when compared to sequential execution\.
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Communication/Facade - Parallel.png" alt="Facade - Parallel" width=90% align="middle"/>
 
-Embedded and system programming – the areas that deal with automating [_control_](../Part_1_Foundations/Four_kinds_of_software.md#control-realtime-hardware-input) of hardware or distributed software – employ _Orchestrators_ as _Mediators_ \[[GoF](../Part_7_Appendices/Appendix_B_Books_referenced_.md#fsa)\]  – components that keep the state of the whole system \(and, by implication, any hardware it may manage\) consistent by enacting a system\-wide reaction to any observable change in any of the system’s constituents\. A mediator operates in non\-blocking, fire\-and\-forget mode which is more characteristic of choreography, to be discussed [below](#choreography)\. This also means that you will not be able to debug a use case as a thread – because [there are no predefined scenarios in control software](https://medium.com/itnext/control-and-processing-software-9011fee8bc66)\!
+Embedded and system programming – the areas that deal with automating [*control*](Part_1_Foundations/Four_kinds_of_software.md#control-realtime-hardware-input) of hardware or distributed software – employ *Orchestrators* as *Mediators* \[[GoF](Part_7_Appendices/Appendix_B_Books_referenced_.md#fsa)\]  – components that keep the state of the whole system \(and, by implication, any hardware it may manage\) consistent by enacting a system\-wide reaction to any observable change in any of the system’s constituents\. A mediator operates in non\-blocking, fire\-and\-forget mode which is more characteristic of choreography, to be discussed [below](#choreography)\. This also means that you will not be able to debug a use case as a thread – because [there are no predefined scenarios in control software](https://medium.com/itnext/control-and-processing-software-9011fee8bc66)\!
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Communication/Mediator.png" alt="Mediator" width=100% align="middle"/>
 
@@ -147,27 +171,33 @@ Such a difference may be rooted in the direction of the control and information 
 
 </details>
 <details>
-<summary>#### Dependencies</summary>
+<summary>
 
-By default an _Orchestrator_ depends on each service which it manages – that means that a change in a service’s interface or contract – caused by fixing a bug, adding a feature, or optimizing performance – requires corresponding changes in the _Orchestrator_\. That is acceptable as the _Orchestrator_’s client\-facing, high\-level logic tends to evolve much faster than the business rules of the lower layer of services, therefore the team behind the orchestrator, unrestricted by other components depending on it, will likely release way more often than any other team\. However, as the number of the managed services and the lengths of their APIs increase, so does the amount of information that the _Orchestrator_’s team must remember and the influx of changes they must integrate in their code\. For a large project the workload of supporting the _orchestration layer_ may paralyze its development – that was a major reason behind the decline of [_Enterprise SOA_](../Part_4_Fragmented_Metapatterns/Service_Oriented_Architecture_SOA_.md#enterprise-soa) \[[FSA](../Part_7_Appendices/Appendix_B_Books_referenced_.md#eip)\] where [_ESB_](../Part_3_Extension_Metapatterns/Combined_Component.md#enterprise-service-bus-esb) used to orchestrate all the interactions in the system, including those between domain\-level services and components of the utility layer\.
+#### Dependencies
+</summary>
+
+By default an *Orchestrator* depends on each service which it manages – that means that a change in a service’s interface or contract – caused by fixing a bug, adding a feature, or optimizing performance – requires corresponding changes in the *Orchestrator*\. That is acceptable as the *Orchestrator*’s client\-facing, high\-level logic tends to evolve much faster than the business rules of the lower layer of services, therefore the team behind the orchestrator, unrestricted by other components depending on it, will likely release way more often than any other team\. However, as the number of the managed services and the lengths of their APIs increase, so does the amount of information that the *Orchestrator*’s team must remember and the influx of changes they must integrate in their code\. For a large project the workload of supporting the *orchestration layer* may paralyze its development – that was a major reason behind the decline of [*Enterprise SOA*](Part_4_Fragmented_Metapatterns/Service_Oriented_Architecture_SOA_.md#enterprise-soa) \[[FSA](Part_7_Appendices/Appendix_B_Books_referenced_.md#eip)\] where [*ESB*](Part_3_Extension_Metapatterns/Combined_Component.md#enterprise-service-bus-esb) used to orchestrate all the interactions in the system, including those between domain\-level services and components of the utility layer\.
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Communication/Orchestrator - Dependencies.png" alt="Orchestrator - Dependencies" width=100% align="middle"/>
 
-Another option, which appears in [_Plugins_](../Part_5_Implementation_Metapatterns/Plugins.md#plugins) and develops in [_Microkernel_](../Part_5_Implementation_Metapatterns/Microkernel.md#microkernel) and [_Hexagonal Architecture_](../Part_5_Implementation_Metapatterns/Hexagonal_Architecture.md#hexagonal-architecture) stems from [_dependency inversion_](https://en.wikipedia.org/wiki/Dependency_inversion_principle): the _Orchestrator_ defines an [_SPI_](https://en.wikipedia.org/wiki/Service_provider_interface) \(_service provider interface_\) for every service\. That makes each service depend on the _Orchestrator_ so that a single _Orchestrator_’s team does not need to follow updates of the multiple services’ APIs – instead it initiates the changes at its own pace\. However, with that approach the design of an SPI requires coordination from the teams on both sides of it and the once settled interface becomes hard to change\. The most famous example of modules that implement SPIs are OS drivers\.
+Another option, which appears in [*Plugins*](Part_5_Implementation_Metapatterns/Plugins.md#plugins) and develops in [*Microkernel*](Part_5_Implementation_Metapatterns/Microkernel.md#microkernel) and [*Hexagonal Architecture*](Part_5_Implementation_Metapatterns/Hexagonal_Architecture.md#hexagonal-architecture) stems from [*dependency inversion*](https://en.wikipedia.org/wiki/Dependency_inversion_principle): the *Orchestrator* defines an [*SPI*](https://en.wikipedia.org/wiki/Service_provider_interface) \(*service provider interface*\) for every service\. That makes each service depend on the *Orchestrator* so that a single *Orchestrator*’s team does not need to follow updates of the multiple services’ APIs – instead it initiates the changes at its own pace\. However, with that approach the design of an SPI requires coordination from the teams on both sides of it and the once settled interface becomes hard to change\. The most famous example of modules that implement SPIs are OS drivers\.
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Communication/Microkernel - Dependencies.png" alt="Microkernel - Dependencies" width=100% align="middle"/>
 
-Furthermore, some domains develop that idea into a [_Hierarchy_](../Part_4_Fragmented_Metapatterns/Hierarchy.md#hierarchy): when services implement related concepts, they may match a single SPI, making the _Orchestrator_ simpler \(as there is no more need to remember multiple interfaces\)\. That is the case with telecom or payment gateways and it may also be found with trees of product categories in online marketplaces\.
+Furthermore, some domains develop that idea into a [*Hierarchy*](Part_4_Fragmented_Metapatterns/Hierarchy.md#hierarchy): when services implement related concepts, they may match a single SPI, making the *Orchestrator* simpler \(as there is no more need to remember multiple interfaces\)\. That is the case with telecom or payment gateways and it may also be found with trees of product categories in online marketplaces\.
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Communication/Hierarchy - Dependencies.png" alt="Hierarchy - Dependencies" width=100% align="middle"/>
 
-All kinds of orchestration allow for an easy addition of new use cases which may even involve new services as that changes nothing in the existing code\. However, removing or restructuring \(splitting or merging\) previously integrated services requires much work within the orchestrator, except for in a _Hierarchy_ where all the services implement the same interface which means that the code in the _Orchestrator_ does not depend \(much\) on any specific child\.
+All kinds of orchestration allow for an easy addition of new use cases which may even involve new services as that changes nothing in the existing code\. However, removing or restructuring \(splitting or merging\) previously integrated services requires much work within the orchestrator, except for in a *Hierarchy* where all the services implement the same interface which means that the code in the *Orchestrator* does not depend \(much\) on any specific child\.
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Communication/Orchestrator add a Use Case.png" alt="Orchestrator add a Use Case" width=100% align="middle"/>
 
 </details>
 <details>
-<summary>#### Mutual orchestration</summary>
+<summary>
+
+#### Mutual orchestration
+</summary>
 
 In some systems there are several services that have their own kinds of clients \(for example, employees of different departments\)\. Each of the services tries hard to process its clients’ requests on its own but occasionally still needs help from other parts of the system\. This creates a paradoxical case where several services orchestrate each other:
 
@@ -177,7 +207,7 @@ As each of the services depends on the APIs of the others, any change to any int
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Communication/Mutual Orchestration - 2.png" alt="Mutual Orchestration - 2" width=100% align="middle"/>
 
-In real life services are likely to be layered, with their upper layers acting as both internal and external _Orchestrators_\. Layering isolates interdependencies to the relatively small application\-level components and resolves, to an extent, the seemingly counterintuitive case of mutual orchestration as now there is an explicit, though fragmented, system\-wide orchestration layer\.
+In real life services are likely to be layered, with their upper layers acting as both internal and external *Orchestrators*\. Layering isolates interdependencies to the relatively small application\-level components and resolves, to an extent, the seemingly counterintuitive case of mutual orchestration as now there is an explicit, though fragmented, system\-wide orchestration layer\.
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Communication/Mutual Orchestration - 3.png" alt="Mutual Orchestration - 3" width=100% align="middle"/>
 
@@ -185,63 +215,72 @@ In real life services are likely to be layered, with their upper layers acting a
 
 </details>
 <details>
-<summary>#### Summary</summary>
+<summary>
+
+#### Summary
+</summary>
 
 Orchestration represents use cases as a code, allowing for an orchestrated system to support many complex scenarios\. Dealing with errors is as trivial as properly handling exceptions\. This approach trades performance for clarity\.
 
 </details>
 ### Choreography
 
-Another integration option is to build a [_Pipeline_](../Part_2_Basic_Metapatterns/Pipeline.md#pipeline) to pass every client’s request through a chain of components:
+Another integration option is to build a [*Pipeline*](Part_2_Basic_Metapatterns/Pipeline.md#pipeline) to pass every client’s request through a chain of components:
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Communication/Services to Pipeline.png" alt="Services to Pipeline" width=100% align="middle"/>
 
-In that case there is no owner for _workflows_ – each request is just a data packet which is transformed multiple times as it passes through the _Pipeline_\. Debugging is mostly limited to reading logs as there is no dedicated component to connect to for single\-step execution of a use case\. Nor is there a single piece of code to define each of the system\-wide scenarios – their logic emerges from the graph of event channels that connect services and from messages that each involved event handler sends\. Consistency of the services’ states is the responsibility of the services themselves as there is none supervising them\.
+In that case there is no owner for *workflows* – each request is just a data packet which is transformed multiple times as it passes through the *Pipeline*\. Debugging is mostly limited to reading logs as there is no dedicated component to connect to for single\-step execution of a use case\. Nor is there a single piece of code to define each of the system\-wide scenarios – their logic emerges from the graph of event channels that connect services and from messages that each involved event handler sends\. Consistency of the services’ states is the responsibility of the services themselves as there is none supervising them\.
 
-On the bright side, there is no communication overhead caused by response messages as there are no responses – the processing cost is one message per service, half of the cost for an orchestrated architecture\. Still, messages in choreographed systems tend to be longer than those used with [orchestration](#orchestration) as each message needs to carry the entire request’s state – there is no [_Orchestrator_](../Part_3_Extension_Metapatterns/Orchestrator.md#orchestrator) to own the state and distribute parts of the payload among involved services\.
+On the bright side, there is no communication overhead caused by response messages as there are no responses – the processing cost is one message per service, half of the cost for an orchestrated architecture\. Still, messages in choreographed systems tend to be longer than those used with [orchestration](#orchestration) as each message needs to carry the entire request’s state – there is no [*Orchestrator*](Part_3_Extension_Metapatterns/Orchestrator.md#orchestrator) to own the state and distribute parts of the payload among involved services\.
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Communication/Pipeline Enricher.png" alt="Pipeline Enricher" width=96% align="middle"/>
 
-Latency may also be suboptimal as parallelizing execution of a request is easier said than done because there is no place \(_Aggregator_ \[[EIP](../Part_7_Appendices/Appendix_B_Books_referenced_.md#deds)\]\) to collect multiple related messages, which also means that there is no associated cost in resources \(RAM and CPU time\) for storing their fragments\. Please note that an _Aggregator_, when added, starts orchestrating the system – it stands between the client and services and meddles with the traffic and logic\. It spends resources to store the received messages for aggregation, and the messages start forming request/confirm pairs – which are characteristic of orchestration\.
+Latency may also be suboptimal as parallelizing execution of a request is easier said than done because there is no place \(*Aggregator* \[[EIP](Part_7_Appendices/Appendix_B_Books_referenced_.md#deds)\]\) to collect multiple related messages, which also means that there is no associated cost in resources \(RAM and CPU time\) for storing their fragments\. Please note that an *Aggregator*, when added, starts orchestrating the system – it stands between the client and services and meddles with the traffic and logic\. It spends resources to store the received messages for aggregation, and the messages start forming request/confirm pairs – which are characteristic of orchestration\.
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Communication/Pipeline Not Parallel.png" alt="Pipeline Not Parallel" width=100% align="middle"/>
 
-Still another trouble with choreography comes from its weakness in error processing\. When a service in the middle of a request processing pipeline encounters an error, it cannot generate its normal output to be sent further downstream\. One option is to fill in a null \(or error\) value but then each receiver of the message should remember to check for null and know how to deal with an error\. Another way is adding a dedicated error channel for each service to push failed requests into, but that complicates the whole system’s structure\. Moreover, a failure in the middle of processing a request may cause the services to end up with inconsistent data if no special attention \(a new kind of request to compensate the original one\) is paid to roll back the partial change\. Please note that all of that is conveniently handled by an _Orchestrator_\.
+Still another trouble with choreography comes from its weakness in error processing\. When a service in the middle of a request processing pipeline encounters an error, it cannot generate its normal output to be sent further downstream\. One option is to fill in a null \(or error\) value but then each receiver of the message should remember to check for null and know how to deal with an error\. Another way is adding a dedicated error channel for each service to push failed requests into, but that complicates the whole system’s structure\. Moreover, a failure in the middle of processing a request may cause the services to end up with inconsistent data if no special attention \(a new kind of request to compensate the original one\) is paid to roll back the partial change\. Please note that all of that is conveniently handled by an *Orchestrator*\.
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Communication/Pipeline Error.png" alt="Pipeline Error" width=96% align="middle"/>
 
 <details>
-<summary>#### Early response</summary>
+<summary>
 
-The ordinary mode of action for a pipeline – sending the final results of processing to the client – requires either for the tail of the pipeline to send data to its head or for existence of a stateful intermediate component – [_Gateway_](../Part_3_Extension_Metapatterns/Proxy.md#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository) – to receive the client’s request, forward it to the head of the pipeline, wait on the pipeline’s tail for the result of processing, and return it to the client\. That is necessary because a client would usually open a single connection which is impossible to share between multiple services, namely the \(receiving\) head and \(sending\) tail of the pipeline\.
+#### Early response
+</summary>
+
+The ordinary mode of action for a pipeline – sending the final results of processing to the client – requires either for the tail of the pipeline to send data to its head or for existence of a stateful intermediate component – [*Gateway*](Part_3_Extension_Metapatterns/Proxy.md#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository) – to receive the client’s request, forward it to the head of the pipeline, wait on the pipeline’s tail for the result of processing, and return it to the client\. That is necessary because a client would usually open a single connection which is impossible to share between multiple services, namely the \(receiving\) head and \(sending\) tail of the pipeline\.
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Communication/Pipeline Gateway.png" alt="Pipeline Gateway" width=100% align="middle"/>
 
-The gateway, if used, may parallelize processing of [scatter or gather](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/scatter-gather.html) requests by turning into an [_API Gateway_](../Part_3_Extension_Metapatterns/Orchestrator.md#api-gateway) which is a kind of _Orchestrator_\. Which means that the system changes its paradigm from choreography to orchestration\.
+The gateway, if used, may parallelize processing of [scatter or gather](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/scatter-gather.html) requests by turning into an [*API Gateway*](Part_3_Extension_Metapatterns/Orchestrator.md#api-gateway) which is a kind of *Orchestrator*\. Which means that the system changes its paradigm from choreography to orchestration\.
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Communication/Gateway to API Gateway.png" alt="Gateway to API Gateway" width=100% align="middle"/>
 
-It is possible to avoid both adding a _Gateway_ and having the cyclic dependency if clients don’t immediately need the final results of processing their requests\. In such a case the service which receives the original request does its \(first\) step of processing, sends the response to the client, and then notifies services down the pipeline\. Though such a use case seems to be unlikely, it happens in real life, for example, with pizza delivery\. As soon as a buyer fills in their contact details and pays for the food, the order can be confirmed and forwarded to the kitchen\. When it is ready it’s forwarded to the delivery, and finally the physical goods appear at the buyer’s door\.
+It is possible to avoid both adding a *Gateway* and having the cyclic dependency if clients don’t immediately need the final results of processing their requests\. In such a case the service which receives the original request does its \(first\) step of processing, sends the response to the client, and then notifies services down the pipeline\. Though such a use case seems to be unlikely, it happens in real life, for example, with pizza delivery\. As soon as a buyer fills in their contact details and pays for the food, the order can be confirmed and forwarded to the kitchen\. When it is ready it’s forwarded to the delivery, and finally the physical goods appear at the buyer’s door\.
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Communication/Pipeline Early Response.png" alt="Pipeline Early Response" width=96% align="middle"/>
 
-_Early response_ allows for choreography to shine in its purest form: with extensibility, high performance, but also high latency\. A similar approach may be used in [_Service\-Based Architecture_](../Part_2_Basic_Metapatterns/Services.md#servicebased-architecture) \[[FSA](../Part_7_Appendices/Appendix_B_Books_referenced_.md#eip)\] \(aka _Macroservices_\) [for communication between the services](https://learn.microsoft.com/en-us/azure/architecture/patterns/choreography) \(_bounded contexts_\) if they only need to notify each other of events without waiting for responses\.
+*Early response* allows for choreography to shine in its purest form: with extensibility, high performance, but also high latency\. A similar approach may be used in [*Service\-Based Architecture*](Part_2_Basic_Metapatterns/Services.md#servicebased-architecture) \[[FSA](Part_7_Appendices/Appendix_B_Books_referenced_.md#eip)\] \(aka *Macroservices*\) [for communication between the services](https://learn.microsoft.com/en-us/azure/architecture/patterns/choreography) \(*bounded contexts*\) if they only need to notify each other of events without waiting for responses\.
 
 </details>
 <details>
-<summary>#### Dependencies</summary>
+<summary>
+
+#### Dependencies
+</summary>
 
 A pipeline may be built with downstream or upstream dependencies or with a shared schema\.
 
-If services communicate through commands, each service depends on all the direct destinations of its commands as it must know each of the APIs which it uses\. This mode of communication is mostly used with [_Actors_](../Part_2_Basic_Metapatterns/Services.md#classlike-actors) that power embedded, telecom, messengers, and some banking systems\. Downstream dependencies make it easy to add input chains \(upstream services that deal with new hardware or external components\) although changing anything at the output end of the pipeline is going to break the input parts that send messages to the component changed\.
+If services communicate through commands, each service depends on all the direct destinations of its commands as it must know each of the APIs which it uses\. This mode of communication is mostly used with [*Actors*](Part_2_Basic_Metapatterns/Services.md#classlike-actors) that power embedded, telecom, messengers, and some banking systems\. Downstream dependencies make it easy to add input chains \(upstream services that deal with new hardware or external components\) although changing anything at the output end of the pipeline is going to break the input parts that send messages to the component changed\.
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Communication/Downstream Dependencies.png" alt="Downstream Dependencies" width=99% align="middle"/>
 
-Upstream dependencies come from the [publish/subscribe](https://en.wikipedia.org/wiki/Publish–subscribe_pattern) model where each service broadcasts notifications about what it has done to any interested subscriber\. This way of building systems engines [_Event\-Driven Architecture_](../Part_2_Basic_Metapatterns/Pipeline.md#choreographed-broker-topology-eventdriven-architecture-eda-event-collaboration) \[[FSA](../Part_7_Appendices/Appendix_B_Books_referenced_.md#eip)\] which is used in high\-load backends\. Extending or truncating an already implemented request processing tree is as easy as adding or removing subscribers to existing events but the creation of a new event source will require changes in the downstream components\. The easy addition of downstream branches supports new customer experiences and analytical features which business is hungry for\.
+Upstream dependencies come from the [publish/subscribe](https://en.wikipedia.org/wiki/Publish–subscribe_pattern) model where each service broadcasts notifications about what it has done to any interested subscriber\. This way of building systems engines [*Event\-Driven Architecture*](Part_2_Basic_Metapatterns/Pipeline.md#choreographed-broker-topology-eventdriven-architecture-eda-event-collaboration) \[[FSA](Part_7_Appendices/Appendix_B_Books_referenced_.md#eip)\] which is used in high\-load backends\. Extending or truncating an already implemented request processing tree is as easy as adding or removing subscribers to existing events but the creation of a new event source will require changes in the downstream components\. The easy addition of downstream branches supports new customer experiences and analytical features which business is hungry for\.
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Communication/Upstream Dependencies.png" alt="Upstream Dependencies" width=99% align="middle"/>
 
-The final option is for the entire pipeline to use a uniform message format \([_Stamp Coupling_](../Part_3_Extension_Metapatterns/Shared_Repository.md#inexact-stamp-coupling) \[[SAHP](../Part_7_Appendices/Appendix_B_Books_referenced_.md#posa5)\]\) which often contains one dedicated field per service involved\. This way a service depends only on the message header \(with the list of the fields and a record id\) and the format of the single field it reads \(stores data\) or writes \(retrieves data as _Content Enricher_ \[[EIP](../Part_7_Appendices/Appendix_B_Books_referenced_.md#deds)\]\)\. That works well with system\-wide queries but binds all the services to the schema of the message in a way similar to accessing a shared database \(to be discussed [below](#shared-data)\)\. Such an architecture decouples the services to the extent that any of them can be freely added or removed, together with the message field\(s\) it fills or reads\.
+The final option is for the entire pipeline to use a uniform message format \([*Stamp Coupling*](Part_3_Extension_Metapatterns/Shared_Repository.md#inexact-stamp-coupling) \[[SAHP](Part_7_Appendices/Appendix_B_Books_referenced_.md#posa5)\]\) which often contains one dedicated field per service involved\. This way a service depends only on the message header \(with the list of the fields and a record id\) and the format of the single field it reads \(stores data\) or writes \(retrieves data as *Content Enricher* \[[EIP](Part_7_Appendices/Appendix_B_Books_referenced_.md#deds)\]\)\. That works well with system\-wide queries but binds all the services to the schema of the message in a way similar to accessing a shared database \(to be discussed [below](#shared-data)\)\. Such an architecture decouples the services to the extent that any of them can be freely added or removed, together with the message field\(s\) it fills or reads\.
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Communication/Shared Message Format.png" alt="Shared Message Format" width=99% align="middle"/>
 
@@ -253,7 +292,10 @@ A peculiar feature of choreography is the ability to cut and cross\-link pipelin
 
 </details>
 <details>
-<summary>#### Multi\-choreography</summary>
+<summary>
+
+#### Multi\-choreography
+</summary>
 
 It is very common for a service to participate in multiple pipelines, especially if it owns a database – as there should be a use case which fills in the data and at least one other scenario which reads from that database\. Each pipeline makes the service depend on one or more interfaces it communicates with, which often belong to multiple services, coupling components of the system and making it impair future structural changes\.
 
@@ -261,7 +303,10 @@ It is very common for a service to participate in multiple pipelines, especially
 
 </details>
 <details>
-<summary>#### Summary</summary>
+<summary>
+
+#### Summary
+</summary>
 
 Overall, choreography seems to be a lightweight approach that prioritizes throughput over latency and is suitable for highly\-loaded scenarios of limited complexity\. However, a choreographed system will likely become unintelligible if it is made to support more than a few use cases\.
 
@@ -270,16 +315,19 @@ There is a decent [overview from Microsoft](https://learn.microsoft.com/en-us/az
 </details>
 ### Shared data
 
-The final approach is integration through shared data \([_Shared Repository_](../Part_3_Extension_Metapatterns/Shared_Repository.md#shared-repository)\):
+The final approach is integration through shared data \([*Shared Repository*](Part_3_Extension_Metapatterns/Shared_Repository.md#shared-repository)\):
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Communication/Services to Shared Data.png" alt="Services to Shared Data" width=100% align="middle"/>
 
-The shared data is a “blackboard” available for each service to read from and write to\. It is passive \(as controlled by the services\) and does not contain any logic except for the data schema, which represents a part of the domain knowledge\. That makes communication through shared data the antipode of [orchestration](#orchestration), which also features a shared component, [_Orchestrator_](../Part_3_Extension_Metapatterns/Orchestrator.md#orchestrator), which is, however, active \(controls services\) and contains business logic, not data\.
+The shared data is a “blackboard” available for each service to read from and write to\. It is passive \(as controlled by the services\) and does not contain any logic except for the data schema, which represents a part of the domain knowledge\. That makes communication through shared data the antipode of [orchestration](#orchestration), which also features a shared component, [*Orchestrator*](Part_3_Extension_Metapatterns/Orchestrator.md#orchestrator), which is, however, active \(controls services\) and contains business logic, not data\.
 
 Shared data can be used for storage, messaging, or both:
 
 <details>
-<summary>#### Storage</summary>
+<summary>
+
+#### Storage
+</summary>
 
 The most common case of shared data is storage \(usually a database, sometimes a file system\) for a \(sub\)domain that has functionally independent services which operate on a common dataset\. For example, a ticket purchase service and a ticket refund service share a database of ticket details\. The ticket purchase service reads in the available seats and fills in ticket data for purchases\. The ticket refund service should be able to find all tickets bought by a user and delete the user data from seats refunded\. The only communication between the purchase and refund services is the shared database of tickets or seats, so that one of them sees the changes made by the other the next time it reads the data\.
 
@@ -291,7 +339,7 @@ With this model the services don’t depend on each other – instead, they depe
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Communication/Shared Data add a Service.png" alt="Shared Data add a Service" width=99% align="middle"/>
 
-Services usually need to coordinate their actions\. Commonly, services with a shared database rely on a messaging [_Middleware_](../Part_3_Extension_Metapatterns/Middleware.md#middleware) for communication\. Users of our ticketing system will want to be notified \(through email, SMS or an instant message\) when a free seat that they are interested in appears\. We’re not going to complicate either of the existing services by integration with instant messengers, so we will create a new notification service, which must track each returned ticket to see if any user wants to buy it\. This is easily implemented by the return service publishing and the notification service subscribing to a ticket return event, mixing in a bit of choreography into our data\-centric backend\.
+Services usually need to coordinate their actions\. Commonly, services with a shared database rely on a messaging [*Middleware*](Part_3_Extension_Metapatterns/Middleware.md#middleware) for communication\. Users of our ticketing system will want to be notified \(through email, SMS or an instant message\) when a free seat that they are interested in appears\. We’re not going to complicate either of the existing services by integration with instant messengers, so we will create a new notification service, which must track each returned ticket to see if any user wants to buy it\. This is easily implemented by the return service publishing and the notification service subscribing to a ticket return event, mixing in a bit of choreography into our data\-centric backend\.
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Communication/Notification to Notification.png" alt="Notification to Notification" width=99% align="middle"/>
 
@@ -299,33 +347,42 @@ Another case is found with data processing pipelines where an element may period
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Communication/Shared files.png" alt="Shared files" width=100% align="middle"/>
 
-Finally, there is the rarely used option of an external [_Scheduler_](../Part_3_Extension_Metapatterns/Proxy.md#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler) which selects the services which should run based on the data available\. This is known as the [_Blackboard_ pattern](../Part_3_Extension_Metapatterns/Shared_Repository.md#blackboard) and [something similar](../Part_2_Basic_Metapatterns/Monolith.md#inexact-reactorwithextractors-phased-processing) happens in 3D game engines\. The _Scheduler_ \(which is an [_Orchestrator_](../Part_3_Extension_Metapatterns/Orchestrator.md#orchestrator), by the way\) is needed when CPU \(or GPU or RAM\) resources are much lower than what the services would consume if all of them ran in parallel, thus they must be given priorities, and the priorities change based on the context which is regularly estimated from the system’s data\.
+Finally, there is the rarely used option of an external [*Scheduler*](Part_3_Extension_Metapatterns/Proxy.md#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler) which selects the services which should run based on the data available\. This is known as the [*Blackboard* pattern](Part_3_Extension_Metapatterns/Shared_Repository.md#blackboard) and [something similar](Part_2_Basic_Metapatterns/Monolith.md#inexact-reactorwithextractors-phased-processing) happens in 3D game engines\. The *Scheduler* \(which is an [*Orchestrator*](Part_3_Extension_Metapatterns/Orchestrator.md#orchestrator), by the way\) is needed when CPU \(or GPU or RAM\) resources are much lower than what the services would consume if all of them ran in parallel, thus they must be given priorities, and the priorities change based on the context which is regularly estimated from the system’s data\.
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Communication/Blackboard.png" alt="Blackboard" width=100% align="middle"/>
 
 </details>
 <details>
-<summary>#### Messaging</summary>
+<summary>
 
-The other, not as obvious, use case for shared data is messaging, which is implemented by the sender writing to a \(shared\) queue \(or log\) while the recipient is waiting to read from it\. Queues can be used for any kind of messages: request/confirm pairs, commands, or notifications\. Each service may have a dedicated queue \(either input for commands mode or output for notifications\), a pair of queues \(messages from the service’s output are duplicated by an underlying distributed [_Middleware_](../Part_3_Extension_Metapatterns/Middleware.md#middleware) to input queues of their destinations\), or there may be a queue per communication channel, or a single queue for the entire system \(or a global queue per message priority\) with each message carrying destination id \(for commands\) or topic \(for notifications\)\.
+#### Messaging
+</summary>
+
+The other, not as obvious, use case for shared data is messaging, which is implemented by the sender writing to a \(shared\) queue \(or log\) while the recipient is waiting to read from it\. Queues can be used for any kind of messages: request/confirm pairs, commands, or notifications\. Each service may have a dedicated queue \(either input for commands mode or output for notifications\), a pair of queues \(messages from the service’s output are duplicated by an underlying distributed [*Middleware*](Part_3_Extension_Metapatterns/Middleware.md#middleware) to input queues of their destinations\), or there may be a queue per communication channel, or a single queue for the entire system \(or a global queue per message priority\) with each message carrying destination id \(for commands\) or topic \(for notifications\)\.
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Communication/Queues.png" alt="Queues" width=100% align="middle"/>
 
-The use of shared data for messaging turns our datastore into a [_Middleware_](../Part_3_Extension_Metapatterns/Middleware.md#middleware)\. The dependencies are identical to [those in choreography](#dependencies-1) – each service depends on the APIs of its destinations for commands or its sources for notifications\.
+The use of shared data for messaging turns our datastore into a [*Middleware*](Part_3_Extension_Metapatterns/Middleware.md#middleware)\. The dependencies are identical to [those in choreography](#dependencies-1) – each service depends on the APIs of its destinations for commands or its sources for notifications\.
 
-There should be a means for the recipient of a message to know about its arrival so that it starts processing the input\. Usually a messaging _Middleware_ implements a receive\(\) method for the service to block on\. However, very low latency applications, like [HFT](https://en.wikipedia.org/wiki/High-frequency_trading), may [busy\-wait](https://en.wikipedia.org/wiki/Busy_waiting) by repeatedly re\-reading the shared memory so that the service starts processing the incoming data immediately on its arrival, bypassing the OS scheduler\. This is the fastest means of communication available in software\.
+There should be a means for the recipient of a message to know about its arrival so that it starts processing the input\. Usually a messaging *Middleware* implements a receive\(\) method for the service to block on\. However, very low latency applications, like [HFT](https://en.wikipedia.org/wiki/High-frequency_trading), may [busy\-wait](https://en.wikipedia.org/wiki/Busy_waiting) by repeatedly re\-reading the shared memory so that the service starts processing the incoming data immediately on its arrival, bypassing the OS scheduler\. This is the fastest means of communication available in software\.
 
 </details>
 <details>
-<summary>#### Full\-featured</summary>
+<summary>
 
-Finally, some \(usually distributed\) datastores implement data change notifications\. That allows for the services to communicate through the datastore in real\-time, removing both the need for an additional _Middleware_ and interdependencies for the services\. Such a system follows the [_Shared Repository_](../Part_3_Extension_Metapatterns/Shared_Repository.md#shared-repository) pattern of \[[POSA4](../Part_7_Appendices/Appendix_B_Books_referenced_.md#posa3)\] which was rectified as [_Space\-Based Architecture_](../Part_3_Extension_Metapatterns/Shared_Repository.md#data-grid-of-spacebased-architecture-sba-replicated-cache-distributed-cache) \[[SAP](../Part_7_Appendices/Appendix_B_Books_referenced_.md#sahp), [FSA](../Part_7_Appendices/Appendix_B_Books_referenced_.md#eip)\]\. In our example, the available seats notification service subscribes to changes in the seats data in the database – this way it does not need to be aware of the existence of other services at all\. We can also move the email notifications logic of the ticket purchase service into a separate component which would track purchases in the database and send a printable version of each newly acquired ticket to the buyer’s email address which can be found in the ticket details in the database\.
+#### Full\-featured
+</summary>
+
+Finally, some \(usually distributed\) datastores implement data change notifications\. That allows for the services to communicate through the datastore in real\-time, removing both the need for an additional *Middleware* and interdependencies for the services\. Such a system follows the [*Shared Repository*](Part_3_Extension_Metapatterns/Shared_Repository.md#shared-repository) pattern of \[[POSA4](Part_7_Appendices/Appendix_B_Books_referenced_.md#posa3)\] which was rectified as [*Space\-Based Architecture*](Part_3_Extension_Metapatterns/Shared_Repository.md#data-grid-of-spacebased-architecture-sba-replicated-cache-distributed-cache) \[[SAP](Part_7_Appendices/Appendix_B_Books_referenced_.md#sahp), [FSA](Part_7_Appendices/Appendix_B_Books_referenced_.md#eip)\]\. In our example, the available seats notification service subscribes to changes in the seats data in the database – this way it does not need to be aware of the existence of other services at all\. We can also move the email notifications logic of the ticket purchase service into a separate component which would track purchases in the database and send a printable version of each newly acquired ticket to the buyer’s email address which can be found in the ticket details in the database\.
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Communication/Notification inside the DB.png" alt="Notification inside the DB" width=99% align="middle"/>
 
 </details>
 <details>
-<summary>#### Summary</summary>
+<summary>
+
+#### Summary
+</summary>
 
 Communication through shared data is best suited for data\-centric domains \(for example, ticket purchase\)\. It allows for the services to be unaware of each other’s existence, just as they are with orchestration, but the structure of the domain data becomes hard to change as it is referenced all over the code\. Shared data may also be used to implement messaging\.
 
@@ -334,21 +391,21 @@ Communication through shared data is best suited for data\-centric domains \(for
 
 We have briefly discussed three approaches to communication: orchestration, choreography, and shared data\. Let’s recall when it makes sense to use each of them\.
 
-[_Orchestration_](#orchestration) is built around use cases\. They are easy to program and add, no matter how complex they become\. Thus, if your \(sub\)domain is coupled, or your understanding of it is still evolving, this is the way to go, as you will be able to change the high\-level logic in any imaginable way because you express it as convenient imperative code\.
+[*Orchestration*](#orchestration) is built around use cases\. They are easy to program and add, no matter how complex they become\. Thus, if your \(sub\)domain is coupled, or your understanding of it is still evolving, this is the way to go, as you will be able to change the high\-level logic in any imaginable way because you express it as convenient imperative code\.
 
-[_Shared data_](#shared-data) is all about… er… domain data\. If you really \(believe that you\) know your domain, and it deals with coupled data – this is your chance\. You may even add in an _Orchestrator_ if there are use cases that involve multiple subdomains\. The business logic is going to be easy to extend while changes to the data schema are sure to cause havoc\.
+[*Shared data*](#shared-data) is all about… er… domain data\. If you really \(believe that you\) know your domain, and it deals with coupled data – this is your chance\. You may even add in an *Orchestrator* if there are use cases that involve multiple subdomains\. The business logic is going to be easy to extend while changes to the data schema are sure to cause havoc\.
 
-[_Choreography_](#choreography) pays off for weakly coupled domains with a few simple use cases\. It has good performance and flexibility, but lacks the expressive power of orchestration and becomes very messy as the number of tasks and components grows\. It works best with independent teams and delayed processing – when users do not wait for the immediate results of their actions\.
+[*Choreography*](#choreography) pays off for weakly coupled domains with a few simple use cases\. It has good performance and flexibility, but lacks the expressive power of orchestration and becomes very messy as the number of tasks and components grows\. It works best with independent teams and delayed processing – when users do not wait for the immediate results of their actions\.
 
-There is advice [from Microsoft](https://learn.microsoft.com/en-us/azure/architecture/patterns/choreography) and \[[DEDS](../Part_7_Appendices/Appendix_B_Books_referenced_.md#dds)\] which makes perfect sense: use choreography for communication between _bounded contexts_ \(subdomains\) but revert to orchestration \(or maybe shared data\) inside each context\. Indeed, subdomains are likely to be loosely coupled while most user requests don’t traverse subdomain boundaries – which kindles hope that their interactions are few and not time\-critical\. If we follow the advice, we get [_Cell\-Based Architecture_](../Part_4_Fragmented_Metapatterns/Hierarchy.md#indepth-hierarchy-cellbased-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services) \([WSO2 definition](https://github.com/wso2/reference-architecture/blob/master/reference-architecture-cell-based.md)\), which collects the best of two worlds: orchestration and/or shared data for strongly coupled parts and choreography between them\.
+There is advice [from Microsoft](https://learn.microsoft.com/en-us/azure/architecture/patterns/choreography) and \[[DEDS](Part_7_Appendices/Appendix_B_Books_referenced_.md#dds)\] which makes perfect sense: use choreography for communication between *bounded contexts* \(subdomains\) but revert to orchestration \(or maybe shared data\) inside each context\. Indeed, subdomains are likely to be loosely coupled while most user requests don’t traverse subdomain boundaries – which kindles hope that their interactions are few and not time\-critical\. If we follow the advice, we get [*Cell\-Based Architecture*](Part_4_Fragmented_Metapatterns/Hierarchy.md#indepth-hierarchy-cellbased-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services) \([WSO2 definition](https://github.com/wso2/reference-architecture/blob/master/reference-architecture-cell-based.md)\), which collects the best of two worlds: orchestration and/or shared data for strongly coupled parts and choreography between them\.
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Communication/Cell-Based Architecture.png" alt="Cell-Based Architecture" width=100% align="middle"/>
 
 By the way, you could have noticed a few odd cases:
 
-- An [_Orchestrator_](../Part_3_Extension_Metapatterns/Orchestrator.md#orchestrator) in a [control system](../Part_1_Foundations/Four_kinds_of_software.md#control-realtime-hardware-input) does not run scenarios and its mode of action resembles choreography\.
-- A choreographed system may use a [shared message format](../Part_3_Extension_Metapatterns/Shared_Repository.md#inexact-stamp-coupling), which makes it resemble a system with shared data, even though no shared database is present\.
-- A shared database may be used to [implement messaging](../Part_3_Extension_Metapatterns/Shared_Repository.md#persistent-event-log-shared-event-store) for an orchestrated or choreographed system, effectively becoming a [_Middleware_](../Part_3_Extension_Metapatterns/Middleware.md#middleware)\.
+- An [*Orchestrator*](Part_3_Extension_Metapatterns/Orchestrator.md#orchestrator) in a [control system](Part_1_Foundations/Four_kinds_of_software.md#control-realtime-hardware-input) does not run scenarios and its mode of action resembles choreography\.
+- A choreographed system may use a [shared message format](Part_3_Extension_Metapatterns/Shared_Repository.md#inexact-stamp-coupling), which makes it resemble a system with shared data, even though no shared database is present\.
+- A shared database may be used to [implement messaging](Part_3_Extension_Metapatterns/Shared_Repository.md#persistent-event-log-shared-event-store) for an orchestrated or choreographed system, effectively becoming a [*Middleware*](Part_3_Extension_Metapatterns/Middleware.md#middleware)\.
 
 
 That likely means that our distinction between the modes of communication is a bit artificial and there may be a yet unknown deeper model to look for\.

@@ -4,13 +4,13 @@ Many systems rely on asynchronous communication between their components or are 
 
 ### Requirements and forces
 
-Any software is built to meet a set of \(explicit or implicit\) _requirements_\. As a bare minimum, you as a programmer must have at least a vague vision of how your software is expected to operate\. At the most, business analysts bring you volumes of incomprehensible documentation they wrote for the sole purpose of forcing you to practice \[[DDD](../Part_7_Appendices/Appendix_B_Books_referenced_.md#appendix-b-books-referenced)\]\.
+Any software is built to meet a set of \(explicit or implicit\) *requirements*\. As a bare minimum, you as a programmer must have at least a vague vision of how your software is expected to operate\. At the most, business analysts bring you volumes of incomprehensible documentation they wrote for the sole purpose of forcing you to practice \[[DDD](Part_7_Appendices/Appendix_B_Books_referenced_.md#appendix-b-books-referenced)\]\.
 
-Some requirements are _functional_, others are _non\-functional_\.
+Some requirements are *functional*, others are *non\-functional*\.
 
-_Functional requirements_ describe what the system must do: a night vision device must be able to represent heat radiation as a video stream; a multiplayer game must create a shared virtual world for users to interact with over a network; a tool for formatting floppies … er, formats floppies\.
+*Functional requirements* describe what the system must do: a night vision device must be able to represent heat radiation as a video stream; a multiplayer game must create a shared virtual world for users to interact with over a network; a tool for formatting floppies … er, formats floppies\.
 
-[_Non\-functional requirements_](https://en.wikipedia.org/wiki/Non-functional_requirement), also known as _forces_, define expected properties of the system and are known to drive architectural decisions \[[POSA1](../Part_7_Appendices/Appendix_B_Books_referenced_.md#peaa), [POSA5](../Part_7_Appendices/Appendix_B_Books_referenced_.md#posa4)\]\. They may be formulated or implied: our game should be fast enough and stable enough\. A medical application should be extremely well\-tested\. An online shop should provide an easy way to add new goods\. Notice all those “fast enough”, “stable enough”, “well”, and “easy” terms on the wishlist\. Sometimes they form an [SLA](https://en.wikipedia.org/wiki/Service-level_agreement) with numbers: your service should be available 99\.999% of the time\.
+[*Non\-functional requirements*](https://en.wikipedia.org/wiki/Non-functional_requirement), also known as *forces*, define expected properties of the system and are known to drive architectural decisions \[[POSA1](Part_7_Appendices/Appendix_B_Books_referenced_.md#peaa), [POSA5](Part_7_Appendices/Appendix_B_Books_referenced_.md#posa4)\]\. They may be formulated or implied: our game should be fast enough and stable enough\. A medical application should be extremely well\-tested\. An online shop should provide an easy way to add new goods\. Notice all those “fast enough”, “stable enough”, “well”, and “easy” terms on the wishlist\. Sometimes they form an [SLA](https://en.wikipedia.org/wiki/Service-level_agreement) with numbers: your service should be available 99\.999% of the time\.
 
 Let’s take an example\.
 
@@ -44,11 +44,11 @@ If the modules cannot communicate directly \(call each other and wait for the re
 
 Once modules run independently, we can separate them into processes and even distribute the processes over multiple computers\. That is required to address fault tolerance and high availability and solve conflicts around scaling or locality\.
 
-Consider a web site\. Most of them follow [_Three\-Tier Architecture_](https://en.wikipedia.org/wiki/Multitier_architecture#Three-tier_architecture):
+Consider a web site\. Most of them follow [*Three\-Tier Architecture*](https://en.wikipedia.org/wiki/Multitier_architecture#Three-tier_architecture):
 
-- A _frontend_ runs in users’ browsers\.
-- A _backend_ runs on the business owner’s servers\.
-- A _database_ usually runs on a single powerful server\.
+- A *frontend* runs in users’ browsers\.
+- A *backend* runs on the business owner’s servers\.
+- A *database* usually runs on a single powerful server\.
 
 
 This common division makes quite a lot of sense:
@@ -65,9 +65,9 @@ This is a good example of how the physical distribution of a system solves the s
 
 Another example comes from IoT – a fire alarm system\. They tend to use 3 tiers as well:
 
-- _Sensors_ \(smoke or fire detectors\) and _actuators_ \(fire suppression, sirens, etc\.\)\.
-- A _field gateway_ – a kind of router the sensors and actuators are directly connected to\.
-- A _control panel_ – some place where operators drink their coffee\.
+- *Sensors* \(smoke or fire detectors\) and *actuators* \(fire suppression, sirens, etc\.\)\.
+- A *field gateway* – a kind of router the sensors and actuators are directly connected to\.
+- A *control panel* – some place where operators drink their coffee\.
 
 
 Sensors and actuators are cheap and energy\-efficient but dumb devices\. They do not react to events unless explicitly commanded\. The control panel is where all the magic happens, but it may be unreachable if the network is damaged or the wireless communication is jammed\. Field gateways stand in between: they collect information from the sensors, aggregate it to save on traffic, communicate with the control panel, and even activate actuators if the control panel is unreachable\. In this case a part of the business logic is installed in the dedicated devices which are located within the controlled building\.
@@ -98,7 +98,7 @@ We see that the more isolated our modules become, the more forces are decoupled 
 
 Any moral? There is one, even a few\.
 
-- [Do not overisolate](https://martinfowler.com/bliki/MonolithFirst.html)\. Go asynchronous or distributed only if you are _force_d to\. Especially if you are actively evolving your system\. Especially in an unfamiliar domain\.
+- [Do not overisolate](https://martinfowler.com/bliki/MonolithFirst.html)\. Go asynchronous or distributed only if you are *force*d to\. Especially if you are actively evolving your system\. Especially in an unfamiliar domain\.
 - Cohesive logic belongs together\. If you split it among asynchronous or distributed components, it may become very hard to debug\.
 - Components that communicate a lot should reside together\. Distributing them may kill performance and even break the consistency of the data\.
 

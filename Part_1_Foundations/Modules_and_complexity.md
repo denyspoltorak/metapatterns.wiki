@@ -6,11 +6,11 @@ Any software system which we encounter is very likely to be too complex to compr
 
 ### Concepts and complexity
 
-Any system is comprised of _concepts_ – notions defined in terms of other concepts\. For example, if you are implementing a phonebook, you deal with _first_ and _last names_, _numbers_, _sorting_, and _search_, which one must always keep in mind for any phonebook\-related development task – just because requirements for the phonebook are described in terms of those concepts and their relations\.
+Any system is comprised of *concepts* – notions defined in terms of other concepts\. For example, if you are implementing a phonebook, you deal with *first* and *last names*, *numbers*, *sorting*, and *search*, which one must always keep in mind for any phonebook\-related development task – just because requirements for the phonebook are described in terms of those concepts and their relations\.
 
 In the code high\-level concepts are embodied as services, modules or directories while lower\-level concepts match to classes, API methods or source files\.
 
-Concepts are important because it is their number \(or the number of the corresponding classes and methods\) that defines the _complexity_ of a system – the cognitive load which developers of the system face\. If the programmers grasp the behavior of a component they work on in detail they tend to [become extremely productive](https://www.quora.com/What-are-some-habits-of-10x-programmers) and are often able to find [simple solutions for seemingly complex tasks](https://realmensch.org/2017/08/25/the-parable-of-the-two-programmers/)\. Otherwise the development is slow and requires extensive testing because the programmers are [unsure of how their changes affect the system’s behavior](https://news.ycombinator.com/item?id=18442941)\.
+Concepts are important because it is their number \(or the number of the corresponding classes and methods\) that defines the *complexity* of a system – the cognitive load which developers of the system face\. If the programmers grasp the behavior of a component they work on in detail they tend to [become extremely productive](https://www.quora.com/What-are-some-habits-of-10x-programmers) and are often able to find [simple solutions for seemingly complex tasks](https://realmensch.org/2017/08/25/the-parable-of-the-two-programmers/)\. Otherwise the development is slow and requires extensive testing because the programmers are [unsure of how their changes affect the system’s behavior](https://news.ycombinator.com/item?id=18442941)\.
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Intro/Modules-1.png" alt="Modules-1" width=52% align="middle"/>
 
@@ -18,9 +18,9 @@ Figure 1: Complexity correlates with the number of entities\.
 
 ### Modules, encapsulation and bounded context
 
-Let’s return to our example\. As you implement the phonebook you find out that sorting and search are way more complex than you originally thought\. Once you prepare to enter the international market you are in [deep trouble](https://en.wikipedia.org/wiki/Alphabetical_order#Language-specific_conventions)\. Some telephony providers send 7\-digit numbers, others use 10 digits, still others – 13 digits \(with either “\+” or “0” for the first character\)\. German has “ß” which is identical to “ss” while Japanese uses two alphabets simultaneously\. Once you start reading standards, implementing all the weird behavior and responding to user complaints you feel that your phonebook implementation is drowning in the unrelated logic of foreign alphabets’ special cases\. You need _encapsulation_\.
+Let’s return to our example\. As you implement the phonebook you find out that sorting and search are way more complex than you originally thought\. Once you prepare to enter the international market you are in [deep trouble](https://en.wikipedia.org/wiki/Alphabetical_order#Language-specific_conventions)\. Some telephony providers send 7\-digit numbers, others use 10 digits, still others – 13 digits \(with either “\+” or “0” for the first character\)\. German has “ß” which is identical to “ss” while Japanese uses two alphabets simultaneously\. Once you start reading standards, implementing all the weird behavior and responding to user complaints you feel that your phonebook implementation is drowning in the unrelated logic of foreign alphabets’ special cases\. You need *encapsulation*\.
 
-Enter _modules_\. A module wraps several concepts, effectively hiding them from external users, and exposes a simplified view of its contents\. Introducing modules splits a complex system into several, usually less complex, parts\.
+Enter *modules*\. A module wraps several concepts, effectively hiding them from external users, and exposes a simplified view of its contents\. Introducing modules splits a complex system into several, usually less complex, parts\.
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Intro/Modules-2.png" alt="Modules-2" width=66% align="middle"/>
 
@@ -28,8 +28,8 @@ Figure 2: Dividing a system into modules, bounded contexts highlighted\.
 
 This diagram has several important points to note:
 
-- Modules create new concepts for their _public APIs_\.
-- The API entry points add to the complexity of _both_ the owner module and its clients\.
+- Modules create new concepts for their *public APIs*\.
+- The API entry points add to the complexity of *both* the owner module and its clients\.
 - The total number of concepts in the system has increased \(from 18 to 22\) but the highest complexity in the system has dropped \(from 18 to 15\)\.
 
 
@@ -37,30 +37,30 @@ Here we see how introducing modularity applies the [divide and conquer](https://
 
 In our phonebook example the peculiarities \(including case sensitivity\) of the locale\-aware string comparison and alphabetical sorting of contact names should better be kept behind a simple string comparison interface to relieve the programmer of the phonebook engine of the complexity of supporting foreign languages\.
 
-Modules represent _bounded contexts_ \[[DDD](../Part_7_Appendices/Appendix_B_Books_referenced_.md#appendix-b-books-referenced)\] – areas of the knowledge about a system that operate distinct sets of terms\. In the case of phonebook the _collation_ and _case sensitivity_ do not matter for the phonebook engine – they are defined only in the context of language support\. On the other hand, _matching a contact by number_ is not defined in the language support module – that term exists only in the phonebook engine\. It is the complexity of the current bounded context that a programmer struggles with\.
+Modules represent *bounded contexts* \[[DDD](Part_7_Appendices/Appendix_B_Books_referenced_.md#appendix-b-books-referenced)\] – areas of the knowledge about a system that operate distinct sets of terms\. In the case of phonebook the *collation* and *case sensitivity* do not matter for the phonebook engine – they are defined only in the context of language support\. On the other hand, *matching a contact by number* is not defined in the language support module – that term exists only in the phonebook engine\. It is the complexity of the current bounded context that a programmer struggles with\.
 
 Apart from dividing the problem into simpler subproblems, modules open the path to a few extra benefits:
 
-- _Code reuse_\. A well\-written module that implements something generic may be used in multiple projects\.
-- _Division of labor_\. Once a system is split into modules and each module is assigned one or more programmers, development is efficiently parallelized\.
-- _High\-level concepts_\. Some cases allow for merging several concepts of the original problem into higher\-level aggregates, further reducing the complexity:
+- *Code reuse*\. A well\-written module that implements something generic may be used in multiple projects\.
+- *Division of labor*\. Once a system is split into modules and each module is assigned one or more programmers, development is efficiently parallelized\.
+- *High\-level concepts*\. Some cases allow for merging several concepts of the original problem into higher\-level aggregates, further reducing the complexity:
 
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Intro/Modules-3.png" alt="Modules-3" width=64% align="middle"/>
 
 Figure 3: Merged two API concepts in the green module\.
 
-For example, the original definition of a phonebook contained _first name_ and _last name_\. Once we separate the language support into a dedicated module, we may find out that various locales differ in the way they represent contacts: some \(USA\) use ‘first name \+ last name’ while others \(Japan\) need ‘last name \+ first name’\. If we want to abstract ourselves from that detail, we should use a new concept of _full name_ which conjoins first and last names in a locale\-specific way\. Such a change actually simplifies some of the phonebook’s representation logic and code as it replaces two concepts with one\.
+For example, the original definition of a phonebook contained *first name* and *last name*\. Once we separate the language support into a dedicated module, we may find out that various locales differ in the way they represent contacts: some \(USA\) use ‘first name \+ last name’ while others \(Japan\) need ‘last name \+ first name’\. If we want to abstract ourselves from that detail, we should use a new concept of *full name* which conjoins first and last names in a locale\-specific way\. Such a change actually simplifies some of the phonebook’s representation logic and code as it replaces two concepts with one\.
 
 ### Coupling and cohesion
 
 We need to learn a couple of new concepts in order to use modules efficiently:
 
-_Coupling_ is a measure of the number \(density\) of connections between modules relative to the modules’ sizes\.
+*Coupling* is a measure of the number \(density\) of connections between modules relative to the modules’ sizes\.
 
-_Cohesion_ is a measure of the number \(density\) of connections inside a module relative to the module’s size\.
+*Cohesion* is a measure of the number \(density\) of connections inside a module relative to the module’s size\.
 
-The rule of thumb is to aim for _low coupling and high cohesion_, meaning that each module should encapsulate a cluster of related \(intensely interacting\) concepts\. This is how we have split the system in figures 2 and 3\. Now let’s see what happens if we violate the rules:
+The rule of thumb is to aim for *low coupling and high cohesion*, meaning that each module should encapsulate a cluster of related \(intensely interacting\) concepts\. This is how we have split the system in figures 2 and 3\. Now let’s see what happens if we violate the rules:
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Intro/Modules-4.png" alt="Modules-4" width=75% align="middle"/>
 
@@ -72,11 +72,11 @@ Splitting a cohesive module \(a cluster of concepts that interact with each othe
 
 Figure 5: The lower module has low cohesion\.
 
-What happens if we put several clusters of concepts in the same module? Nothing too evil happens with small modules – the module gets a higher complexity than each of its constituents, but lower than their sum\. In practice, multiple unrelated functions are often gathered in a ‘utils’ or ‘tools’ file or directory to alleviate _operational complexity_\.
+What happens if we put several clusters of concepts in the same module? Nothing too evil happens with small modules – the module gets a higher complexity than each of its constituents, but lower than their sum\. In practice, multiple unrelated functions are often gathered in a ‘utils’ or ‘tools’ file or directory to alleviate *operational complexity*\.
 
 ### Development and operational complexity
 
-What we discussed above is _structural_ or _development complexity_ – the number of concepts and rules inside a bounded context\. However, we also need to understand operations and components of the system as a whole, leading to _operational_ or _integration complexity_:
+What we discussed above is *structural* or *development complexity* – the number of concepts and rules inside a bounded context\. However, we also need to understand operations and components of the system as a whole, leading to *operational* or *integration complexity*:
 
 - Does this new requirement fit into an existing module or does it call for writing a dedicated one?
 - Which libraries with known security vulnerabilities do we use?
@@ -114,11 +114,11 @@ Figure 8: Duplicating an internal module\.
 
 Another bad option is to let the clients that need a module which we encapsulate duplicate it and own the copies as their own submodules\. This relieves us of any shared responsibility, lets us modify and misuse our internals in any way we like, but violates [a couple](https://en.wikipedia.org/wiki/Rule_of_three_(computer_programming)) [of rules](https://en.wikipedia.org/wiki/Don%27t_repeat_yourself) of common sense\.
 
-Both approaches, namely keeping all the modules in the global scope and encapsulating utility modules through composition, found their place in history \[[FSA](../Part_7_Appendices/Appendix_B_Books_referenced_.md#eip)\]\. [_Service\-Oriented Architecture_](../Part_4_Fragmented_Metapatterns/Service_Oriented_Architecture_SOA_.md#serviceoriented-architecture-soa) was based on the idea of reuse but fell prey to the complexity of its [_Enterprise Service Bus_](../Part_3_Extension_Metapatterns/Combined_Component.md#enterprise-service-bus-esb) which had to account for all the interactions \(API methods\) in the system\. In response, the [_Microservices_](../Part_2_Basic_Metapatterns/Services.md#microservices) approach turned the tide in the opposite direction: its proponents disallowed sharing any resources or code between services to enforce their decoupling\.
+Both approaches, namely keeping all the modules in the global scope and encapsulating utility modules through composition, found their place in history \[[FSA](Part_7_Appendices/Appendix_B_Books_referenced_.md#eip)\]\. [*Service\-Oriented Architecture*](Part_4_Fragmented_Metapatterns/Service_Oriented_Architecture_SOA_.md#serviceoriented-architecture-soa) was based on the idea of reuse but fell prey to the complexity of its [*Enterprise Service Bus*](Part_3_Extension_Metapatterns/Combined_Component.md#enterprise-service-bus-esb) which had to account for all the interactions \(API methods\) in the system\. In response, the [*Microservices*](Part_2_Basic_Metapatterns/Services.md#microservices) approach turned the tide in the opposite direction: its proponents disallowed sharing any resources or code between services to enforce their decoupling\.
 
 ### Summary
 
-_Complexity_ is the number of _concepts_ and their relations which one must remember to work efficiently\. A _module_ hides some of the concepts from its users but creates new concepts \(its _interface_\)\. _Coupling_ is the measure of dependencies between the modules, while _cohesion_ is the same for the concepts inside a module\. We prefer _low coupling and high cohesion_ to group related things together\.
+*Complexity* is the number of *concepts* and their relations which one must remember to work efficiently\. A *module* hides some of the concepts from its users but creates new concepts \(its *interface*\)\. *Coupling* is the measure of dependencies between the modules, while *cohesion* is the same for the concepts inside a module\. We prefer *low coupling and high cohesion* to group related things together\.
 
 Having too many modules causes trouble for the system’s maintainers\. A module may contain other modules\. When a client wants to use a submodule, the wrapping module may extend its interface to forward client’s requests to the submodule or the client may deploy a copy of the submodule for its own use\. Both approaches gave rise to prominent architectures\.
 
