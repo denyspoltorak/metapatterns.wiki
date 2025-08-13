@@ -12,7 +12,9 @@ The basic patterns lay the foundation for any system by paving ways to *divide* 
 
 ### Monolith
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Contents/Monolith.png" alt="Monolith" width=96% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Contents/Monolith.png" alt="Monolith" width=96%/>
+</p>
 
 [*Monolith*](Monolith#monolith) means encapsulation – we use the thing without looking inside:
 
@@ -26,7 +28,9 @@ The basic patterns lay the foundation for any system by paving ways to *divide* 
 
 ### Shards
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Contents/Shards.png" alt="Shards" width=95% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Contents/Shards.png" alt="Shards" width=95%/>
+</p>
 
 [*Shards*](Shards#shards) is about having multiple instances of something, which often differ in their data:
 
@@ -40,7 +44,9 @@ The basic patterns lay the foundation for any system by paving ways to *divide* 
 
 ### Layers
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Contents/Layers.png" alt="Layers" width=95% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Contents/Layers.png" alt="Layers" width=95%/>
+</p>
 
 [*Layers*](Layers#layers) is the separation of responsibilities between external and internal components:
 
@@ -52,7 +58,9 @@ The basic patterns lay the foundation for any system by paving ways to *divide* 
 
 ### Services
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Contents/Services.png" alt="Services" width=95% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Contents/Services.png" alt="Services" width=95%/>
+</p>
 
 [*Services*](Services#services) boil down to composition and [separation of concerns](https://en.wikipedia.org/wiki/Separation_of_concerns):
 
@@ -66,7 +74,9 @@ The basic patterns lay the foundation for any system by paving ways to *divide* 
 
 ### Pipeline
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Contents/Pipeline.png" alt="Pipeline" width=95% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Contents/Pipeline.png" alt="Pipeline" width=95%/>
+</p>
 
 [*Pipeline*](Pipeline#pipeline) is about the stepwise transformation of data:
 
@@ -84,7 +94,9 @@ An extension pattern encapsulates one or two aspects of the system’s implement
 
 ### Middleware
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Contents/Middleware.png" alt="Middleware" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Contents/Middleware.png" alt="Middleware" width=100%/>
+</p>
 
 A [*Middleware*](Middleware#middleware) abstracts scaling and/or intercommunication:
 
@@ -97,7 +109,9 @@ A [*Middleware*](Middleware#middleware) abstracts scaling and/or intercommunicat
 
 ### Shared Repository
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Contents/Shared Repository.png" alt="Shared Repository" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Contents/Shared Repository.png" alt="Shared Repository" width=100%/>
+</p>
 
 A [*Shared Repository*](Shared_Repository#shared-repository) provides data storage and/or data change notifications:
 
@@ -110,7 +124,9 @@ A [*Shared Repository*](Shared_Repository#shared-repository) provides data stora
 
 ### Proxy
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Contents/Proxy.png" alt="Proxy" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Contents/Proxy.png" alt="Proxy" width=100%/>
+</p>
 
 A [*Proxy*](Proxy#proxy) isolates a system from its environment by translating between internal and external protocols and/or implementing generic aspects of communication:
 
@@ -122,7 +138,9 @@ A [*Proxy*](Proxy#proxy) isolates a system from its environment by translating b
 
 ### Orchestrator
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Contents/Orchestrator.png" alt="Orchestrator" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Contents/Orchestrator.png" alt="Orchestrator" width=100%/>
+</p>
 
 An [*Orchestrator*](Orchestrator#orchestrator) integrates several components by implementing high\-level use cases and/or keeping them in sync:
 
@@ -137,7 +155,9 @@ A fragmented pattern uses small specialized components to approach a case which 
 
 ### Polyglot Persistence
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Contents/Polyglot Persistence.png" alt="Polyglot Persistence" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Contents/Polyglot Persistence.png" alt="Polyglot Persistence" width=100%/>
+</p>
 
 [*Polyglot Persistence*](Polyglot_Persistence#polyglot-persistence) is about having multiple containers for data:
 
@@ -148,7 +168,9 @@ A fragmented pattern uses small specialized components to approach a case which 
 
 ### Backends for Frontends
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Contents/Backends for Frontends.png" alt="Backends for Frontends" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Contents/Backends for Frontends.png" alt="Backends for Frontends" width=100%/>
+</p>
 
 [*Backends for Frontends*](Backends_for_Frontends_BFF_#backends-for-frontends-bff) is about treating different kinds of clients individually:
 
@@ -159,7 +181,9 @@ A fragmented pattern uses small specialized components to approach a case which 
 
 ### Service\-Oriented Architecture
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Contents/Service-Oriented Architecture.png" alt="Service-Oriented Architecture" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Contents/Service-Oriented Architecture.png" alt="Service-Oriented Architecture" width=100%/>
+</p>
 
 [*SOA*](Service_Oriented_Architecture_SOA_#serviceoriented-architecture-soa) applies OOP techniques, including component reuse, to deal with complex systems:
 
@@ -170,7 +194,9 @@ A fragmented pattern uses small specialized components to approach a case which 
 
 ### Hierarchy
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Contents/Hierarchy.png" alt="Hierarchy" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Contents/Hierarchy.png" alt="Hierarchy" width=100%/>
+</p>
 
 [*Hierarchy*](Hierarchy#hierarchy) distributes system’s complexity over multiple levels:
 
@@ -184,7 +210,9 @@ An implementation pattern highlights the peculiar internal arrangements of a com
 
 ### Plugins
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Contents/Plugins.png" alt="Plugins" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Contents/Plugins.png" alt="Plugins" width=100%/>
+</p>
 
 [*Plugins*](Plugins#plugins) make a component’s behavior flexible through delegating its parts to small external additions:
 
@@ -194,7 +222,9 @@ An implementation pattern highlights the peculiar internal arrangements of a com
 
 ### Hexagonal Architecture
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Contents/Hexagonal Architecture.png" alt="Hexagonal Architecture" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Contents/Hexagonal Architecture.png" alt="Hexagonal Architecture" width=100%/>
+</p>
 
 [*Hexagonal Architecture*](Hexagonal_Architecture#hexagonal-architecture) protects the internals of a system from its environment:
 
@@ -204,7 +234,9 @@ An implementation pattern highlights the peculiar internal arrangements of a com
 
 ### Microkernel
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Contents/Microkernel.png" alt="Microkernel" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Contents/Microkernel.png" alt="Microkernel" width=100%/>
+</p>
 
 [*Microkernel*](Microkernel#microkernel) shares the goods of resource providers among resource users:
 
@@ -215,7 +247,9 @@ An implementation pattern highlights the peculiar internal arrangements of a com
 
 ### Mesh
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Contents/Mesh.png" alt="Mesh" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Contents/Mesh.png" alt="Mesh" width=100%/>
+</p>
 
 [*Mesh*](Mesh#mesh) is like grassroots movements – self\-organizing and survival through redundancy:
 

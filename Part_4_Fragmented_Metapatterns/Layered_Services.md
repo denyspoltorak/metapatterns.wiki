@@ -1,6 +1,8 @@
 # Layered Services
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Main/Layered Services.png" alt="Layered Services" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Main/Layered Services.png" alt="Layered Services" width=100%/>
+</p>
 
 *Cut the cake\.* Divide each service into layers\.
 
@@ -26,12 +28,16 @@ Remarkable features of *Layered Services* include:
 - Independent scaling of layers of the services\. It is common to have multiple [instances](Shards#stateless-pool-instances-replicated-stateless-services-work-queue) \(with the number varying from service to service and changing dynamically under load\) of the layers that contain business logic while the corresponding data layers \(databases\) are limited to a single instance\.
 
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Performance/Layered Services - sharding.png" alt="Layered Services - sharding" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Performance/Layered Services - sharding.png" alt="Layered Services - sharding" width=100%/>
+</p>
 
 - The option to establish additional communication channels between lower layers in order to drive [*CQRS*](#command-query-responsibility-segregation-cqrs) databases \([read/write replicas](Polyglot_Persistence#readonly-replica) of the same database\) or [*CQRS Views*](Polyglot_Persistence#reporting-database-cqrs-view-database-eventsourced-view-sourcealigned-native-data-product-quantum-dpq-of-data-mesh) \(cached subsets of data from other services\) \[[MP](Appendix_B_Books_referenced_#lddd)\]\.
 
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Performance/Layered Services - channels.png" alt="Layered Services - channels" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Performance/Layered Services - channels.png" alt="Layered Services - channels" width=100%/>
+</p>
 
 ## Variants
 
@@ -39,7 +45,9 @@ Remarkable features of *Layered Services* include:
 
 ## Orchestrated Three\-Layered Services 
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Variants/3/Three-Layered Services.png" alt="Three-Layered Services" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Variants/3/Three-Layered Services.png" alt="Three-Layered Services" width=100%/>
+</p>
 
 Probably the most common backend architecture has [three layers](Layers#domaindriven-design-ddd-layers): *application*, *domain*, and *infrastructure* \[[DDD](Appendix_B_Books_referenced_#appendix-b-books-referenced)\]\. The application layer [*orchestrates*](Arranging_communication#orchestration) the domain layer\.
 
@@ -49,7 +57,9 @@ If such an architecture is divided into [services](Services#services), each of t
 
 The upper \(application\) layer of each service orchestrates both its middle \(domain\) layer and the upper layers of other services, resulting in [mutual orchestration and interdependencies](Arranging_communication#mutual-orchestration)\.
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Communication/Mutual Orchestration - 4.png" alt="Mutual Orchestration - 4" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Communication/Mutual Orchestration - 4.png" alt="Mutual Orchestration - 4" width=100%/>
+</p>
 
 The good thing is that the majority of the code belongs to the domain layer which depends only on its databases\. The bad thing is that changes in the application of one service may affect the application layers of all of the other services\.
 
@@ -70,7 +80,9 @@ The good thing is that the majority of the code belongs to the domain layer whic
 - Some or all the *databases* can be united into a [*Shared Database*](Shared_Repository#shared-database-integration-database-data-domain-database-of-servicebased-architecture) or shared as [*Polyglot Persistence*](Polyglot_Persistence#polyglot-persistence)\.
 
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/3/Three-Layered Services - 1.png" alt="Three-Layered Services - 1" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/3/Three-Layered Services - 1.png" alt="Three-Layered Services - 1" width=100%/>
+</p>
 
 or by building derived datasets:
 
@@ -78,18 +90,24 @@ or by building derived datasets:
 - A dedicated [*Query Service*](Polyglot_Persistence#query-service-front-controller-data-warehouse-data-lake-aggregate-data-product-quantum-dpq-of-data-mesh) \[[MP](Appendix_B_Books_referenced_#lddd)\] captures the whole system’s state by subscribing to events from all the services\.
 
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/3/Three-Layered Services - 2.png" alt="Three-Layered Services - 2" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/3/Three-Layered Services - 2.png" alt="Three-Layered Services - 2" width=100%/>
+</p>
 
 If the services become too large:
 
 - The middle layer can be split into [*Cells*](Services#cell-wso2-definition-service-of-services-domain-uber-definition-cluster)\.
 
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/3/Three-Layered Services - 3.png" alt="Three-Layered Services - 3" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/3/Three-Layered Services - 3.png" alt="Three-Layered Services - 3" width=100%/>
+</p>
 
 ## Choreographed Two\-Layered Services
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Variants/3/Two-Layered Services.png" alt="Two-Layered Services" width=99% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Variants/3/Two-Layered Services.png" alt="Two-Layered Services" width=99%/>
+</p>
 
 If there is no [*orchestration*](Arranging_communication#orchestration), there is no role for the *application* layer\. [*Choreographed*](Arranging_communication#choreography) systems are made up of services that implement individual steps of request processing\. The sequence of actions \(*integration logic*\) which three\-layered systems put in the [*Orchestrators*](Orchestrator#orchestrator) now moves to the graph of *event channels* between the services\. This means that with choreography the high\-level part of the business logic \(use cases\) exists outside of the code of the constituent services\.
 
@@ -113,26 +131,36 @@ If *Choreographed Layered Services* become coupled:
 - Some databases can be united into a [*Shared Database*](Shared_Repository#shared-database-integration-database-data-domain-database-of-servicebased-architecture) or shared as [*Polyglot Persistence*](Polyglot_Persistence#polyglot-persistence)\.
 
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/3/Two-Layered Services - 1.png" alt="Two-Layered Services - 1" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/3/Two-Layered Services - 1.png" alt="Two-Layered Services - 1" width=100%/>
+</p>
 
 [*CQRS Views*](Polyglot_Persistence#reporting-database-cqrs-view-database-eventsourced-view-sourcealigned-native-data-product-quantum-dpq-of-data-mesh) \[[MP](Appendix_B_Books_referenced_#lddd)\] or [*Query Services*](Polyglot_Persistence#query-service-front-controller-data-warehouse-data-lake-aggregate-data-product-quantum-dpq-of-data-mesh) \[[MP](Appendix_B_Books_referenced_#lddd)\] are also an option:
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/3/Two-Layered Services - 2.png" alt="Two-Layered Services - 2" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/3/Two-Layered Services - 2.png" alt="Two-Layered Services - 2" width=100%/>
+</p>
 
 An overgrown service can be:
 
 - Split in two
 
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/3/Two-Layered Services - 3.png" alt="Two-Layered Services - 3" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/3/Two-Layered Services - 3.png" alt="Two-Layered Services - 3" width=100%/>
+</p>
 
 ## Command Query Responsibility Segregation \(CQRS\)
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Variants/3/CQRS.png" alt="CQRS" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Variants/3/CQRS.png" alt="CQRS" width=100%/>
+</p>
 
 *Command Query Responsibility Segregation* \(*CQRS*\) \[[MP](Appendix_B_Books_referenced_#lddd), [LDDD](Appendix_B_Books_referenced_#gof)\] is, essentially, the division of a [layered](Layers#layers) application or a service into two \(rarely more\) [services](Services#services), one of which is responsible for write access \(handling *commands*\) to the domain data while the other\(s\) deal with read access \(*queries*\), thus [creating](Comparison_of_architectural_patterns#pipelines-in-architectural-patterns) a data [*pipeline*](Pipeline#pipeline) \(see the diagram below\)\. Such an architecture makes sense when the write and read operations don’t rely on a common vision \(*model*\) of the domain, for example, writes are individual changes \([*OLTP*](https://en.wikipedia.org/wiki/Online_transaction_processing)\) that require cross\-checks and validation of input while reads show aggregated data \([*OLAP*](https://en.wikipedia.org/wiki/Online_analytical_processing)\) and may take long time to complete \(meaning that [*forces*](Forces_asynchronicity_and_distribution#forces-asynchronicity-and-distribution) for the read and write paths differ\)\. If there is nothing to share in the code, why not separate the implementations?
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Variants/3/CQRS - pipeline view.png" alt="CQRS - pipeline view" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Variants/3/CQRS - pipeline view.png" alt="CQRS - pipeline view" width=100%/>
+</p>
 
 This separation brings in the pros and cons of [*Services*](Services#services): commands and queries may differ in technologies \(including database schemas or even types\), forces, and teams at the expense of [consistency](https://en.wikipedia.org/wiki/Eventual_consistency) \(database replication delay\) and increasing the system’s complexity\. In addition, for read\-heavy applications the read database\(s\) is easy to scale\.
 
@@ -142,7 +170,9 @@ This separation brings in the pros and cons of [*Services*](Services#services): 
 - Data [replication](Shards#persistent-copy-replica) may be implemented as a [*pipeline*](Pipeline#pipeline) between the databases \(based on nightly snapshots or [log\-based replication](https://www.dremio.com/wiki/log-based-replication/)\) or a [direct event feed](https://martinfowler.com/bliki/EagerReadDerivation.html) from the OLTP code to the OLAP database\.
 
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Variants/3/CQRS - subtypes.png" alt="CQRS - subtypes" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Variants/3/CQRS - subtypes.png" alt="CQRS - subtypes" width=100%/>
+</p>
 
 It is noteworthy that while ordinary *Layered Services* usually communicate through their upper\-level components that drive use cases, a *CQRS* system is held together by spreading data changes through its lowest layer\.
 
@@ -152,7 +182,9 @@ Examples: Martin Fowler has a [short article](https://martinfowler.com/bliki/CQR
 
 Each backend depends on its database \(its technology and schema\)\. The OLTP to OLAP data replication requires an additional dependency that corresponds to the way the replication is implemented:
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Dependencies/CQRS.png" alt="CQRS" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Dependencies/CQRS.png" alt="CQRS" width=100%/>
+</p>
 
 ### Relations
 
@@ -172,7 +204,9 @@ Each backend depends on its database \(its technology and schema\)\. The OLTP to
 - Multiple schemas or even kinds of OLAP databases can be used simultaneously \([*Polyglot Persistence*](Polyglot_Persistence#polyglot-persistence)\)\.
 
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/3/CQRS.png" alt="CQRS" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/3/CQRS.png" alt="CQRS" width=100%/>
+</p>
 
 ## Summary
 

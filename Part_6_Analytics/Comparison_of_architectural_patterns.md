@@ -12,13 +12,17 @@ The simplest way to use a shared functionality \(aspect\) is to call the module 
 
 Sharing data inside a process is similar, but usually requires some kind of protection, like an [RW lock](https://en.wikipedia.org/wiki/Readers–writer_lock), around it to serialize access from multiple threads\.
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Conclusion/Sharing-DirectCall.png" alt="Sharing-DirectCall" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Conclusion/Sharing-DirectCall.png" alt="Sharing-DirectCall" width=100%/>
+</p>
 
 ### Make a dedicated service
 
 In a distributed system you can place the functionality or data to share into a separate service to be accessed over the network, yielding [*Service\-Oriented Architecture*](Service_Oriented_Architecture_SOA_#serviceoriented-architecture-soa) for shared utilities or a [*Shared Repository*](Shared_Repository#shared-repository) / [*Polyglot Persistence*](Polyglot_Persistence#polyglot-persistence) for shared data\.
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Conclusion/Sharing-DedicatedService.png" alt="Sharing-DedicatedService" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Conclusion/Sharing-DedicatedService.png" alt="Sharing-DedicatedService" width=100%/>
+</p>
 
 ### Delegate the aspect
 
@@ -26,7 +30,9 @@ A less obvious solution is [delegating](https://datatracker.ietf.org/doc/html/rf
 
 In a similar way a service may [behave as a function](Arranging_communication#functional-decentralized-streaming-paradigm--choreography): receive all the data it needs in an input message and send back all its work as an output – and let the database access remain the responsibility of its caller\.
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Conclusion/Sharing-Delegate.png" alt="Sharing-Delegate" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Conclusion/Sharing-Delegate.png" alt="Sharing-Delegate" width=100%/>
+</p>
 
 ### Replicate it
 
@@ -34,7 +40,9 @@ Finally, each user of a component can get its own replica\. This is done implici
 
 Another case of replication is importing the same code in multiple services, which happens in [single\-layer *Nanoservices*](Services#inexact-nanoservices-api-layer)\.
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Conclusion/Sharing-Duplicate.png" alt="Sharing-Duplicate" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Conclusion/Sharing-Duplicate.png" alt="Sharing-Duplicate" width=100%/>
+</p>
 
 ### Summary
 
@@ -60,7 +68,9 @@ Staying true to all of these points makes *Pipes and Filters* – one of the old
 
 ### Pipes and Filters
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Conclusion/Pipelineliness-PipesAndFilters.png" alt="Pipelineliness-PipesAndFilters" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Conclusion/Pipelineliness-PipesAndFilters.png" alt="Pipelineliness-PipesAndFilters" width=100%/>
+</p>
 
 [*Pipes and Filters*](Pipeline#pipes-and-filters-workflow-system) \[[POSA1](Appendix_B_Books_referenced_#peaa)\] is about stepwise [processing of a data stream](Four_kinds_of_software#streaming-continuous-raw-data-input)\. Each piece of data \(a video frame, a line of text or a database record\) passes through the entire system\.
 
@@ -68,7 +78,9 @@ This architecture is easy to build and has a wide range of applications, from ha
 
 ### Choreographed Event\-Driven Architecture
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Conclusion/Pipelineliness-EventDrivenArchitecture.png" alt="Pipelineliness-EventDrivenArchitecture" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Conclusion/Pipelineliness-EventDrivenArchitecture.png" alt="Pipelineliness-EventDrivenArchitecture" width=100%/>
+</p>
 
 Relaxing the *type* and loosening the *identity* clauses opens the way to [*Choreographed Event\-Driven Architecture*](Pipeline#choreographed-broker-topology-eventdriven-architecture-eda-event-collaboration) \[[SAP](Appendix_B_Books_referenced_#sahp), [FSA](Appendix_B_Books_referenced_#eip)\], in which a service publishes notifications about anything it does that may be of interest to other services\. In such a system:
 
@@ -80,13 +92,17 @@ This architecture covers way more complex use cases than [*Pipes and Filters*](P
 
 ### Command Query Responsibility Segregation \(CQRS\)
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Conclusion/Pipelineliness-CQRS.png" alt="Pipelineliness-CQRS" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Conclusion/Pipelineliness-CQRS.png" alt="Pipelineliness-CQRS" width=100%/>
+</p>
 
 When data from events is stored for a future use \(as with the aggregation above\), the *type* and *temporal order* are ignored but data *identity* may be retained\. A [*CQRS*\-based system](Layered_Services#command-query-responsibility-segregation-cqrs) \[[MP](Appendix_B_Books_referenced_#lddd)\] separates paths for write \(*command*\) and read \(*query*\) requests, making a kind of data processing pipeline with the database in the middle, which stores events for an indeterminate amount of time\. It is the database that reshuffles the order of events, as a record it stores may be queried at any time, maybe in a year from its addition – or never at all\.
 
 ### Model\-View\-Controller \(MVC\)
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Conclusion/Pipelineliness-MVC.png" alt="Pipelineliness-MVC" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Conclusion/Pipelineliness-MVC.png" alt="Pipelineliness-MVC" width=100%/>
+</p>
 
 [*Model\-View\-Controller*](Hexagonal_Architecture#modelviewcontroller-mvc-actiondomainresponder-adr-resourcemethodrepresentation-rmr-model-2-mvc2-game-development-engine) \[[POSA1](Appendix_B_Books_referenced_#peaa)\] completely neglects the *type* and *identity* limitations\. It is a coarse\-grained pattern where the input source produces many kinds of events that go to the main module which does something and outputs another stream of events of no obvious relation to the input\. A mouse click does not necessarily result in a screen redraw, while a redraw may happen on timer with no user actions\. In fact, the pattern conjoins two different short pipelines\.
 
@@ -110,7 +126,9 @@ Let’s see how dependency inversion is used on system level\.
 
 ### Patterns that build around it
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Conclusion/DI-1.png" alt="DI-1" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Conclusion/DI-1.png" alt="DI-1" width=100%/>
+</p>
 
 Both [*Plugins*](Plugins#plugins) and the derived [*Hexagonal Architecture*](Hexagonal_Architecture#hexagonal-architecture) rely on dependency inversion for the same reason – to protect the *core*, which contains the bulk of the code, from variability in the external components it uses\. The *core* operates interfaces \([*SPI*](https://en.wikipedia.org/wiki/Service_provider_interface)s\) which it defines so that it may not care whatever is behind an interface\.
 
@@ -122,7 +140,9 @@ It is the nature of the polymorphic components that distinguishes the patterns:
 
 ### Patterns that often rely on it
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Conclusion/DI-2.png" alt="DI-2" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Conclusion/DI-2.png" alt="DI-2" width=100%/>
+</p>
 
 A few more metapatterns tend to use this approach to earn its benefits, even though dependency inversion is not among their integral features:
 
@@ -133,7 +153,9 @@ A few more metapatterns tend to use this approach to earn its benefits, even tho
 
 ### Patterns that may use it
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Conclusion/DI-3.png" alt="DI-3" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Conclusion/DI-3.png" alt="DI-3" width=100%/>
+</p>
 
 Finally, two basic architectures, [*Layers*](Layers#layers) and [*Services*](Services#services), may resort to something similar to dependency inversion to decouple their constituents:
 
@@ -167,7 +189,9 @@ If we want for each module or service to continue with a model that fits its nee
 
 ### Command \(OLTP\) systems
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Conclusion/Indirection-Command.png" alt="Indirection-Command" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Conclusion/Indirection-Command.png" alt="Indirection-Command" width=100%/>
+</p>
 
 More often than not our system consists of services that command each other: via [RPC](https://en.wikipedia.org/wiki/Remote_procedure_call)s, requests or even notifications – no matter how, one component makes a call to action which other\(s\) should obey\.
 
@@ -180,7 +204,9 @@ In such a case we employ an [*Adapter*](Proxy#adapter-anticorruption-layer-open-
 
 ### Query \(OLAP\) systems
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Conclusion/Indirection-Query.png" alt="Indirection-Query" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Conclusion/Indirection-Query.png" alt="Indirection-Query" width=100%/>
+</p>
 
 There is often another aspect of communication in a system, namely, information collection and analysis\. And it runs into a different set of issues which cannot be helped by mere interface translation\.
 

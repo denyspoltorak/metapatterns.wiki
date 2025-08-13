@@ -4,7 +4,9 @@ These patterns extend *Services*, *Shards*, or even a *Monolith* with a layer th
 
 ### [Middleware](Middleware#middleware)
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Contents/Middleware.png" alt="Middleware" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Contents/Middleware.png" alt="Middleware" width=100%/>
+</p>
 
 *Middleware* is a layer that implements communication between instances of the system’s components and it may also manage the instances\. This way each instance is relieved of the need to track the other instances which it accesses\.
 
@@ -12,7 +14,9 @@ These patterns extend *Services*, *Shards*, or even a *Monolith* with a layer th
 
 ### [Shared Repository](Shared_Repository#shared-repository)
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Contents/Shared Repository.png" alt="Shared Repository" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Contents/Shared Repository.png" alt="Shared Repository" width=100%/>
+</p>
 
 A *Shared Repository* stores the system’s data, maintains its integrity through transactions, and may support subscriptions to changes in subsets of the data\. That lets other system components concentrate on implementing the business logic\.
 
@@ -20,7 +24,9 @@ A *Shared Repository* stores the system’s data, maintains its integrity throug
 
 ### [Proxy](Proxy#proxy)
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Contents/Proxy.png" alt="Proxy" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Contents/Proxy.png" alt="Proxy" width=100%/>
+</p>
 
 A *Proxy* mediates between a system and its clients, transparently taking care of some generic functionality\.
 
@@ -28,7 +34,9 @@ A *Proxy* mediates between a system and its clients, transparently taking care o
 
 ### [Orchestrator](Orchestrator#orchestrator)
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Contents/Orchestrator.png" alt="Orchestrator" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Contents/Orchestrator.png" alt="Orchestrator" width=100%/>
+</p>
 
 An *Orchestrator* implements use cases as sequences of calls to the underlying components which are usually left unaware of each other’s existence\.
 

@@ -1,6 +1,8 @@
 # Plugins
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Main/Plugins.png" alt="Plugins" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Main/Plugins.png" alt="Plugins" width=100%/>
+</p>
 
 *Overspecialize, and you breed in weakness\.* Customize the system through attachable modules\.
 
@@ -35,13 +37,17 @@ The only case for a plugin to improve performance of a system that I can think u
 - Customization of supplier services for varying needs of their client services in [*Domain\-Oriented Microservice Architecture*](Service_Oriented_Architecture_SOA_#domainoriented-microservice-architecture-doma)\.
 
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Performance/Plugins-injection.png" alt="Plugins-injection" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Performance/Plugins-injection.png" alt="Plugins-injection" width=100%/>
+</p>
 
 ### Dependencies
 
 Each *plugin* depends on the *core*’s *API* \(for *Addons*\) or *SPI* \(for *Plugins*\) for the functionality it extends\. That makes the APIs and SPIs nearly impossible to modify, only to extend, as there tend to be many plugins in the field, some of them out of active development, that rely on any given method of the already published interfaces\.
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Dependencies/Plugins.png" alt="Plugins" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Dependencies/Plugins.png" alt="Plugins" width=100%/>
+</p>
 
 ### Applicability
 
@@ -59,7 +65,9 @@ Each *plugin* depends on the *core*’s *API* \(for *Addons*\) or *SPI* \(for *P
 
 ### Relations
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Relations/Plugins.png" alt="Plugins" width=68% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Relations/Plugins.png" alt="Plugins" width=68%/>
+</p>
 
 *Plugins*:
 

@@ -60,13 +60,17 @@ Combined components vary in their structure and properties:
 
 ### Message Bus
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Variants/2/Message Bus.png" alt="Message Bus" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Variants/2/Message Bus.png" alt="Message Bus" width=100%/>
+</p>
 
 A *Message Bus* \[[EIP](Appendix_B_Books_referenced_#deds)\] is a [*Middleware*](Middleware#middleware) which employs an [*Adapter*](Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository) per [*service*](Services#services) allowing services that differ in protocols to intercommunicate\.
 
 ### API Gateway
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Variants/2/Multifunctional - API Gateway.png" alt="Multifunctional - API Gateway" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Variants/2/Multifunctional - API Gateway.png" alt="Multifunctional - API Gateway" width=100%/>
+</p>
 
 *API Gateway* \[[MP](Appendix_B_Books_referenced_#lddd)\] is a component which processes client requests \(and encapsulates the client protocol\(s\)\) much like a [*Gateway*](Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository) \(a kind of [*Proxy*](Proxy#proxy)\) but it also splits each client request into multiple requests to the underlying services like an [*API Composer*](Orchestrator#api-composer-remote-facade-gateway-aggregation-composed-message-processor-scattergather-mapreduce) or a [*Process Manager*](Orchestrator#process-manager-orchestrator) \([*Orchestrators*](Orchestrator#orchestrator)\)\.
 
@@ -76,7 +80,9 @@ Example: a thorough article from [Microsoft](https://learn.microsoft.com/en-us/a
 
 ### Event Mediator
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Variants/2/Multifunctional - Event Mediator.png" alt="Multifunctional - Event Mediator" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Variants/2/Multifunctional - Event Mediator.png" alt="Multifunctional - Event Mediator" width=100%/>
+</p>
 
 An *Event Mediator* \[[FSA](Appendix_B_Books_referenced_#eip)\] is an *orchestrating* [*Middleware*](Middleware#middleware)\. It not only receives requests from clients and turns each request into a multi\-step use case \(as does [*Orchestrator*](Orchestrator#orchestrator)\) but it also manages instances of the services and acts as the medium which calls them\. Moreover, it seems to be aware of all the kinds of messages in the system and which service each message must be forwarded to, resulting in an overwhelming complexity concentrated in a single component which does not even follow the separation of concerns principle\. \[[FSA](Appendix_B_Books_referenced_#eip)\] proposes countering that by using multiple *Event Mediators* [split over the following dimensions](Orchestrator#variants-by-structure-can-be-combined):
 
@@ -92,7 +98,9 @@ Example: Mediator Topology in the \[[FSA](Appendix_B_Books_referenced_#eip)\] ch
 
 ### Persistent Event Log, Shared Event Store
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Variants/2/Multifunctional - Shared Event Store.png" alt="Multifunctional - Shared Event Store" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Variants/2/Multifunctional - Shared Event Store.png" alt="Multifunctional - Shared Event Store" width=100%/>
+</p>
 
 When a [*Middleware*](Middleware#middleware) grants long\-term persistence, it becomes a [*Shared Repository*](Shared_Repository#shared-repository)\. This may happen to an *Event Log* which implements interservice communication\.
 
@@ -104,13 +112,17 @@ Example: \[[DEDS](Appendix_B_Books_referenced_#dds)\] shows this implemented wit
 
 ### Front Controller
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Variants/2/Front Controller.png" alt="Front Controller" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Variants/2/Front Controller.png" alt="Front Controller" width=100%/>
+</p>
 
 *Front Controller* \[[SAHP](Appendix_B_Books_referenced_#posa5) but [not](Ambiguous_patterns#front-controller) [PEAA](Appendix_B_Books_referenced_#mp)\] is the name for the first \(client\-facing\) service of a [*pipeline*](Pipeline#pipeline) in [*Choreographed Event\-Driven Architecture*](Pipeline#choreographed-broker-topology-eventdriven-architecture-eda-event-collaboration) when that service collects information about the status of each request it has processed and forwarded down the *pipeline\.* The status is received by listening for notifications from the downstream services and is readily available for the *Front Controller*’s clients, resembling the function of [*Query Service*](Polyglot_Persistence#query-service-front-controller-data-warehouse-data-lake-aggregate-data-product-quantum-dpq-of-data-mesh) \([*Polyglot Persistence*](Polyglot_Persistence#polyglot-persistence)\) and [*Application Service*](Orchestrator#integration-microservice-application-service) \([*Orchestrator*](Orchestrator#orchestrator)\)\.
 
 ### Enterprise Service Bus \(ESB\)
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Variants/2/Multifunctional - Enterprise Service Bus.png" alt="Multifunctional - Enterprise Service Bus" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Variants/2/Multifunctional - Enterprise Service Bus.png" alt="Multifunctional - Enterprise Service Bus" width=100%/>
+</p>
 
 An [*Enterprise Service Bus*](https://www.confluent.io/learn/enterprise-service-bus/) \(*ESB*\) \[[FSA](Appendix_B_Books_referenced_#eip)\] is a mixture of *Message Bus* \(with a stack of *Adapters* per service\) and *Event Mediator* \(built\-in *Orchestrator*\) which turns this kind of [*Middleware*](Middleware#middleware) into the core of the system\. The combination of a central role in organizations and its complexity was among the main reasons for the demise of [*Enterprise Service\-Oriented Architecture*](Service_Oriented_Architecture_SOA_#serviceoriented-architecture-soa)\.
 
@@ -118,7 +130,9 @@ Example: Orchestration\-Driven Service\-Oriented Architecture in \[[FSA](Appendi
 
 ### Service Mesh
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Variants/2/Multifunctional - Service Mesh.png" alt="Multifunctional - Service Mesh" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Variants/2/Multifunctional - Service Mesh.png" alt="Multifunctional - Service Mesh" width=100%/>
+</p>
 
 A *Service Mesh* \[[FSA](Appendix_B_Books_referenced_#eip)\] is a [*Middleware*](Middleware#middleware) that employs one or more [*Sidecars*](Proxy#on-the-system-side-sidecar) \[[DDS](Appendix_B_Books_referenced_#ddia)\] per service as a place for *cross\-cutting concerns* \(logging, observability, encryption, protocol translation\)\. A service accesses its *Sidecar* without performance and stability penalties as they are running on the same machine\. The totality of deployed *Sidecars* makes a system\-wide virtual layer of shared libraries: though the *Sidecars* are physically separate, they are often identical and stateless, so that a service that accesses one *Sidecar* may be thought of as accessing all of them\.
 
@@ -126,7 +140,9 @@ A *Service* [*Mesh*](Mesh#mesh) is also responsible for dynamic scaling \(it cre
 
 ### Middleware of Space\-Based Architecture
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Variants/2/Multifunctional - Space-Based Architecture.png" alt="Multifunctional - Space-Based Architecture" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Variants/2/Multifunctional - Space-Based Architecture.png" alt="Multifunctional - Space-Based Architecture" width=100%/>
+</p>
 
 [*Space\-Based Architecture*](Mesh#spacebased-architecture) \[[SAP](Appendix_B_Books_referenced_#sahp), [FSA](Appendix_B_Books_referenced_#eip)\] relies on the most complex *Middleware* known – it incorporates all four of the *extension metapatterns*:
 
@@ -145,7 +161,9 @@ The patterns that involve [*orchestration*](Arranging_communication#orchestratio
 - Replace the *Combined Component* with several specialized ones
 
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/2/Multifunctional_ Split.png" alt="Multifunctional: Split" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/2/Multifunctional_ Split.png" alt="Multifunctional: Split" width=100%/>
+</p>
 
 ## Summary
 

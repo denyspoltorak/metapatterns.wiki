@@ -16,7 +16,9 @@ One of the main drawbacks of the monolithic architecture is its lack of scalabil
 
 ### Implement a Mesh of self\-managed shards
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith to Mesh of Shards.png" alt="Monolith to Mesh of Shards" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith to Mesh of Shards.png" alt="Monolith to Mesh of Shards" width=100%/>
+</p>
 
 <ins>Patterns</ins>: [Sharding](Shards#persistent-slice-sharding-shards-partitions-cells-amazon-definition) \([Shards](Shards#shards)\), [Mesh](Mesh#mesh)\.
 
@@ -42,7 +44,9 @@ It is possible to run several instances of an application \(*shards*\), with eac
 
 ### Split data to isolated shards and add a Sharding Proxy
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith to Isolated Shards with Load Balancer.png" alt="Monolith to Isolated Shards with Load Balancer" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith to Isolated Shards with Load Balancer.png" alt="Monolith to Isolated Shards with Load Balancer" width=100%/>
+</p>
 
 <ins>Patterns</ins>: [Sharding](Shards#persistent-slice-sharding-shards-partitions-cells-amazon-definition) \([Shards](Shards#shards)\), [Sharding Proxy](Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler) \([Proxy](Proxy#proxy)\), [Layers](Layers#layers)\.
 
@@ -66,7 +70,9 @@ If all the data a user operates on, directly or indirectly, is never accessed by
 
 ### Separate the data layer and add a load balancer
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith to Stateless Shards with Shared DB.png" alt="Monolith to Stateless Shards with Shared DB" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith to Stateless Shards with Shared DB.png" alt="Monolith to Stateless Shards with Shared DB" width=100%/>
+</p>
 
 <ins>Patterns</ins>: [Pool](Shards#stateless-pool-instances-replicated-stateless-services-work-queue) \([Shards](Shards#shards)\), [Shared Database](Shared_Repository#shared-database-integration-database-data-domain-database-of-servicebased-architecture) \([Shared Repository](Shared_Repository#shared-repository)\), [Load Balancer](Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler) \([Proxy](Proxy#proxy)\), [Layers](Layers#layers)\.
 
@@ -92,7 +98,9 @@ As data moves into a dedicated layer, the application becomes stateless and inst
 
 ### Dedicate an instance to each client
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith to Instance per Client.png" alt="Monolith to Instance per Client" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith to Instance per Client.png" alt="Monolith to Instance per Client" width=100%/>
+</p>
 
 <ins>Patterns</ins>: [Create on Demand](Shards#temporary-state-create-on-demand) \([Shards](Shards#shards)\), [Shared Repository](Shared_Repository#shared-repository), [Virtualizer](Microkernel#virtualizer-hypervisor-container-orchestrator-distributed-runtime) \([Microkernel](Microkernel#microkernel)\), [Layers](Layers#layers)\.
 
@@ -126,7 +134,9 @@ In most cases *sharding* does not change much inside the application, thus the c
 - Granular scaling can apply to [*Pipelines*](Pipeline#pipeline), but in many cases that does not make much sense as pipeline components tend to be lightweight and stateless, making it easy to scale the pipeline as a whole\.
 
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith to Shards - Further 1.png" alt="Monolith to Shards - Further 1" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith to Shards - Further 1.png" alt="Monolith to Shards - Further 1" width=100%/>
+</p>
 
 There are specific evolutions of [*Shards*](Shards#shards) that deal with their drawbacks:
 
@@ -134,7 +144,9 @@ There are specific evolutions of [*Shards*](Shards#shards) that deal with their 
 - [*Orchestrator*](Orchestrator#orchestrator) is a mirror image of [*Shared Database*](Shared_Repository#shared-database-integration-database-data-domain-database-of-servicebased-architecture), another option to implement use cases that deal with data of multiple shards without the need for the shards to intercommunicate\. Stateless *Orchestrators* scale perfectly but may corrupt the data if two of them write to an overlapping set of records\.
 
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith to Shards - Further 2.png" alt="Monolith to Shards - Further 2" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith to Shards - Further 2.png" alt="Monolith to Shards - Further 2" width=100%/>
+</p>
 
 ## Monolith: to Layers
 
@@ -148,7 +160,9 @@ Another drawback of [*Monolith*](Monolith#monolith) is its … er … monolithis
 
 ### Divide into Layers
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith to Layers.png" alt="Monolith to Layers" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith to Layers.png" alt="Monolith to Layers" width=100%/>
+</p>
 
 <ins>Patterns</ins>: [Layers](Layers#layers)\.
 
@@ -178,7 +192,9 @@ Most systems apply *layering* by default as it grants a lot of flexibility at ve
 
 ### Use a database
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith add Database.png" alt="Monolith add Database" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith add Database.png" alt="Monolith add Database" width=100%/>
+</p>
 
 <ins>Patterns</ins>: [Layers](Layers#layers), [Shared Database](Shared_Repository#shared-database-integration-database-data-domain-database-of-servicebased-architecture) \([Shared Repository](Shared_Repository#shared-repository)\)\.
 
@@ -216,7 +232,9 @@ A datastore is non\-trivial to implement\. While ordinary files are good for sma
 
 ### Add a Proxy
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith add Proxy.png" alt="Monolith add Proxy" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith add Proxy.png" alt="Monolith add Proxy" width=100%/>
+</p>
 
 <ins>Patterns</ins>: [Layers](Layers#layers), [Proxy](Proxy#proxy)\.
 
@@ -248,7 +266,9 @@ A *Proxy* is placed between your system and its clients to provide generic funct
 
 ### Add an Orchestrator
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith add Orchestrator.png" alt="Monolith add Orchestrator" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith add Orchestrator.png" alt="Monolith add Orchestrator" width=100%/>
+</p>
 
 <ins>Patterns</ins>: [Layers](Layers#layers), [Orchestrator](Orchestrator#orchestrator)\.
 
@@ -297,7 +317,9 @@ Another set of evolutions stems from splitting one or more *layers* into [*Servi
 - Finally, some domains support [*Hierarchy*](Hierarchy#hierarchy) – a tree\-like architecture where each layer takes a share of the system’s functionality\.
 
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith to Layers - Further 1.png" alt="Monolith to Layers - Further 1" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith to Layers - Further 1.png" alt="Monolith to Layers - Further 1" width=100%/>
+</p>
 
 In addition,
 
@@ -307,7 +329,9 @@ In addition,
 - The system can often be extended with [*Scripts*](Microkernel#interpreter-script-domainspecific-language-dsl), resulting in a kind of [*Microkernel*](Microkernel#microkernel)\.
 
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith to Layers - Further 2.png" alt="Monolith to Layers - Further 2" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith to Layers - Further 2.png" alt="Monolith to Layers - Further 2" width=100%/>
+</p>
 
 ## Monolith: to Services
 
@@ -319,11 +343,15 @@ The final major drawback of [*Monolith*](Monolith#monolith) is the cohesiveness 
 - Some domains allow for sequential [data processing](Four_kinds_of_software#streaming-continuous-raw-data-input) best described by [*Pipelines*](Pipeline#pipeline)\.
 
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith_ Services and Pipeline.png" alt="Monolith: Services and Pipeline" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith_ Services and Pipeline.png" alt="Monolith: Services and Pipeline" width=100%/>
+</p>
 
 ### Divide into Services
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith to Services.png" alt="Monolith to Services" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith to Services.png" alt="Monolith to Services" width=100%/>
+</p>
 
 <ins>Patterns</ins>: [Services](Services#services)\.
 
@@ -354,7 +382,9 @@ Splitting a *Monolith* into *Services* by subdomain [is risky in the early stage
 
 ### Add or split a service
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith Split Service.png" alt="Monolith Split Service" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith Split Service.png" alt="Monolith Split Service" width=100%/>
+</p>
 
 <ins>Patterns</ins>: [Services](Services#services)\.
 
@@ -390,7 +420,9 @@ If you are not adding a new feature but need to change an old one – use the ch
 
 ### Divide into a Pipeline
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith to Pipeline.png" alt="Monolith to Pipeline" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith to Pipeline.png" alt="Monolith to Pipeline" width=100%/>
+</p>
 
 <ins>Patterns</ins>: [Pipeline](Pipeline#pipeline) \([Services](Services#services)\)\.
 
@@ -429,7 +461,9 @@ Systems of [*Services*](Services#services) or [*Pipelines*](Pipeline#pipeline) a
 - Finally, there are [*Combined Components*](Combined_Component#combined-component) that implement two or more of the above patterns in a single framework\. 
 
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith to Services - Further 1.png" alt="Monolith to Services - Further 1" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith to Services - Further 1.png" alt="Monolith to Services - Further 1" width=100%/>
+</p>
 
 Each service, being a smaller *Monolith*, may evolve on its own\. Most of the evolutions of [*Monolith*](Monolith#monolith) are applicable\. The most common examples include:
 
@@ -439,7 +473,9 @@ Each service, being a smaller *Monolith*, may evolve on its own\. Most of the ev
 - [*Hexagonal Service*](Services#hexagonal-service) to escape vendor lock\-in\.
 
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith to Services - Further 2.png" alt="Monolith to Services - Further 2" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith to Services - Further 2.png" alt="Monolith to Services - Further 2" width=100%/>
+</p>
 
 ## Monolith: to Plugins
 
@@ -452,7 +488,9 @@ The last group of evolutions which we review does not really change the monolith
 
 ### Support plugins
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith to Plugins.png" alt="Monolith to Plugins" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith to Plugins.png" alt="Monolith to Plugins" width=100%/>
+</p>
 
 <ins>Patterns</ins>: [Plugins](Plugins#plugins)\.
 
@@ -477,7 +515,9 @@ The last group of evolutions which we review does not really change the monolith
 
 ### Isolate dependencies with Hexagonal Architecture
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith to Hexagonal.png" alt="Monolith to Hexagonal" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith to Hexagonal.png" alt="Monolith to Hexagonal" width=100%/>
+</p>
 
 <ins>Patterns</ins>: [Hexagonal Architecture](Hexagonal_Architecture#hexagonal-architecture) \([Plugins](Plugins#plugins)\)\.
 
@@ -503,7 +543,9 @@ The main business logic will communicate with all the external components throug
 
 ### Add an Interpreter \(support Scripts\)
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith to Interpreter.png" alt="Monolith to Interpreter" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith to Interpreter.png" alt="Monolith to Interpreter" width=100%/>
+</p>
 
 <ins>Patterns</ins>: [Scripts aka Interpreter](Microkernel#interpreter-script-domainspecific-language-dsl) \([Microkernel](Microkernel#microkernel) \([Plugins](Plugins#plugins)\)\)\.
 
@@ -538,7 +580,9 @@ One issue peculiar to [*Shards*](Shards#shards) is that of coordinating the inst
 
 ### Move all the data to a Shared Repository
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards to Shared DB.png" alt="Shards to Shared DB" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards to Shared DB.png" alt="Shards to Shared DB" width=100%/>
+</p>
 
 <ins>Patterns</ins>: [Pool](Shards#stateless-pool-instances-replicated-stateless-services-work-queue) \([Shards](Shards#shards)\), [Shared Database](Shared_Repository#shared-database-integration-database-data-domain-database-of-servicebased-architecture) \([Shared Repository](Shared_Repository#shared-repository)\), [Load Balancer](Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler) \([Proxy](Proxy#proxy)\), [Layers](Layers#layers)\.
 
@@ -572,7 +616,9 @@ In case a shard needs to access data owned by any other shard, the prerequisite 
 
 ### Use Space\-Based Architecture
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards to Space-Based Architecture.png" alt="Shards to Space-Based Architecture" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards to Space-Based Architecture.png" alt="Shards to Space-Based Architecture" width=100%/>
+</p>
 
 <ins>Patterns</ins>: [Space\-Based Architecture](Mesh#spacebased-architecture) \([Mesh](Mesh#mesh), [Shared Repository](Shared_Repository#shared-repository)\), [Shards](Shards#shards), [Layers](Layers#layers)\.
 
@@ -601,7 +647,9 @@ Though *Space\-Based Architecture* may provide multiple modes of action, includi
 
 ### Use a Shared Repository for a coupled subset of the data
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards add Shared DB.png" alt="Shards add Shared DB" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards add Shared DB.png" alt="Shards add Shared DB" width=100%/>
+</p>
 
 <ins>Patterns</ins>: [Shards](Shards#shards), [Private and Shared Databases](Polyglot_Persistence#private-and-shared-databases) \([Polyglot Persistence](Polyglot_Persistence#polyglot-persistence)\), [Shared Database](Shared_Repository#shared-database-integration-database-data-domain-database-of-servicebased-architecture) \([Shared Repository](Shared_Repository#shared-repository)\), [Layers](Layers#layers)\.
 
@@ -625,7 +673,9 @@ This approach resembles [*Shared Kernel*](https://ddd-practitioners.com/home/glo
 
 ### Split a service with the coupled data
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards split Shared Service.png" alt="Shards split Shared Service" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards split Shared Service.png" alt="Shards split Shared Service" width=100%/>
+</p>
 
 <ins>Patterns</ins>: [Services](Services#services), [Shards](Shards#shards)\.
 
@@ -663,7 +713,9 @@ Other cases are better solved by extracting the logic that manipulates multiple 
 
 ### Add a Middleware
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards add Middleware.png" alt="Shards add Middleware" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards add Middleware.png" alt="Shards add Middleware" width=100%/>
+</p>
 
 <ins>Patterns</ins>: [Shards](Shards#shards), [Middleware](Middleware#middleware), [Layers](Layers#layers)\.
 
@@ -687,7 +739,9 @@ A *Middleware* transports messages between shards, checks their health and recov
 
 ### Add a Sharding Proxy
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards add Load Balancer.png" alt="Shards add Load Balancer" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards add Load Balancer.png" alt="Shards add Load Balancer" width=100%/>
+</p>
 
 <ins>Patterns</ins>: [Shards](Shards#shards), [Sharding Proxy](Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler) \([Proxy](Proxy#proxy)\), [Layers](Layers#layers)\.
 
@@ -712,7 +766,9 @@ The client application may know the address of the shard which serves it and con
 
 ### Move the integration logic into an Orchestrator
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards use Orchestrator.png" alt="Shards use Orchestrator" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards use Orchestrator.png" alt="Shards use Orchestrator" width=100%/>
+</p>
 
 <ins>Patterns</ins>: [Shards](Shards#shards), [Orchestrator](Orchestrator#orchestrator), [Layers](Layers#layers)\.
 
@@ -752,7 +808,9 @@ Not all the layered architectures are equally layered\. A [*Monolith*](Monolith#
 - Implementing an [*Orchestrator*](Orchestrator#orchestrator) on top of your system may improve programming experience and runtime performance for your clients\.
 
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers to Layers.png" alt="Layers to Layers" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers to Layers.png" alt="Layers to Layers" width=100%/>
+</p>
 
 It is also common to:
 
@@ -761,7 +819,9 @@ It is also common to:
 
 ### Split the business logic into two layers
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers Split in Two.png" alt="Layers Split in Two" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers Split in Two.png" alt="Layers Split in Two" width=100%/>
+</p>
 
 <ins>Patterns</ins>: [Layers](Layers#layers)\.
 
@@ -796,7 +856,9 @@ The main drawback \(and benefit\) of [*Layers*](Layers#layers) is that much or a
 
 ### Divide the domain layer into Services
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers Split Domain to Services.png" alt="Layers Split Domain to Services" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers Split Domain to Services.png" alt="Layers Split Domain to Services" width=100%/>
+</p>
 
 <ins>Patterns</ins>: [Services](Services#services), [Shared Database](Shared_Repository#shared-database-integration-database-data-domain-database-of-servicebased-architecture) \([Shared Repository](Shared_Repository#shared-repository)\), [Orchestrator](Orchestrator#orchestrator)\.
 
@@ -830,7 +892,9 @@ It is very common for a system’s domain to consist of weakly interacting *boun
 
 ### Build an Event\-Driven Architecture over a Shared Database
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers Split to Event-Driven Architecture.png" alt="Layers Split to Event-Driven Architecture" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers Split to Event-Driven Architecture.png" alt="Layers Split to Event-Driven Architecture" width=100%/>
+</p>
 
 <ins>Patterns</ins>: [Event\-Driven Architecture](Pipeline#choreographed-broker-topology-eventdriven-architecture-eda-event-collaboration) \([Pipeline](Pipeline#pipeline) \([Services](Services#services)\)\), [Shared Database](Shared_Repository#shared-database-integration-database-data-domain-database-of-servicebased-architecture) \([Shared Repository](Shared_Repository#shared-repository)\)\.
 
@@ -867,7 +931,9 @@ If your system has a well\-defined workflow for processing every kind of input r
 
 ### Build a Top\-Down Hierarchy
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers to Hierarchy.png" alt="Layers to Hierarchy" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers to Hierarchy.png" alt="Layers to Hierarchy" width=100%/>
+</p>
 
 <ins>Patterns</ins>: [Top\-Down Hierarchy](Hierarchy#topdown-hierarchy-orchestrator-of-orchestrators-presentationabstractioncontrol-pac-hierarchical-modelviewcontroller-hmvc) \([Hierarchy](Hierarchy#hierarchy)\)\.
 
@@ -899,7 +965,9 @@ There are several ways to improve the performance of a [*layered system*](Layers
 - [*Space\-Based Architecture*](Mesh#spacebased-architecture) co\-locates the database and business logic and scales both dynamically\.
 
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers to Space-Based Architecture.png" alt="Layers to Space-Based Architecture" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers to Space-Based Architecture.png" alt="Layers to Space-Based Architecture" width=100%/>
+</p>
 
 Others are new here and thus deserve more attention:
 
@@ -910,7 +978,9 @@ Others are new here and thus deserve more attention:
 
 ### Merge several layers
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers Merge.png" alt="Layers Merge" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers Merge.png" alt="Layers Merge" width=100%/>
+</p>
 
 <ins>Patterns</ins>: [Layers](Layers#layers) or [Monolith](Monolith#monolith)
 
@@ -939,7 +1009,9 @@ If your system’s development [is finished](Architecture_and_product_life_cycle
 
 ### Scale individual layers
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers_ Shard.png" alt="Layers: Shard" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers_ Shard.png" alt="Layers: Shard" width=100%/>
+</p>
 
 <ins>Patterns</ins>: [Layers](Layers#layers), [Shards](Shards#shards), often [Load Balancer](Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler) \([Proxy](Proxy#proxy)\)\.
 
@@ -969,7 +1041,9 @@ Multiple instances or layers can be created, with their number and deployment [v
 
 ### Use multiple databases
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers to Polyglot Persistence.png" alt="Layers to Polyglot Persistence" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers to Polyglot Persistence.png" alt="Layers to Polyglot Persistence" width=100%/>
+</p>
 
 <ins>Patterns</ins>: [Layers](Layers#layers), [Polyglot Persistence](Polyglot_Persistence#polyglot-persistence)\.
 
@@ -1009,7 +1083,9 @@ The last group of evolutions to consider is about making the system more adaptab
 - [*Scripts*](Microkernel#interpreter-script-domainspecific-language-dsl) allow for customization of the system’s logic on a per client basis\.
 
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith to Layers - Further 2.png" alt="Monolith to Layers - Further 2" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith to Layers - Further 2.png" alt="Monolith to Layers - Further 2" width=100%/>
+</p>
 
 There is also a new evolution that modifies the upper \(orchestration\) layer:
 
@@ -1018,7 +1094,9 @@ There is also a new evolution that modifies the upper \(orchestration\) layer:
 
 ### Divide the orchestration layer into Backends for Frontends
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers to Backends for Frontends.png" alt="Layers to Backends for Frontends" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers to Backends for Frontends.png" alt="Layers to Backends for Frontends" width=100%/>
+</p>
 
 <ins>Patterns</ins>: [Layers](Layers#layers), [Backends for Frontends aka BFFs](Backends_for_Frontends_BFF_#backends-for-frontends-bff)\.
 
@@ -1057,7 +1135,9 @@ It is possible that your system has different kinds of users, e\.g\. buyers, sel
 
 ### Add or split a service
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Services/Services_ Split.png" alt="Services: Split" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Services/Services_ Split.png" alt="Services: Split" width=100%/>
+</p>
 
 <ins>Patterns</ins>: [Services](Services#services)\.
 
@@ -1086,7 +1166,9 @@ If one of your services has grown too large, you should look for a way to subdiv
 
 ### Merge services
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Services/Services_ Merge.png" alt="Services: Merge" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Services/Services_ Merge.png" alt="Services: Merge" width=100%/>
+</p>
 
 <ins>Patterns</ins>: [Services](Services#services), [Monolith](Monolith#monolith) or [Layers](Layers#layers)\.
 
@@ -1139,7 +1221,9 @@ Those layers may also be merged into [*Combined Components*](Combined_Component#
 
 ### Add a Middleware
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Services/Services add Middleware.png" alt="Services add Middleware" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Services/Services add Middleware.png" alt="Services add Middleware" width=100%/>
+</p>
 
 <ins>Patterns</ins>: [Middleware](Middleware#middleware), [Services](Services#services)\.
 
@@ -1168,7 +1252,9 @@ Distributed systems may fail in a zillion ways\. You want to ruminate neither on
 
 ### Use a Service Mesh
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Variants/2/Multifunctional - Service Mesh.png" alt="Multifunctional - Service Mesh" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Variants/2/Multifunctional - Service Mesh.png" alt="Multifunctional - Service Mesh" width=100%/>
+</p>
 
 <ins>Patterns</ins>: [Service Mesh](Mesh#service-mesh) \([Mesh](Mesh#mesh), [Middleware](Middleware#middleware)\), [Sidecar](Proxy#on-the-system-side-sidecar) \([Proxy](Proxy#proxy)\), [Services](Services#services)\.
 
@@ -1193,7 +1279,9 @@ The [*Microservices*](Services#microservices) architecture boasts dynamic scalin
 
 ### Use a Shared Repository
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Services/Services to Shared Database.png" alt="Services to Shared Database" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Services/Services to Shared Database.png" alt="Services to Shared Database" width=100%/>
+</p>
 
 <ins>Patterns</ins>: [Shared Repository](Shared_Repository#shared-repository), [Services](Services#services)\.
 
@@ -1224,7 +1312,9 @@ You don’t really need every service to have a private database\. A shared one 
 
 ### Add a Proxy
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Services/Services add Proxy.png" alt="Services add Proxy" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Services/Services add Proxy.png" alt="Services add Proxy" width=100%/>
+</p>
 
 <ins>Patterns</ins>: [Proxy](Proxy#proxy), [Services](Services#services)\.
 
@@ -1254,7 +1344,9 @@ Putting a generic component between the system and its clients helps the program
 
 ### Use an Orchestrator
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Services/Services use Orchestrator.png" alt="Services use Orchestrator" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Services/Services use Orchestrator.png" alt="Services use Orchestrator" width=100%/>
+</p>
 
 <ins>Patterns</ins>: [Orchestrator](Orchestrator#orchestrator), [Services](Services#services)\.
 
@@ -1301,7 +1393,9 @@ There are a couple of *Pipeline*\-specific evolutions:
 
 ### Promote a service to Front Controller
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Services/Pipeline promote Front Controller.png" alt="Pipeline promote Front Controller" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Services/Pipeline promote Front Controller.png" alt="Pipeline promote Front Controller" width=100%/>
+</p>
 
 <ins>Patterns</ins>: [Front Controller](Polyglot_Persistence#query-service-front-controller-data-warehouse-data-lake-aggregate-data-product-quantum-dpq-of-data-mesh) \([Polyglot Persistence](Polyglot_Persistence#polyglot-persistence), [Orchestrator](Orchestrator#orchestrator)\), [Pipeline](Pipeline#pipeline) \([Services](Services#services)\)\.
 
@@ -1328,7 +1422,9 @@ If request processing steps require heavy calculations or manual action, clients
 
 ### Add an Orchestrator
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Services/Pipeline use Orchestrator.png" alt="Pipeline use Orchestrator" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Services/Pipeline use Orchestrator.png" alt="Pipeline use Orchestrator" width=100%/>
+</p>
 
 <ins>Patterns</ins>: [Orchestrator](Orchestrator#orchestrator), [Services](Services#services)\.
 
@@ -1372,7 +1468,9 @@ A [*Middleware*](Middleware#middleware) is unlikely to be removed \(though it ma
 
 ### Add a secondary middleware
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/2/Middleware add Middleware.png" alt="Middleware add Middleware" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/2/Middleware add Middleware.png" alt="Middleware add Middleware" width=100%/>
+</p>
 
 <ins>Patterns</ins>: [Middleware](Middleware#middleware)\.
 
@@ -1395,7 +1493,9 @@ If the current *Middleware* is too generic for the system’s needs, you can add
 
 ### Merge two systems by building a Bottom\-Up Hierarchy
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/2/Middleware to Bus of Buses.png" alt="Middleware to Bus of Buses" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/2/Middleware to Bus of Buses.png" alt="Middleware to Bus of Buses" width=100%/>
+</p>
 
 <ins>Patterns</ins>: [Bottom\-up Hierarchy](Hierarchy#bottomup-hierarchy-bus-of-buses-network-of-networks) \([Hierarchy](Hierarchy#hierarchy), [Middleware](Middleware#middleware)\)\.
 
@@ -1428,7 +1528,9 @@ Once a database appears, it is unlikely to go away\. I see the following evoluti
 
 ### Shard the database
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/2/Shared Database_ Shard.png" alt="Shared Database: Shard" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/2/Shared Database_ Shard.png" alt="Shared Database: Shard" width=100%/>
+</p>
 
 <ins>Patterns</ins>: [Sharding](Shards#persistent-slice-sharding-shards-partitions-cells-amazon-definition) \([Shards](Shards#shards)\), [Shared Repository](Shared_Repository#shared-repository), maybe [Sharding Proxy](Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler)\.
 
@@ -1462,7 +1564,9 @@ Modern distributed databases support sharding out of the box, but an overgrown t
 
 ### Use Space\-Based Architecture
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/2/Shared Database to Space-Based Architecture.png" alt="Shared Database to Space-Based Architecture" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/2/Shared Database to Space-Based Architecture.png" alt="Shared Database to Space-Based Architecture" width=100%/>
+</p>
 
 <ins>Patterns</ins>: [Space\-Based Architecture](Mesh#spacebased-architecture) \([Mesh](Mesh#mesh), [Shared Repository](Shared_Repository#shared-repository)\)\.
 
@@ -1489,7 +1593,9 @@ Modern distributed databases support sharding out of the box, but an overgrown t
 
 ### Move the data to private databases of services
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/2/Shared Database to Services.png" alt="Shared Database to Services" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/2/Shared Database to Services.png" alt="Shared Database to Services" width=100%/>
+</p>
 
 <ins>Patterns</ins>: [Services](Services#services) or [Shards](Shards#shards), [Layers](Layers#layers)\.
 
@@ -1520,7 +1626,9 @@ If the data clearly follows subdomains, it may be possible to subdivide it accor
 
 ### Deploy specialized databases
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/2/Shared Database to Polyglot Persistence.png" alt="Shared Database to Polyglot Persistence" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/2/Shared Database to Polyglot Persistence.png" alt="Shared Database to Polyglot Persistence" width=100%/>
+</p>
 
 <ins>Patterns</ins>: [Polyglot Persistence](Polyglot_Persistence#polyglot-persistence)\.
 
@@ -1556,7 +1664,9 @@ As *Proxies* are usually third\-party products, there is very little we can chan
 
 ### Add another Proxy
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/2/Proxy add Proxy.png" alt="Proxy add Proxy" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/2/Proxy add Proxy.png" alt="Proxy add Proxy" width=100%/>
+</p>
 
 <ins>Patterns</ins>: [Proxy](Proxy#proxy), [Layers](Layers#layers)\.
 
@@ -1582,7 +1692,9 @@ It often makes sense to colocate software *Proxies* or use a multifunctional *Pr
 
 ### Deploy a Proxy per client type
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/2/Proxy to Backends for Frontends.png" alt="Proxy to Backends for Frontends" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/2/Proxy to Backends for Frontends.png" alt="Proxy to Backends for Frontends" width=100%/>
+</p>
 
 <ins>Patterns</ins>: [Proxy](Proxy#proxy), [Backends for Frontends](Backends_for_Frontends_BFF_#backends-for-frontends-bff)\.
 
@@ -1620,7 +1732,9 @@ There is one way to counter the first point and more ways to solve the second on
 
 ### Subdivide to form Layered Services
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/2/Orchestrator to Layered Services.png" alt="Orchestrator to Layered Services" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/2/Orchestrator to Layered Services.png" alt="Orchestrator to Layered Services" width=100%/>
+</p>
 
 <ins>Patterns</ins>: [Orchestrated Three\-Layered Services](Layered_Services#orchestrated-threelayered-services) \([Layered Services](Layered_Services#layered-services) \([Services](Services#services), [Layers](Layers#layers)\)\)\.
 
@@ -1651,7 +1765,9 @@ If the *orchestration* logic mostly follows the subdomains, it may be possible t
 
 ### Subdivide to form Backends for Frontends
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/2/Orchestrator to Backends for Frontends.png" alt="Orchestrator to Backends for Frontends" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/2/Orchestrator to Backends for Frontends.png" alt="Orchestrator to Backends for Frontends" width=100%/>
+</p>
 
 <ins>Patterns</ins>: [Backends for Frontends](Backends_for_Frontends_BFF_#backends-for-frontends-bff), [Orchestrator](Orchestrator#orchestrator)\.
 
@@ -1681,7 +1797,9 @@ When use cases for clients vary, it makes sense for each kind of client to have 
 
 ### Add a layer of orchestration
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/2/Orchestrator add Orchestrator.png" alt="Orchestrator add Orchestrator" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/2/Orchestrator add Orchestrator.png" alt="Orchestrator add Orchestrator" width=100%/>
+</p>
 
 <ins>Patterns</ins>: [Orchestrator](Orchestrator#orchestrator), [Layers](Layers#layers)\.
 
@@ -1711,7 +1829,9 @@ You may use two or three *orchestration frameworks* \(engines\) which differ in 
 
 ### Form a hierarchy
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/2/Orchestrator to Hierarchy.png" alt="Orchestrator to Hierarchy" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/2/Orchestrator to Hierarchy.png" alt="Orchestrator to Hierarchy" width=100%/>
+</p>
 
 <ins>Patterns</ins>: [Top\-Down Hierarchy](Hierarchy#topdown-hierarchy-orchestrator-of-orchestrators-presentationabstractioncontrol-pac-hierarchical-modelviewcontroller-hmvc) \([Hierarchy](Hierarchy#hierarchy)\)\.
 
@@ -1744,7 +1864,9 @@ The patterns that involve *orchestration* \([*API Gateway*](Combined_Component#a
 
 ### Divide into specialized layers
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/2/Multifunctional_ Split.png" alt="Multifunctional: Split" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/2/Multifunctional_ Split.png" alt="Multifunctional: Split" width=100%/>
+</p>
 
 <ins>Patterns</ins>: [Layers](Layers#layers)\.
 

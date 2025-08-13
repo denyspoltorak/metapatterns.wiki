@@ -1,6 +1,8 @@
 # Layers
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Main/Layers.png" alt="Layers" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Main/Layers.png" alt="Layers" width=100%/>
+</p>
 
 *Yet another layer of indirection\.* Don’t mix the business logic and implementation details\.
 
@@ -47,7 +49,9 @@ Splitting a system into layers tends to resolve conflicts of forces between its 
 
 Many patterns have one or more of their layers split by subdomain, resulting in a layer of *services*\. That causes no penalties as long as the services are completely independent \(the original layer had zero coupling between its subdomains\), which happens if each of them deals with a separate subset of requests \(as in [*Backends for Frontends*](Backends_for_Frontends_BFF_#backends-for-frontends-bff)\) or is choreographed by an upper layer \(as in [*Polyglot Persistence*](Polyglot_Persistence#polyglot-persistence), [*Hexagonal Architecture*](Hexagonal_Architecture#hexagonal-architecture) or [*Hierarchy*](Hierarchy#hierarchy)\) which boils down to the same “separate subset of subrequests” under the hood\. However, if the services which form a layer need to intercommunicate, you immediately get a whole set of troubles with debugging, sharing data, and performance characteristic of the [*Services*](Services#services) architecture\.
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Misc/Layers of Services.png" alt="Layers of Services" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Misc/Layers of Services.png" alt="Layers of Services" width=100%/>
+</p>
 
 > Thanks to its substantial benefits and minor drawbacks, and the many evolutions it supports, *Layers* became the default architecture for starting new projects\. 
 
@@ -63,19 +67,27 @@ The performance of a layered system is shaped by two factors:
 
 There is a number of optimizations to skip interlayer calls:
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Performance/Layers-caching.png" alt="Layers-caching" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Performance/Layers-caching.png" alt="Layers-caching" width=100%/>
+</p>
 
 *Caching*: an upper layer tends to *model* \(cache last known state of\) the layers below it\. This way it can behave as if it knew the state of the whole system without querying the actual state from the hardware below all the layers\. Such an approach is universal for [*control software*](Four_kinds_of_software#control-realtime-hardware-input)\. For example, a network monitoring suite shows you the last known state of all the components it observes without actually querying them – it is subscribed to notifications and remembers what each device has previously reported\.
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Performance/Layers-aggregation.png" alt="Layers-aggregation" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Performance/Layers-aggregation.png" alt="Layers-aggregation" width=100%/>
+</p>
 
 *Aggregation*: a lower layer collects multiple events before notifying the layer above it to avoid being overly chatty\. An example is an [IIoT](https://en.wikipedia.org/wiki/Industrial_internet_of_things) field gateway that collects data from all the sensors in the building and sends it in a single report to the server\. Or consider a data transfer over a network where a low\-level driver collects multiple data packets that come from the hardware and sends an acknowledgement for each of them while waiting for a datagram or file transfer to complete\. It notifies its client only once when all the data has been collected and its integrity confirmed\.
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Performance/Layers-batching.png" alt="Layers-batching" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Performance/Layers-batching.png" alt="Layers-batching" width=100%/>
+</p>
 
 *Batching*: an upper layer forms a queue of commands and sends it as a single job to the layer below it\. This takes place in drivers for complex low\-level hardware, like printers, or in database access as *stored procedures*\. \[[POSA4](Appendix_B_Books_referenced_#posa3)\] describes the approach as *Combined Method*, *Enumeration Method* and *Batch Method* patterns\. Programming languages and frameworks may implement *foreach* and *map/reduce* which allow for a single command to operate on multiple pieces of data\.
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Performance/Layers-injection.png" alt="Layers-injection" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Performance/Layers-injection.png" alt="Layers-injection" width=100%/>
+</p>
 
 *Strategy injection*: an upper layer installs an event handler \(hook\) into the lower layer\. The goal is for the hook to do basic pre\-processing, filtering, aggregation, and decision making to process the majority of events autonomously while escalating to the upper layer in exceptional or important cases\. That may help in such time\-critical domains as high\-frequency trading\.
 
@@ -89,15 +101,21 @@ Some domains, including embedded systems and telecom, require their lower layers
 
 There may also be an [*Adapter*](Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository) layer between your system’s SPI and an external API\. It is called *Anticorruption Layer* \[[DDD](Appendix_B_Books_referenced_#appendix-b-books-referenced)\], [*Database Abstraction Layer*](https://en.wikipedia.org/wiki/Database_abstraction_layer) / *Database Access Layer* \[[POSA4](Appendix_B_Books_referenced_#posa3)\] / *Data Mapper* \[[PEAA](Appendix_B_Books_referenced_#mp)\], *OS Abstraction Layer* or *Platform Abstraction Layer / Hardware Abstraction Layer*, depending on what kind of component it adapts\.
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Dependencies/Layers-1.png" alt="Layers-1" width=89% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Dependencies/Layers-1.png" alt="Layers-1" width=89%/>
+</p>
 
 A layer can be *closed* \(*strict*\) or *open* \(*relaxed*\)\. A layer above a closed layer depends only on the closed layer right below it – it does not see through it\. Conversely, a layer above an open layer depends on both the open layer and the layer below it\. The open layer is transparent\. That helps keep a layer which encapsulates one or two subdomains small: if such a layer were closed, it would have to copy much of the interface of the layer below it just to pass the incoming requests which it does not handle through to the layer below\. The optimization of the open layer has a cost: the team that works on the layer above an open layer needs to learn two APIs which may have incompatible terminology\.
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Dependencies/Layers-2.png" alt="Layers-2" width=93% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Dependencies/Layers-2.png" alt="Layers-2" width=93%/>
+</p>
 
 If you ever need to *scale* \(run multiple instances of\) a layer, you may notice that a layer which sends requests naturally supports multiple instances, with the instance address being appended to each request so that its destination layer knows where to send the response\. On the other hand, if there are multiple instances of a layer you call into, you need a kind of [*Load Balancer*](Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler) to dispatch requests among the instances\.
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Dependencies/Layers-3.png" alt="Layers-3" width=93% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Dependencies/Layers-3.png" alt="Layers-3" width=93%/>
+</p>
 
 ### Applicability
 
@@ -118,7 +136,9 @@ If you ever need to *scale* \(run multiple instances of\) a layer, you may notic
 
 ### Relations
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Relations/Layers.png" alt="Layers" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Relations/Layers.png" alt="Layers" width=100%/>
+</p>
 
 *Layers*:
 
@@ -194,7 +214,9 @@ The notion of layering seems to be so natural to our minds that most known archi
 
 ### Domain\-Driven Design \(DDD\) Layers
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Variants/1/DDD.png" alt="DDD" width=86% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Variants/1/DDD.png" alt="DDD" width=86%/>
+</p>
 
 \[[DDD](Appendix_B_Books_referenced_#appendix-b-books-referenced)\] recognizes four layers with the upper layers closer to the user:
 
@@ -218,7 +240,9 @@ We will often use the DDD naming convention while describing more complex archit
 
 ### Three\-Tier Architecture
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Variants/1/Three-Tier.png" alt="Three-Tier" width=98% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Variants/1/Three-Tier.png" alt="Three-Tier" width=98%/>
+</p>
 
 Here the focus lies with the distribution of the components over heterogeneous hardware \(*Tiers*\):
 
@@ -233,7 +257,9 @@ In this case the division into layers resolves the conflict between scalability,
 
 ### Embedded systems
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Variants/1/Embedded.png" alt="Embedded" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Variants/1/Embedded.png" alt="Embedded" width=100%/>
+</p>
 
 Bare metal and micro\-OS systems which run on low\-end chips use a different terminology, which is not unified across domains\. A generic example involves:
 
@@ -262,14 +288,18 @@ Not all the layered architectures are equally layered\. A [*Monolith*](Monolith#
 - Implementing an [*Orchestrator*](Orchestrator#orchestrator) on top of your system may improve programming experience and runtime performance for your clients\.
 
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers to Layers.png" alt="Layers to Layers" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers to Layers.png" alt="Layers to Layers" width=100%/>
+</p>
 
 It is also common to:
 
 - Have the business logic divided into two layers\.
 
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers Split in Two.png" alt="Layers Split in Two" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers Split in Two.png" alt="Layers Split in Two" width=100%/>
+</p>
 
 ### Evolutions that help large projects
 
@@ -278,17 +308,23 @@ The main drawback \(and benefit as well\) of *Layers* is that much or all of the
 - The middle layer with the main business logic can be divided into [*Services*](Services#services) leaving the upper [*Orchestrator*](Orchestrator#orchestrator) and lower [*database*](Shared_Repository#shared-database-integration-database-data-domain-database-of-servicebased-architecture) layers intact for future evolutions\.
 
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers Split Domain to Services.png" alt="Layers Split Domain to Services" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers Split Domain to Services.png" alt="Layers Split Domain to Services" width=100%/>
+</p>
 
 - Sometimes the business logic can be represented as a set of directed graphs which is known as [*Event\-Driven Architecture*](Pipeline#choreographed-broker-topology-eventdriven-architecture-eda-event-collaboration)\.
 
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers Split to Event-Driven Architecture.png" alt="Layers Split to Event-Driven Architecture" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers Split to Event-Driven Architecture.png" alt="Layers Split to Event-Driven Architecture" width=100%/>
+</p>
 
 - If you are lucky, your domain makes a [*Top\-Down Hierarchy*](Hierarchy#topdown-hierarchy-orchestrator-of-orchestrators-presentationabstractioncontrol-pac-hierarchical-modelviewcontroller-hmvc)\.
 
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers to Hierarchy.png" alt="Layers to Hierarchy" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers to Hierarchy.png" alt="Layers to Hierarchy" width=100%/>
+</p>
 
 ### Evolutions that improve performance
 
@@ -297,24 +333,32 @@ There are several ways to improve the performance of a layered system\. One we h
 - [*Space\-Based Architecture*](Mesh#spacebased-architecture) co\-locates the database and business logic and scales both dynamically\.
 
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers to Space-Based Architecture.png" alt="Layers to Space-Based Architecture" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers to Space-Based Architecture.png" alt="Layers to Space-Based Architecture" width=100%/>
+</p>
 
 Others are new:
 
 - Merging several layers improves latency by eliminating the communication overhead\.
 
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers Merge.png" alt="Layers Merge" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers Merge.png" alt="Layers Merge" width=100%/>
+</p>
 
 - [Scaling](Shards#shards) some of the layers may improve throughput\.
 
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers_ Shard.png" alt="Layers: Shard" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers_ Shard.png" alt="Layers: Shard" width=100%/>
+</p>
 
 - [*Polyglot Persistence*](Polyglot_Persistence#polyglot-persistence) is the name for using multiple specialized databases\.
 
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers to Polyglot Persistence.png" alt="Layers to Polyglot Persistence" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers to Polyglot Persistence.png" alt="Layers to Polyglot Persistence" width=100%/>
+</p>
 
 ### Evolutions to gain flexibility
 
@@ -325,14 +369,18 @@ The last group of evolutions to consider is about making the system more adaptab
 - [*Scripts*](Microkernel#interpreter-script-domainspecific-language-dsl) allow for customization of the system’s logic on a per client basis\.
 
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith to Layers - Further 2.png" alt="Monolith to Layers - Further 2" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith to Layers - Further 2.png" alt="Monolith to Layers - Further 2" width=100%/>
+</p>
 
 There is one new evolution which modifies the upper \(*orchestration*\) layer:
 
 - The [orchestration layer](Orchestrator#orchestrator) may be split into [*Backends for Frontends*](Backends_for_Frontends_BFF_#backends-for-frontends-bff) to match the individual needs of several kinds of clients\.
 
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers to Backends for Frontends.png" alt="Layers to Backends for Frontends" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers to Backends for Frontends.png" alt="Layers to Backends for Frontends" width=100%/>
+</p>
 
 ## Summary
 

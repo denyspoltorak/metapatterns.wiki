@@ -4,7 +4,9 @@ There are several patterns with no system\-wide layers\. Some of them incorporat
 
 ### [Layered Services](Layered_Services#layered-services)
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Contents/Layered Services.png" alt="Layered Services" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Contents/Layered Services.png" alt="Layered Services" width=100%/>
+</p>
 
 *Layered Services* is an umbrella metapattern that highlights implementation details of *Services*, *Pipeline*, or *Monolith*\.
 
@@ -12,7 +14,9 @@ There are several patterns with no system\-wide layers\. Some of them incorporat
 
 ### [Polyglot Persistence](Polyglot_Persistence#polyglot-persistence)
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Contents/Polyglot Persistence.png" alt="Polyglot Persistence" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Contents/Polyglot Persistence.png" alt="Polyglot Persistence" width=100%/>
+</p>
 
 *Polyglot Persistence* is about using multiple data stores which differ in roles or technologies\. Each of the upper\-level components may have access to any data store\. Each data store is a *Shared Repository*\.
 
@@ -20,7 +24,9 @@ There are several patterns with no system\-wide layers\. Some of them incorporat
 
 ### [Backends for Frontends](Backends_for_Frontends_BFF_#backends-for-frontends-bff)
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Contents/Backends for Frontends.png" alt="Backends for Frontends" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Contents/Backends for Frontends.png" alt="Backends for Frontends" width=100%/>
+</p>
 
 *Backends for Frontends* feature a service \(*BFF*\) for each kind of the system’s client\. A *BFF* may be a *Proxy*, *Orchestrator* or both\. Each *BFF* communicates with all the components below it\. The pattern looks like multiple *Proxies* or *Orchestrators* deployed in parallel\.
 
@@ -28,7 +34,9 @@ There are several patterns with no system\-wide layers\. Some of them incorporat
 
 ### [Service\-Oriented Architecture](Service_Oriented_Architecture_SOA_#serviceoriented-architecture-soa)
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Contents/Service-Oriented Architecture.png" alt="Service-Oriented Architecture" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Contents/Service-Oriented Architecture.png" alt="Service-Oriented Architecture" width=100%/>
+</p>
 
 *SOA* comprises three or four layers of services, with each layer making a domain\. The upper layer contains *Orchestrators* which are often client\-specific, just like *BFFs*\. The second layer incorporates business rules and is divided into business subdomains\. The lower layer\(s\) are libraries and utilities, grouped by functionality and technologies\. Any component may use \(orchestrate\) anything below it\.
 
@@ -36,7 +44,9 @@ There are several patterns with no system\-wide layers\. Some of them incorporat
 
 ### [Hierarchy](Hierarchy#hierarchy)
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Contents/Hierarchy.png" alt="Hierarchy" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Contents/Hierarchy.png" alt="Hierarchy" width=100%/>
+</p>
 
 Some domains allow for hierarchical composition where the functionality is spread throughout a tree of components\.
 

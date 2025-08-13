@@ -1,6 +1,8 @@
 # Middleware
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Main/Middleware.png" alt="Middleware" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Main/Middleware.png" alt="Middleware" width=100%/>
+</p>
 
 *The line between disorder and order lies in logistics\.* Use a shared transport\.
 
@@ -56,7 +58,9 @@ A more subtle drawback is that transports supported or recommended by a *Middlew
 
 Each service depends both on the *Middleware* and on the API of every service it communicates with\.
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Dependencies/Middleware.png" alt="Middleware" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Dependencies/Middleware.png" alt="Middleware" width=100%/>
+</p>
 
 You may decide to use an [*Anticorruption Layer*](Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository) \[[DDD](Appendix_B_Books_referenced_#appendix-b-books-referenced)\] over your *Middleware* just in case you may need to change its vendor in the future\.
 
@@ -77,7 +81,9 @@ You may decide to use an [*Anticorruption Layer*](Proxy#adapter-anticorruption-l
 
 ### Relations
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Relations/Middleware.png" alt="Middleware" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Relations/Middleware.png" alt="Middleware" width=100%/>
+</p>
 
 *Middleware*:
 
@@ -133,7 +139,9 @@ If the messages are stored indefinitely, the *Middleware* becomes a *Persistent*
 
 ### By structure \(Microkernel, Mesh, Broker\)
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Misc/Middleware.png" alt="Middleware" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Misc/Middleware.png" alt="Middleware" width=100%/>
+</p>
 
 A *Middleware* may be:
 
@@ -150,13 +158,17 @@ There are several patterns which extend *Middleware* with other functions:
 
 ### Message Bus
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Variants/2/Message Bus.png" alt="Message Bus" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Variants/2/Message Bus.png" alt="Message Bus" width=100%/>
+</p>
 
 A *Message Bus* \[[EIP](Appendix_B_Books_referenced_#deds)\] employs one or more [*Adapters*](Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository) per service to let the services intercommunicate even if they differ in protocols\. That helps to integrate legacy services without much change to their code but it degrades overall performance as up to two protocol translations per message are involved\.
 
 ### Service Mesh
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Variants/1/Microservices.png" alt="Microservices" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Variants/1/Microservices.png" alt="Microservices" width=100%/>
+</p>
 
 *Service Mesh* \[[FSA](Appendix_B_Books_referenced_#eip), [MP](Appendix_B_Books_referenced_#lddd)\] is a smart [*Mesh*](Mesh#mesh)\-based *Middleware* that manages service instances and employs at least one co\-located [*Proxy*](Proxy#proxy) \(called [*Sidecar*](Proxy#on-the-system-side-sidecar) \[[DDS](Appendix_B_Books_referenced_#ddia)\]\) per service instance deployed\. The *Sidecars* may provide protocol translation and cover cross\-cutting concerns such as encryption or logging\. They make a good place for shared libraries\.
 
@@ -164,7 +176,9 @@ The internals of [*Service Mesh*](Mesh#service-mesh) are discussed in the [*Mesh
 
 ### Event Mediator
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Variants/2/Event Mediator.png" alt="Event Mediator" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Variants/2/Event Mediator.png" alt="Event Mediator" width=100%/>
+</p>
 
 *Event Mediator* \[[FSA](Appendix_B_Books_referenced_#eip)\], which pervades both [*Event\-Driven Architecture*s](Pipeline#choreographed-broker-topology-eventdriven-architecture-eda-event-collaboration) and [*Nanoservices*](Pipeline#function-as-a-service-faas-nanoservices-pipelined), melds a *Middleware* \(used for delivery of messages\) and an [*Orchestrator*](Orchestrator#orchestrator) \(that coordinates high\-level use cases\)\. A message arrives to a service and is responded to without any explicit component on the service’s side – it appears *out of thin Middleware* which implements the entire integration logic\.
 
@@ -172,7 +186,9 @@ Slightly more details on the *Event Mediator* are [provided in the *Orchestrator
 
 ### Persistent Event Log, Shared Event Store
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Variants/2/Middleware - Shared Event Store.png" alt="Middleware - Shared Event Store" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Variants/2/Middleware - Shared Event Store.png" alt="Middleware - Shared Event Store" width=100%/>
+</p>
 
 When a *Middleware* persists messages, it takes on the function \(and drawbacks\) of a [*Shared Repository*](Shared_Repository#shared-repository)\. A *Persistent Event Log* allows to replay incoming events for a given service \(to help a debug session or fix data corrupted by a bug\) while a *Shared Event Store* also captures changes of the internal states of the services \[[DEDS](Appendix_B_Books_referenced_#dds)\], [replacing their private databases](https://cloudnative.ly/event-driven-architectures-edas-vs-event-sourcing-c8582578e87)\. However, with either approach, changing an event field impacts all the services that use the event and may involve rewriting the entire event log \(system’s history\) \[[DEDS](Appendix_B_Books_referenced_#dds)\]\.
 
@@ -180,7 +196,9 @@ This pattern is detailed in the [*Combined Component* chapter](Combined_Componen
 
 ### Enterprise Service Bus \(ESB\)
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Variants/2/Enterprise Service Bus.png" alt="Enterprise Service Bus" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Variants/2/Enterprise Service Bus.png" alt="Enterprise Service Bus" width=100%/>
+</p>
 
 [*Enterprise Service Bus*](https://www.confluent.io/learn/enterprise-service-bus/) \(*ESB*\) \[[FSA](Appendix_B_Books_referenced_#eip)\] is a mixture of *Message Bus* and *Event Mediator*\. A *ESB* blends a *Middleware* and an [*Orchestrator*](Orchestrator#orchestrator) and adds an [*Adapter*](Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository) per service as a topping\. It emerged to connect components that originated in incompatible networks of organizations that had been acquired by a corporation\.
 
@@ -193,12 +211,16 @@ A *Middleware* is unlikely to be removed \(though it may be replaced\) once it i
 - If the *Middleware* in use does not fit the preferred mode of communication between some of your services, there is the option to deploy a second, specialized *Middleware*\.
 
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/2/Middleware add Middleware.png" alt="Middleware add Middleware" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/2/Middleware add Middleware.png" alt="Middleware add Middleware" width=100%/>
+</p>
 
 - If several existing systems need to be merged, that is accomplished by adding yet another layer of *Middleware*, resulting in a [*Bottom\-up Hierarchy*](Hierarchy#bottomup-hierarchy-bus-of-buses-network-of-networks) *\(Bus of Buses\)*\.
 
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/2/Middleware to Bus of Buses.png" alt="Middleware to Bus of Buses" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/2/Middleware to Bus of Buses.png" alt="Middleware to Bus of Buses" width=100%/>
+</p>
 
 ## Summary
 

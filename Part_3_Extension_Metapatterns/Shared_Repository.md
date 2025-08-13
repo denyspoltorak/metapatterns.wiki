@@ -1,6 +1,8 @@
 # Shared Repository
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Main/Shared Repository.png" alt="Shared Repository" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Main/Shared Repository.png" alt="Shared Repository" width=100%/>
+</p>
 
 *Knowledge itself is power\.* Sharing data is simple \(& stupid\)\.
 
@@ -59,11 +61,15 @@ Non\-transactional distributed databases may be very fast when colocated with th
 
 Normally, every service depends on the repository\. If the repository does not provide notifications on changes to the data, the services may need to communicate directly, in which case they will also depend on each other through [*choreography*](Arranging_communication#choreography) or *mutual* [*orchestration*](Arranging_communication#orchestration)\.
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Dependencies/SharedRepository-1.png" alt="SharedRepository-1" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Dependencies/SharedRepository-1.png" alt="SharedRepository-1" width=100%/>
+</p>
 
 The dependency on repository technology and a data schema is dangerous for long\-running projects as both of them may need to change sooner or later\. Decoupling the code from the data storage is done with [yet another layer of indirection](https://en.wikipedia.org/wiki/Fundamental_theorem_of_software_engineering) which is called a [*Database Abstraction Layer*](Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository) \(*DAL*\), a *Database Access Layer* \[[POSA4](Appendix_B_Books_referenced_#posa3)\], or a *Data Mapper* \[[PEAA](Appendix_B_Books_referenced_#mp)\]\. The DAL, which translates between the data schema and database’s API on one side and the business logic’s SPI on the other side, may reside inside each service or wrap the database:
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Dependencies/SharedRepository-2.png" alt="SharedRepository-2" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Dependencies/SharedRepository-2.png" alt="SharedRepository-2" width=100%/>
+</p>
 
 Still, the DAL does not remove shared dependencies and only adds some flexibility\. It seems that there is a peculiar kind of coupling through shared components: if one of the services needs to change the database schema or technology to better suit its needs, it is unable to do so because other components rely on \(and exploit\) the old schema and technology\. Even deploying a second database, private to the service, is often not an option, as there is no convenient way to keep the databases in sync\.
 
@@ -86,7 +92,9 @@ Still, the DAL does not remove shared dependencies and only adds some flexibilit
 
 ### Relations
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Relations/Shared Repository.png" alt="Shared Repository" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Relations/Shared Repository.png" alt="Shared Repository" width=100%/>
+</p>
 
 *Shared Repository*:
 
@@ -104,13 +112,17 @@ A *Shared Repository* may provide a generic interface \(e\.g\. SQL\) or a custom
 
 ### Shared Database, Integration Database, Data Domain, Database of Service\-Based Architecture
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Variants/2/Shared Database.png" alt="Shared Database" width=93% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Variants/2/Shared Database.png" alt="Shared Database" width=93%/>
+</p>
 
 *Shared Database* \[[EIP](Appendix_B_Books_referenced_#deds)\], [*Integration Database*](https://martinfowler.com/bliki/IntegrationDatabase.html)*,* or *Data Domain* \[[SAHP](Appendix_B_Books_referenced_#posa5)\] is a single database available to several [services](Services#services)\. The services may subscribe to data change triggers in the database itself or notify each other directly about domain events\. The latter is often the case with [*Service\-Based Architecture*](Services#servicebased-architecture) \[[FSA](Appendix_B_Books_referenced_#eip)\] which consists of large services dedicated to subdomains\.
 
 ### Blackboard
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Variants/2/Blackboard.png" alt="Blackboard" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Variants/2/Blackboard.png" alt="Blackboard" width=100%/>
+</p>
 
 [*Blackboard*](https://hillside.net/plop/plop97/Proceedings/lalanda.pdf) \[[POSA1](Appendix_B_Books_referenced_#peaa), [POSA4](Appendix_B_Books_referenced_#posa3)\] was used for non\-deterministic calculations where several algorithms were concurring and collaborating to gradually build a solution from incomplete inputs\. The *control* \([*Orchestrator*](Orchestrator#orchestrator)\) component schedules the work of several *knowledge sources* \([*Services*](Services#services)\) which encapsulate algorithms for processing the data stored in the *blackboard* \(*Shared Repository*\)\. This approach has likely been superseded by convolutional neural networks\.
 
@@ -118,7 +130,9 @@ Examples: several use cases are [mentioned on Wikipedia](https://en.wikipedia.or
 
 ### Data Grid of Space\-Based Architecture \(SBA\), Replicated Cache, Distributed Cache
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Variants/2/Data Grid.png" alt="Data Grid" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Variants/2/Data Grid.png" alt="Data Grid" width=100%/>
+</p>
 
 The [*Space\-Based Architecture*](https://en.wikipedia.org/wiki/Space-based_architecture) \(*SBA*\) \[[SAP](Appendix_B_Books_referenced_#sahp), [FSA](Appendix_B_Books_referenced_#eip)\] is a [*Service Mesh*](Mesh#service-mesh) \(a [*Mesh*](Mesh#mesh)\-based [*Middleware*](Middleware#middleware) with at least one [*Proxy*](Proxy#proxy) per service instance\) which also implements an in\-memory [*tuple space*](https://en.wikipedia.org/wiki/Tuple_space) \(shared dictionary\)\. Although it does not provide a full\-featured database interface it has very good performance, elasticity, and fault tolerance, while some implementations allow for dealing with datasets which are much larger than anything digestible by ordinary databases\. Its drawbacks include write collisions and high operating costs \(huge traffic for data replication and lots of RAM to store the replicas\)\.
 
@@ -143,19 +157,25 @@ The drawbacks of this architecture include:
 
 ### Shared Memory
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Variants/2/Shared memory.png" alt="Shared memory" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Variants/2/Shared memory.png" alt="Shared memory" width=100%/>
+</p>
 
 Several actors \(processes, modules, device drivers\) communicate through one or more mutually accessible data structures \(arrays, trees, or dictionaries\)\. Accessing a shared object may require some kind of synchronization \(e\.g\. taking a *mutex*\) or employ [*atomic variables*](https://codescoddler.medium.com/concurrency-made-simple-the-role-of-atomic-variables-8327b9b35023)\. Notwithstanding that communication via *shared memory* is the archenemy of \([*shared\-nothing*](https://www.scylladb.com/glossary/shared-nothing-architecture/)\) messaging it is actually used to implement messaging: high\-load multi\-process systems \(web browsers and high\-frequency trading\) rely on shared memory *mailboxes* for messaging between their [constituent processes](Services#multiple-processes)\.
 
 ### Shared File System
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Variants/2/Shared files.png" alt="Shared files" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Variants/2/Shared files.png" alt="Shared files" width=100%/>
+</p>
 
 As a file system is a kind of shared dictionary, writing and reading files can be used to transfer data between applications\. A [data processing](Four_kinds_of_software#streaming-continuous-raw-data-input) [*Pipeline*](Pipeline#pipeline) which stores intermediate results in files benefits from the ability to restart its calculation from the last successful step because files are persistent \[[DDIA](Appendix_B_Books_referenced_#ddd)\]\.
 
 ### Persistent Event Log, Shared Event Store
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Variants/2/Shared Database - Event Log.png" alt="Shared Database - Event Log" width=95% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Variants/2/Shared Database - Event Log.png" alt="Shared Database - Event Log" width=95%/>
+</p>
 
 A database which stores events \(*event log* for interservice events, *event store* for internal state changes\) can be used as a [*Middleware*](Middleware#middleware): an event producer writes its events to a topic in the repository while event consumers get notified as soon as a new record appears\.
 
@@ -163,7 +183,9 @@ More details are [available](Combined_Component#persistent-event-log-shared-even
 
 ### \(inexact\) Stamp Coupling
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Variants/2/Stamp Coupling.png" alt="Stamp Coupling" width=96% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Variants/2/Stamp Coupling.png" alt="Stamp Coupling" width=96%/>
+</p>
 
 *Stamp Coupling* \[[SAHP](Appendix_B_Books_referenced_#posa5)\] happens when a single data structure passes through an entire [*Pipeline*](Pipeline#pipeline), with separate fields of the data structure targeting individual processing steps\.
 
@@ -176,22 +198,30 @@ Once a database appears, it is unlikely to go away\. I see the following evoluti
 - [Shard](Shards#shards) the database\.
 
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/2/Shared Database_ Shard.png" alt="Shared Database: Shard" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/2/Shared Database_ Shard.png" alt="Shared Database: Shard" width=100%/>
+</p>
 
 - Use [*Space\-Based Architecture*](Mesh#spacebased-architecture) for dynamic scalability\.
 
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/2/Shared Database to Space-Based Architecture.png" alt="Shared Database to Space-Based Architecture" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/2/Shared Database to Space-Based Architecture.png" alt="Shared Database to Space-Based Architecture" width=100%/>
+</p>
 
 - Divide the data into private databases\.
 
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/2/Shared Database to Services.png" alt="Shared Database to Services" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/2/Shared Database to Services.png" alt="Shared Database to Services" width=100%/>
+</p>
 
 - Deploy specialized databases \([*Polyglot Persistence*](Polyglot_Persistence#polyglot-persistence)\)\.
 
 
-<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/2/Shared Database to Polyglot Persistence.png" alt="Shared Database to Polyglot Persistence" width=100% align="middle"/>
+<p align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Evolutions/2/Shared Database to Polyglot Persistence.png" alt="Shared Database to Polyglot Persistence" width=100%/>
+</p>
 
 ## Summary
 
