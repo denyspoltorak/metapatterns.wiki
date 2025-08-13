@@ -34,10 +34,10 @@ By function:
 - [Load Balancer](https://en.wikipedia.org/wiki/Load_balancing_(computing)) \[[DDS](Appendix_B_Books_referenced_#ddia)\] / Sharding Proxy \[[DDS](Appendix_B_Books_referenced_#ddia)\] / [Cell Router](https://docs.aws.amazon.com/wellarchitected/latest/reducing-scope-of-impact-with-cell-based-architecture/cell-routing.html) / Messaging Grid \[[FSA](Appendix_B_Books_referenced_#eip)\] / Scheduler, 
 - Dispatcher \[[POSA1](Appendix_B_Books_referenced_#peaa)\] / [Reverse Proxy](https://traefik.io/blog/reverse-proxy-vs-ingress-controller-vs-api-gateway/) / [Ingress Controller](https://traefik.io/blog/reverse-proxy-vs-ingress-controller-vs-api-gateway/) / [Edge Service](https://medium.com/knerd/api-infrastructure-at-knewton-whats-in-an-edge-service-51a3777aeb41) / [Microgateway](https://github.com/wso2/reference-architecture/blob/master/event-driven-api-architecture.md), 
 - Adapter \[[GoF](Appendix_B_Books_referenced_#fsa), [DDS](Appendix_B_Books_referenced_#ddia)\] / Anticorruption Layer \[[DDD](Appendix_B_Books_referenced_#appendix-b-books-referenced)\] / Open Host Service \[[DDD](Appendix_B_Books_referenced_#appendix-b-books-referenced)\] / Gateway \[[PEAA](Appendix_B_Books_referenced_#mp)\] / Message Translator \[[EIP](Appendix_B_Books_referenced_#deds), [POSA4](Appendix_B_Books_referenced_#posa3)\] / [API Service](https://backendless.com/what-is-api-as-a-service/) / [Cell Gateway](https://github.com/wso2/reference-architecture/blob/master/reference-architecture-cell-based.md) / \(inexact\) Backend for Frontend / [Hardware Abstraction Layer](https://en.wikipedia.org/wiki/Hardware_abstraction) \(HAL\) / [Operating System Abstraction Layer](https://en.wikipedia.org/wiki/Operating_system_abstraction_layer) \(OSAL\) / Platform Abstraction Layer \(PAL\) / [Database Abstraction Layer](https://en.wikipedia.org/wiki/Database_abstraction_layer) \(DBAL or DAL\) / Database Access Layer \[[POSA4](Appendix_B_Books_referenced_#posa3)\] / Data Mapper \[[PEAA](Appendix_B_Books_referenced_#mp)\] / [Repository](https://martinfowler.com/eaaCatalog/repository.html) \[[PEAA](Appendix_B_Books_referenced_#mp), [DDD](Appendix_B_Books_referenced_#appendix-b-books-referenced)\]\.
-- \(with *[Orchestrator](Orchestrator#orchestrator)*\) API Gateway \[[MP](Appendix_B_Books_referenced_#lddd)\]\. 
+- \(with [*Orchestrator*](Orchestrator#orchestrator)\) API Gateway \[[MP](Appendix_B_Books_referenced_#lddd)\]\. 
 
 
-See also *[Backends for Frontends](Backends_for_Frontends_BFF_#backends-for-frontends-bff)* \(a *Gateway* per client type\)\.
+See also [*Backends for Frontends*](Backends_for_Frontends_BFF_#backends-for-frontends-bff) \(a *Gateway* per client type\)\.
 
 <ins>Structure:</ins> A layer that pre\-processes and/or routes user requests\.
 
@@ -55,44 +55,28 @@ See also *[Backends for Frontends](Backends_for_Frontends_BFF_#backends-for-fron
 
 A *Proxy* stands between a \(sub\)system’s implementation and its users\. It receives a request from a client, does some pre\-processing, then forwards the request to a lower\-level component\. In other words, a *Proxy* encapsulates selected aspects of the system’s communication with its clients by serving as yet another layer of indirection\. It may also decouple the system’s internals from changes in the public protocol\. The [main functions](https://learn.microsoft.com/en-us/azure/architecture/microservices/design/gateway) of a proxy include:
 
-- *Routing* – a *Proxy* tracks addresses of deployed instances of the system’s components and is able to forward a client’s request to the *[shard](Shards#shards)* or *[service](Services#services)* which can handle it\. Clients need to know only the public address of the *Proxy*\. A *Proxy* may also respond on its own if the request is invalid or there is a matching response in the *Proxy*’s cache\.
-- *Offloading* – a *Proxy* may implement generic aspects \(*[cross\-cutting concerns](https://en.wikipedia.org/wiki/Cross-cutting_concern)*\) of the system’s public interface, such as authentication, authorisation, encryption, request logging, web protocol support, etc\. which would otherwise need to be implemented by the underlying system components\. That allows for the services to concentrate on what you write them for – the business logic\.
+- *Routing* – a *Proxy* tracks addresses of deployed instances of the system’s components and is able to forward a client’s request to the [*shard*](Shards#shards) or [*service*](Services#services) which can handle it\. Clients need to know only the public address of the *Proxy*\. A *Proxy* may also respond on its own if the request is invalid or there is a matching response in the *Proxy*’s cache\.
+- *Offloading* – a *Proxy* may implement generic aspects \([*cross\-cutting concerns*](https://en.wikipedia.org/wiki/Cross-cutting_concern)\) of the system’s public interface, such as authentication, authorisation, encryption, request logging, web protocol support, etc\. which would otherwise need to be implemented by the underlying system components\. That allows for the services to concentrate on what you write them for – the business logic\.
 
-
-<details>
-<summary>
 
 ### Performance
-</summary>
 
 Most kinds of proxies trade latency \(the extra network hop\) for some other quality:
 
-- A *[Firewall](#firewall-api-rate-limiter-api-throttling)* slows down processing of good requests but *protects* the system from attacks\.
-- Both a *[Load Balancer](#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler)* and a *[Dispatcher](#dispatcher-reverse-proxy-ingress-controller-edge-service-microgateway)* allow for the use of multiple servers \(with identical or specialized components, correspondingly\) to improve the system’s *throughput* but they still add to the minimum latency\.
-- An *[Adapter](#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository)* adds *compatibility* but its latency cost is higher than with other *Proxies* as it not only forwards the original message but also changes its payload – an activity which involves data processing and serialization\.
+- A [*Firewall*](#firewall-api-rate-limiter-api-throttling) slows down processing of good requests but *protects* the system from attacks\.
+- Both a [*Load Balancer*](#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler) and a [*Dispatcher*](#dispatcher-reverse-proxy-ingress-controller-edge-service-microgateway) allow for the use of multiple servers \(with identical or specialized components, correspondingly\) to improve the system’s *throughput* but they still add to the minimum latency\.
+- An [*Adapter*](#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository) adds *compatibility* but its latency cost is higher than with other *Proxies* as it not only forwards the original message but also changes its payload – an activity which involves data processing and serialization\.
 
 
-A *[Cache](#response-cache-readthrough-cache-writethrough-cache-writebehind-cache-cache-caching-layer-distributed-cache-replicated-cache)* is a bit weird in that respect\. It improves latency and throughput for repeated requests but degrades latency for unique ones\. Furthermore, it is often colocated with some other kind of *Proxy* to avoid the extra network hop between the *Proxies*, which makes caching almost free in terms of latency\.
-
-</details>
-
-<details>
-<summary>
+A [*Cache*](#response-cache-readthrough-cache-writethrough-cache-writebehind-cache-cache-caching-layer-distributed-cache-replicated-cache) is a bit weird in that respect\. It improves latency and throughput for repeated requests but degrades latency for unique ones\. Furthermore, it is often colocated with some other kind of *Proxy* to avoid the extra network hop between the *Proxies*, which makes caching almost free in terms of latency\.
 
 ### Dependencies
-</summary>
 
 *Proxies* widely vary in their functionality and level of intrusiveness\. The most generic proxies, like *Firewalls*, may not know anything about the system or its clients\. A *Response Cache* or *Adapter* must parse incoming messages, thus it depends on the communication protocol and message format\. A *Load Balancer* or *Dispatcher* is aware of both the protocol and system composition\.
 
 In fact, because *Proxies* tend to have their dependencies configured on startup or through their APIs, there is no need to modify the code of a *Proxy* each time something changes in the underlying system\.
 
-</details>
-
-<details>
-<summary>
-
 ### Applicability
-</summary>
 
 *Proxy* <ins>helps</ins> with:
 
@@ -107,247 +91,173 @@ In fact, because *Proxies* tend to have their dependencies configured on startup
 - *Critical real\-time paths\.* It adds an extra hop in request processing, increasing latency for thoroughly optimized use cases\. Such requests may need to bypass *Proxies*\.
 
 
-</details>
-
-<details>
-<summary>
-
 ### Relations
-</summary>
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Relations/Proxy.png" alt="Proxy" width=100% align="middle"/>
 
 *Proxy*:
 
-- Extends *[Monolith](Monolith#monolith)* or *[Layers](Layers#layers)* \(forming *Layers*\), *[Shards](Shards#shards)*, or *[Services](Services#services)*\.
-- Can be extended by another *Proxy* or merged with an *[Orchestrator](Orchestrator#orchestrator)* into an *[API Gateway](Combined_Component#api-gateway)*\.
-- At least one *Proxy* per *[service](Services#services)* is employed by *[Message Bus](Combined_Component#message-bus)*, *[Enterprise Service Bus](Combined_Component#enterprise-service-bus-esb)*, *[Service Mesh](Mesh#service-mesh)*, and *[Hexagonal Architecture](Hexagonal_Architecture#hexagonal-architecture)*\.
-- Is a special case \(when there is a single kind of client\) of *[Backends for Frontends](Backends_for_Frontends_BFF_#backends-for-frontends-bff)*\.
+- Extends [*Monolith*](Monolith#monolith) or [*Layers*](Layers#layers) \(forming *Layers*\), [*Shards*](Shards#shards), or [*Services*](Services#services)\.
+- Can be extended by another *Proxy* or merged with an [*Orchestrator*](Orchestrator#orchestrator) into an [*API Gateway*](Combined_Component#api-gateway)\.
+- At least one *Proxy* per [*service*](Services#services) is employed by [*Message Bus*](Combined_Component#message-bus), [*Enterprise Service Bus*](Combined_Component#enterprise-service-bus-esb), [*Service Mesh*](Mesh#service-mesh), and [*Hexagonal Architecture*](Hexagonal_Architecture#hexagonal-architecture)\.
+- Is a special case \(when there is a single kind of client\) of [*Backends for Frontends*](Backends_for_Frontends_BFF_#backends-for-frontends-bff)\.
 
-
-</details>
 
 ## Variants by transparency
 
 A *Proxy* [may either fully isolate the system it represents or merely help establish connections](https://community.f5.com/kb/technicalarticles/what-is-a-proxy/282718) between clients and servers\. This resembles [closed and open layers](Layers#dependencies) because a *Proxy* is a [layer](Layers#layers) between a system and its clients\.
 
-<details>
-<summary>
-
 ### Full Proxy
-</summary>
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Variants/2/Full Proxy.png" alt="Full Proxy" width=94% align="middle"/>
 
-A *Full Proxy* processes every message between the system and its clients\. It completely isolates the system and may meddle with the protocols but it is resource\-heavy and adds to latency\. *[Adapters](#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository)* and *[Response Caches](#response-cache-readthrough-cache-writethrough-cache-writebehind-cache-cache-caching-layer-distributed-cache-replicated-cache)* are always *Full Proxies*\.
-
-</details>
-
-<details>
-<summary>
+A *Full Proxy* processes every message between the system and its clients\. It completely isolates the system and may meddle with the protocols but it is resource\-heavy and adds to latency\. [*Adapters*](#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository) and [*Response Caches*](#response-cache-readthrough-cache-writethrough-cache-writebehind-cache-cache-caching-layer-distributed-cache-replicated-cache) are always *Full Proxies*\.
 
 ### Half\-Proxy
-</summary>
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Variants/2/Half Proxy.png" alt="Half Proxy" width=97% align="middle"/>
 
-A *Half\-Proxy* intercepts, analyzes, and routes the session establishment request from a client but then goes out of the loop\. It may still forward the subsequent messages without looking into their content or it may even help connect the client and server directly, which is known as *[direct server return](https://www.haproxy.com/glossary/what-is-direct-server-return-dsr) \(DSR\)*\. This approach is faster and much less resource\-hungry but is also less secure and less flexible than that of *Full Proxy*\. A *[Firewall](#firewall-api-rate-limiter-api-throttling)*, *[Load Balancer](#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler)*, or *[Reverse Proxy](#dispatcher-reverse-proxy-ingress-controller-edge-service-microgateway)* may act as a *Half\-Proxy*\. IP telephony servers often use *DSR*: the server helps call parties find each other and establish direct media communication\.
-
-</details>
+A *Half\-Proxy* intercepts, analyzes, and routes the session establishment request from a client but then goes out of the loop\. It may still forward the subsequent messages without looking into their content or it may even help connect the client and server directly, which is known as [*direct server return*](https://www.haproxy.com/glossary/what-is-direct-server-return-dsr) *\(DSR\)*\. This approach is faster and much less resource\-hungry but is also less secure and less flexible than that of *Full Proxy*\. A [*Firewall*](#firewall-api-rate-limiter-api-throttling), [*Load Balancer*](#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler), or [*Reverse Proxy*](#dispatcher-reverse-proxy-ingress-controller-edge-service-microgateway) may act as a *Half\-Proxy*\. IP telephony servers often use *DSR*: the server helps call parties find each other and establish direct media communication\.
 
 ## Variants by placement
 
 As a *Proxy* stands between a \(sub\)system and its client\(s\), we can imagine a few ways to deploy it:
 
-<details>
-<summary>
-
 ### Separate deployment: Standalone
-</summary>
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Variants/2/Proxy placement - Standalone.png" alt="Proxy placement - Standalone" width=96% align="middle"/>
 
 We can deploy a *Proxy* as a separate system component\. This has the downside of an extra network hop \(higher latency\) in the way of every client’s request to the system and back but that is unavoidable in the following cases:
 
-- The *Proxy* uses a lot of system resources, thus it cannot be colocated with another component\. This mostly affects *[Firewall](#firewall-api-rate-limiter-api-throttling)* and *[Cache](#response-cache-readthrough-cache-writethrough-cache-writebehind-cache-cache-caching-layer-distributed-cache-replicated-cache)*\.
-- The *Proxy* is stateful and deals with multiple services, which is true for a *[Load Balancer](#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler)*, *[Reverse Proxy](#dispatcher-reverse-proxy-ingress-controller-edge-service-microgateway)*, or *[API Gateway](#api-gateway)*\.
+- The *Proxy* uses a lot of system resources, thus it cannot be colocated with another component\. This mostly affects [*Firewall*](#firewall-api-rate-limiter-api-throttling) and [*Cache*](#response-cache-readthrough-cache-writethrough-cache-writebehind-cache-cache-caching-layer-distributed-cache-replicated-cache)\.
+- The *Proxy* is stateful and deals with multiple services, which is true for a [*Load Balancer*](#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler), [*Reverse Proxy*](#dispatcher-reverse-proxy-ingress-controller-edge-service-microgateway), or [*API Gateway*](#api-gateway)\.
 
-
-</details>
-
-<details>
-<summary>
 
 ### On the system side: Sidecar
-</summary>
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Variants/2/Proxy placement - Sidecar.png" alt="Proxy placement - Sidecar" width=100% align="middle"/>
 
-We can often co\-locate a *Proxy* with our system when the latter is not distributed\. That avoids the extra network delay, traffic, operational complexity and does not add any new hardware which can fail at the most untimely moments\. Such a placement is called *Sidecar* \[[DDS](Appendix_B_Books_referenced_#ddia)\] and it is mostly applicable to *[Adapters](#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository)*\.
+We can often co\-locate a *Proxy* with our system when the latter is not distributed\. That avoids the extra network delay, traffic, operational complexity and does not add any new hardware which can fail at the most untimely moments\. Such a placement is called *Sidecar* \[[DDS](Appendix_B_Books_referenced_#ddia)\] and it is mostly applicable to [*Adapters*](#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository)\.
 
 It should be noted that *Sidecar* – co\-locating a generic component and business logic – is more of a DevOps approach than an architectural pattern, thus we can see it used in a variety of ways \[[DDS](Appendix_B_Books_referenced_#ddia)\]:
 
 - As a *Proxy* between a component and its clients\.
-- As an extra *[service](Services#services)* that provides observability or configures the main service\.
-- As a *[layer](Layers#layers)* with general\-purpose utilities\.
-- As an *Adapter* for *[Middleware](Middleware#middleware)*\.
+- As an extra [*service*](Services#services) that provides observability or configures the main service\.
+- As a [*layer*](Layers#layers) with general\-purpose utilities\.
+- As an *Adapter* for [*Middleware*](Middleware#middleware)\.
 
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Variants/2/Sidecars.png" alt="Sidecars" width=100% align="middle"/>
 
-*[Service Mesh](Mesh#service-mesh)* \(*[Middleware](Middleware#middleware)* for *[Microservices](Services#microservices)*\) makes heavy use of *Sidecars*\.
-
-</details>
-
-<details>
-<summary>
+[*Service Mesh*](Mesh#service-mesh) \([*Middleware*](Middleware#middleware) for [*Microservices*](Services#microservices)\) makes heavy use of *Sidecars*\.
 
 ### On the client side: Ambassador
-</summary>
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Variants/2/Proxy placement - Ambassador.png" alt="Proxy placement - Ambassador" width=100% align="middle"/>
 
 Finally, a *Proxy* may be co\-located with a component’s clients, making it an *Ambassador*  \[[DDS](Appendix_B_Books_referenced_#ddia)\]\. Its use cases include:
 
-- Low\-latency systems with [stateful *shards](Shards#persistent-slice-sharding-shards-partitions-cells-amazon-definition)* – each client should access the shard that has their data, which the *Proxy* knows how to choose\.
-- *[Adapters](#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository)* that help client applications use an optimized or secure protocol\.
+- Low\-latency systems with [stateful *shards*](Shards#persistent-slice-sharding-shards-partitions-cells-amazon-definition) – each client should access the shard that has their data, which the *Proxy* knows how to choose\.
+- [*Adapters*](#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository) that help client applications use an optimized or secure protocol\.
 
-
-</details>
 
 ## Variants by function
 
-*Proxies* are ubiquitous in backend systems as using one or several of them frees the underlying code from the need to provide boilerplate non\-business\-logic functionality\. It is common to have several kinds of *Proxies* deployed sequentially \(e\.g\. *[API Gateways](#api-gateway)* behind *[Load Balancers](#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler)* behind a *[Firewall](#firewall-api-rate-limiter-api-throttling)*\) with many of them *[pooled](Shards#stateless-pool-instances-replicated-stateless-services-work-queue)* to improve performance and stability\. It is also possible to employ multiple kinds of *Proxies*, each serving its own kind of client, in parallel, resulting in *[Backends for Frontends](Backends_for_Frontends_BFF_#backends-for-frontends-bff)*\.
+*Proxies* are ubiquitous in backend systems as using one or several of them frees the underlying code from the need to provide boilerplate non\-business\-logic functionality\. It is common to have several kinds of *Proxies* deployed sequentially \(e\.g\. [*API Gateways*](#api-gateway) behind [*Load Balancers*](#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler) behind a [*Firewall*](#firewall-api-rate-limiter-api-throttling)\) with many of them [*pooled*](Shards#stateless-pool-instances-replicated-stateless-services-work-queue) to improve performance and stability\. It is also possible to employ multiple kinds of *Proxies*, each serving its own kind of client, in parallel, resulting in [*Backends for Frontends*](Backends_for_Frontends_BFF_#backends-for-frontends-bff)\.
 
 As *Proxies* are used for many purposes, there are a variety of their specializations and names\. Below is a very rough categorization, complicated by the fact that real\-world *Proxies* often implement several categories at once\.
 
-> For example, NGINX claims to be: an HTTP web server, *[Reverse Proxy](#dispatcher-reverse-proxy-ingress-controller-edge-service-microgateway)*, content *[Cache](#response-cache-readthrough-cache-writethrough-cache-writebehind-cache-cache-caching-layer-distributed-cache-replicated-cache)*, *[Load Balancer](#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler)*, TCP/UDP *Proxy* server, and mail *Proxy* server – all at once\.
-
-<details>
-<summary>
+> For example, NGINX claims to be: an HTTP web server, [*Reverse Proxy*](#dispatcher-reverse-proxy-ingress-controller-edge-service-microgateway), content [*Cache*](#response-cache-readthrough-cache-writethrough-cache-writebehind-cache-cache-caching-layer-distributed-cache-replicated-cache), [*Load Balancer*](#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler), TCP/UDP *Proxy* server, and mail *Proxy* server – all at once\.
 
 ### Firewall, \(API\) Rate Limiter, API Throttling
-</summary>
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Variants/2/Firewall.png" alt="Firewall" width=92% align="middle"/>
 
 The *Firewall* is a component for white\- and black\-listing network traffic, mostly to protect against attacks\. It is possible to use both generic hardware *Firewalls* on the external perimeter for brute force \(D\)DoS protection and more complex access rules at a second layer of software *Firewalls* to protect critical data and services from unauthorized access\.
 
-*[Rate Limiting](https://testfully.io/blog/api-rate-limit/)* makes sure that no single client uses too much of the system’s resources – it sets a limit on how many requests from a single source the system can process over a unit of time\. Any requests over the limit are rejected\.
+[*Rate Limiting*](https://testfully.io/blog/api-rate-limit/) makes sure that no single client uses too much of the system’s resources – it sets a limit on how many requests from a single source the system can process over a unit of time\. Any requests over the limit are rejected\.
 
 *Throttling* differs from *Rate Limiting* in that over\-the\-limit requests are queued for later processing, effectively slowing down communication with aggressive clients\.
 
-</details>
-
-<details>
-<summary>
-
 ### Response Cache, Read\-Through Cache, Write\-Through Cache, Write\-Behind Cache, Cache, Caching Layer, Distributed Cache, Replicated Cache
-</summary>
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Variants/2/Cache.png" alt="Cache" width=100% align="middle"/>
 
-If a system often gets identical requests, it is possible to remember its responses to most frequent of them and return the cached response without fully re\-processing the request\. The real thing is more complicated because users tend to change the data which the system stores, necessitating a variety of *cache refresh policies*\. A *Response Cache* may be co\-located with a *Load Balancer* or it may be \[[DDS](Appendix_B_Books_referenced_#ddia)\] *[sharded](Shards#persistent-slice-sharding-shards-partitions-cells-amazon-definition)* \(each *Cache* processes a unique subset of requests\) and/or *[replicated](Shards#persistent-copy-replica)* \(all the *Caches* are similar\) and thus require a *Load Balancer* of its own\.
+If a system often gets identical requests, it is possible to remember its responses to most frequent of them and return the cached response without fully re\-processing the request\. The real thing is more complicated because users tend to change the data which the system stores, necessitating a variety of *cache refresh policies*\. A *Response Cache* may be co\-located with a *Load Balancer* or it may be \[[DDS](Appendix_B_Books_referenced_#ddia)\] [*sharded*](Shards#persistent-slice-sharding-shards-partitions-cells-amazon-definition) \(each *Cache* processes a unique subset of requests\) and/or [*replicated*](Shards#persistent-copy-replica) \(all the *Caches* are similar\) and thus require a *Load Balancer* of its own\.
 
 It is called *Response Cache* because it stores the system’s responses to requests of its users or just *Cache* \[[DDS](Appendix_B_Books_referenced_#ddia)\] because it is the most common kind of *Cache* in system architecture\.
 
 If the cached subsystem is a database, we can discern between read and write requests:
 
-- *[Read\-Through Cache](https://www.enjoyalgorithms.com/blog/read-through-caching-strategy)* is when the *Cache* is updated on a miss for a read request but is transparent to or invalidated by write requests\.
-- *[Write\-Through Cache](https://www.enjoyalgorithms.com/blog/write-through-caching-strategy)* is when the *Cache* is updated by write requests that pass through it\.
-- *[Write\-Behind](https://www.enjoyalgorithms.com/blog/write-behind-caching-pattern)* is when the *Cache* aggregates multiple write requests to later send them to the database as a batch, saving bandwidth and possibly merging multiple updates of the same key\.
+- [*Read\-Through Cache*](https://www.enjoyalgorithms.com/blog/read-through-caching-strategy) is when the *Cache* is updated on a miss for a read request but is transparent to or invalidated by write requests\.
+- [*Write\-Through Cache*](https://www.enjoyalgorithms.com/blog/write-through-caching-strategy) is when the *Cache* is updated by write requests that pass through it\.
+- [*Write\-Behind*](https://www.enjoyalgorithms.com/blog/write-behind-caching-pattern) is when the *Cache* aggregates multiple write requests to later send them to the database as a batch, saving bandwidth and possibly merging multiple updates of the same key\.
 
 
 It is possible to combine multiple servers into a virtual *Caching Layer* \[[DDS](Appendix_B_Books_referenced_#ddia)\]:
 
-- In the simplest case, which does not require any additional instrumentation aside from a *[Load Balancer](#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler)*, the instances of the *Caches* are independent and may return stale results\.
-- In a *Distributed Cache*, driven by a *[Sharding Proxy](#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler)*, every server \(*[shard](Shards#persistent-slice-sharding-shards-partitions-cells-amazon-definition)*\) holds a subset of the cached data, thus allowing for caching datasets which don’t fit in a single computer’s memory\.
-- In a *Replicated Cache* the datasets of all the servers are identical and synchronized on any modification\. This scales the cache’s throughput but requires a kind of synchronization engine, like a *[Data Grid](Shared_Repository#data-grid-of-spacebased-architecture-sba-replicated-cache-distributed-cache)*\.
+- In the simplest case, which does not require any additional instrumentation aside from a [*Load Balancer*](#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler), the instances of the *Caches* are independent and may return stale results\.
+- In a *Distributed Cache*, driven by a [*Sharding Proxy*](#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler), every server \([*shard*](Shards#persistent-slice-sharding-shards-partitions-cells-amazon-definition)\) holds a subset of the cached data, thus allowing for caching datasets which don’t fit in a single computer’s memory\.
+- In a *Replicated Cache* the datasets of all the servers are identical and synchronized on any modification\. This scales the cache’s throughput but requires a kind of synchronization engine, like a [*Data Grid*](Shared_Repository#data-grid-of-spacebased-architecture-sba-replicated-cache-distributed-cache)\.
 
-
-</details>
-
-<details>
-<summary>
 
 ### Load Balancer, Sharding Proxy, Cell Router, Messaging Grid, Scheduler
-</summary>
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Variants/2/Load Balancer.png" alt="Load Balancer" width=100% align="middle"/>
 
 Here we have a hardware or software component which distributes user traffic among multiple [instances](Shards#shards) of a service:
 
-- A *Sharding Proxy* \[[DDS](Appendix_B_Books_referenced_#ddia)\] selects a *[shard](Shards#persistent-slice-sharding-shards-partitions-cells-amazon-definition)* based on specific data which is present in a request \(OSI level 7 request routing\) for a system where each shard owns a part of the system’s state, therefore only one \(or a few for *[replicated](Shards#persistent-copy-replica) shards*\) of the shards has the data required to process the client’s request\.
-- A *[Load Balancer](https://en.wikipedia.org/wiki/Load_balancing_(computing))* \[[DDS](Appendix_B_Books_referenced_#ddia)\] for a *[Pool of stateless instances](Shards#stateless-pool-instances-replicated-stateless-services-work-queue)* or *[Replicas](Shards#persistent-copy-replica)*, or a *Messaging Grid* \[[FSA](Appendix_B_Books_referenced_#eip)\] of *[Space\-Based Architecture](Combined_Component#middleware-of-spacebased-architecture)* evenly distributes the incoming traffic over identical request processors \([OSI level](https://en.wikipedia.org/wiki/OSI_model) 4 load balancing\) to protect any instance of the underlying system from overload\. In some cases it needs to be session\-aware \(process OSI level 7\) to assure that all the requests from a client are forwarded to the same instance of the service \[[DDS](Appendix_B_Books_referenced_#ddia)\]\.
-- It may forward read requests to *[Read\-Only Replicas](Polyglot_Persistence#readonly-replica)* of the data while write requests are sent to the *master* database \(*[CQRS](https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs)*\-like behavior\)\.
-- A *[Cell Router](https://docs.aws.amazon.com/wellarchitected/latest/reducing-scope-of-impact-with-cell-based-architecture/cell-routing.html)* chooses a data center which is the closest to the user’s location\.
+- A *Sharding Proxy* \[[DDS](Appendix_B_Books_referenced_#ddia)\] selects a [*shard*](Shards#persistent-slice-sharding-shards-partitions-cells-amazon-definition) based on specific data which is present in a request \(OSI level 7 request routing\) for a system where each shard owns a part of the system’s state, therefore only one \(or a few for [*replicated*](Shards#persistent-copy-replica) *shards*\) of the shards has the data required to process the client’s request\.
+- A [*Load Balancer*](https://en.wikipedia.org/wiki/Load_balancing_(computing)) \[[DDS](Appendix_B_Books_referenced_#ddia)\] for a [*Pool of stateless instances*](Shards#stateless-pool-instances-replicated-stateless-services-work-queue) or [*Replicas*](Shards#persistent-copy-replica), or a *Messaging Grid* \[[FSA](Appendix_B_Books_referenced_#eip)\] of [*Space\-Based Architecture*](Combined_Component#middleware-of-spacebased-architecture) evenly distributes the incoming traffic over identical request processors \([OSI level](https://en.wikipedia.org/wiki/OSI_model) 4 load balancing\) to protect any instance of the underlying system from overload\. In some cases it needs to be session\-aware \(process OSI level 7\) to assure that all the requests from a client are forwarded to the same instance of the service \[[DDS](Appendix_B_Books_referenced_#ddia)\]\.
+- It may forward read requests to [*Read\-Only Replicas*](Polyglot_Persistence#readonly-replica) of the data while write requests are sent to the *master* database \([*CQRS*](https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs)\-like behavior\)\.
+- A [*Cell Router*](https://docs.aws.amazon.com/wellarchitected/latest/reducing-scope-of-impact-with-cell-based-architecture/cell-routing.html) chooses a data center which is the closest to the user’s location\.
 
 
 *Load Balancers* are very common in high\-load backends\. High\-availability systems deploy multiple instances of a *Load Balancer* in parallel to remain functional if one of the *Load Balancers* fails\. CPU\-intensive applications \(like 3D games\) often post asynchronous tasks for execution by *Thread Pools* under the supervision of a *Scheduler*\. A similar pattern is found in OS kernels and *fiber* or *actor* frameworks where a limited set of CPU\-affined threads is scheduled to run a much larger number of tasks\.
 
-</details>
-
-<details>
-<summary>
-
 ### Dispatcher, Reverse Proxy, Ingress Controller, Edge Service, Microgateway
-</summary>
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Variants/2/Dispatcher.png" alt="Dispatcher" width=100% align="middle"/>
 
-The *[Reverse Proxy*, *Ingress Controller](https://traefik.io/blog/reverse-proxy-vs-ingress-controller-vs-api-gateway/)*, *[Edge Service](https://medium.com/knerd/api-infrastructure-at-knewton-whats-in-an-edge-service-51a3777aeb41)*, or *[Microgateway](https://github.com/wso2/reference-architecture/blob/master/event-driven-api-architecture.md)* is a router that stands between the Internet and the organization’s internal network\. It allows clients to use a public address for the system without knowing how and where their requests are processed\. It parses user requests and forwards them to an internal server based on the requests’ body\. A *Reverse Proxy* can be extended with a *firewall*, *SSL termination*, *load balancing*, and *caching* functionality\. Examples include Nginx\.
+The [*Reverse Proxy*, *Ingress Controller*](https://traefik.io/blog/reverse-proxy-vs-ingress-controller-vs-api-gateway/), [*Edge Service*](https://medium.com/knerd/api-infrastructure-at-knewton-whats-in-an-edge-service-51a3777aeb41), or [*Microgateway*](https://github.com/wso2/reference-architecture/blob/master/event-driven-api-architecture.md) is a router that stands between the Internet and the organization’s internal network\. It allows clients to use a public address for the system without knowing how and where their requests are processed\. It parses user requests and forwards them to an internal server based on the requests’ body\. A *Reverse Proxy* can be extended with a *firewall*, *SSL termination*, *load balancing*, and *caching* functionality\. Examples include Nginx\.
 
 *Dispatcher* \[[POSA1](Appendix_B_Books_referenced_#peaa)\] is a similar component for a single\-process application\. It serves a complex command line interface by receiving and preprocessing user commands only to forward each command to a module which knows how to handle it\. The modules may register their commands with the *Dispatcher* at startup or there may be a static dispatch table in the code\.
 
-You could have noticed that *Dispatcher* or *Reverse Proxy* is quite similar to *Load Balancer* or *Sharding Proxy* – they differ mostly in what kind of system lies below them: *[Services](Services#services)* or *[Shards](Shards#shards)*\.
-
-</details>
-
-<details>
-<summary>
+You could have noticed that *Dispatcher* or *Reverse Proxy* is quite similar to *Load Balancer* or *Sharding Proxy* – they differ mostly in what kind of system lies below them: [*Services*](Services#services) or [*Shards*](Shards#shards)\.
 
 ### Adapter, Anticorruption Layer, Open Host Service, Gateway, Message Translator, API Service, Cell Gateway, \(inexact\) Backend for Frontend, Hardware Abstraction Layer \(HAL\), Operating System Abstraction Layer \(OSAL\), Platform Abstraction Layer \(PAL\), Database Abstraction Layer \(DBAL or DAL\), Database Access Layer, Data Mapper, Repository
-</summary>
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Variants/2/Adapter.png" alt="Adapter" width=100% align="middle"/>
 
 An *Adapter* \[[GoF](Appendix_B_Books_referenced_#fsa), [DDS](Appendix_B_Books_referenced_#ddia)\] is a mostly stateless *Proxy* that translates between an internal and public protocol and API formats\. It may often be co\-located with a *Reverse Proxy*\. When it adapts messages, it is called a *Message Translator* \[[EIP](Appendix_B_Books_referenced_#deds), [POSA4](Appendix_B_Books_referenced_#posa3)\]\.
 
-As an *Adapter* adapts in two directions, it is often found between two components \(in *[Hexagonal Architecture](Hexagonal_Architecture#hexagonal-architecture)*\) or between a component and *[Middleware](Middleware#middleware)* \(in *[Enterprise Service Bus](Combined_Component#enterprise-service-bus-esb)* and *[Service Mesh](Combined_Component#service-mesh)*\)\.
+As an *Adapter* adapts in two directions, it is often found between two components \(in [*Hexagonal Architecture*](Hexagonal_Architecture#hexagonal-architecture)\) or between a component and [*Middleware*](Middleware#middleware) \(in [*Enterprise Service Bus*](Combined_Component#enterprise-service-bus-esb) and [*Service Mesh*](Combined_Component#service-mesh)\)\.
 
 In \[[DDD](Appendix_B_Books_referenced_#appendix-b-books-referenced)\], when one component \(*consumer*\) depends on another \(*supplier*\), there may be an *Adapter* in between to decouple them\. It is called *Anticorruption Layer* \[[DDD](Appendix_B_Books_referenced_#appendix-b-books-referenced)\] when owned by the *consumer*’s team or *Open Host Service* \[[DDD](Appendix_B_Books_referenced_#appendix-b-books-referenced)\] if the *supplier* adds it to grant one or more stable interfaces \(*Published Languages* \[[DDD](Appendix_B_Books_referenced_#appendix-b-books-referenced)\]\)\.
 
-A *Gateway* \[[PEAA](Appendix_B_Books_referenced_#mp)\] or *[API Service](https://backendless.com/what-is-api-as-a-service/)* often implies an *Adapter* with extra functionality, like *Reverse Proxy*, authorization and authentication\. *[Cell Gateway](https://github.com/wso2/reference-architecture/blob/master/reference-architecture-cell-based.md)* is a *Gateway* for a *[Cell](Services#cell-wso2-definition-service-of-services-domain-uber-definition-cluster)*\.
+A *Gateway* \[[PEAA](Appendix_B_Books_referenced_#mp)\] or [*API Service*](https://backendless.com/what-is-api-as-a-service/) often implies an *Adapter* with extra functionality, like *Reverse Proxy*, authorization and authentication\. [*Cell Gateway*](https://github.com/wso2/reference-architecture/blob/master/reference-architecture-cell-based.md) is a *Gateway* for a [*Cell*](Services#cell-wso2-definition-service-of-services-domain-uber-definition-cluster)\.
 
-When a *Gateway* translates a single public API method into several calls towards internal services, it becomes an *API Gateway* \[[MP](Appendix_B_Books_referenced_#lddd)\] which is an aggregate of *Proxy* \(for protocol translation\) and *[Orchestrator](Orchestrator#orchestrator)*\.
+When a *Gateway* translates a single public API method into several calls towards internal services, it becomes an *API Gateway* \[[MP](Appendix_B_Books_referenced_#lddd)\] which is an aggregate of *Proxy* \(for protocol translation\) and [*Orchestrator*](Orchestrator#orchestrator)\.
 
-An *Adapter* between an end\-user client \(web interface, mobile application, etc\.\) and the system’s API is often called *[Backend for Frontend](Backends_for_Frontends_BFF_#backends-for-frontends-bff)*\. It decouples the UI from the backend\-owned system’s API, giving the teams behind both components freedom to work with less synchronization\.
+An *Adapter* between an end\-user client \(web interface, mobile application, etc\.\) and the system’s API is often called [*Backend for Frontend*](Backends_for_Frontends_BFF_#backends-for-frontends-bff)\. It decouples the UI from the backend\-owned system’s API, giving the teams behind both components freedom to work with less synchronization\.
 
-There is also a whole bunch of *Adapters* that aim to protect the business logic from its environment, the idea which is perfected by *[Hexagonal Architecture](Hexagonal_Architecture#hexagonal-architecture)*:
+There is also a whole bunch of *Adapters* that aim to protect the business logic from its environment, the idea which is perfected by [*Hexagonal Architecture*](Hexagonal_Architecture#hexagonal-architecture):
 
-- *[Hardware Abstraction Layer](https://en.wikipedia.org/wiki/Hardware_abstraction)* \(*HAL*\) hides details of hardware to make the code portable\.
-- *[Operating System Abstraction Layer](https://en.wikipedia.org/wiki/Operating_system_abstraction_layer)* \(*OSAL*\) or *Platform Abstraction Layer* \(*PAL*\) abstracts the OS to make the application cross\-platform\.
-- *[Database Abstraction Layer](https://en.wikipedia.org/wiki/Database_abstraction_layer)* \(*DBAL* or *DAL*\), *Database Access Layer* \[[POSA4](Appendix_B_Books_referenced_#posa3)\] or *Data Mapper* \[[PEAA](Appendix_B_Books_referenced_#mp)\] attempts to help building database\-agnostic applications by making all the databases look the same\.
-- *[Repository](https://martinfowler.com/eaaCatalog/repository.html)* \[[PEAA](Appendix_B_Books_referenced_#mp), [DDD](Appendix_B_Books_referenced_#appendix-b-books-referenced)\] provides methods to access a record stored in a database as if it were an object in the application’s memory\.
+- [*Hardware Abstraction Layer*](https://en.wikipedia.org/wiki/Hardware_abstraction) \(*HAL*\) hides details of hardware to make the code portable\.
+- [*Operating System Abstraction Layer*](https://en.wikipedia.org/wiki/Operating_system_abstraction_layer) \(*OSAL*\) or *Platform Abstraction Layer* \(*PAL*\) abstracts the OS to make the application cross\-platform\.
+- [*Database Abstraction Layer*](https://en.wikipedia.org/wiki/Database_abstraction_layer) \(*DBAL* or *DAL*\), *Database Access Layer* \[[POSA4](Appendix_B_Books_referenced_#posa3)\] or *Data Mapper* \[[PEAA](Appendix_B_Books_referenced_#mp)\] attempts to help building database\-agnostic applications by making all the databases look the same\.
+- [*Repository*](https://martinfowler.com/eaaCatalog/repository.html) \[[PEAA](Appendix_B_Books_referenced_#mp), [DDD](Appendix_B_Books_referenced_#appendix-b-books-referenced)\] provides methods to access a record stored in a database as if it were an object in the application’s memory\.
 
 
 > An *Adapter* creates a [layer of indirection](https://en.wikipedia.org/wiki/Fundamental_theorem_of_software_engineering) between your code and a library or service which it uses\. If the external component’s interface changes, or you need to substitute the thing with an incompatible implementation from another vendor, and your code accesses the component directly, you will have to make many changes throughout your code\. However, if there is an *Adapter* in\-between, your code depends only on the interface of the *Adapter*\. And when the external component changes or is replaced, only the relatively small *Adapter*’s implementation needs to change while your main code is blessed with ignorance of what lies beyond the *Adapter*’s borders\. 
 
-</details>
-
-<details>
-<summary>
-
 ### API Gateway
-</summary>
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Variants/2/API Gateway.png" alt="API Gateway" width=100% align="middle"/>
 
-*API Gateway* \[[MP](Appendix_B_Books_referenced_#lddd)\] is a fusion of *[Gateway](#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository)* \(*Proxy*\) and *[API Composer](Orchestrator#api-composer-remote-facade-gateway-aggregation-composed-message-processor-scattergather-mapreduce)* \(*[Orchestrator](Orchestrator#orchestrator)*\)\. The *Gateway* aspect encapsulates the external \(public\) protocol while the *API Compose*r translates the system’s high\-level public API methods into multiple \(usually parallel\) calls to the APIs of internal components, collects the results and conjoins them into a response\.
+*API Gateway* \[[MP](Appendix_B_Books_referenced_#lddd)\] is a fusion of [*Gateway*](#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository) \(*Proxy*\) and [*API Composer*](Orchestrator#api-composer-remote-facade-gateway-aggregation-composed-message-processor-scattergather-mapreduce) \([*Orchestrator*](Orchestrator#orchestrator)\)\. The *Gateway* aspect encapsulates the external \(public\) protocol while the *API Compose*r translates the system’s high\-level public API methods into multiple \(usually parallel\) calls to the APIs of internal components, collects the results and conjoins them into a response\.
 
 *API Gateway* is [discussed in more detail](Orchestrator#api-gateway) under *Orchestrator*\.
-
-</details>
 
 ## Evolutions
 

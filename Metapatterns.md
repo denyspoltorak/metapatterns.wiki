@@ -34,7 +34,7 @@ There is a workaround – we can use a projection from the design space into a 2
 
 ## Structure determines architecture
 
-Systems tend to have an internal structure\. Those that don’t are derogatively called *[Big Balls of Mud](http://www.laputan.org/mud/)* for their peculiar properties\. Structure is all about components, their roles and interactions\. Many architectural styles, for example, *[Layers](Layers#layers)* and *[Pipeline](Pipeline#pipeline)*, are named after their structures, while others, like *[Event\-Driven Architecture](Pipeline#choreographed-broker-topology-eventdriven-architecture-eda-event-collaboration)*, highlight some of its aspects, hinting that it is the structure which determines principal properties of a system\.
+Systems tend to have an internal structure\. Those that don’t are derogatively called [*Big Balls of Mud*](http://www.laputan.org/mud/) for their peculiar properties\. Structure is all about components, their roles and interactions\. Many architectural styles, for example, [*Layers*](Layers#layers) and [*Pipeline*](Pipeline#pipeline), are named after their structures, while others, like [*Event\-Driven Architecture*](Pipeline#choreographed-broker-topology-eventdriven-architecture-eda-event-collaboration), highlight some of its aspects, hinting that it is the structure which determines principal properties of a system\.
 
 I am not the first person to reach such a conclusion\. *Metapatterns* – clusters of patterns of similar structure – were [defined](https://softwareresearch.net/fileadmin/user_upload/Documents/publications/conference_proceedings/C010.pdf) shortly after the first collections of design patterns had appeared but they never made a lasting impact on software engineering\. I believe that the approach was applied prematurely to analyze the \[[GoF](Appendix_B_Books_referenced_#fsa)\] patterns, which make quite a random and incomplete subset of design patterns, resulting in an overgeneralization\. I intend to plot structures of all the architectural patterns I encounter, group patterns of identical structure together into metapatterns, draw relations between the metapatterns, and maybe show how a system’s structure determines its properties\. Quite an ambitious plan for a short book, isn’t it?
 
@@ -42,7 +42,7 @@ Our set of architectural patterns is still not known to be complete, is not smal
 
 ## The system of coordinates
 
-Inventing a generic coordinate system to fit any pattern’s representation, from *[Iterator](https://en.wikipedia.org/wiki/Iterator_pattern)* \[[GoF](Appendix_B_Books_referenced_#fsa)\] to *[Half\-Sync/Half\-Async](Monolith#inexact-halfsynchalfasync-coroutines-or-fibers)* \[[POSA2](Appendix_B_Books_referenced_#posa1)\], may be too hard, but we surely can find something for architectural patterns, as all of them share the scope, namely the system as a whole\. Which dimensions an implementation of a system would usually be plotted along?
+Inventing a generic coordinate system to fit any pattern’s representation, from [*Iterator*](https://en.wikipedia.org/wiki/Iterator_pattern) \[[GoF](Appendix_B_Books_referenced_#fsa)\] to [*Half\-Sync/Half\-Async*](Monolith#inexact-halfsynchalfasync-coroutines-or-fibers) \[[POSA2](Appendix_B_Books_referenced_#posa1)\], may be too hard, but we surely can find something for architectural patterns, as all of them share the scope, namely the system as a whole\. Which dimensions an implementation of a system would usually be plotted along?
 
 1.  *Abstractness* – there are high\-level use cases and low\-level details\. A single highly abstract operation unrolls into many lower\-level ones: Python scripts run on top of a C runtime and assembly drivers; orchestrators call API methods of services, which themselves run SQL queries towards their databases which are full of low\-level computations and disk operations\.
 2.  *Subdomain* – any complex system manages multiple subdomains\. An OS needs to deal with a variety of peripheral devices and protocols: a video card driver has very little resemblance to an HDD driver or to the TCP/IP stack\. An enterprise has multiple departments, each operating a software that fits its needs\.
@@ -53,7 +53,7 @@ We’ll draw the abstractness axis vertically with higher\-level modules positio
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Intro/CQRS with notes.png" alt="CQRS with notes" width=100% align="middle"/>
 
-\(A structural diagram for *[CQRS](Layered_Services#command-query-responsibility-segregation-cqrs)*, adapted from [Udi Dahan’s article](https://udidahan.com/2009/12/09/clarified-cqrs/), to introduce the notation\)
+\(A structural diagram for [*CQRS*](Layered_Services#command-query-responsibility-segregation-cqrs), adapted from [Udi Dahan’s article](https://udidahan.com/2009/12/09/clarified-cqrs/), to introduce the notation\)
 
 ## Map and reduce
 
@@ -71,9 +71,9 @@ Let’s consider the following structure:
 
 It features two \(or more in real life\) high\-level modules that communicate with/via a lower\-level module\. Which patterns does it match?
 
-- *[Middleware](Middleware#middleware)* – a software that provides means of communication between other components\.
-- *[Shared Database](Shared_Repository#shared-database-integration-database-data-domain-database-of-servicebased-architecture)* – a space for other components to store and exchange data\.
-- *[Model\-View\-Controller](Hexagonal_Architecture#modelviewcontroller-mvc-actiondomainresponder-adr-resourcemethodrepresentation-rmr-model-2-mvc2-game-development-engine)* – a platform\-agnostic business logic with customized means of input and output\.
+- [*Middleware*](Middleware#middleware) – a software that provides means of communication between other components\.
+- [*Shared Database*](Shared_Repository#shared-database-integration-database-data-domain-database-of-servicebased-architecture) – a space for other components to store and exchange data\.
+- [*Model\-View\-Controller*](Hexagonal_Architecture#modelviewcontroller-mvc-actiondomainresponder-adr-resourcemethodrepresentation-rmr-model-2-mvc2-game-development-engine) – a platform\-agnostic business logic with customized means of input and output\.
 
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Intro/Example-Defined.png" alt="Example-Defined" width=100% align="middle"/>
@@ -82,9 +82,9 @@ My idea of grouping patterns by structure seems to have backfired – we got thr
 
 Notwithstanding, each of the patterns we found is a part of a distinct cluster:
 
-- *[Middleware](Middleware#middleware)* is also known as *\(Message\) Broker* \[[POSA1](Appendix_B_Books_referenced_#peaa), [POSA4](Appendix_B_Books_referenced_#posa3), [EIP](Appendix_B_Books_referenced_#deds), [MP](Appendix_B_Books_referenced_#lddd)\] and is an integral part of *Message Bus* \[[EIP](Appendix_B_Books_referenced_#deds)\], *Service Mesh* \[[FSA](Appendix_B_Books_referenced_#eip)\], *Event Mediator* \[[FSA](Appendix_B_Books_referenced_#eip)\], *Enterprise Service Bus* \[[FSA](Appendix_B_Books_referenced_#eip)\] and *Space\-Based Architecture* \[[SAP](Appendix_B_Books_referenced_#sahp), [FSA](Appendix_B_Books_referenced_#eip)\]\.
-- *Shared Database* is a kind of *[Shared Repository](Shared_Repository#shared-repository)* \[[POSA4](Appendix_B_Books_referenced_#posa3)\] \(*Shared Memory*, *Shared File System*\), and the foundation for *Blackboard* \[[POSA1](Appendix_B_Books_referenced_#peaa), [POSA4](Appendix_B_Books_referenced_#posa3)\], *Space\-Based Architecture* \[[SAP](Appendix_B_Books_referenced_#sahp), [FSA](Appendix_B_Books_referenced_#eip)\], and *Service\-Based Architecture* \[[FSA](Appendix_B_Books_referenced_#eip)\]\.
-- *Model\-View\-Controller* \[[POSA1](Appendix_B_Books_referenced_#peaa), [POSA4](Appendix_B_Books_referenced_#posa3)\] is a special kind of *[Hexagonal Architecture](Hexagonal_Architecture#hexagonal-architecture)* \(aka *Ports and Adapters*, *Onion Architecture* and *Clean Architecture*\) which itself is derived from *[Plugins](Plugins#plugins)* \[[PEAA](Appendix_B_Books_referenced_#mp)\] \(*Addons*, *Plug\-In Architecture* \[[FSA](Appendix_B_Books_referenced_#eip)\], or the misnomer *Microkernel Architecture* \[[SAP](Appendix_B_Books_referenced_#sahp), [FSA](Appendix_B_Books_referenced_#eip)\]\)\.
+- [*Middleware*](Middleware#middleware) is also known as *\(Message\) Broker* \[[POSA1](Appendix_B_Books_referenced_#peaa), [POSA4](Appendix_B_Books_referenced_#posa3), [EIP](Appendix_B_Books_referenced_#deds), [MP](Appendix_B_Books_referenced_#lddd)\] and is an integral part of *Message Bus* \[[EIP](Appendix_B_Books_referenced_#deds)\], *Service Mesh* \[[FSA](Appendix_B_Books_referenced_#eip)\], *Event Mediator* \[[FSA](Appendix_B_Books_referenced_#eip)\], *Enterprise Service Bus* \[[FSA](Appendix_B_Books_referenced_#eip)\] and *Space\-Based Architecture* \[[SAP](Appendix_B_Books_referenced_#sahp), [FSA](Appendix_B_Books_referenced_#eip)\]\.
+- *Shared Database* is a kind of [*Shared Repository*](Shared_Repository#shared-repository) \[[POSA4](Appendix_B_Books_referenced_#posa3)\] \(*Shared Memory*, *Shared File System*\), and the foundation for *Blackboard* \[[POSA1](Appendix_B_Books_referenced_#peaa), [POSA4](Appendix_B_Books_referenced_#posa3)\], *Space\-Based Architecture* \[[SAP](Appendix_B_Books_referenced_#sahp), [FSA](Appendix_B_Books_referenced_#eip)\], and *Service\-Based Architecture* \[[FSA](Appendix_B_Books_referenced_#eip)\]\.
+- *Model\-View\-Controller* \[[POSA1](Appendix_B_Books_referenced_#peaa), [POSA4](Appendix_B_Books_referenced_#posa3)\] is a special kind of [*Hexagonal Architecture*](Hexagonal_Architecture#hexagonal-architecture) \(aka *Ports and Adapters*, *Onion Architecture* and *Clean Architecture*\) which itself is derived from [*Plugins*](Plugins#plugins) \[[PEAA](Appendix_B_Books_referenced_#mp)\] \(*Addons*, *Plug\-In Architecture* \[[FSA](Appendix_B_Books_referenced_#eip)\], or the misnomer *Microkernel Architecture* \[[SAP](Appendix_B_Books_referenced_#sahp), [FSA](Appendix_B_Books_referenced_#eip)\]\)\.
 
 
 Our touching on a single geometry of structural diagrams revealed a web of 20 or so pattern names that spreads all around\. With such a pace there is a hope of exploring the whole fabric which is known as *pattern language* \[[GoF](Appendix_B_Books_referenced_#fsa), [POSA1](Appendix_B_Books_referenced_#peaa), [POSA2](Appendix_B_Books_referenced_#posa1), [POSA5](Appendix_B_Books_referenced_#posa4)\]\.

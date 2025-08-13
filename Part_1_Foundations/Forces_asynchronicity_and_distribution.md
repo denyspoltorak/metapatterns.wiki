@@ -10,7 +10,7 @@ Some requirements are *functional*, others are *non\-functional*\.
 
 *Functional requirements* describe what the system must do: a night vision device must be able to represent heat radiation as a video stream; a multiplayer game must create a shared virtual world for users to interact with over a network; a tool for formatting floppies … er, formats floppies\.
 
-*[Non\-functional requirements](https://en.wikipedia.org/wiki/Non-functional_requirement)*, also known as *forces*, define expected properties of the system and are known to drive architectural decisions \[[POSA1](Appendix_B_Books_referenced_#peaa), [POSA5](Appendix_B_Books_referenced_#posa4)\]\. They may be formulated or implied: our game should be fast enough and stable enough\. A medical application should be extremely well\-tested\. An online shop should provide an easy way to add new goods\. Notice all those “fast enough”, “stable enough”, “well”, and “easy” terms on the wishlist\. Sometimes they form an [SLA](https://en.wikipedia.org/wiki/Service-level_agreement) with numbers: your service should be available 99\.999% of the time\.
+[*Non\-functional requirements*](https://en.wikipedia.org/wiki/Non-functional_requirement), also known as *forces*, define expected properties of the system and are known to drive architectural decisions \[[POSA1](Appendix_B_Books_referenced_#peaa), [POSA5](Appendix_B_Books_referenced_#posa4)\]\. They may be formulated or implied: our game should be fast enough and stable enough\. A medical application should be extremely well\-tested\. An online shop should provide an easy way to add new goods\. Notice all those “fast enough”, “stable enough”, “well”, and “easy” terms on the wishlist\. Sometimes they form an [SLA](https://en.wikipedia.org/wiki/Service-level_agreement) with numbers: your service should be available 99\.999% of the time\.
 
 Let’s take an example\.
 
@@ -44,7 +44,7 @@ If the modules cannot communicate directly \(call each other and wait for the re
 
 Once modules run independently, we can separate them into processes and even distribute the processes over multiple computers\. That is required to address fault tolerance and high availability and solve conflicts around scaling or locality\.
 
-Consider a web site\. Most of them follow *[Three\-Tier Architecture](https://en.wikipedia.org/wiki/Multitier_architecture#Three-tier_architecture)*:
+Consider a web site\. Most of them follow [*Three\-Tier Architecture*](https://en.wikipedia.org/wiki/Multitier_architecture#Three-tier_architecture):
 
 - A *frontend* runs in users’ browsers\.
 - A *backend* runs on the business owner’s servers\.

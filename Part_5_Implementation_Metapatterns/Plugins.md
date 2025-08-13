@@ -6,9 +6,9 @@
 
 <ins>Known as:</ins> Plug\-In Architecture \[[FSA](Appendix_B_Books_referenced_#eip)\], \(misapplied\) Microkernel \(Architecture\) \[[POSA1](Appendix_B_Books_referenced_#peaa), [POSA4](Appendix_B_Books_referenced_#posa3), [SAP](Appendix_B_Books_referenced_#sahp), [FSA](Appendix_B_Books_referenced_#eip)\], Plugin \[[PEAA](Appendix_B_Books_referenced_#mp)\], Addons, Strategy \[[GoF](Appendix_B_Books_referenced_#fsa), [POSA4](Appendix_B_Books_referenced_#posa3)\], Reflection \[[POSA1](Appendix_B_Books_referenced_#peaa), [POSA4](Appendix_B_Books_referenced_#posa3)\], Aspects, Hooks\.
 
-<ins>Variants:</ins> *[Hexagonal Architecture](Hexagonal_Architecture#hexagonal-architecture)* and *[Microkernel](Microkernel#microkernel)* got dedicated chapters\. Plugins have many variations\.
+<ins>Variants:</ins> [*Hexagonal Architecture*](Hexagonal_Architecture#hexagonal-architecture) and [*Microkernel*](Microkernel#microkernel) got dedicated chapters\. Plugins have many variations\.
 
-<ins>Structure:</ins> A *[Monolith](Monolith#monolith)* extended with one or more modules that customize its behavior\.
+<ins>Structure:</ins> A [*Monolith*](Monolith#monolith) extended with one or more modules that customize its behavior\.
 
 <ins>Type:</ins> Implementation, extension\.
 
@@ -24,42 +24,26 @@
 
 Most systems require some extent of customizability all the way from the basic codec selection by a video player to the screens full of tools and wizards unlocked once you upgrade your subscription plan\. This is achieved by keeping the *core* functionality separate from its extensions, which are developed by either your team or external enthusiasts to modify behavior of the system\. The cost of flexibility is paid in complexity of design – the need to predict which aspects should be customizable and which APIs are good for known \(and unknown\) uses by the extensions\. Heavy communication between the core and *plugins* negatively impacts performance\.
 
-<details>
-<summary>
-
 ### Performance
-</summary>
 
 Using plugins usually degrades performance\. The effect may be negligible for in\-process plugins \(such as strategies or codecs\) but it becomes noticeable if inter\-process communication or networking is involved\.
 
-The only case for a plugin to improve performance of a system that I can think up is when a part of the client’s business logic moves to a plugin of a lower layer of a system\. That is similar to the [strategy injection optimization for *Layers](Layers#performance)*\. Real\-world examples include:
+The only case for a plugin to improve performance of a system that I can think up is when a part of the client’s business logic moves to a plugin of a lower layer of a system\. That is similar to the [strategy injection optimization for *Layers*](Layers#performance)\. Real\-world examples include:
 
 - The use of *stored procedures* in databases,
 - HFT rules and price tables [uploaded](https://www.youtube.com/watch?v=sX2nF1fW7kI) to a network card or FPGA,
-- Customization of supplier services for varying needs of their client services in *[Domain\-Oriented Microservice Architecture](Service_Oriented_Architecture_SOA_#domainoriented-microservice-architecture-doma)*\.
+- Customization of supplier services for varying needs of their client services in [*Domain\-Oriented Microservice Architecture*](Service_Oriented_Architecture_SOA_#domainoriented-microservice-architecture-doma)\.
 
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Performance/Plugins-injection.png" alt="Plugins-injection" width=100% align="middle"/>
 
-</details>
-
-<details>
-<summary>
-
 ### Dependencies
-</summary>
 
 Each *plugin* depends on the *core*’s *API* \(for *Addons*\) or *SPI* \(for *Plugins*\) for the functionality it extends\. That makes the APIs and SPIs nearly impossible to modify, only to extend, as there tend to be many plugins in the field, some of them out of active development, that rely on any given method of the already published interfaces\.
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Dependencies/Plugins.png" alt="Plugins" width=100% align="middle"/>
 
-</details>
-
-<details>
-<summary>
-
 ### Applicability
-</summary>
 
 *Plugins* are <ins>good</ins> for:
 
@@ -73,47 +57,29 @@ Each *plugin* depends on the *core*’s *API* \(for *Addons*\) or *SPI* \(for *P
 - *Highly optimized applications\.* Any generic code tends to be inefficient\. A generic API that serves a family of plugins is unlikely to be optimized for the use by any one of them\.
 
 
-</details>
-
-<details>
-<summary>
-
 ### Relations
-</summary>
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Relations/Plugins.png" alt="Plugins" width=68% align="middle"/>
 
 *Plugins*:
 
-- Implement *[Monolith](Monolith#monolith)* or sometimes *[Layers](Layers#layers)*\.
-- Extend *[Monolith](Monolith#monolith)* or *[Layers](Layers#layers)* with one or two layers of services\.
+- Implement [*Monolith*](Monolith#monolith) or sometimes [*Layers*](Layers#layers)\.
+- Extend [*Monolith*](Monolith#monolith) or [*Layers*](Layers#layers) with one or two layers of services\.
 
-
-</details>
 
 ## Variants
 
 *Plugins* are highly variable and omnipresent if we take *Strategy* \[[GoF](Appendix_B_Books_referenced_#fsa)\] for a kind of plugin:
 
-<details>
-<summary>
-
 ### By the direction of control
-</summary>
 
 The terminology is not settled, but according to what I found over the Web:
 
 - True *Plugins* are registered with and called by the system’s *core*, they may call back into the core or return results – they are parts of the system\.
-- *Addons* are built on top of the system’s API and call into the system from outside – they are more like external *[Adapters](Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository)* for the system\.
+- *Addons* are built on top of the system’s API and call into the system from outside – they are more like external [*Adapters*](Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository) for the system\.
 
-
-</details>
-
-<details>
-<summary>
 
 ### By abstractness
-</summary>
 
 A system may use plugins that are more abstract than the core, less abstract or both:
 
@@ -122,30 +88,18 @@ A system may use plugins that are more abstract than the core, less abstract or 
 - Some customizations require multiple plugins: a high\-level user\-facing addon may rely on algorithms or pieces of business logic implemented by several complementary low\-level plugins\.
 
 
-</details>
-
-<details>
-<summary>
-
 ### By the direction of communication
-</summary>
 
 A plugin may:
 
 - Provide input to the core \(as UI screens and [CLI](https://en.wikipedia.org/wiki/Command-line_interface) connections\)\.
 - Receive output from the core \(e\.g\. collection of statistics\)\.
 - Participate in both input and output \(like health check instrumentation\)\.
-- Take the role of *[Controller](Orchestrator#orchestrator)* \(*Orchestrator*\) – the plugin processes events from the core and decides on the core’s further behavior\.
+- Take the role of [*Controller*](Orchestrator#orchestrator) \(*Orchestrator*\) – the plugin processes events from the core and decides on the core’s further behavior\.
 - Be a data processor – the plugin implements a part of a [data processing](Four_kinds_of_software#computational-single-run-user-input) algorithm which is run by the core\. This enables platform\-specific optimizations, like SIMD or DSP\.
 
 
-</details>
-
-<details>
-<summary>
-
 ### By linkage
-</summary>
 
 Plugins may be *built in* or selected dynamically:
 
@@ -154,28 +108,16 @@ Plugins may be *built in* or selected dynamically:
 - Still others support attaching and detaching plugins dynamically at runtime\.
 
 
-</details>
-
-<details>
-<summary>
-
 ### By granularity
-</summary>
 
 Plugins come in different sizes:
 
 - Small functions or classes are built into the core\. They seem to implement the *Strategy* \[[GoF](Appendix_B_Books_referenced_#fsa)\] / *Plugins* \[[PEAA](Appendix_B_Books_referenced_#mp)\] design patterns\.
-- *[Aspects](https://en.wikipedia.org/wiki/Aspect_(computer_programming))*, such as logging and memory management, pervade a system and are accessed from many places in its code\. *Reflection* \[[POSA1](Appendix_B_Books_referenced_#peaa), [POSA4](Appendix_B_Books_referenced_#posa3)\] probably belongs there\.
-- Modules are plugged in as separate system components\. This kind of *Plugins* matches the topic of this book and is further developed by *[Hexagonal Architecture](Hexagonal_Architecture#hexagonal-architecture)* and *[Microkernel](Microkernel#microkernel)*\.
+- [*Aspects*](https://en.wikipedia.org/wiki/Aspect_(computer_programming)), such as logging and memory management, pervade a system and are accessed from many places in its code\. *Reflection* \[[POSA1](Appendix_B_Books_referenced_#peaa), [POSA4](Appendix_B_Books_referenced_#posa3)\] probably belongs there\.
+- Modules are plugged in as separate system components\. This kind of *Plugins* matches the topic of this book and is further developed by [*Hexagonal Architecture*](Hexagonal_Architecture#hexagonal-architecture) and [*Microkernel*](Microkernel#microkernel)\.
 
-
-</details>
-
-<details>
-<summary>
 
 ### By the number of instances
-</summary>
 
 A plugin may be:
 
@@ -184,22 +126,14 @@ A plugin may be:
 - *Subscriptional* \(0 or more instances\), like log output which may go to a console, the system log, a log file or socket in any combination, or to all of them at once\.
 
 
-</details>
-
-<details>
-<summary>
-
 ### By execution mode
-</summary>
 
 Plugins may be:
 
 - Linked as a binary code called from within the core\.
-- Written in a *[domain\-specific language](https://en.wikipedia.org/wiki/Domain-specific_language)* \(*DSL*\) and [interpreted](Microkernel#interpreter-script-domainspecific-language-dsl) by the core\.
+- Written in a [*domain\-specific language*](https://en.wikipedia.org/wiki/Domain-specific_language) \(*DSL*\) and [interpreted](Microkernel#interpreter-script-domainspecific-language-dsl) by the core\.
 - Communicated with over a network\.
 
-
-</details>
 
 ## Summary
 

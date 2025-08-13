@@ -6,11 +6,7 @@ As the visible world boils down to protons and neutrons which stick together in 
 
 Any project carries many constraints \(*forces*\), some of which want for certain parts of its code to be kept together \(*cohesive*\) while others push to have them torn apart \(*decoupled*\)\. Their balance and the resulting optimal architecture is very fluid as each of the forces in action depends on the current circumstances, the project’s history and its expected evolution\.
 
-<details>
-<summary>
-
 ### Code structure and the level of pain
-</summary>
 
 Let’s explore how a force influences the structure of a project\. Consider the *clarity of code* which determines *development velocity*:
 
@@ -22,17 +18,11 @@ At 100 lines of code you are likely to be more comfortable with procedures or ev
 
 A file of 5 000 lines is hard to read – you need to separate it into modules, each of which contains classes, which contain methods, which contain the code\. You are building yet another level of the hierarchy to keep the number of items in each piece \(lines in a method, methods in a class, classes in a module\) comfortably small\.
 
-At about 100 000 lines you may start considering further separation of your project into services – as, you know, there are merge conflicts, or it takes a while to compile and test the whole codebase… anyway, at that point very few people comprehend the whole thing in detail, thus the benefits of having the entire codebase co\-located \(*[monorepo](https://en.wikipedia.org/wiki/Monorepo)*\) are diminishing while new drawbacks emerge\.
-
-</details>
-
-<details>
-<summary>
+At about 100 000 lines you may start considering further separation of your project into services – as, you know, there are merge conflicts, or it takes a while to compile and test the whole codebase… anyway, at that point very few people comprehend the whole thing in detail, thus the benefits of having the entire codebase co\-located \([*monorepo*](https://en.wikipedia.org/wiki/Monorepo)\) are diminishing while new drawbacks emerge\.
 
 ### Building a hierarchy
-</summary>
 
-As we see from the example above, code clarity favors *cohesiveness* \(everything together\) for smaller codebases but *decoupling* \(parts separated with narrow interfaces\) for larger projects\. We can state that the direction the force under review \(clarity\) pushes us in depends on the project’s size\. That is not a unique case – many forces work this way, resulting in the famous *[Monolith* vs *Microservices* complexity diagram](https://martinfowler.com/bliki/MicroservicePremium.html)\.
+As we see from the example above, code clarity favors *cohesiveness* \(everything together\) for smaller codebases but *decoupling* \(parts separated with narrow interfaces\) for larger projects\. We can state that the direction the force under review \(clarity\) pushes us in depends on the project’s size\. That is not a unique case – many forces work this way, resulting in the famous [*Monolith* vs *Microservices* complexity diagram](https://martinfowler.com/bliki/MicroservicePremium.html)\.
 
 Such a behavior is common for forces and, by the way, it is also the case with editing sorted data\. Array is the most efficient data structure for a small collection \(up to about 1 000 elements\) while anything larger requires a hash map or [B\-tree](https://en.wikipedia.org/wiki/B-tree) \(hierarchy of arrays\)\. Just as a database splits oversized arrays because they are too slow to edit, the human mind is inefficient with large collections of similar items and wants them to be restructured into a hierarchy\. When we look into a service, we see only the classes it contains\. When we examine a class, we check the list of its methods, not those of surrounding classes\. And when we open a method, we try to understand how its lines of code work together\. This is the way humans fight complexity – by selecting a segment at one level of abstraction and ignoring everything around\.
 
@@ -40,13 +30,7 @@ Such a behavior is common for forces and, by the way, it is also the case with e
 
 A hierarchy inherently adds some inconvenience – traversing levels of a B\-tree slows down operations, and a project with many files takes time to grasp – which is why we avoid deep hierarchies in smaller projects \(or datasets\) – but that is still a very low cost for having any individual component \(a method, class or module in a project; an array in a B\-tree\) stay reasonably small and simple thanks to the distribution of the overall complexity \(or data\) over the hierarchy\.
 
-</details>
-
-<details>
-<summary>
-
 ### Bidirectional forces
-</summary>
 
 Among the forces that prefer decomposing a project into segments of certain size are:
 
@@ -57,13 +41,7 @@ Among the forces that prefer decomposing a project into segments of certain size
 - *Security* – a single process is easier to audit and secure than a system of services\. However, as a service grows, it may develop multiple interfaces and assimilate many libraries\. Eventually, protecting that mishmash becomes much harder than creating a secure perimeter around a distributed system\.
 
 
-</details>
-
-<details>
-<summary>
-
 ### Cohesers
-</summary>
 
 Other forces predominantly push you towards merging all your code and data together:
 
@@ -72,13 +50,7 @@ Other forces predominantly push you towards merging all your code and data toget
 - *Data analysis* – it is hard to collect data from multiple sources\. You cannot use SQL joins\. However, at some point in the distant future, you may still reach the performance limit of your single database, in theory making data analysis a kind of bidirectional force\.
 
 
-</details>
-
-<details>
-<summary>
-
 ### Decouplers
-</summary>
 
 And there are forces that try to keep your code fragmented:
 
@@ -87,13 +59,7 @@ And there are forces that try to keep your code fragmented:
 - *Organizational structure* – according to [Conway’s law](https://en.wikipedia.org/wiki/Conway%27s_law), forcing everyone to work on a shared component is among the top team performance killers, especially when time zone differences are involved\.
 
 
-</details>
-
-<details>
-<summary>
-
 ### Expansion and contraction
-</summary>
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Heart/Lifecycle.png" alt="Lifecycle" width=100% align="middle"/>
 
@@ -105,21 +71,15 @@ As your software matures, the flow of changes slows down and the business become
 
 Finally, you move to the support phase\. The best programmers leave for more active projects\. Whoever replaces them does not know the code\. The remaining flexibility decomposes in favor of quick hackarounds\. What remains is an ugly cohesive [evolutionary\-shaped mess](http://www.laputan.org/mud/), created through generations of ad\-hoc patches\.
 
-</details>
-
 ## Deconstructing patterns
 
 Imagine a dungeon with dragons\. It is made of halls connected by tunnels\. Each hall is *cohesive*\. Tunnels are narrow interfaces that *decouple* them\. A hall is amorphous – it can have any shape but it cannot open to another hall except through a tunnel – such are the rules of the game\. The tunnels both restrict the freedom of the halls and interconnect them\.
 
-<details>
-<summary>
-
 ### SOLID principles
-</summary>
 
 If *cohesion* and *decoupling* dictate software architecture, they should surface in its principles\. Let’s take a look at [SOLID](https://en.wikipedia.org/wiki/SOLID):
 
-- The *single responsibility principle*, also known as *[do one thing and do it well](https://en.wikipedia.org/wiki/Unix_philosophy#Do_One_Thing_and_Do_It_Well)*, is a general advice for keeping unrelated functionality decoupled\.
+- The *single responsibility principle*, also known as [*do one thing and do it well*](https://en.wikipedia.org/wiki/Unix_philosophy#Do_One_Thing_and_Do_It_Well), is a general advice for keeping unrelated functionality decoupled\.
 - The *open\-closed principle* and *Liskov substitution principle* decouple the logic of the parent class or the code that uses it, correspondingly, from the functionality of its subclasses\.
 - The *interface segregation principle* decouples independent parts of an object’s interface\.
 - The *dependency inversion principle* decouples an object’s users from its implementation\.
@@ -129,13 +89,7 @@ Please beware that each of those principles in and of themselves involves decoup
 
 > When we choose between cohesion and decoupling, we choose between a single component and a pair of components connected through a constraint rule\. The more decoupling, the more components and rules we have to handle\. Sooner, rather than later, the number of individual components and rules will overwhelm any developer\.
 
-</details>
-
-<details>
-<summary>
-
 ### Gang of Four patterns
-</summary>
 
 Let’s now discuss something more practical, namely the \[[GoF](Appendix_B_Books_referenced_#fsa)\] [patterns](https://en.wikipedia.org/wiki/Design_Patterns#Patterns_by_type) which seem to be ingenious but hacky ways for rearranging the roles in your code\. They override ordinary OOP rules, which is useful when you need extra flexibility\. For example, the *creational patterns* interfere with the normally cohesive *select type – create – initialize – use* sequence of operating an object\.
 
@@ -177,13 +131,7 @@ The remaining patterns pick an aspect or two of an object’s behavior and move 
 
 As we see, every \[[GoF](Appendix_B_Books_referenced_#fsa)\] pattern boils down to binding \(making *cohesive*\) and/or separating \(*decoupling*\) some kind of functionality or responsibilities\.
 
-</details>
-
-<details>
-<summary>
-
 ### Architectural metapatterns
-</summary>
 
 Finally, let’s close the book by iterating over the metapatterns and looking into their roots through the lens of unification and separation\.
 
@@ -191,17 +139,17 @@ Finally, let’s close the book by iterating over the metapatterns and looking i
 
 Basic architectures:
 
-- *[Monolith](Monolith#monolith)* keeps everything together for quick and dirty projects:
+- [*Monolith*](Monolith#monolith) keeps everything together for quick and dirty projects:
   - Total *cohesiveness* results in low latency, cost\-efficient performance, and easy debugging\.
-- *[Shards](Shards#shards)* slice a large\-scale application into multiple instances:
+- [*Shards*](Shards#shards) slice a large\-scale application into multiple instances:
   - *Decoupling* the instances enables scaling but sacrifices consistency of shared data\.
-- *[Layers](Layers#layers)* separate the high\-level code from low\-level implementation:
+- [*Layers*](Layers#layers) separate the high\-level code from low\-level implementation:
   - *Cohesion* within a layer makes it easy to implement and debug\.
   - *Decoupled* layers may vary in technologies and properties but are somewhat slower and hard to debug in\-depth\.
-- *[Services](Services#services)* divide a complex system into subdomains:
+- [*Services*](Services#services) divide a complex system into subdomains:
   - *Cohesiveness* of a service keeps it simple and efficient when it does not need to consult with other services\.
   - *Decoupling* enables development of larger codebases by multiple specialized teams but global use cases become complicated\.
-- *[Pipeline](Pipeline#pipeline)* segregates data processing into self\-contained steps:
+- [*Pipeline*](Pipeline#pipeline) segregates data processing into self\-contained steps:
   - *Decoupling* simplifies reassembling or expanding the system but increases its latency\.
 
 
@@ -209,19 +157,19 @@ Basic architectures:
 
 Grouping related functionality:
 
-- *[Middleware](Middleware#middleware)* separates the implementation of communication and/or instance management from the business logic:
+- [*Middleware*](Middleware#middleware) separates the implementation of communication and/or instance management from the business logic:
   - The *cohesive* communication layer is reliable and uniform, thus it is easy to learn\.
   - *Decoupling* communication concerns from the business logic simplifies the latter\.
-- *[Shared Repository](Shared_Repository#shared-repository)* dissociates data from code, enabling [data\-centric programming](Arranging_communication#shared-data):
+- [*Shared Repository*](Shared_Repository#shared-repository) dissociates data from code, enabling [data\-centric programming](Arranging_communication#shared-data):
   - *Cohesive* data is consistent and easy to handle\.
   - *Decoupled* business logic can be scaled or subdivided [independently](Arranging_communication#procedural-datacentric-paradigm--shared-data) of the data\.
-- *[Proxy](Proxy#proxy)* mediates between a system and its clients, taking care of one or more aspects of their communication:
+- [*Proxy*](Proxy#proxy) mediates between a system and its clients, taking care of one or more aspects of their communication:
   - A *cohesive* edge component is easier to manage and secure\.
   - *Decoupling* generic aspects simplifies business logic but usually increases latency\.
-- *[Orchestrator](Orchestrator#orchestrator)* collects a multitude of complex use cases into a dedicated layer:
+- [*Orchestrator*](Orchestrator#orchestrator) collects a multitude of complex use cases into a dedicated layer:
   - *Cohesive* use cases are easy to comprehend and debug\.
   - *Decoupling* use cases from domain logic allows for variation in technologies but increases latency and complicates in\-depth debugging\.
-- *[Combined Component](Combined_Component#combined-component)* blends two or three of the above layers:
+- [*Combined Component*](Combined_Component#combined-component) blends two or three of the above layers:
   - *Cohesion* improves performance but reduces flexibility\.
 
 
@@ -229,15 +177,15 @@ Grouping related functionality:
 
 Decoupled systems:
 
-- *[Layered Services](Layered_Services#layered-services)* first decouple the subdomains, and then the layers within each subdomain:
+- [*Layered Services*](Layered_Services#layered-services) first decouple the subdomains, and then the layers within each subdomain:
   - *Decoupled* subdomains allow for multi\-team development and large codebases but complicate global use cases\. *Decoupled* layers enable variation in technologies within a subdomain and [limit interdependencies](Arranging_communication#mutual-orchestration) between subdomains to a single layer\.
-- *[Polyglot Persistence](Polyglot_Persistence#polyglot-persistence)* divides data among multiple data stores:
+- [*Polyglot Persistence*](Polyglot_Persistence#polyglot-persistence) divides data among multiple data stores:
   - *Decoupling* improves performance through database specialization at the cost of consistency\.
-- *[Backends for Frontends](Backends_for_Frontends_BFF_#backends-for-frontends-bff)* dedicate one or two components \(a *[Proxy](Proxy#proxy)* and/or *[Orchestrator](Orchestrator#orchestrator)*\) per each kind of client\.
+- [*Backends for Frontends*](Backends_for_Frontends_BFF_#backends-for-frontends-bff) dedicate one or two components \(a [*Proxy*](Proxy#proxy) and/or [*Orchestrator*](Orchestrator#orchestrator)\) per each kind of client\.
   - *Decoupling* allows for customization on a per\-client\-type basis but makes it hard to share functionality among the clients\.
-- *[Service\-Oriented Architecture](Service_Oriented_Architecture_SOA_#serviceoriented-architecture-soa)* first segregates a large system into layers, then subdivides each layer into services:
+- [*Service\-Oriented Architecture*](Service_Oriented_Architecture_SOA_#serviceoriented-architecture-soa) first segregates a large system into layers, then subdivides each layer into services:
   - *Decoupling* layers strangely enables reuse as any component of an upper layer can access every component below it\. *Decoupling* services within the layers allows for multi\-team development\. Drawbacks include high latency, system complexity, and interdependencies\.
-- *[Hierarchy](Hierarchy#hierarchy)* recursively separates general and specialized logic, tackling complexity:
+- [*Hierarchy*](Hierarchy#hierarchy) recursively separates general and specialized logic, tackling complexity:
   - *Cohesive* general and subdomain\-specific business logic helps readability and debugging\.
   - *Decoupled* layers and subdomains allow for modification and expansion of local functionality at the cost of performance\.
 
@@ -246,145 +194,108 @@ Decoupled systems:
 
 Component implementation:
 
-- *[Plugins](Plugins#plugins)* separate customizable aspects of a system’s behavior:
+- [*Plugins*](Plugins#plugins) separate customizable aspects of a system’s behavior:
   - *Decoupling* several aspects of a system allows for it to be fine\-tuned but requires careful design and may lower performance\.
-- *[Hexagonal Architecture](Hexagonal_Architecture#hexagonal-architecture)* isolates the business logic from its external dependencies:
+- [*Hexagonal Architecture*](Hexagonal_Architecture#hexagonal-architecture) isolates the business logic from its external dependencies:
   - *Decoupling* protects from vendor lock\-in and supports automatic testing at the cost of lost optimization opportunities\.
-- *[Microkernel](Microkernel#microkernel)* mediates between resource consumers and resource producers:
+- [*Microkernel*](Microkernel#microkernel) mediates between resource consumers and resource producers:
   - *Cohesive* resource management optimizes resource usage\.
   - *Decoupling* allows for seamless replacement of resource providers\.
-- *[Mesh](Mesh#mesh)* aggregates distributed components into a virtual layer:
+- [*Mesh*](Mesh#mesh) aggregates distributed components into a virtual layer:
   - Virtual *cohesion* hides the complexity of distributed communication from client code\.
   - Actual *decoupling* \(distribution\) of the nodes enables scaling and fault tolerance\.
 
-
-</details>
 
 ## Choose your own architecture
 
 Now that we’ve seen patterns decomposed into decoupling and cohesion, we can try reconstructing architecture based on your project’s needs\.
 
-<details>
-<summary>
-
 ### Project size
-</summary>
 
 The project’s expected size is among the main determinants of the project’s architecture as both overgrown components and excessive fragmentation handicap development and maintenance\. A moderate number of components of moderate size is the desired zone of comfort\.
 
-Therefore, a one day task will likely be *[monolithic](Monolith#monolith)*, a man\-month of work needs *[layering](Layers#layers)* while anything larger calls for at least partial separation into *subdomain [modules](Services#synchronous-modules-modular-monolith-modulith)* or *[services](Services#distributed-services-servicebased-architecture-spacebased-architecture-microservices)*\. Very large projects may require further subdivision into *[Service\-Oriented Architecture](Service_Oriented_Architecture_SOA_#serviceoriented-architecture-soa)* \(*SOA*\) or *[Cell\-Based Architecture](Hierarchy#indepth-hierarchy-cellbased-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services)* \(a kind of *[Hierarchy](Hierarchy#hierarchy)*\)\.
+Therefore, a one day task will likely be [*monolithic*](Monolith#monolith), a man\-month of work needs [*layering*](Layers#layers) while anything larger calls for at least partial separation into *subdomain* [*modules*](Services#synchronous-modules-modular-monolith-modulith) or [*services*](Services#distributed-services-servicebased-architecture-spacebased-architecture-microservices)\. Very large projects may require further subdivision into [*Service\-Oriented Architecture*](Service_Oriented_Architecture_SOA_#serviceoriented-architecture-soa) \(*SOA*\) or [*Cell\-Based Architecture*](Hierarchy#indepth-hierarchy-cellbased-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services) \(a kind of [*Hierarchy*](Hierarchy#hierarchy)\)\.
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Heart/Size-1.png" alt="Size-1" width=100% align="middle"/>
 
-Any inherent decoupling within your domain is another factor to consider in the initial design\. For example, the layer with domain logic is very likely to contain independent subdomains which naturally make modules or services at next to no development or runtime cost\. Likewise, *[Top\-Down Hierarchy](Hierarchy#topdown-hierarchy-orchestrator-of-orchestrators-presentationabstractioncontrol-pac-hierarchical-modelviewcontroller-hmvc)* is a good fit for a hierarchical domain\. A domain that builds around stepwise processing of data or events may be modeled as a *[Pipeline](Pipeline#pipeline)*, which is a very flexible architectural style\.
+Any inherent decoupling within your domain is another factor to consider in the initial design\. For example, the layer with domain logic is very likely to contain independent subdomains which naturally make modules or services at next to no development or runtime cost\. Likewise, [*Top\-Down Hierarchy*](Hierarchy#topdown-hierarchy-orchestrator-of-orchestrators-presentationabstractioncontrol-pac-hierarchical-modelviewcontroller-hmvc) is a good fit for a hierarchical domain\. A domain that builds around stepwise processing of data or events may be modeled as a [*Pipeline*](Pipeline#pipeline), which is a very flexible architectural style\.
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Heart/Size-2.png" alt="Size-2" width=100% align="middle"/>
 
-The number of teams you start the project with is also important\. For the teams to be as efficient as possible you want them to be almost independent\. As every team gets ownership of one or two components, you must assure that the architecture has enough modules or services for the teams to specialize, because anything shared will likely become a bottleneck\. For example, you can hardly employ more than 3 teams with a *[layered architecture](Layers#layers)* as there are only so many layers in any system\. Thus, having a large number of teams strongly hints at *[Services](Services#services)*, *[Pipeline](Pipeline#pipeline)*, *[SOA](Service_Oriented_Architecture_SOA_#serviceoriented-architecture-soa)*, or *[Hierarchy](Hierarchy#hierarchy)*\.
+The number of teams you start the project with is also important\. For the teams to be as efficient as possible you want them to be almost independent\. As every team gets ownership of one or two components, you must assure that the architecture has enough modules or services for the teams to specialize, because anything shared will likely become a bottleneck\. For example, you can hardly employ more than 3 teams with a [*layered architecture*](Layers#layers) as there are only so many layers in any system\. Thus, having a large number of teams strongly hints at [*Services*](Services#services), [*Pipeline*](Pipeline#pipeline), [*SOA*](Service_Oriented_Architecture_SOA_#serviceoriented-architecture-soa), or [*Hierarchy*](Hierarchy#hierarchy)\.
 
-If not all the teams are available from day one, it is still preferable to initially set up component boundaries for the prospective number of teams because subdividing an already implemented component is a terrible experience\. However, it may be [easier and safer](https://martinfowler.com/bliki/MonolithFirst.html) for now to leave all the components running within a single process \(as *[modules](Services#asynchronous-modules-modular-monolith-modulith-embedded-actors)*\) to avoid the overhead of going distributed and have less trouble moving pieces of code around as needed \(as new requirements often make a joke of your original design\)\. You should be able to make *modules* into *[services](Services#distributed-services-servicebased-architecture-spacebased-architecture-microservices)* through moderate effort once that becomes an imperative\.
-
-</details>
-
-<details>
-<summary>
+If not all the teams are available from day one, it is still preferable to initially set up component boundaries for the prospective number of teams because subdividing an already implemented component is a terrible experience\. However, it may be [easier and safer](https://martinfowler.com/bliki/MonolithFirst.html) for now to leave all the components running within a single process \(as [*modules*](Services#asynchronous-modules-modular-monolith-modulith-embedded-actors)\) to avoid the overhead of going distributed and have less trouble moving pieces of code around as needed \(as new requirements often make a joke of your original design\)\. You should be able to make *modules* into [*services*](Services#distributed-services-servicebased-architecture-spacebased-architecture-microservices) through moderate effort once that becomes an imperative\.
 
 ### Domain features
-</summary>
 
 We’ve already seen above that hierarchical or pipelined domains enable the use of corresponding architectures\. There is more to it\.
 
-Sometimes you expect to have many complex use cases which cannot be matched to your subdomains because every scenario involves multiple components, thus spreading over the entire system\. You would usually collect the global use cases into a dedicated component – an *[Orchestrator](Orchestrator#orchestrator)*\. And if the *Orchestrator* grows out of control, it is [subdivided](Orchestrator#variants-by-structure-can-be-combined) into layers or services\.
+Sometimes you expect to have many complex use cases which cannot be matched to your subdomains because every scenario involves multiple components, thus spreading over the entire system\. You would usually collect the global use cases into a dedicated component – an [*Orchestrator*](Orchestrator#orchestrator)\. And if the *Orchestrator* grows out of control, it is [subdivided](Orchestrator#variants-by-structure-can-be-combined) into layers or services\.
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Heart/Features-1.png" alt="Features-1" width=100% align="middle"/>
 
-Other systems are built around data\. You cannot split it into private databases because almost every service needs access to the whole which necessitates a *[Shared Repository](Shared_Repository#shared-repository)*, or the highly performant *[Space\-Based Architecture](Shared_Repository#data-grid-of-spacebased-architecture-sba-replicated-cache-distributed-cache)*\.
+Other systems are built around data\. You cannot split it into private databases because almost every service needs access to the whole which necessitates a [*Shared Repository*](Shared_Repository#shared-repository), or the highly performant [*Space\-Based Architecture*](Shared_Repository#data-grid-of-spacebased-architecture-sba-replicated-cache-distributed-cache)\.
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Heart/Features-2.png" alt="Features-2" width=100% align="middle"/>
 
-Once you go distributed, you will likely employ a *[Middleware](Middleware#middleware)* to centralize communication between your services\. And you will have various *[Proxies](Proxy#proxy)*, such as a *[Firewall](Proxy#firewall-api-rate-limiter-api-throttling)*, a *[Reverse Proxy](Proxy#dispatcher-reverse-proxy-ingress-controller-edge-service-microgateway)*, and a *[Response Cache](Proxy#response-cache-readthrough-cache-writethrough-cache-writebehind-cache-cache-caching-layer-distributed-cache-replicated-cache)*\. You may even deploy a *Proxy* per kind of client if the clients vary in protocols, resulting in *[Backends for Frontends](Backends_for_Frontends_BFF_#backends-for-frontends-bff)* \(*BFF*\)\.
+Once you go distributed, you will likely employ a [*Middleware*](Middleware#middleware) to centralize communication between your services\. And you will have various [*Proxies*](Proxy#proxy), such as a [*Firewall*](Proxy#firewall-api-rate-limiter-api-throttling), a [*Reverse Proxy*](Proxy#dispatcher-reverse-proxy-ingress-controller-edge-service-microgateway), and a [*Response Cache*](Proxy#response-cache-readthrough-cache-writethrough-cache-writebehind-cache-cache-caching-layer-distributed-cache-replicated-cache)\. You may even deploy a *Proxy* per kind of client if the clients vary in protocols, resulting in [*Backends for Frontends*](Backends_for_Frontends_BFF_#backends-for-frontends-bff) \(*BFF*\)\.
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Heart/Features-3.png" alt="Features-3" width=100% align="middle"/>
 
-</details>
-
-<details>
-<summary>
-
 ### Runtime performance
-</summary>
 
 Moreover, there are non\-functional requirements, such as performance and fault tolerance\.
 
-High throughput is achieved by *[sharding](Shards#persistent-slice-sharding-shards-partitions-cells-amazon-definition)* or *[replicating](Shards#persistent-copy-replica)* your business logic or even your data\. Sharding also helps process huge datasets while replication improves fault tolerance\. *[Space\-Based Architecture](Combined_Component#middleware-of-spacebased-architecture)* replicates the entire dataset in memory for faster access\.
+High throughput is achieved by [*sharding*](Shards#persistent-slice-sharding-shards-partitions-cells-amazon-definition) or [*replicating*](Shards#persistent-copy-replica) your business logic or even your data\. Sharding also helps process huge datasets while replication improves fault tolerance\. [*Space\-Based Architecture*](Combined_Component#middleware-of-spacebased-architecture) replicates the entire dataset in memory for faster access\.
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Heart/Performance-1.png" alt="Performance-1" width=100% align="middle"/>
 
-Alternatively, you may use several specialized databases \(*[Polyglot Persistence](Polyglot_Persistence#polyglot-persistence)*\) or redesign a highly loaded part of your system as a self\-scaling *[Pipeline](Pipeline#pipeline)*\.
+Alternatively, you may use several specialized databases \([*Polyglot Persistence*](Polyglot_Persistence#polyglot-persistence)\) or redesign a highly loaded part of your system as a self\-scaling [*Pipeline*](Pipeline#pipeline)\.
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Heart/Performance-2.png" alt="Performance-2" width=100% align="middle"/>
 
-Scalability under uneven load is achieved through *[Function as a Service](Services#single-function-faas-nanoservices)* \(*Nanoservices*\), *[Service\-Mesh](Combined_Component#service-mesh)*\-based *[Microservices](Services#microservices)* and, to a greater extent, *[Space\-Based Architecture](Mesh#spacebased-architecture)*\.
+Scalability under uneven load is achieved through [*Function as a Service*](Services#single-function-faas-nanoservices) \(*Nanoservices*\), [*Service\-Mesh*](Combined_Component#service-mesh)\-based [*Microservices*](Services#microservices) and, to a greater extent, [*Space\-Based Architecture*](Mesh#spacebased-architecture)\.
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Heart/Performance-3.png" alt="Performance-3" width=100% align="middle"/>
 
-Fault tolerance requires you to have *[replicas](Shards#persistent-copy-replica)* of every component, including databases, ideally over multiple data centers\. If you are not that rich, be content with *[Actors](Services#actors)* or *[Mesh](Mesh#mesh)*\.
+Fault tolerance requires you to have [*replicas*](Shards#persistent-copy-replica) of every component, including databases, ideally over multiple data centers\. If you are not that rich, be content with [*Actors*](Services#actors) or [*Mesh*](Mesh#mesh)\.
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Heart/Performance-4.png" alt="Performance-4" width=100% align="middle"/>
 
 Low latency makes you place simplified first response logic close to your input, leading to:
 
-- *[Model\-View\-Presenter](Hexagonal_Architecture#modelviewpresenter-mvp-modelviewadapter-mva-modelviewviewmodel-mvvm-model-1-mvc1-documentview)* or *[Model\-View\-Controller](Hexagonal_Architecture#modelviewcontroller-mvc-actiondomainresponder-adr-resourcemethodrepresentation-rmr-model-2-mvc2-game-development-engine)* pattern families for user interaction\.
-- *[Layers](Layers#layers)* with *[strategy injection](Layers#performance)* for single hardware input\.
-- A *[Hierarchy](Hierarchy#hierarchy)* for distributed *[control](Four_kinds_of_software#control-realtime-hardware-input)* systems such as [IIoT](https://en.wikipedia.org/wiki/Industrial_internet_of_things)\.
+- [*Model\-View\-Presenter*](Hexagonal_Architecture#modelviewpresenter-mvp-modelviewadapter-mva-modelviewviewmodel-mvvm-model-1-mvc1-documentview) or [*Model\-View\-Controller*](Hexagonal_Architecture#modelviewcontroller-mvc-actiondomainresponder-adr-resourcemethodrepresentation-rmr-model-2-mvc2-game-development-engine) pattern families for user interaction\.
+- [*Layers*](Layers#layers) with [*strategy injection*](Layers#performance) for single hardware input\.
+- A [*Hierarchy*](Hierarchy#hierarchy) for distributed [*control*](Four_kinds_of_software#control-realtime-hardware-input) systems such as [IIoT](https://en.wikipedia.org/wiki/Industrial_internet_of_things)\.
 
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Heart/Performance-5.png" alt="Performance-5" width=100% align="middle"/>
 
-</details>
-
-<details>
-<summary>
-
 ### Flexibility
-</summary>
 
-If your product needs customization, you go for *[Plugins](Plugins#plugins)*\.
+If your product needs customization, you go for [*Plugins*](Plugins#plugins)\.
 
-If it is to survive for a decade, you need *[Hexagonal Architecture](Hexagonal_Architecture#hexagonal-architecture)* to be able to swap vendors\.
+If it is to survive for a decade, you need [*Hexagonal Architecture*](Hexagonal_Architecture#hexagonal-architecture) to be able to swap vendors\.
 
-If you mediate between resource or service providers and consumers, you build a *[Microkernel](Microkernel#microkernel)*\.
+If you mediate between resource or service providers and consumers, you build a [*Microkernel*](Microkernel#microkernel)\.
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Heart/Flexibility-1.png" alt="Flexibility-1" width=100% align="middle"/>
 
-When your teams develop services and you want them to be [less interdependent](Comparison_of_architectural_patterns#indirection-in-commands-and-queries), you insert an *[Anticorruption Layer](Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository)*, *[Open Host Service](Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository)*, or *[CQRS View](Polyglot_Persistence#reporting-database-cqrs-view-database-eventsourced-view-sourcealigned-native-data-product-quantum-dpq-of-data-mesh)* between them\.
+When your teams develop services and you want them to be [less interdependent](Comparison_of_architectural_patterns#indirection-in-commands-and-queries), you insert an [*Anticorruption Layer*](Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository), [*Open Host Service*](Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository), or [*CQRS View*](Polyglot_Persistence#reporting-database-cqrs-view-database-eventsourced-view-sourcealigned-native-data-product-quantum-dpq-of-data-mesh) between them\.
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Heart/Flexibility-2.png" alt="Flexibility-2" width=100% align="middle"/>
 
-When you have built a large system and really need that thorough data analytics, consider implementing a *[Data Mesh](Pipeline#data-mesh)*\.
+When you have built a large system and really need that thorough data analytics, consider implementing a [*Data Mesh*](Pipeline#data-mesh)\.
 
 <img src="https://raw.githubusercontent.com/denyspoltorak/publications/main/ArchitecturalMetapatterns/Variants/1/Data Mesh.png" alt="Data Mesh" width=100% align="middle"/>
 
-</details>
-
-<details>
-<summary>
-
 ### Every domain is unique
-</summary>
 
 No one\-size\-fits\-all\. Embedded projects or single\-player games don’t have databases and run in a single process\. High Frequency Trading bypasses the OS kernel to save microseconds\. *Middleware* and distributed databases care about quorum and leader election\. Huge\-scale data processing must account for [bit flips](https://en.wikipedia.org/wiki/Soft_error)\. A medical device should never crash\. Banks store their history forever for external audits\.
 
 There is no universal architecture\. No silver bullet pattern\. Patterns are mere tools\. Know your tools and choose wisely\.
 
-</details>
-
-<details>
-<summary>
-
 ### So it goes
-</summary>
 
 Software architecture lies lifeless in my hands, devoid of its magical colors, *like the dead iguana*\.
 
-</details>
