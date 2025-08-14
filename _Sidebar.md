@@ -1,7 +1,7 @@
 <details>
 <summary>
 
-[Introduction](Intro)
+### [Introduction](Intro)
 
 </summary>
 
@@ -13,7 +13,7 @@
 <details>
 <summary>
 
-[Part 1. Foundations](Part_1_Intro)
+### [Part 1. Foundations](Part_1_Intro)
 
 </summary>
 
@@ -27,7 +27,7 @@
 <details>
 <summary>
 
-[Part 2. Basic Metapatterns](Part_2_Intro)
+### [Part 2. Basic Metapatterns](Part_2_Intro)
 
 </summary>
 
@@ -42,7 +42,7 @@
 <details>
 <summary>
 
-[Part 3. Extension Metapatterns](Part_3_Intro)
+### [Part 3. Extension Metapatterns](Part_3_Intro)
 
 </summary>
 
@@ -57,7 +57,7 @@
 <details>
 <summary>
 
-[Part 4. Fragmented Metapatterns](Part_4_Intro)
+### [Part 4. Fragmented Metapatterns](Part_4_Intro)
 
 </summary>
 
@@ -72,7 +72,7 @@
 <details>
 <summary>
 
-[Part 5. Implementation Metapatterns](Part_5_Intro)
+### [Part 5. Implementation Metapatterns](Part_5_Intro)
 
 </summary>
 
@@ -86,7 +86,7 @@
 <details>
 <summary>
 
-[Part 6. Analytics](Part_6_Intro)
+### [Part 6. Analytics](Part_6_Intro)
 
 </summary>
 
@@ -101,7 +101,7 @@
 <details>
 <summary>
 
-[Part 7. Appendices](Part_7_Intro)
+### [Part 7. Appendices](Part_7_Intro)
 
 </summary>
 
