@@ -1,6 +1,8 @@
 <details>
 <summary>
+
 <a href="Intro">Introduction</a>
+
 </summary>
 
 - [About this book](About_this_book)
@@ -10,7 +12,9 @@
 
 <details>
 <summary>
+
 <a href="Part_1_Intro">Part 1. Foundations</a>
+
 </summary>
 
 - [Modules and complexity](Modules_and_complexity)
@@ -22,7 +26,9 @@
 
 <details>
 <summary>
+
 <a href="Part_2_Intro">Part 2. Basic Metapatterns</a>
+
 </summary>
 
 - [Monolith](Monolith)
@@ -35,7 +41,9 @@
 
 <details>
 <summary>
+
 <a href="Part_3_Intro">Part 3. Extension Metapatterns</a>
+
 </summary>
 
 - [Middleware](Middleware)
@@ -48,7 +56,9 @@
 
 <details>
 <summary>
+
 <a href="Part_4_Intro">Part 4. Fragmented Metapatterns</a>
+
 </summary>
 
 - [Layered Services](Layered_Services)
@@ -61,7 +71,9 @@
 
 <details>
 <summary>
+
 <a href="Part_5_Intro">Part 5. Implementation Metapatterns</a>
+
 </summary>
 
 - [Plugins](Plugins)
@@ -73,7 +85,9 @@
 
 <details>
 <summary>
+
 <a href="Part_6_Intro">Part 6. Analytics</a>
+
 </summary>
 
 - [Comparison of architectural patterns](Comparison_of_architectural_patterns)
@@ -86,7 +100,9 @@
 
 <details>
 <summary>
+
 <a href="Part_7_Intro">Part 7. Appendices</a>
+
 </summary>
 
 - [Appendix A. Acknowledgements.](Appendix_A_Acknowledgements_)
