@@ -1,9 +1,5 @@
 <details>
-<summary>
-
-<a href="Intro">Introduction</a>
-
-</summary>
+<summary><a href="Intro">Introduction</a></summary>
 
 - [About this book](About_this_book)
 - [Metapatterns](Metapatterns)
@@ -11,11 +7,7 @@
 </details>
 
 <details>
-<summary>
-
-<a href="Part_1_Intro">Part 1. Foundations</a>
-
-</summary>
+<summary><a href="Part_1_Intro">Part 1. Foundations</a></summary>
 
 - [Modules and complexity](Modules_and_complexity)
 - [Forces, asynchronicity, and distribution](Forces_asynchronicity_and_distribution)
@@ -25,11 +17,7 @@
 </details>
 
 <details>
-<summary>
-
-<a href="Part_2_Intro">Part 2. Basic Metapatterns</a>
-
-</summary>
+<summary><a href="Part_2_Intro">Part 2. Basic Metapatterns</a></summary>
 
 - [Monolith](Monolith)
 - [Shards](Shards)
@@ -40,11 +28,7 @@
 </details>
 
 <details>
-<summary>
-
-<a href="Part_3_Intro">Part 3. Extension Metapatterns</a>
-
-</summary>
+<summary><a href="Part_3_Intro">Part 3. Extension Metapatterns</a></summary>
 
 - [Middleware](Middleware)
 - [Shared Repository](Shared_Repository)
@@ -55,11 +39,7 @@
 </details>
 
 <details>
-<summary>
-
-<a href="Part_4_Intro">Part 4. Fragmented Metapatterns</a>
-
-</summary>
+<summary><a href="Part_4_Intro">Part 4. Fragmented Metapatterns</a></summary>
 
 - [Layered Services](Layered_Services)
 - [Polyglot Persistence](Polyglot_Persistence)
@@ -70,11 +50,7 @@
 </details>
 
 <details>
-<summary>
-
-<a href="Part_5_Intro">Part 5. Implementation Metapatterns</a>
-
-</summary>
+<summary><a href="Part_5_Intro">Part 5. Implementation Metapatterns</a></summary>
 
 - [Plugins](Plugins)
 - [Hexagonal Architecture](Hexagonal_Architecture)
@@ -84,11 +60,7 @@
 </details>
 
 <details>
-<summary>
-
-<a href="Part_6_Intro">Part 6. Analytics</a>
-
-</summary>
+<summary><a href="Part_6_Intro">Part 6. Analytics</a></summary>
 
 - [Comparison of architectural patterns](Comparison_of_architectural_patterns)
 - [Ambiguous patterns](Ambiguous_patterns)
@@ -99,11 +71,7 @@
 </details>
 
 <details>
-<summary>
-
-<a href="Part_7_Intro">Part 7. Appendices</a>
-
-</summary>
+<summary><a href="Part_7_Intro">Part 7. Appendices</a></summary>
 
 - [Appendix A. Acknowledgements.](Appendix_A_Acknowledgements_)
 - [Appendix B. Books referenced.](Appendix_B_Books_referenced_)
