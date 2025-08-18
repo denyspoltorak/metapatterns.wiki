@@ -1,23 +1,23 @@
 <details>
-<summary><a href="Intro">Introduction</a></summary>
+<summary><a href="Introduction">Introduction</a></summary>
 
-- [About this book](About_this_book)
+- [About this book](About this book)
 - [Metapatterns](Metapatterns)
 
 </details>
 
 <details>
-<summary><a href="Part_1_Intro">Part 1. Foundations</a></summary>
+<summary><a href="Part 1. Introduction">Part 1. Foundations</a></summary>
 
-- [Modules and complexity](Modules_and_complexity)
-- [Forces, asynchronicity, and distribution](Forces_asynchronicity_and_distribution)
-- [Four kinds of software](Four_kinds_of_software)
-- [Arranging communication](Arranging_communication)
+- [Modules and complexity](Modules and complexity)
+- [Forces, asynchronicity, and distribution](Forces, asynchronicity, and distribution)
+- [Four kinds of software](Four kinds of software)
+- [Arranging communication](Arranging communication)
 
 </details>
 
 <details>
-<summary><a href="Part_2_Intro">Part 2. Basic Metapatterns</a></summary>
+<summary><a href="Part 2. Introduction">Part 2. Basic Metapatterns</a></summary>
 
 - [Monolith](Monolith)
 - [Shards](Shards)
@@ -28,60 +28,60 @@
 </details>
 
 <details>
-<summary><a href="Part_3_Intro">Part 3. Extension Metapatterns</a></summary>
+<summary><a href="Part 3. Introduction">Part 3. Extension Metapatterns</a></summary>
 
 - [Middleware](Middleware)
-- [Shared Repository](Shared_Repository)
+- [Shared Repository](Shared Repository)
 - [Proxy](Proxy)
 - [Orchestrator](Orchestrator)
-- [Combined Component](Combined_Component)
+- [Combined Component](Combined Component)
 
 </details>
 
 <details>
-<summary><a href="Part_4_Intro">Part 4. Fragmented Metapatterns</a></summary>
+<summary><a href="Part 4. Introduction">Part 4. Fragmented Metapatterns</a></summary>
 
-- [Layered Services](Layered_Services)
-- [Polyglot Persistence](Polyglot_Persistence)
-- [Backends for Frontends (BFF)](Backends_for_Frontends_BFF_)
-- [Service-Oriented Architecture (SOA)](Service_Oriented_Architecture_SOA_)
+- [Layered Services](Layered Services)
+- [Polyglot Persistence](Polyglot Persistence)
+- [Backends for Frontends (BFF)](Backends for Frontends (BFF))
+- [Service-Oriented Architecture (SOA)](Service-Oriented Architecture (SOA))
 - [Hierarchy](Hierarchy)
 
 </details>
 
 <details>
-<summary><a href="Part_5_Intro">Part 5. Implementation Metapatterns</a></summary>
+<summary><a href="Part 5. Introduction">Part 5. Implementation Metapatterns</a></summary>
 
 - [Plugins](Plugins)
-- [Hexagonal Architecture](Hexagonal_Architecture)
+- [Hexagonal Architecture](Hexagonal Architecture)
 - [Microkernel](Microkernel)
 - [Mesh](Mesh)
 
 </details>
 
 <details>
-<summary><a href="Part_6_Intro">Part 6. Analytics</a></summary>
+<summary><a href="Part 6. Introduction">Part 6. Analytics</a></summary>
 
-- [Comparison of architectural patterns](Comparison_of_architectural_patterns)
-- [Ambiguous patterns](Ambiguous_patterns)
-- [Architecture and product life cycle](Architecture_and_product_life_cycle)
-- [Real-world inspirations for architectural patterns](Real_world_inspirations_for_architectural_patterns)
-- [The heart of software architecture](The_heart_of_software_architecture)
+- [Comparison of architectural patterns](Comparison of architectural patterns)
+- [Ambiguous patterns](Ambiguous patterns)
+- [Architecture and product life cycle](Architecture and product life cycle)
+- [Real-world inspirations for architectural patterns](Real-world inspirations for architectural patterns)
+- [The heart of software architecture](The heart of software architecture)
 
 </details>
 
 <details>
-<summary><a href="Part_7_Intro">Part 7. Appendices</a></summary>
+<summary><a href="Part 7. Introduction">Part 7. Appendices</a></summary>
 
-- [Appendix A. Acknowledgements.](Appendix_A_Acknowledgements_)
-- [Appendix B. Books referenced.](Appendix_B_Books_referenced_)
-- [Appendix C. Copyright.](Appendix_C_Copyright_)
-- [Appendix D. Disclaimer.](Appendix_D_Disclaimer_)
-- [Appendix E. Evolutions.](Appendix_E_Evolutions_)
-- [Appendix F. Format of a metapattern.](Appendix_F_Format_of_a_metapattern_)
-- [Appendix G. Glossary.](Appendix_G_Glossary_)
-- [Appendix H. History of changes.](Appendix_H_History_of_changes_)
-- [Appendix I. Index of patterns.](Appendix_I_Index_of_patterns_)
+- [Appendix A. Acknowledgements.](Appendix A. Acknowledgements)
+- [Appendix B. Books referenced.](Appendix B. Books referenced)
+- [Appendix C. Copyright.](Appendix C. Copyright)
+- [Appendix D. Disclaimer.](Appendix D. Disclaimer)
+- [Appendix E. Evolutions.](Appendix E. Evolutions)
+- [Appendix F. Format of a metapattern.](Appendix F. Format of a metapattern)
+- [Appendix G. Glossary.](Appendix G. Glossary)
+- [Appendix H. History of changes.](Appendix H. History of changes)
+- [Appendix I. Index of patterns.](Appendix I. Index of patterns)
 
 
 </details>
