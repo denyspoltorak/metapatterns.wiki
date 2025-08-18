@@ -19,7 +19,7 @@
 ## You’ll find inside
 
 - A structured collection of [architectural patterns](https://en.wikipedia.org/wiki/Architectural_pattern) with hundreds of NoUML diagrams\.
-- Technology\-agnostic knowledge distilled from a multitude of [sources](Appendix B. Books referenced#appendix-b-books-referenced)\.
+- Technology\-agnostic knowledge distilled from a multitude of [sources](<Appendix B. Books referenced>#appendix-b-books-referenced)\.
 - [Deconstruction](https://tvtropes.org/pmwiki/pmwiki.php/Main/GenreDeconstruction) of software architecture into its basic principles\.
 
 

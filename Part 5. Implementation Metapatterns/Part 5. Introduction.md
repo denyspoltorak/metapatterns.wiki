@@ -2,7 +2,7 @@
 
 There are patterns that describe implementation of components:
 
-### [Plugins](Plugins#plugins)
+### [Plugins](<Plugins>#plugins)
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Plugins.png" alt="Plugins" width=100%/>
@@ -12,7 +12,7 @@ The *Plugins* pattern is about separating a system’s main logic from the custo
 
 *<ins>Includes</ins>*: Plug\-In Architecture, Addons, Strategy, Hooks\.
 
-### [Hexagonal Architecture](Hexagonal Architecture#hexagonal-architecture)
+### [Hexagonal Architecture](<Hexagonal Architecture>#hexagonal-architecture)
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Hexagonal Architecture.png" alt="Hexagonal Architecture" width=100%/>
@@ -22,7 +22,7 @@ The *Plugins* pattern is about separating a system’s main logic from the custo
 
 *<ins>Includes</ins>*: Ports and Adapters, Onion Architecture, Clean Architecture; Model\-View\-Presenter \(MVP\), Model\-View\-ViewModel \(MVVM\), Model\-View\-Controller \(MVC\), and Action\-Domain\-Responder \(ADR\)\.
 
-### [Microkernel](Microkernel#microkernel)
+### [Microkernel](<Microkernel>#microkernel)
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Microkernel.png" alt="Microkernel" width=100%/>
@@ -32,7 +32,7 @@ This is another derivation of *Plugins*, with a rudimentary *core* component whi
 
 *<ins>Includes</ins>*: operating system, software framework, virtualizer, distributed runtime, interpreter, configuration file, Saga Engine, AUTOSAR Classic Platform\.
 
-### [Mesh](Mesh#mesh)
+### [Mesh](<Mesh>#mesh)
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Mesh.png" alt="Mesh" width=100%/>

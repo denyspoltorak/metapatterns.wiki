@@ -114,7 +114,7 @@
 
 *Operational complexity* – see *integration complexity*\.
 
-*Orchestration* – a kind of *workflow* where a single dedicated *component* \(*Orchestrator*\) makes use of \(usually multiple\) less *abstract components*\. *Facade* \[[GoF](Appendix B. Books referenced#fsa)\] is a good example\.
+*Orchestration* – a kind of *workflow* where a single dedicated *component* \(*Orchestrator*\) makes use of \(usually multiple\) less *abstract components*\. *Facade* \[[GoF](<Appendix B. Books referenced>#fsa)\] is a good example\.
 
 *Output* – *actions* or data that a *system* produces\.
 

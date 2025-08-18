@@ -6,11 +6,11 @@
 
 *Overspecialize, and you breed in weakness\.* Customize the system through attachable modules\.
 
-<ins>Known as:</ins> Plug\-In Architecture \[[FSA](Appendix B. Books referenced#eip)\], \(misapplied\) Microkernel \(Architecture\) \[[POSA1](Appendix B. Books referenced#peaa), [POSA4](Appendix B. Books referenced#posa3), [SAP](Appendix B. Books referenced#sahp), [FSA](Appendix B. Books referenced#eip)\], Plugin \[[PEAA](Appendix B. Books referenced#mp)\], Addons, Strategy \[[GoF](Appendix B. Books referenced#fsa), [POSA4](Appendix B. Books referenced#posa3)\], Reflection \[[POSA1](Appendix B. Books referenced#peaa), [POSA4](Appendix B. Books referenced#posa3)\], Aspects, Hooks\.
+<ins>Known as:</ins> Plug\-In Architecture \[[FSA](<Appendix B. Books referenced>#eip)\], \(misapplied\) Microkernel \(Architecture\) \[[POSA1](<Appendix B. Books referenced>#peaa), [POSA4](<Appendix B. Books referenced>#posa3), [SAP](<Appendix B. Books referenced>#sahp), [FSA](<Appendix B. Books referenced>#eip)\], Plugin \[[PEAA](<Appendix B. Books referenced>#mp)\], Addons, Strategy \[[GoF](<Appendix B. Books referenced>#fsa), [POSA4](<Appendix B. Books referenced>#posa3)\], Reflection \[[POSA1](<Appendix B. Books referenced>#peaa), [POSA4](<Appendix B. Books referenced>#posa3)\], Aspects, Hooks\.
 
-<ins>Variants:</ins> [*Hexagonal Architecture*](Hexagonal Architecture#hexagonal-architecture) and [*Microkernel*](Microkernel#microkernel) got dedicated chapters\. Plugins have many variations\.
+<ins>Variants:</ins> [*Hexagonal Architecture*](<Hexagonal Architecture>#hexagonal-architecture) and [*Microkernel*](<Microkernel>#microkernel) got dedicated chapters\. Plugins have many variations\.
 
-<ins>Structure:</ins> A [*Monolith*](Monolith#monolith) extended with one or more modules that customize its behavior\.
+<ins>Structure:</ins> A [*Monolith*](<Monolith>#monolith) extended with one or more modules that customize its behavior\.
 
 <ins>Type:</ins> Implementation, extension\.
 
@@ -22,7 +22,7 @@
 | The custom pieces may be written in a different programming language or DSL |  |
 
 
-<ins>References:</ins> \[[SAP](Appendix B. Books referenced#sahp)\] and \[[FSA](Appendix B. Books referenced#eip)\] [mistakenly](Ambiguous patterns#microkernel) call this pattern *Microkernel* and dedicate chapters to it\.
+<ins>References:</ins> \[[SAP](<Appendix B. Books referenced>#sahp)\] and \[[FSA](<Appendix B. Books referenced>#eip)\] [mistakenly](<Ambiguous patterns>#microkernel) call this pattern *Microkernel* and dedicate chapters to it\.
 
 Most systems require some extent of customizability all the way from the basic codec selection by a video player to the screens full of tools and wizards unlocked once you upgrade your subscription plan\. This is achieved by keeping the *core* functionality separate from its extensions, which are developed by either your team or external enthusiasts to modify behavior of the system\. The cost of flexibility is paid in complexity of design – the need to predict which aspects should be customizable and which APIs are good for known \(and unknown\) uses by the extensions\. Heavy communication between the core and *plugins* negatively impacts performance\.
 
@@ -30,11 +30,11 @@ Most systems require some extent of customizability all the way from the basic c
 
 Using plugins usually degrades performance\. The effect may be negligible for in\-process plugins \(such as strategies or codecs\) but it becomes noticeable if inter\-process communication or networking is involved\.
 
-The only case for a plugin to improve performance of a system that I can think up is when a part of the client’s business logic moves to a plugin of a lower layer of a system\. That is similar to the [strategy injection optimization for *Layers*](Layers#performance)\. Real\-world examples include:
+The only case for a plugin to improve performance of a system that I can think up is when a part of the client’s business logic moves to a plugin of a lower layer of a system\. That is similar to the [strategy injection optimization for *Layers*](<Layers>#performance)\. Real\-world examples include:
 
 - The use of *stored procedures* in databases,
 - HFT rules and price tables [uploaded](https://www.youtube.com/watch?v=sX2nF1fW7kI) to a network card or FPGA,
-- Customization of supplier services for varying needs of their client services in [*Domain\-Oriented Microservice Architecture*](Service-Oriented Architecture (SOA)#domainoriented-microservice-architecture-doma)\.
+- Customization of supplier services for varying needs of their client services in [*Domain\-Oriented Microservice Architecture*](<Service-Oriented Architecture (SOA)>#domainoriented-microservice-architecture-doma)\.
 
 
 <p align="center">
@@ -71,20 +71,20 @@ Each *plugin* depends on the *core*’s *API* \(for *Addons*\) or *SPI* \(for *P
 
 *Plugins*:
 
-- Implement [*Monolith*](Monolith#monolith) or sometimes [*Layers*](Layers#layers)\.
-- Extend [*Monolith*](Monolith#monolith) or [*Layers*](Layers#layers) with one or two layers of services\.
+- Implement [*Monolith*](<Monolith>#monolith) or sometimes [*Layers*](<Layers>#layers)\.
+- Extend [*Monolith*](<Monolith>#monolith) or [*Layers*](<Layers>#layers) with one or two layers of services\.
 
 
 ## Variants
 
-*Plugins* are highly variable and omnipresent if we take *Strategy* \[[GoF](Appendix B. Books referenced#fsa)\] for a kind of plugin:
+*Plugins* are highly variable and omnipresent if we take *Strategy* \[[GoF](<Appendix B. Books referenced>#fsa)\] for a kind of plugin:
 
 ### By the direction of control
 
 The terminology is not settled, but according to what I found over the Web:
 
 - True *Plugins* are registered with and called by the system’s *core*, they may call back into the core or return results – they are parts of the system\.
-- *Addons* are built on top of the system’s API and call into the system from outside – they are more like external [*Adapters*](Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository) for the system\.
+- *Addons* are built on top of the system’s API and call into the system from outside – they are more like external [*Adapters*](<Proxy>#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository) for the system\.
 
 
 ### By abstractness
@@ -103,8 +103,8 @@ A plugin may:
 - Provide input to the core \(as UI screens and [CLI](https://en.wikipedia.org/wiki/Command-line_interface) connections\)\.
 - Receive output from the core \(e\.g\. collection of statistics\)\.
 - Participate in both input and output \(like health check instrumentation\)\.
-- Take the role of [*Controller*](Orchestrator#orchestrator) \(*Orchestrator*\) – the plugin processes events from the core and decides on the core’s further behavior\.
-- Be a data processor – the plugin implements a part of a [data processing](Four kinds of software#computational-single-run-user-input) algorithm which is run by the core\. This enables platform\-specific optimizations, like SIMD or DSP\.
+- Take the role of [*Controller*](<Orchestrator>#orchestrator) \(*Orchestrator*\) – the plugin processes events from the core and decides on the core’s further behavior\.
+- Be a data processor – the plugin implements a part of a [data processing](<Four kinds of software>#computational-single-run-user-input) algorithm which is run by the core\. This enables platform\-specific optimizations, like SIMD or DSP\.
 
 
 ### By linkage
@@ -120,9 +120,9 @@ Plugins may be *built in* or selected dynamically:
 
 Plugins come in different sizes:
 
-- Small functions or classes are built into the core\. They seem to implement the *Strategy* \[[GoF](Appendix B. Books referenced#fsa)\] / *Plugins* \[[PEAA](Appendix B. Books referenced#mp)\] design patterns\.
-- [*Aspects*](https://en.wikipedia.org/wiki/Aspect_(computer_programming)), such as logging and memory management, pervade a system and are accessed from many places in its code\. *Reflection* \[[POSA1](Appendix B. Books referenced#peaa), [POSA4](Appendix B. Books referenced#posa3)\] probably belongs there\.
-- Modules are plugged in as separate system components\. This kind of *Plugins* matches the topic of this book and is further developed by [*Hexagonal Architecture*](Hexagonal Architecture#hexagonal-architecture) and [*Microkernel*](Microkernel#microkernel)\.
+- Small functions or classes are built into the core\. They seem to implement the *Strategy* \[[GoF](<Appendix B. Books referenced>#fsa)\] / *Plugins* \[[PEAA](<Appendix B. Books referenced>#mp)\] design patterns\.
+- [*Aspects*](https://en.wikipedia.org/wiki/Aspect_(computer_programming)), such as logging and memory management, pervade a system and are accessed from many places in its code\. *Reflection* \[[POSA1](<Appendix B. Books referenced>#peaa), [POSA4](<Appendix B. Books referenced>#posa3)\] probably belongs there\.
+- Modules are plugged in as separate system components\. This kind of *Plugins* matches the topic of this book and is further developed by [*Hexagonal Architecture*](<Hexagonal Architecture>#hexagonal-architecture) and [*Microkernel*](<Microkernel>#microkernel)\.
 
 
 ### By the number of instances
@@ -139,7 +139,7 @@ A plugin may be:
 Plugins may be:
 
 - Linked as a binary code called from within the core\.
-- Written in a [*domain\-specific language*](https://en.wikipedia.org/wiki/Domain-specific_language) \(*DSL*\) and [interpreted](Microkernel#interpreter-script-domainspecific-language-dsl) by the core\.
+- Written in a [*domain\-specific language*](https://en.wikipedia.org/wiki/Domain-specific_language) \(*DSL*\) and [interpreted](<Microkernel>#interpreter-script-domainspecific-language-dsl) by the core\.
 - Communicated with over a network\.
 
 

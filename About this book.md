@@ -6,7 +6,7 @@ Now, having leisure thanks to the war, burnout, unemployment and depression I ha
 
 The book is mostly technology\-agnostic\. It does not answer practical questions like “Which database should I use?” Instead it inclines towards the understanding of “When should I use a shared database?” Any specific technologies ~are easy to google~ can be found ~over the Internet~ somewhere in the Noosphere\.
 
-This book started as a rather small project to prove that patterns can be intuitively classified \(*These nightmarish creatures* can *be felled\! They* can *be beaten\!*\) but grew into a multifaceted compendium of a hundred or so architectures and architectural patterns\. It is grounded in the idea that software and system architecture evolves naturally, as opposed to being scientifically planned\. Thus, the architectures may exhibit [fractal features](Arranging communication#programming-and-architectural-paradigms), just like those in biology – merely because the [set of guidelines and forces](The heart of software architecture#cohesers-and-decouplers) remains the same for most systems that range from low\-end embedded devices to world\-wide financial networks\. Moreover, in some cases we can see the same patterns applied to hardware design\.
+This book started as a rather small project to prove that patterns can be intuitively classified \(*These nightmarish creatures* can *be felled\! They* can *be beaten\!*\) but grew into a multifaceted compendium of a hundred or so architectures and architectural patterns\. It is grounded in the idea that software and system architecture evolves naturally, as opposed to being scientifically planned\. Thus, the architectures may exhibit [fractal features](<Arranging communication>#programming-and-architectural-paradigms), just like those in biology – merely because the [set of guidelines and forces](<The heart of software architecture>#cohesers-and-decouplers) remains the same for most systems that range from low\-end embedded devices to world\-wide financial networks\. Moreover, in some cases we can see the same patterns applied to hardware design\.
 
 The idea of unifying software and system architecture is heretical\. I am well aware of that\. Still, the industry is in the early stage of alchemy these days: the same things are sold under multitudes of names, being remarketed or reinvented every decade\. If this book manages to provide rules of thumb, similar to those of biology \(a bat is a mammal, thus it should run on all four, while ostriches, as birds, must fly to Europe each spring\), I will be happy with that\. *Science makes progress funeral by funeral*\.
 
@@ -14,13 +14,13 @@ The latest version of the book is available for free on [GitHub](https://github.
 
 ## Structure of the book
 
-The [first chapter](Metapatterns#metapatterns) explains the main idea which makes this book different from others\. The following chapters in the [first part](Part 1. Introduction#part-1-foundations) touch on several general topics that are referenced throughout the book\.
+The [first chapter](<Metapatterns>#metapatterns) explains the main idea which makes this book different from others\. The following chapters in the [first part](<Part 1. Introduction>#part-1-foundations) touch on several general topics that are referenced throughout the book\.
 
-The next [four parts](Part 2. Introduction#part-2-basic-metapatterns) iterate over *metapatterns* \(clusters of closely related architectural patterns\), starting with the simplest one, namely [*Monolith*](Monolith#monolith), then heading towards more complex systems that may be derived from *Monolith* by repeatedly dissecting it with interfaces\. Each chapter describes a group of related patterns that share benefits and drawbacks, adds in a few references to books and websites, and summarizes the ways the patterns can be transformed into other architectures\. The format of these chapters is described in [Appendix F](Appendix F. Format of a metapattern#appendix-f-format-of-a-metapattern)\.
+The next [four parts](<Part 2. Introduction>#part-2-basic-metapatterns) iterate over *metapatterns* \(clusters of closely related architectural patterns\), starting with the simplest one, namely [*Monolith*](<Monolith>#monolith), then heading towards more complex systems that may be derived from *Monolith* by repeatedly dissecting it with interfaces\. Each chapter describes a group of related patterns that share benefits and drawbacks, adds in a few references to books and websites, and summarizes the ways the patterns can be transformed into other architectures\. The format of these chapters is described in [Appendix F](<Appendix F. Format of a metapattern>#appendix-f-format-of-a-metapattern)\.
 
-The [sixth part](Part 6. Introduction#part-6-analytics) of the book is analytics – the fruits of the pattern classification from the earlier parts\.
+The [sixth part](<Part 6. Introduction>#part-6-analytics) of the book is analytics – the fruits of the pattern classification from the earlier parts\.
 
-Finally, there are appendices\. [Appendix B](Appendix B. Books referenced#appendix-b-books-referenced) is the list of the books referenced, [Appendix E](Appendix E. Evolutions#appendix-e-evolutions) contains detailed evolutions of patterns and [Appendix I](Appendix I. Index of patterns#appendix-i-index-of-patterns) is the index of the patterns found in the book\.
+Finally, there are appendices\. [Appendix B](<Appendix B. Books referenced>#appendix-b-books-referenced) is the list of the books referenced, [Appendix E](<Appendix E. Evolutions>#appendix-e-evolutions) contains detailed evolutions of patterns and [Appendix I](<Appendix I. Index of patterns>#appendix-i-index-of-patterns) is the index of the patterns found in the book\.
 
 ## Diagrams
 
@@ -32,14 +32,14 @@ The diagrams are *NoUML* and most of them belong to one of the following kinds:
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Misc/Diagrams.png" alt="Diagrams" width=100%/>
 </p>
 
-Please refer to the [following chapter](Metapatterns#the-system-of-coordinates) for the legend and the system of coordinates\.
+Please refer to the [following chapter](<Metapatterns>#the-system-of-coordinates) for the legend and the system of coordinates\.
 
 ## Notation
 
-- Pattern names are given in [*Title Case Italics*](Appendix I. Index of patterns#appendix-i-index-of-patterns) and usually link to the pattern’s definition\.
+- Pattern names are given in [*Title Case Italics*](<Appendix I. Index of patterns>#appendix-i-index-of-patterns) and usually link to the pattern’s definition\.
 - The first mention of a term or a name of a pattern component is *italicized*\.
 - *Quotes and puns are in full italics*\.
-- Book references are \[[BRACKETED](Appendix B. Books referenced#appendix-b-books-referenced)\] and link to the list of the books in Appendix B\.
+- Book references are \[[BRACKETED](<Appendix B. Books referenced>#appendix-b-books-referenced)\] and link to the list of the books in Appendix B\.
 - > Supplementary explanations are grayed\-out\.
 
 
@@ -80,9 +80,9 @@ Have we been fooled?
 
 ## TLDR
 
-Compare [*Firewall*](Proxy#firewall-api-rate-limiter-api-throttling) and [*Response Cache*](Proxy#response-cache-readthrough-cache-writethrough-cache-writebehind-cache-cache-caching-layer-distributed-cache-replicated-cache)\. Both represent a system to its users and implement generic aspects of the system’s behavior\. Both are [*Proxies*](Proxy#proxy)\.
+Compare [*Firewall*](<Proxy>#firewall-api-rate-limiter-api-throttling) and [*Response Cache*](<Proxy>#response-cache-readthrough-cache-writethrough-cache-writebehind-cache-cache-caching-layer-distributed-cache-replicated-cache)\. Both represent a system to its users and implement generic aspects of the system’s behavior\. Both are [*Proxies*](<Proxy>#proxy)\.
 
-Take [*Saga Execution Component*](Orchestrator#orchestrated-saga-saga-orchestrator-saga-execution-component-transaction-script-coordinator) and [*API Composer*](Orchestrator#api-composer-remote-facade-gateway-aggregation-composed-message-processor-scattergather-mapreduce)\. Both are high\-level services that make a series of calls into an underlying system – they *orchestrate* it\. Both are [*Orchestrators*](Orchestrator#orchestrator)\.
+Take [*Saga Execution Component*](<Orchestrator>#orchestrated-saga-saga-orchestrator-saga-execution-component-transaction-script-coordinator) and [*API Composer*](<Orchestrator>#api-composer-remote-facade-gateway-aggregation-composed-message-processor-scattergather-mapreduce)\. Both are high\-level services that make a series of calls into an underlying system – they *orchestrate* it\. Both are [*Orchestrators*](<Orchestrator>#orchestrator)\.
 
 It’s that simple and stupid\. We can classify architectural patterns\.
 
