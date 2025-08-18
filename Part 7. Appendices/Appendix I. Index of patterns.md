@@ -1,5 +1,3 @@
-# Appendix I\. Index of patterns\.
-
 [Action\-Domain\-Responder](<Hexagonal Architecture#modelviewcontroller-mvc-actiondomainresponder-adr-resourcemethodrepresentation-rmr-model-2-mvc2-game-development-engine>) \(ADR\)
 
 [Actors](<Services#actors>) \(architecture\)

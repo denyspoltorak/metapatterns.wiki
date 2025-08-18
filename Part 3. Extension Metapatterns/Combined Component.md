@@ -1,5 +1,3 @@
-# Combined Component
-
 *Jack of all trades\.* Use third\-party software which covers multiple concerns\.
 
 <ins>Aspects:</ins> those of the individual components it combines\.

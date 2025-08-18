@@ -1,5 +1,3 @@
-# Part 5\. Implementation Metapatterns
-
 There are patterns that describe implementation of components:
 
 ### [Plugins](<Plugins>)

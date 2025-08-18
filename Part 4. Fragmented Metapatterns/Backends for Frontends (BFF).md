@@ -1,5 +1,3 @@
-# Backends for Frontends \(BFF\)
-
 <p align="center">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Backends for Frontends.png" alt="Backends for Frontends" width=100%/>
 </p>

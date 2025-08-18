@@ -1,5 +1,3 @@
-# Layered Services
-
 <p align="center">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Layered Services.png" alt="Layered Services" width=100%/>
 </p>

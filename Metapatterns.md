@@ -1,5 +1,3 @@
-# Metapatterns
-
 Is there a way to bring the patterns into order? They are way too many, some obscure, others overly specialized\.
 
 We can try\. On a subset\. And the subset should be:

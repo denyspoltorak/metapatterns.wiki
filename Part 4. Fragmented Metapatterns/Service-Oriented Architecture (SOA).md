@@ -1,5 +1,3 @@
-# Service\-Oriented Architecture \(SOA\)
-
 <p align="center">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Service-Oriented Architecture.png" alt="Service-Oriented Architecture" width=100%/>
 </p>

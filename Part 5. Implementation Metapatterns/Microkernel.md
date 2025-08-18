@@ -1,5 +1,3 @@
-# Microkernel
-
 <p align="center">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Microkernel.png" alt="Microkernel" width=100%/>
 </p>

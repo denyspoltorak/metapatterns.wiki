@@ -1,5 +1,3 @@
-# Monolith
-
 Let’s take a look at the simplest possible [metapattern](<Metapatterns>) – *Monolith* – and see what it can teach us\.
 
 <p align="center">

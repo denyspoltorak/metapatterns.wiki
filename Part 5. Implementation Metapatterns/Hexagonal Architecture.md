@@ -1,5 +1,3 @@
-# Hexagonal Architecture
-
 <p align="center">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Hexagonal Architecture.png" alt="Hexagonal Architecture" width=100%/>
 </p>

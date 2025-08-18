@@ -1,5 +1,3 @@
-# Appendix F\. Format of a metapattern\.
-
 The descriptions of most metapatterns follow the same format:
 
 ### Diagram

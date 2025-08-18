@@ -1,5 +1,3 @@
-# Appendix G\. Glossary\.
-
 *Abstractness* – the scope of information that a *concept* operates\. Highly abstract *concepts* describe the *system’s* behavior in less words\.
 
 *Action* – an act of a *system* that changes its environment\.

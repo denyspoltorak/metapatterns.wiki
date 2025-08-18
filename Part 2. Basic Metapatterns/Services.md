@@ -1,5 +1,3 @@
-# Services
-
 <p align="center">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Services.png" alt="Services" width=100%/>
 </p>

@@ -1,5 +1,3 @@
-# Shards
-
 <p align="center">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Shards.png" alt="Shards" width=100%/>
 </p>

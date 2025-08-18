@@ -1,5 +1,3 @@
-# Part 4\. Fragmented Metapatterns
-
 There are several patterns with no system\-wide layers\. Some of them incorporate two or three orthogonal domains which vary in abstractness to the extent that a service \(limited to a subdomain\) of one domain acts as a layer for another domain\.
 
 ### [Layered Services](<Layered Services>)

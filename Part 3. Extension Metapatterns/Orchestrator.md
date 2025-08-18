@@ -1,5 +1,3 @@
-# Orchestrator
-
 <p align="center">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Orchestrator.png" alt="Orchestrator" width=100%/>
 </p>

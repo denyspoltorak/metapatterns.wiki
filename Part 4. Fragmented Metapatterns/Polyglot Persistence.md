@@ -1,5 +1,3 @@
-# Polyglot Persistence
-
 <p align="center">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Polyglot Persistence.png" alt="Polyglot Persistence" width=100%/>
 </p>

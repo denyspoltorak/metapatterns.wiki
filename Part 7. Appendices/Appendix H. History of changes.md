@@ -1,5 +1,3 @@
-# Appendix H\. History of changes\.
-
     1.  0\.1 \(2020\) – Description of my semisynchronous *Proactor* architecture for a VoIP gateway, published by dou\.ua\. It received very positive feedback and lots of comments from the community\.
 
 

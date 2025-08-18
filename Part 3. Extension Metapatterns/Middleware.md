@@ -1,5 +1,3 @@
-# Middleware
-
 <p align="center">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Middleware.png" alt="Middleware" width=100%/>
 </p>

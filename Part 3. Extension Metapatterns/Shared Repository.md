@@ -1,5 +1,3 @@
-# Shared Repository
-
 <p align="center">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Shared Repository.png" alt="Shared Repository" width=100%/>
 </p>

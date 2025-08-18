@@ -1,5 +1,3 @@
-# Four kinds of software
-
 Software products vary in their goals which, surprisingly, determine their structure and operation\. The main features of software make a fuzzy continuous space rather than a strict set of well\-defined classification options\. Let’s examine two of its dimensions:
 
 ### Source of inputs

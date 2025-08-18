@@ -1,5 +1,3 @@
-# Forces, asynchronicity, and distribution
-
 Many systems rely on asynchronous communication between their components or are distributed over a network\. Why is dividing a system into modules or classes then not enough in real life?
 
 ## Requirements and forces

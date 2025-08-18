@@ -1,5 +1,3 @@
-# Ambiguous patterns
-
 We’ve seen a single pattern come under many names, as happens with [*Orchestrator*](<Orchestrator>), and also one name used for multiple topologies, as with [*Services*](<Services>), which may [orchestrate each other](<Arranging communication#mutual-orchestration>), make a [*Pipeline*](<Pipeline>), or be components of the [*Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)>) \(*SOA*\)\. On top of that, there are several pattern names that are often believed to be unambiguous while each of them sees conflicting definitions in books or over the web \(thanks to [*Semantic Diffusion*](https://martinfowler.com/bliki/SemanticDiffusion.html) or independent coining of the term by multiple authors\)\. Let’s explore the last kind, which is the most dangerous both for your understanding of other people and for your time wasted in arguments\.
 
 ### Monolith

@@ -1,5 +1,3 @@
-# Plugins
-
 <p align="center">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Plugins.png" alt="Plugins" width=100%/>
 </p>

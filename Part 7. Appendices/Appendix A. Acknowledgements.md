@@ -1,5 +1,3 @@
-# Appendix A\. Acknowledgements\.
-
 I remember Avraham Fraenkel of DSPG who showed me what a true manager is like\.
 
 Thanks to Alexey Nikitin and Maxim Medvedev of Keenetic who let me design a subsystem from scratch and see how it fared through years of heavy changes\.

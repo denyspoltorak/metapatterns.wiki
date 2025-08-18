@@ -1,5 +1,3 @@
-# Appendix B\. Books referenced\.
-
 <a name="ddd"></a>
 **DDD** – Domain\-Driven Design: Tackling Complexity in the Heart of Software\. *Eric Evans\. Addison\-Wesley \(2003\)\.* \(Most of these patterns are also well\-described in \[[LDDD](#gof)\]\)
 

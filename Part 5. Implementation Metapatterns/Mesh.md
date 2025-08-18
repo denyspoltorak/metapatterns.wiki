@@ -1,5 +1,3 @@
-# Mesh
-
 <p align="center">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Mesh.png" alt="Mesh" width=100%/>
 </p>
