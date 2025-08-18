@@ -2,7 +2,7 @@
 
 These patterns extend *Services*, *Shards*, or even a *Monolith* with a layer that provides an aspect or two of the system’s behavior and often glues other components together\.
 
-### [Middleware](<Middleware>#middleware)
+### [Middleware](<Middleware#middleware>)
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Middleware.png" alt="Middleware" width=100%/>
@@ -12,7 +12,7 @@ These patterns extend *Services*, *Shards*, or even a *Monolith* with a layer th
 
 *<ins>Includes</ins>*: \(Message\) Broker and Deployment Manager\.
 
-### [Shared Repository](<Shared Repository>#shared-repository)
+### [Shared Repository](<Shared Repository#shared-repository>)
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Shared Repository.png" alt="Shared Repository" width=100%/>
@@ -22,7 +22,7 @@ A *Shared Repository* stores the system’s data, maintains its integrity throug
 
 *<ins>Includes</ins>*: Shared Database, Blackboard, Data Grid of Space\-Based Architecture, Shared Memory, and Shared File System\.
 
-### [Proxy](<Proxy>#proxy)
+### [Proxy](<Proxy#proxy>)
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Proxy.png" alt="Proxy" width=100%/>
@@ -32,7 +32,7 @@ A *Proxy* mediates between a system and its clients, transparently taking care o
 
 *<ins>Includes</ins>*: Full Proxy and Half\-Proxy; Sidecar and Ambassador; Firewall, Response Cache, Load Balancer, Reverse Proxy and various Adapters, e\.g\. Anticorruption Layer, Open Host Service, XXX Abstraction Layers and Repository\.
 
-### [Orchestrator](<Orchestrator>#orchestrator)
+### [Orchestrator](<Orchestrator#orchestrator>)
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Orchestrator.png" alt="Orchestrator" width=100%/>
@@ -42,7 +42,7 @@ An *Orchestrator* implements use cases as sequences of calls to the underlying c
 
 *<ins>Includes</ins>*: Workflow Owner, Application Layer, Facade, Mediator; API Composer, Scatter\-Gather, MapReduce, Process Manager, Saga Execution Component, and Integration \(Micro\-\)Service\.
 
-### [Combined Component](<Combined Component>#combined-component)
+### [Combined Component](<Combined Component#combined-component>)
 
 Several patterns combine the functionality of two or more extension layers\.
 

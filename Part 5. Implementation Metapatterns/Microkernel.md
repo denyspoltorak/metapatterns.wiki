@@ -6,26 +6,26 @@
 
 *Communism\.* Share resources among consumers\.
 
-<ins>Known as:</ins> Microkernel \[[POSA1](<Appendix B. Books referenced>#peaa), [POSA4](<Appendix B. Books referenced>#posa3) but [not](<Ambiguous patterns>#microkernel) [SAP](<Appendix B. Books referenced>#sahp) and [FSA](<Appendix B. Books referenced>#eip)\]\.
+<ins>Known as:</ins> Microkernel \[[POSA1](<Appendix B. Books referenced#peaa>), [POSA4](<Appendix B. Books referenced#posa3>) but [not](<Ambiguous patterns#microkernel>) [SAP](<Appendix B. Books referenced#sahp>) and [FSA](<Appendix B. Books referenced#eip>)\]\.
 
 <ins>Aspects:</ins>
 
-- [Middleware](<Middleware>#middleware),
-- [Orchestrator](<Orchestrator>#orchestrator)\.
+- [Middleware](<Middleware#middleware>),
+- [Orchestrator](<Orchestrator#orchestrator>)\.
 
 
 <ins>Variants:</ins>
 
 - Operating System,
 - Software Framework,
-- Virtualizer / Hypervisor / Container Orchestrator \[[DDS](<Appendix B. Books referenced>#ddia)\] / Distributed Runtime,
-- Interpreter \[[GoF](<Appendix B. Books referenced>#fsa)\] / Script / Domain\-Specific Language \(DSL\),
+- Virtualizer / Hypervisor / Container Orchestrator \[[DDS](<Appendix B. Books referenced#ddia>)\] / Distributed Runtime,
+- Interpreter \[[GoF](<Appendix B. Books referenced#fsa>)\] / Script / Domain\-Specific Language \(DSL\),
 - Configurator / Configuration File,
 - Saga Engine,
 - [AUTOSAR Classic Platform](https://www.autosar.org/fileadmin/standards/R20-11/CP/AUTOSAR_EXP_VFB.pdf)\.
 
 
-<ins>Structure:</ins> A layer of [*Orchestrators*](<Orchestrator>#orchestrator) over a [*Middleware*](<Middleware>#middleware) over a layer of [*Services*](<Services>#services)\.
+<ins>Structure:</ins> A layer of [*Orchestrators*](<Orchestrator#orchestrator>) over a [*Middleware*](<Middleware#middleware>) over a layer of [*Services*](<Services#services>)\.
 
 <ins>Type:</ins> Implementation\.
 
@@ -39,15 +39,15 @@
 | The system is platform\-independent |  |
 
 
-<ins>References:</ins> Microkernel pattern in \[[POSA1](<Appendix B. Books referenced>#peaa)\]\.
+<ins>References:</ins> Microkernel pattern in \[[POSA1](<Appendix B. Books referenced#peaa>)\]\.
 
-While vanilla [*Plugins*](<Plugins>#plugins) and [*Hexagonal Architecture*](<Hexagonal Architecture>#hexagonal-architecture) keep the business logic in the monolithic *core* component, *Microkernel* treats the core as a thin [*Middleware*](<Middleware>#middleware) \(called *microkernel*\) that connects user\-facing applications \(*external services*\) to resource providers \(*internal services*\)\. The *resource* in question can be anything ranging from CPU time or RAM to business functions\. The external services communicate with the microkernel through its *API* while the internal services implement the microkernel's *service provider interfaces* \(*SPIs*\) \(usually there is a kind of internal service and an SPI per resource type\)\.
+While vanilla [*Plugins*](<Plugins#plugins>) and [*Hexagonal Architecture*](<Hexagonal Architecture#hexagonal-architecture>) keep the business logic in the monolithic *core* component, *Microkernel* treats the core as a thin [*Middleware*](<Middleware#middleware>) \(called *microkernel*\) that connects user\-facing applications \(*external services*\) to resource providers \(*internal services*\)\. The *resource* in question can be anything ranging from CPU time or RAM to business functions\. The external services communicate with the microkernel through its *API* while the internal services implement the microkernel's *service provider interfaces* \(*SPIs*\) \(usually there is a kind of internal service and an SPI per resource type\)\.
 
 On one hand, the pattern is very specific and feels esoteric\. On the other – it is indispensable in many domains, with many more real\-life occurrences than would be expected\. *Microkernel* finds its place where there are a variety of applications that need to use multiple shared resources, with each resource being independent of others and requiring complex management\.
 
 ### Performance
 
-The *microkernel*, being an extra layer of indirection, degrades performance\. The actual extent varies from a few percent for *OSes* and *virtualizers* to an order of magnitude for *scripts*\. A more grievous aspect of performance is that latency becomes unpredictable as soon as the system runs short of one of the shared resources: memory, disk space, CPU time, or even storage for deleted objects\. That is why [real\-time systems](<Four kinds of software>#control-realtime-hardware-input) rely on minimalistic [real\-time OS](https://en.wikipedia.org/wiki/Real-time_operating_system)es or even run on bare metal\.
+The *microkernel*, being an extra layer of indirection, degrades performance\. The actual extent varies from a few percent for *OSes* and *virtualizers* to an order of magnitude for *scripts*\. A more grievous aspect of performance is that latency becomes unpredictable as soon as the system runs short of one of the shared resources: memory, disk space, CPU time, or even storage for deleted objects\. That is why [real\-time systems](<Four kinds of software#control-realtime-hardware-input>) rely on minimalistic [real\-time OS](https://en.wikipedia.org/wiki/Real-time_operating_system)es or even run on bare metal\.
 
 It is common to see system components communicate directly via shared memory or sockets bypassing the *microkernel* to alleviate the performance penalty it introduces\.
 
@@ -64,8 +64,8 @@ The *applications* depend on the *API* of the *microkernel* while the *providers
 *Microkernel* is <ins>applicable</ins> in:
 
 - *System programming\.* You manage system resources and services which will be used by untrusted client applications\. Hide the real resources behind a trusted proxy layer\. Be ready to change the hardware platform without affecting existing client code\.
-- *Frameworks that integrate several subdomains\.* The microkernel component coordinates multiple specialized libraries\. Its API is a *Facade* \[[GoF](<Appendix B. Books referenced>#fsa)\] for the managed functionality\.
-- *Scripting or* [*DSL*](https://en.wikipedia.org/wiki/Domain-specific_language)*s\.* The microkernel is an *Interpreter* \[[GoF](<Appendix B. Books referenced>#fsa)\] which lets your clients’ code manage the underlying system\.
+- *Frameworks that integrate several subdomains\.* The microkernel component coordinates multiple specialized libraries\. Its API is a *Facade* \[[GoF](<Appendix B. Books referenced#fsa>)\] for the managed functionality\.
+- *Scripting or* [*DSL*](https://en.wikipedia.org/wiki/Domain-specific_language)*s\.* The microkernel is an *Interpreter* \[[GoF](<Appendix B. Books referenced#fsa>)\] which lets your clients’ code manage the underlying system\.
 
 
 *Microkernel* <ins>does not fit</ins>:
@@ -81,11 +81,11 @@ The *applications* depend on the *API* of the *microkernel* while the *providers
 
 *Microkernel*:
 
-- Is a specialization of [*Plugins*](<Plugins>#plugins)\.
-- Is related to [*Backends for Frontends*](<Backends for Frontends (BFF)>#backends-for-frontends-bff), which is a layer of [*Orchestrators*](<Orchestrator>#orchestrator) over a layer of [*Services*](<Services>#services); *Microkernel* adds a [*Middleware*](<Middleware>#middleware) in between\.
-- Is a kind of 2\-layered [*SOA*](<Service-Oriented Architecture (SOA)>#enterprise-soa) with an [*ESB*](<Combined Component>#enterprise-service-bus-esb)\.
-- The *microkernel* layer serves as \(implements\) a [*Middleware*](<Middleware>#middleware) for the upper \(*external*\) [*Services*](<Services>#services) and often makes an [*Orchestrator*](<Orchestrator>#orchestrator) for the lower \(*internal*\) *Services*\.
-- May be implemented by [*Mesh*](<Mesh>#mesh)\.
+- Is a specialization of [*Plugins*](<Plugins#plugins>)\.
+- Is related to [*Backends for Frontends*](<Backends for Frontends (BFF)#backends-for-frontends-bff>), which is a layer of [*Orchestrators*](<Orchestrator#orchestrator>) over a layer of [*Services*](<Services#services>); *Microkernel* adds a [*Middleware*](<Middleware#middleware>) in between\.
+- Is a kind of 2\-layered [*SOA*](<Service-Oriented Architecture (SOA)#enterprise-soa>) with an [*ESB*](<Combined Component#enterprise-service-bus-esb>)\.
+- The *microkernel* layer serves as \(implements\) a [*Middleware*](<Middleware#middleware>) for the upper \(*external*\) [*Services*](<Services#services>) and often makes an [*Orchestrator*](<Orchestrator#orchestrator>) for the lower \(*internal*\) *Services*\.
+- May be implemented by [*Mesh*](<Mesh#mesh>)\.
 
 
 ## Variants
@@ -98,7 +98,7 @@ The *applications* depend on the *API* of the *microkernel* while the *providers
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/OS.png" alt="OS" width=100%/>
 </p>
 
-The original inspiration for *Microkernel*, namely *operating systems*, provides an almost perfect example of the pattern, even though their kernels are not that “micro\-” \(unless you are running [MINIX](https://en.wikipedia.org/wiki/Minix_3#Architecture) or [QNX](https://en.wikipedia.org/wiki/QNX#Technology)\)\. [Device *drivers*](<Services>#inexact-device-drivers) \(*internal services*\) encapsulate available hardware resources and make them accessible to user\-space *applications* \(*external services*\) via an OS *kernel*\. *Drivers* for a given kind of subsystem \(e\.g\. network adapter or disk drive\) are polymorphic towards the kernel and match the hardware installed\. 
+The original inspiration for *Microkernel*, namely *operating systems*, provides an almost perfect example of the pattern, even though their kernels are not that “micro\-” \(unless you are running [MINIX](https://en.wikipedia.org/wiki/Minix_3#Architecture) or [QNX](https://en.wikipedia.org/wiki/QNX#Technology)\)\. [Device *drivers*](<Services#inexact-device-drivers>) \(*internal services*\) encapsulate available hardware resources and make them accessible to user\-space *applications* \(*external services*\) via an OS *kernel*\. *Drivers* for a given kind of subsystem \(e\.g\. network adapter or disk drive\) are polymorphic towards the kernel and match the hardware installed\. 
 
 ### Software Framework
 
@@ -106,7 +106,7 @@ The original inspiration for *Microkernel*, namely *operating systems*, provides
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Framework.png" alt="Framework" width=100%/>
 </p>
 
-The *microkernel* is a [*Facade*](<Orchestrator>#orchestrator) \[[GoF](<Appendix B. Books referenced>#fsa)\] that integrates a set of libraries and exposes a user\-friendly high\-level interface\. [PAM](https://docs.oracle.com/cd/E23824_01/html/819-2145/pam-01.html) looks like a reasonably good example\.
+The *microkernel* is a [*Facade*](<Orchestrator#orchestrator>) \[[GoF](<Appendix B. Books referenced#fsa>)\] that integrates a set of libraries and exposes a user\-friendly high\-level interface\. [PAM](https://docs.oracle.com/cd/E23824_01/html/819-2145/pam-01.html) looks like a reasonably good example\.
 
 ### Virtualizer, Hypervisor, Container Orchestrator, Distributed Runtime
 
@@ -114,7 +114,7 @@ The *microkernel* is a [*Facade*](<Orchestrator>#orchestrator) \[[GoF](<Appendix
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Virtualizer.png" alt="Virtualizer" width=100%/>
 </p>
 
-*Hypervisors* \(Xen\), PaaS and [FaaS](https://shivangsnewsletter.com/p/why-doesnt-cloudflare-use-containers), *container orchestrators* \(Kubernetes\) \[[DDS](<Appendix B. Books referenced>#ddia)\], and distributed *actor frameworks* \(Akka, Erlang/Elixir/OTP\) use resources of the underlying computer\(s\) to run guest applications\. A hypervisor virtualizes the resources of a single computer while a distributed runtime manages those of multiple servers – in the last case there are several instances of the same kind of an *internal server* which abstracts a host system\.
+*Hypervisors* \(Xen\), PaaS and [FaaS](https://shivangsnewsletter.com/p/why-doesnt-cloudflare-use-containers), *container orchestrators* \(Kubernetes\) \[[DDS](<Appendix B. Books referenced#ddia>)\], and distributed *actor frameworks* \(Akka, Erlang/Elixir/OTP\) use resources of the underlying computer\(s\) to run guest applications\. A hypervisor virtualizes the resources of a single computer while a distributed runtime manages those of multiple servers – in the last case there are several instances of the same kind of an *internal server* which abstracts a host system\.
 
 ### Interpreter, Script, Domain\-Specific Language \(DSL\)
 
@@ -122,7 +122,7 @@ The *microkernel* is a [*Facade*](<Orchestrator>#orchestrator) \[[GoF](<Appendix
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Interpreter.png" alt="Interpreter" width=100%/>
 </p>
 
-User\-provided *scripts* are run by an *Interpreter* \[[GoF](<Appendix B. Books referenced>#fsa)\] which also allows them to access a set of installed libraries\. The *Interpreter* is a microkernel, and the syntax of the script or [*DSL*](https://en.wikipedia.org/wiki/Domain-specific_language) it interprets is the microkernel’s API\.
+User\-provided *scripts* are run by an *Interpreter* \[[GoF](<Appendix B. Books referenced#fsa>)\] which also allows them to access a set of installed libraries\. The *Interpreter* is a microkernel, and the syntax of the script or [*DSL*](https://en.wikipedia.org/wiki/Domain-specific_language) it interprets is the microkernel’s API\.
 
 ### Configurator, Configuration File
 
@@ -138,7 +138,7 @@ User\-provided *scripts* are run by an *Interpreter* \[[GoF](<Appendix B. Books 
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Saga engine.png" alt="Saga engine" width=100%/>
 </p>
 
-A [*Saga*](<Orchestrator>#orchestrated-saga-saga-orchestrator-saga-execution-component-transaction-script-coordinator) \[[MP](<Appendix B. Books referenced>#lddd)\] orchestrates distributed transactions\. It may be written in a *DSL* which requires a compiler or interpreter, which is a *microkernel*, to execute\.
+A [*Saga*](<Orchestrator#orchestrated-saga-saga-orchestrator-saga-execution-component-transaction-script-coordinator>) \[[MP](<Appendix B. Books referenced#lddd>)\] orchestrates distributed transactions\. It may be written in a *DSL* which requires a compiler or interpreter, which is a *microkernel*, to execute\.
 
 ### AUTOSAR Classic Platform
 
@@ -146,9 +146,9 @@ A [*Saga*](<Orchestrator>#orchestrated-saga-saga-orchestrator-saga-execution-com
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/AUTOSAR classic.png" alt="AUTOSAR classic" width=100%/>
 </p>
 
-The [notorious](https://www.reddit.com/r/embedded/comments/leq366/comment/gmiq6d0/) [automotive standard](https://www.autosar.org/fileadmin/standards/R20-11/CP/AUTOSAR_EXP_VFB.pdf), though promoted as [*SOA*](<Service-Oriented Architecture (SOA)>#misapplied-automotive-soa), is structured as a distributed / virtualized *Microkernel*\. The application layer comprises a network of *software components* spread out over hundreds of chips which are, for some secret reason, called *electronic control units* \(*ECU*s\)\. The communication paths between the software components and much of the code are static \(auto\-generated at compilation time\)\. A software component may access hardware of its ECU via standard interfaces\.
+The [notorious](https://www.reddit.com/r/embedded/comments/leq366/comment/gmiq6d0/) [automotive standard](https://www.autosar.org/fileadmin/standards/R20-11/CP/AUTOSAR_EXP_VFB.pdf), though promoted as [*SOA*](<Service-Oriented Architecture (SOA)#misapplied-automotive-soa>), is structured as a distributed / virtualized *Microkernel*\. The application layer comprises a network of *software components* spread out over hundreds of chips which are, for some secret reason, called *electronic control units* \(*ECU*s\)\. The communication paths between the software components and much of the code are static \(auto\-generated at compilation time\)\. A software component may access hardware of its ECU via standard interfaces\.
 
-The *microkernel* shows up as *Virtual Functional Bus* \(*VFB*\) which, as a *distributed* [*Middleware*](<Middleware>#middleware), provides communication between the *applications* by virtualizing multiple *Runtime Environments* \(*RTEs*\) – the local [system interfaces](https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_EXP_LayeredSoftwareArchitecture.pdf)\.
+The *microkernel* shows up as *Virtual Functional Bus* \(*VFB*\) which, as a *distributed* [*Middleware*](<Middleware#middleware>), provides communication between the *applications* by virtualizing multiple *Runtime Environments* \(*RTEs*\) – the local [system interfaces](https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_EXP_LayeredSoftwareArchitecture.pdf)\.
 
 ## Summary
 
