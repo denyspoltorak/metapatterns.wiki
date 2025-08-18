@@ -39,7 +39,7 @@ Examples:
 
 <ins>References:</ins> *Pipes and Filters* are defined in \[[POSA1](<Appendix B. Books referenced#peaa>)\] and are the foundation for part 3 \(Derived Data\) of \[[DDIA](<Appendix B. Books referenced#ddd>)\]\. \[[DDS](<Appendix B. Books referenced#ddia>)\] has an overview of all kinds of *Pipelines* in general while \[[FSA](<Appendix B. Books referenced#eip>)\] has a chapter on *Event\-Driven Architecture*\. \[[DEDS](<Appendix B. Books referenced#dds>)\] is dedicated to *Event\-Driven Architecture*\. The \[[SAHP](<Appendix B. Books referenced#posa5>)\] chapter on *Data Mesh* was written by the pattern’s author\. \[[EIP](<Appendix B. Books referenced#deds>)\] is a whole book about distributed *Pipelines*\.
 
-*Pipeline* is a variation of [*Services*](<Services#services>) with no user sessions \[[DDS](<Appendix B. Books referenced#ddia>)\], a unidirectional data flow, and often a single message type per communication channel \(which thus becomes a *data stream*\)\. As processed data does not return to the module that requested processing, there is no common concept of request ownership or high\-level \(integration, application\) business logic, which is instead defined by the graph of connections between the components\. On the one hand, as all the services involved are equal and know nothing about each other \(their interfaces are often limited to a single entry point\), it is very easy to reshape the overall algorithm\. On the other hand, the system lacks the abstractness dimension, thus any new use case builds a separate pipeline which may easily turn the architecture into a mess of thousands of intrinsically interrelated pieces when the number of scenarios grows\. Moreover, error handling requires dedicated pipelines that roll back changes to the system’s state which had been committed by earlier steps of a failed use case\.
+*Pipeline* is a variation of [*Services*](<Services>) with no user sessions \[[DDS](<Appendix B. Books referenced#ddia>)\], a unidirectional data flow, and often a single message type per communication channel \(which thus becomes a *data stream*\)\. As processed data does not return to the module that requested processing, there is no common concept of request ownership or high\-level \(integration, application\) business logic, which is instead defined by the graph of connections between the components\. On the one hand, as all the services involved are equal and know nothing about each other \(their interfaces are often limited to a single entry point\), it is very easy to reshape the overall algorithm\. On the other hand, the system lacks the abstractness dimension, thus any new use case builds a separate pipeline which may easily turn the architecture into a mess of thousands of intrinsically interrelated pieces when the number of scenarios grows\. Moreover, error handling requires dedicated pipelines that roll back changes to the system’s state which had been committed by earlier steps of a failed use case\.
 
 ### Performance
 
@@ -82,9 +82,9 @@ See the [*Choreography* chapter](<Arranging communication#choreography>) for mor
 
 *Pipeline*:
 
-- Is a kind of [*Services*](<Services#services>) with unidirectional communication and often a single input method\.
+- Is a kind of [*Services*](<Services>) with unidirectional communication and often a single input method\.
 - Is [involved](<Comparison of architectural patterns#pipelines-in-architectural-patterns>) in [*CQRS*](<Layered Services#command-query-responsibility-segregation-cqrs>), [*Polyglot Persistence* with derived databases](<Polyglot Persistence#variants-with-derived-storage>), and [*MVC*](<Hexagonal Architecture#modelviewcontroller-mvc-actiondomainresponder-adr-resourcemethodrepresentation-rmr-model-2-mvc2-game-development-engine>)\.
-- Can be extended with a [*Proxy*](<Proxy#proxy>), [*Middleware*](<Middleware#middleware>), or [*Shared Repository*](<Shared Repository#shared-repository>)\.
+- Can be extended with a [*Proxy*](<Proxy>), [*Middleware*](<Middleware>), or [*Shared Repository*](<Shared Repository>)\.
 
 
 ## Variants by scheduling
@@ -101,7 +101,7 @@ A pipeline may be either always active or just run once in a while:
 
 ## Examples
 
-*Pipelines* can be local or distributed, linear or branched \(usually trees, but cycles may happen in practice\), they may utilize a feedback engine to keep the throughput of all their components uniform by slowing down faster steps or scaling out slower ones\. In some systems *pipes* \(channels\) or *filters* \(services\) persist data\. *Pipes* may store the processed data in files or databases to enable error recovery and [*event sourcing*](https://microservices.io/patterns/data/event-sourcing.html)\. Filters may need to read or write to a database, which is often [*shared*](<Shared Repository#shared-repository>), if the data processing relies on the system’s state\. Moreover, transferring data through a pipe may be implemented as anything ranging from a method call on the next filter to a pub/sub framework\.
+*Pipelines* can be local or distributed, linear or branched \(usually trees, but cycles may happen in practice\), they may utilize a feedback engine to keep the throughput of all their components uniform by slowing down faster steps or scaling out slower ones\. In some systems *pipes* \(channels\) or *filters* \(services\) persist data\. *Pipes* may store the processed data in files or databases to enable error recovery and [*event sourcing*](https://microservices.io/patterns/data/event-sourcing.html)\. Filters may need to read or write to a database, which is often [*shared*](<Shared Repository>), if the data processing relies on the system’s state\. Moreover, transferring data through a pipe may be implemented as anything ranging from a method call on the next filter to a pub/sub framework\.
 
 Such a variety of options enables the use of pipelines in a wide range of domains\. Notwithstanding, there are a few mainstream types of *Pipeline* architectures:
 
@@ -125,15 +125,15 @@ Examples: Unix shell pipes, processing of video streams, many types of hardware\
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Event-Driven Architecture.png" alt="Event-Driven Architecture" width=95%/>
 </p>
 
-*Event\-Driven Architecture* \(*EDA*\) means that the system is built of services which use events to communicate in a non\-blocking way\. The idea is similar to the [actor model](https://en.wikipedia.org/wiki/Actor_model) of telecom and embedded programming\. Thus, *EDA* itself does not define anything about the structure of the system \(except that it is not [*monolithic*](<Monolith#monolith>)\)\.
+*Event\-Driven Architecture* \(*EDA*\) means that the system is built of services which use events to communicate in a non\-blocking way\. The idea is similar to the [actor model](https://en.wikipedia.org/wiki/Actor_model) of telecom and embedded programming\. Thus, *EDA* itself does not define anything about the structure of the system \(except that it is not [*monolithic*](<Monolith>)\)\.
 
 In practice, there are [two kinds](https://theburningmonk.com/2020/08/choreography-vs-orchestration-in-the-land-of-serverless/) of *Event\-Driven Architectures*:
 
 - [*Choreographed*](<Arranging communication#choreography>) */ Broker Topology* / [*Event Collaboration*](https://martinfowler.com/eaaDev/EventCollaboration.html) \[[DEDS](<Appendix B. Books referenced#dds>)\] – the events are notifications \(usually via publish/subscribe\) and the services form tree\-like structures, matching our definition of *Pipeline*\.
-- [*Orchestrated*](<Arranging communication#orchestration>) */ Mediator Topology* / [*Request\-Response Collaboration*](https://martinfowler.com/eaaDev/RequestResponseCollaboration.html) – the events are request/confirmation pairs and usually there is a single entity that drives a use case by sending requests and receiving confirmations\. Such a system corresponds to our [*Services*](<Services#services>) metapattern with the supervisor being an [*Orchestrator*](<Orchestrator#orchestrator>), discussed in a separate chapter\.
+- [*Orchestrated*](<Arranging communication#orchestration>) */ Mediator Topology* / [*Request\-Response Collaboration*](https://martinfowler.com/eaaDev/RequestResponseCollaboration.html) – the events are request/confirmation pairs and usually there is a single entity that drives a use case by sending requests and receiving confirmations\. Such a system corresponds to our [*Services*](<Services>) metapattern with the supervisor being an [*Orchestrator*](<Orchestrator>), discussed in a separate chapter\.
 
 
-An ordinary *Choreographed Event\-Driven Architecture* \[[SAP](<Appendix B. Books referenced#sahp>), [FSA](<Appendix B. Books referenced#eip>), [DDS](<Appendix B. Books referenced#ddia>)\] is built as a set of subdomain services \(similar to those of the parent [*Services*](<Services#services>) metapattern\)\. Each of the services subscribes to notifications from other services which it uses as action/data inputs and produces notifications that other services may rely on\. For example, an email service may subscribe to error notifications from other services in the system to let the users know about troubles that occur while processing their orders\. It will also subscribe to the user data service’s add/edit/delete notifications to keep its user contact database updated\.
+An ordinary *Choreographed Event\-Driven Architecture* \[[SAP](<Appendix B. Books referenced#sahp>), [FSA](<Appendix B. Books referenced#eip>), [DDS](<Appendix B. Books referenced#ddia>)\] is built as a set of subdomain services \(similar to those of the parent [*Services*](<Services>) metapattern\)\. Each of the services subscribes to notifications from other services which it uses as action/data inputs and produces notifications that other services may rely on\. For example, an email service may subscribe to error notifications from other services in the system to let the users know about troubles that occur while processing their orders\. It will also subscribe to the user data service’s add/edit/delete notifications to keep its user contact database updated\.
 
 This example shows several differences from a typical *Pipes and Filters* implementation:
 
@@ -146,7 +146,7 @@ Those points translate to difference in structure: while *Pipes and Filters* is 
 
 Pipelined *Event\-Driven Architecture* \(often boosted with [event sourcing](https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing)\) works well for highly loaded systems of moderate size, but larger projects are likely to grow prohibitively complex graphs of event flows and service dependencies\. The architecture’s scalability is limited by the services’ databases and the pub/sub framework employed\.
 
-*Event\-Driven Architecture* may involve a [*Gateway*](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>) as a user\-facing event source and sink and a [*Middleware*](<Middleware#middleware>) for an application\-wise pub/sub engine\. [*Front Controller*](<Combined Component#front-controller>) \[[SAHP](<Appendix B. Books referenced#posa5>)\] or [*Stamp Coupling*](<Shared Repository#inexact-stamp-coupling>) \[[SAHP](<Appendix B. Books referenced#posa5>)\] are used if it is important to know the state of requests that are being processed by the pipeline\.
+*Event\-Driven Architecture* may involve a [*Gateway*](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>) as a user\-facing event source and sink and a [*Middleware*](<Middleware>) for an application\-wise pub/sub engine\. [*Front Controller*](<Combined Component#front-controller>) \[[SAHP](<Appendix B. Books referenced#posa5>)\] or [*Stamp Coupling*](<Shared Repository#inexact-stamp-coupling>) \[[SAHP](<Appendix B. Books referenced#posa5>)\] are used if it is important to know the state of requests that are being processed by the pipeline\.
 
 Examples: high performance web services\.
 
@@ -156,7 +156,7 @@ Examples: high performance web services\.
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Data Mesh.png" alt="Data Mesh" width=100%/>
 </p>
 
-First and foremost, [*Data Mesh*](https://martinfowler.com/articles/data-mesh-principles.html) \[[LDDD](<Appendix B. Books referenced#gof>), [SAHP](<Appendix B. Books referenced#posa5>)\] is not a [*Mesh*](<Mesh#mesh>), but rather a *Pipeline*\. This architecture applies [*CQRS*](https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs) on the system level: it separates the interfaces and channels through which the services change their state \(matching *commands* or [*OLTP*](https://en.wikipedia.org/wiki/Online_transaction_processing) of *CQRS*\) and the ones used to retrieve their data \(similar to *queries* or [*OLAP*](https://en.wikipedia.org/wiki/Online_analytical_processing)\)\. That results in two overlapping subsystems, *operational* and *analytical*, that share most of their nodes\.
+First and foremost, [*Data Mesh*](https://martinfowler.com/articles/data-mesh-principles.html) \[[LDDD](<Appendix B. Books referenced#gof>), [SAHP](<Appendix B. Books referenced#posa5>)\] is not a [*Mesh*](<Mesh>), but rather a *Pipeline*\. This architecture applies [*CQRS*](https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs) on the system level: it separates the interfaces and channels through which the services change their state \(matching *commands* or [*OLTP*](https://en.wikipedia.org/wiki/Online_transaction_processing) of *CQRS*\) and the ones used to retrieve their data \(similar to *queries* or [*OLAP*](https://en.wikipedia.org/wiki/Online_analytical_processing)\)\. That results in two overlapping subsystems, *operational* and *analytical*, that share most of their nodes\.
 
 The *operational system* is an ordinary [*Microservices*](<Services#microservices>) or [*Event\-Driven Architecture*](#choreographed-broker-topology-eventdriven-architecture-eda-event-collaboration)\. 
 
@@ -175,15 +175,15 @@ There is a pragmatic option to allow an operational service to resort to the ana
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Nanoservices.png" alt="Nanoservices" width=99%/>
 </p>
 
-A [*nanoservice*](<Services#single-function-faas-nanoservices>) is, literally, a [function as a service](https://en.wikipedia.org/wiki/Function_as_a_service) \(*FaaS*\) \[[DDS](<Appendix B. Books referenced#ddia>)\] – a stateless \(thus perfectly scalable\) component with a single input\. They can run in proprietary cloud [*Middleware*](<Middleware#middleware>) over a [*Shared Database*](<Shared Repository#shared-repository>) and are [chained into pipelines](https://increment.com/software-architecture/the-rise-of-nanoservices/), one per use case\. The code complexity stays low, but as the project grows, the integration will quickly turn into a nightmare of hundreds or thousands of interconnected services\.
+A [*nanoservice*](<Services#single-function-faas-nanoservices>) is, literally, a [function as a service](https://en.wikipedia.org/wiki/Function_as_a_service) \(*FaaS*\) \[[DDS](<Appendix B. Books referenced#ddia>)\] – a stateless \(thus perfectly scalable\) component with a single input\. They can run in proprietary cloud [*Middleware*](<Middleware>) over a [*Shared Database*](<Shared Repository>) and are [chained into pipelines](https://increment.com/software-architecture/the-rise-of-nanoservices/), one per use case\. The code complexity stays low, but as the project grows, the integration will quickly turn into a nightmare of hundreds or thousands of interconnected services\.
 
 *Nanoservices* are good for rapid development of small elastic \(dynamically scalable\) applications\. The supported load is limited by the *Shared Database*, and the project evolvability is limited by the complexity of scenarios\. As any use case is going to involve many asynchronous steps, latency is not a strong side of *Nanoservices*\.
 
 ## Evolutions
 
-*Pipeline* [inherits its set of evolutions from *Services*](<Services#evolutions>)\. Filters can be added, split in two, merged, or replaced\. Many systems employ a [*Middleware*](<Middleware#middleware>) \(a pub/sub or pipeline framework\), a [*Shared Repository*](<Shared Repository#shared-repository>) \(which may be a database or a file system\), or [*Proxies*](<Proxy#proxy>)\.
+*Pipeline* [inherits its set of evolutions from *Services*](<Services#evolutions>)\. Filters can be added, split in two, merged, or replaced\. Many systems employ a [*Middleware*](<Middleware>) \(a pub/sub or pipeline framework\), a [*Shared Repository*](<Shared Repository>) \(which may be a database or a file system\), or [*Proxies*](<Proxy>)\.
 
-There are a couple of pipeline\-specific evolutions, with more details provided in [Appendix E](<Appendix E. Evolutions#appendix-e-evolutions>):
+There are a couple of pipeline\-specific evolutions, with more details provided in [Appendix E](<Appendix E. Evolutions>):
 
 - The first service of the *Pipeline* can be promoted to a [*Front Controller*](<Combined Component#front-controller>) \[[SAHP](<Appendix B. Books referenced#posa5>)\] which tracks the status updates for every request it handles\.
 
@@ -192,7 +192,7 @@ There are a couple of pipeline\-specific evolutions, with more details provided 
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Pipeline promote Front Controller.png" alt="Pipeline promote Front Controller" width=100%/>
 </p>
 
-- Adding an [*Orchestrator*](<Orchestrator#orchestrator>) turns a *Pipeline* into normal [*Services*](<Services#services>)\. As the high\-level business logic moves into the orchestration layer, the filters don’t need to interact directly, therefore the inter\-filter communication channels disappear and the system becomes identical to *Orchestrated Services*\.
+- Adding an [*Orchestrator*](<Orchestrator>) turns a *Pipeline* into normal [*Services*](<Services>)\. As the high\-level business logic moves into the orchestration layer, the filters don’t need to interact directly, therefore the inter\-filter communication channels disappear and the system becomes identical to *Orchestrated Services*\.
 
 
 <p align="center">

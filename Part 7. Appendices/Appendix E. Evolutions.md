@@ -6,9 +6,9 @@ Duplicate and similar evolutions are omitted, and I did not write any evolutions
 
 ## Monolith: to Shards
 
-One of the main drawbacks of the monolithic architecture is its lack of scalability – a single running instance of your system may not be enough to serve all its clients no matter how many resources you add in\. If that is the case, you should consider [*Shards*](<Shards#shards>) – *multiple instances* of a monolith\. There are following options:
+One of the main drawbacks of the monolithic architecture is its lack of scalability – a single running instance of your system may not be enough to serve all its clients no matter how many resources you add in\. If that is the case, you should consider [*Shards*](<Shards>) – *multiple instances* of a monolith\. There are following options:
 
-- Self\-managed [*Shards*](<Shards#persistent-slice-sharding-shards-partitions-cells-amazon-definition>) – each instance owns a part of the system’s data and may communicate with all the other instances \(forming a [*Mesh*](<Mesh#mesh>)\)\.
+- Self\-managed [*Shards*](<Shards#persistent-slice-sharding-shards-partitions-cells-amazon-definition>) – each instance owns a part of the system’s data and may communicate with all the other instances \(forming a [*Mesh*](<Mesh>)\)\.
 - *Shards* with a [*Sharding Poxy*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) – each instance owns a part of the system’s data and relies on the external component to choose a shard for a client\.
 - A [*Pool of stateless instances*](<Shards#stateless-pool-instances-replicated-stateless-services-work-queue>) with a [*Load Balancer*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) and a [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-servicebased-architecture>) – any instance can process any request, but the database limits the throughput\.
 - A [*stateful instance per client*](<Shards#temporary-state-create-on-demand>) with an external persistent storage – each instance owns the data related to its client and runs in a virtual environment \(i\.e\. web browser or an [actor framework](<Services#distributed-runtime-function-as-a-service-faas-including-nanoservices-backend-actors>)\)\.
@@ -20,7 +20,7 @@ One of the main drawbacks of the monolithic architecture is its lack of scalabil
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith to Mesh of Shards.png" alt="Monolith to Mesh of Shards" width=100%/>
 </p>
 
-<ins>Patterns</ins>: [Sharding](<Shards#persistent-slice-sharding-shards-partitions-cells-amazon-definition>) \([Shards](<Shards#shards>)\), [Mesh](<Mesh#mesh>)\.
+<ins>Patterns</ins>: [Sharding](<Shards#persistent-slice-sharding-shards-partitions-cells-amazon-definition>) \([Shards](<Shards>)\), [Mesh](<Mesh>)\.
 
 <ins>Goal</ins>: scale a low\-latency application with weakly coupled data\.
 
@@ -48,7 +48,7 @@ It is possible to run several instances of an application \(*shards*\), with eac
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith to Isolated Shards with Load Balancer.png" alt="Monolith to Isolated Shards with Load Balancer" width=100%/>
 </p>
 
-<ins>Patterns</ins>: [Sharding](<Shards#persistent-slice-sharding-shards-partitions-cells-amazon-definition>) \([Shards](<Shards#shards>)\), [Sharding Proxy](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) \([Proxy](<Proxy#proxy>)\), [Layers](<Layers#layers>)\.
+<ins>Patterns</ins>: [Sharding](<Shards#persistent-slice-sharding-shards-partitions-cells-amazon-definition>) \([Shards](<Shards>)\), [Sharding Proxy](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) \([Proxy](<Proxy>)\), [Layers](<Layers>)\.
 
 <ins>Goal</ins>: scale an application with sliceable data\.
 
@@ -74,7 +74,7 @@ If all the data a user operates on, directly or indirectly, is never accessed by
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith to Stateless Shards with Shared DB.png" alt="Monolith to Stateless Shards with Shared DB" width=100%/>
 </p>
 
-<ins>Patterns</ins>: [Pool](<Shards#stateless-pool-instances-replicated-stateless-services-work-queue>) \([Shards](<Shards#shards>)\), [Shared Database](<Shared Repository#shared-database-integration-database-data-domain-database-of-servicebased-architecture>) \([Shared Repository](<Shared Repository#shared-repository>)\), [Load Balancer](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) \([Proxy](<Proxy#proxy>)\), [Layers](<Layers#layers>)\.
+<ins>Patterns</ins>: [Pool](<Shards#stateless-pool-instances-replicated-stateless-services-work-queue>) \([Shards](<Shards>)\), [Shared Database](<Shared Repository#shared-database-integration-database-data-domain-database-of-servicebased-architecture>) \([Shared Repository](<Shared Repository>)\), [Load Balancer](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) \([Proxy](<Proxy>)\), [Layers](<Layers>)\.
 
 <ins>Goal</ins>: achieve scalability with little effort\.
 
@@ -102,7 +102,7 @@ As data moves into a dedicated layer, the application becomes stateless and inst
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith to Instance per Client.png" alt="Monolith to Instance per Client" width=100%/>
 </p>
 
-<ins>Patterns</ins>: [Create on Demand](<Shards#temporary-state-create-on-demand>) \([Shards](<Shards#shards>)\), [Shared Repository](<Shared Repository#shared-repository>), [Virtualizer](<Microkernel#virtualizer-hypervisor-container-orchestrator-distributed-runtime>) \([Microkernel](<Microkernel#microkernel>)\), [Layers](<Layers#layers>)\.
+<ins>Patterns</ins>: [Create on Demand](<Shards#temporary-state-create-on-demand>) \([Shards](<Shards>)\), [Shared Repository](<Shared Repository>), [Virtualizer](<Microkernel#virtualizer-hypervisor-container-orchestrator-distributed-runtime>) \([Microkernel](<Microkernel>)\), [Layers](<Layers>)\.
 
 <ins>Goal</ins>: very low latency, dynamic scalability, and failure isolation\.
 
@@ -127,21 +127,21 @@ Each client gets an instance of the application which preloads their data into m
 
 ### Further steps
 
-In most cases *sharding* does not change much inside the application, thus the common evolutions for [*Monolith*](<Monolith#monolith>) \(to [*Layers*](<Layers#layers>), [*Services*](<Services#services>), and [*Pipeline*](<Pipeline#pipeline>)\) remain applicable after sharding\. We’ll focus on their scalability:
+In most cases *sharding* does not change much inside the application, thus the common evolutions for [*Monolith*](<Monolith>) \(to [*Layers*](<Layers>), [*Services*](<Services>), and [*Pipeline*](<Pipeline>)\) remain applicable after sharding\. We’ll focus on their scalability:
 
-- [*Layers*](<Layers#layers>) can be scaled \(often to a dramatic extent\) and deployed individually, as [exemplified by the *Three\-Tier Architecture*](<Forces, asynchronicity, and distribution#distribution>)\.
-- [*Services*](<Services#services>) allow for subdomains to scale independently with the help of [*Load Balancers*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) or a [*Middleware*](<Middleware#middleware>)\. They also improve performance of data storage as each service uses its own database which is often chosen to best fit its distinct needs\.
-- Granular scaling can apply to [*Pipelines*](<Pipeline#pipeline>), but in many cases that does not make much sense as pipeline components tend to be lightweight and stateless, making it easy to scale the pipeline as a whole\.
+- [*Layers*](<Layers>) can be scaled \(often to a dramatic extent\) and deployed individually, as [exemplified by the *Three\-Tier Architecture*](<Forces, asynchronicity, and distribution#distribution>)\.
+- [*Services*](<Services>) allow for subdomains to scale independently with the help of [*Load Balancers*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) or a [*Middleware*](<Middleware>)\. They also improve performance of data storage as each service uses its own database which is often chosen to best fit its distinct needs\.
+- Granular scaling can apply to [*Pipelines*](<Pipeline>), but in many cases that does not make much sense as pipeline components tend to be lightweight and stateless, making it easy to scale the pipeline as a whole\.
 
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith to Shards - Further 1.png" alt="Monolith to Shards - Further 1" width=100%/>
 </p>
 
-There are specific evolutions of [*Shards*](<Shards#shards>) that deal with their drawbacks:
+There are specific evolutions of [*Shards*](<Shards>) that deal with their drawbacks:
 
-- [*Space\-Based Architecture*](<Mesh#spacebased-architecture>) reimplements [*Shared Repository*](<Shared Repository#shared-repository>) with [*Mesh*](<Mesh#mesh>)\. Its main goal is to make the data layer dynamically scalable, but the exact results are limited by the [CAP theorem](https://en.wikipedia.org/wiki/CAP_theorem) thus, depending on the mode of action, it can provide very high performance with no consistency guarantees for a small dataset, or reasonable performance for a huge dataset\. It blends the best features of stateful [*Shards*](<Shards#shards>) and [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-servicebased-architecture>) \(being an option for either to evolve to\) but may be quite expensive to run and lacks algorithmic support for analytical queries\.
-- [*Orchestrator*](<Orchestrator#orchestrator>) is a mirror image of [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-servicebased-architecture>), another option to implement use cases that deal with data of multiple shards without the need for the shards to intercommunicate\. Stateless *Orchestrators* scale perfectly but may corrupt the data if two of them write to an overlapping set of records\.
+- [*Space\-Based Architecture*](<Mesh#spacebased-architecture>) reimplements [*Shared Repository*](<Shared Repository>) with [*Mesh*](<Mesh>)\. Its main goal is to make the data layer dynamically scalable, but the exact results are limited by the [CAP theorem](https://en.wikipedia.org/wiki/CAP_theorem) thus, depending on the mode of action, it can provide very high performance with no consistency guarantees for a small dataset, or reasonable performance for a huge dataset\. It blends the best features of stateful [*Shards*](<Shards>) and [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-servicebased-architecture>) \(being an option for either to evolve to\) but may be quite expensive to run and lacks algorithmic support for analytical queries\.
+- [*Orchestrator*](<Orchestrator>) is a mirror image of [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-servicebased-architecture>), another option to implement use cases that deal with data of multiple shards without the need for the shards to intercommunicate\. Stateless *Orchestrators* scale perfectly but may corrupt the data if two of them write to an overlapping set of records\.
 
 
 <p align="center">
@@ -150,12 +150,12 @@ There are specific evolutions of [*Shards*](<Shards#shards>) that deal with thei
 
 ## Monolith: to Layers
 
-Another drawback of [*Monolith*](<Monolith#monolith>) is its … er … monolithism\. The entire application exposes a single set of qualities and all its parts \(if they ever emerge\) are deployed together\. However, life awards flexibility: parts of a system may benefit from being written in varying languages and styles, deployed with different frequency and amount of testing, sometimes to specific hardware or end users’ devices\. They may need to [vary in security and scalability](<Forces, asynchronicity, and distribution#distribution>) as well\. Enter [*Layers*](<Layers#layers>) – a subdivision by the *level of abstractness*:
+Another drawback of [*Monolith*](<Monolith>) is its … er … monolithism\. The entire application exposes a single set of qualities and all its parts \(if they ever emerge\) are deployed together\. However, life awards flexibility: parts of a system may benefit from being written in varying languages and styles, deployed with different frequency and amount of testing, sometimes to specific hardware or end users’ devices\. They may need to [vary in security and scalability](<Forces, asynchronicity, and distribution#distribution>) as well\. Enter [*Layers*](<Layers>) – a subdivision by the *level of abstractness*:
 
-- Most *Monoliths* can be divided into three or four [*layers*](<Layers#layers>)\.
+- Most *Monoliths* can be divided into three or four [*layers*](<Layers>)\.
 - It is common to see the database separated from the main application\.
-- [*Proxies*](<Proxy#proxy>) \(e\.g\. [*Firewall*](<Proxy#firewall-api-rate-limiter-api-throttling>), [*Cache*](<Proxy#response-cache-readthrough-cache-writethrough-cache-writebehind-cache-cache-caching-layer-distributed-cache-replicated-cache>), [*Reverse Proxy*](<Proxy#dispatcher-reverse-proxy-ingress-controller-edge-service-microgateway>)\) are common additions to the system\.
-- An [*Orchestrator*](<Orchestrator#orchestrator>) adds a layer of indirection to simplify the system’s API for its clients\.
+- [*Proxies*](<Proxy>) \(e\.g\. [*Firewall*](<Proxy#firewall-api-rate-limiter-api-throttling>), [*Cache*](<Proxy#response-cache-readthrough-cache-writethrough-cache-writebehind-cache-cache-caching-layer-distributed-cache-replicated-cache>), [*Reverse Proxy*](<Proxy#dispatcher-reverse-proxy-ingress-controller-edge-service-microgateway>)\) are common additions to the system\.
+- An [*Orchestrator*](<Orchestrator>) adds a layer of indirection to simplify the system’s API for its clients\.
 
 
 ### Divide into Layers
@@ -164,7 +164,7 @@ Another drawback of [*Monolith*](<Monolith#monolith>) is its … er … monolith
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith to Layers.png" alt="Monolith to Layers" width=100%/>
 </p>
 
-<ins>Patterns</ins>: [Layers](<Layers#layers>)\.
+<ins>Patterns</ins>: [Layers](<Layers>)\.
 
 <ins>Goal</ins>: let parts of the system vary in qualities, improve the structure of the code\.
 
@@ -181,7 +181,7 @@ Most systems apply *layering* by default as it grants a lot of flexibility at ve
   - They may vary in programming language, paradigm and release cycle\.
 - Most changes are isolated to a single layer\.
 - Layering opens a way to many evolutions of the system\.
-- The code [becomes easier to read](<Modules and complexity#modules-and-complexity>)\.
+- The code [becomes easier to read](<Modules and complexity>)\.
 
 
 <ins>Cons</ins>: 
@@ -196,7 +196,7 @@ Most systems apply *layering* by default as it grants a lot of flexibility at ve
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith add Database.png" alt="Monolith add Database" width=100%/>
 </p>
 
-<ins>Patterns</ins>: [Layers](<Layers#layers>), [Shared Database](<Shared Repository#shared-database-integration-database-data-domain-database-of-servicebased-architecture>) \([Shared Repository](<Shared Repository#shared-repository>)\)\.
+<ins>Patterns</ins>: [Layers](<Layers>), [Shared Database](<Shared Repository#shared-database-integration-database-data-domain-database-of-servicebased-architecture>) \([Shared Repository](<Shared Repository>)\)\.
 
 <ins>Goal</ins>: avoid implementing a datastore\.
 
@@ -223,11 +223,11 @@ A datastore is non\-trivial to implement\. While ordinary files are good for sma
 <ins>Further steps</ins>:
 
 - Deploy multiple [*instances*](<Shards#stateless-pool-instances-replicated-stateless-services-work-queue>) of your application behind a [*Load Balancer*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>)\.
-- Continue the transition to [*Layers*](<Layers#layers>) by separating the high\-level and low\-level business logic\.
-- [*Polyglot Persistence*](<Polyglot Persistence#polyglot-persistence>) improves performance of the data layer\.
+- Continue the transition to [*Layers*](<Layers>) by separating the high\-level and low\-level business logic\.
+- [*Polyglot Persistence*](<Polyglot Persistence>) improves performance of the data layer\.
 - [*CQRS*](<Layered Services#command-query-responsibility-segregation-cqrs>) passes read and write requests through dedicated services\. 
 - [*Space\-Based Architecture*](<Shared Repository#data-grid-of-spacebased-architecture-sba-replicated-cache-distributed-cache>) is low latency and allows for dynamic scalability of the whole system, including the data layer\.
-- [*Hexagonal Architecture*](<Hexagonal Architecture#hexagonal-architecture>) will allow you to switch to another database in the future\.
+- [*Hexagonal Architecture*](<Hexagonal Architecture>) will allow you to switch to another database in the future\.
 
 
 ### Add a Proxy
@@ -236,13 +236,13 @@ A datastore is non\-trivial to implement\. While ordinary files are good for sma
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith add Proxy.png" alt="Monolith add Proxy" width=100%/>
 </p>
 
-<ins>Patterns</ins>: [Layers](<Layers#layers>), [Proxy](<Proxy#proxy>)\.
+<ins>Patterns</ins>: [Layers](<Layers>), [Proxy](<Proxy>)\.
 
 <ins>Goal</ins>: avoid implementing generic functionality\.
 
 <ins>Prerequisite</ins>: Your system serves clients \(as opposed to [controlling hardware](<Four kinds of software#control-realtime-hardware-input>)\)\.
 
-A *Proxy* is placed between your system and its clients to provide generic functionality that otherwise would have to be implemented by the system\. The kinds of *Proxy* to use with [*Monolith*](<Monolith#monolith>) are: [*Firewall*](<Proxy#firewall-api-rate-limiter-api-throttling>), [*Cache*](<Proxy#response-cache-readthrough-cache-writethrough-cache-writebehind-cache-cache-caching-layer-distributed-cache-replicated-cache>), [*Reverse Proxy*](<Proxy#dispatcher-reverse-proxy-ingress-controller-edge-service-microgateway>), and [*Adapter*](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>)\. Multiple *Proxies* can be deployed\.
+A *Proxy* is placed between your system and its clients to provide generic functionality that otherwise would have to be implemented by the system\. The kinds of *Proxy* to use with [*Monolith*](<Monolith>) are: [*Firewall*](<Proxy#firewall-api-rate-limiter-api-throttling>), [*Cache*](<Proxy#response-cache-readthrough-cache-writethrough-cache-writebehind-cache-cache-caching-layer-distributed-cache-replicated-cache>), [*Reverse Proxy*](<Proxy#dispatcher-reverse-proxy-ingress-controller-edge-service-microgateway>), and [*Adapter*](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>)\. Multiple *Proxies* can be deployed\.
 
 <ins>Pros</ins>: 
 
@@ -261,7 +261,7 @@ A *Proxy* is placed between your system and its clients to provide generic funct
 <ins>Further steps</ins>:
 
 - Another kind of *Proxy* may be added\.
-- Some systems employ a *Proxy* per client, leading to [*Backends for Frontends*](<Backends for Frontends (BFF)#backends-for-frontends-bff>)\.
+- Some systems employ a *Proxy* per client, leading to [*Backends for Frontends*](<Backends for Frontends (BFF)>)\.
 
 
 ### Add an Orchestrator
@@ -270,7 +270,7 @@ A *Proxy* is placed between your system and its clients to provide generic funct
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith add Orchestrator.png" alt="Monolith add Orchestrator" width=100%/>
 </p>
 
-<ins>Patterns</ins>: [Layers](<Layers#layers>), [Orchestrator](<Orchestrator#orchestrator>)\.
+<ins>Patterns</ins>: [Layers](<Layers>), [Orchestrator](<Orchestrator>)\.
 
 <ins>Goal</ins>: provide a high\-level API for clients to improve their developer experience and performance\.
 
@@ -292,7 +292,7 @@ A well\-designed *Orchestrator* should provide a high\-level API which is intuit
 
 <ins>Further steps</ins>:
 
-- [*Backends for Frontends*](<Backends for Frontends (BFF)#backends-for-frontends-bff>) use an *Orchestrator* per client type\.
+- [*Backends for Frontends*](<Backends for Frontends (BFF)>) use an *Orchestrator* per client type\.
 
 
 ### Further steps
@@ -305,16 +305,16 @@ Applying one of the evolutions discussed above does not prevent you from followi
 - If you don’t have an *orchestration layer* yet, you may add one\.
 
 
-Those were evolutions from *Layers* to [*Layers*](<Layers#layers>)\.
+Those were evolutions from *Layers* to [*Layers*](<Layers>)\.
 
-Another set of evolutions stems from splitting one or more *layers* into [*Services*](<Services#services>):
+Another set of evolutions stems from splitting one or more *layers* into [*Services*](<Services>):
 
-- Splitting a [*Proxy*](<Proxy#proxy>) and/or [*Orchestrator*](<Orchestrator#orchestrator>) yields [*Backends for Frontends*](<Backends for Frontends (BFF)#backends-for-frontends-bff>) where requests from each kind of client are processed by a dedicated component\.
-- Splitting the layer with the main business logic results in [*Services*](<Services#services>), possibly augmented with layers of [*Middleware*](<Middleware#middleware>), [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-servicebased-architecture>), [*Proxies*](<Proxy#proxy>) and/or [*Orchestrator*](<Orchestrator#orchestrator>)\.
-- Splitting the *database layer* leads to [*Polyglot Persistence*](<Polyglot Persistence#polyglot-persistence>) with specialized storages\.
-- If all the layers share the domain dimension and are split along it, [*Layered Services*](<Layered Services#layered-services>) \(or its subtype [*CQRS*](<Layered Services#command-query-responsibility-segregation-cqrs>)\) emerge\.
-- If each layer is split along its own domain, the system follows [*Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)#serviceoriented-architecture-soa>) that is built around component reuse\.
-- Finally, some domains support [*Hierarchy*](<Hierarchy#hierarchy>) – a tree\-like architecture where each layer takes a share of the system’s functionality\.
+- Splitting a [*Proxy*](<Proxy>) and/or [*Orchestrator*](<Orchestrator>) yields [*Backends for Frontends*](<Backends for Frontends (BFF)>) where requests from each kind of client are processed by a dedicated component\.
+- Splitting the layer with the main business logic results in [*Services*](<Services>), possibly augmented with layers of [*Middleware*](<Middleware>), [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-servicebased-architecture>), [*Proxies*](<Proxy>) and/or [*Orchestrator*](<Orchestrator>)\.
+- Splitting the *database layer* leads to [*Polyglot Persistence*](<Polyglot Persistence>) with specialized storages\.
+- If all the layers share the domain dimension and are split along it, [*Layered Services*](<Layered Services>) \(or its subtype [*CQRS*](<Layered Services#command-query-responsibility-segregation-cqrs>)\) emerge\.
+- If each layer is split along its own domain, the system follows [*Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)>) that is built around component reuse\.
+- Finally, some domains support [*Hierarchy*](<Hierarchy>) – a tree\-like architecture where each layer takes a share of the system’s functionality\.
 
 
 <p align="center">
@@ -323,10 +323,10 @@ Another set of evolutions stems from splitting one or more *layers* into [*Servi
 
 In addition,
 
-- Distributed systems usually allow for the [scaling](<Shards#shards>) of one or more layers\.
-- A layer may employ [*Plugins*](<Plugins#plugins>) for better customizability\.
-- The UI and infrastructure layers may be split and abstracted according to the rules of [*Hexagonal Architecture*](<Hexagonal Architecture#hexagonal-architecture>) \(or its subtype [*Separated Presentation*](<Hexagonal Architecture#examples--separated-presentation>)\)\.
-- The system can often be extended with [*Scripts*](<Microkernel#interpreter-script-domainspecific-language-dsl>), resulting in a kind of [*Microkernel*](<Microkernel#microkernel>)\.
+- Distributed systems usually allow for the [scaling](<Shards>) of one or more layers\.
+- A layer may employ [*Plugins*](<Plugins>) for better customizability\.
+- The UI and infrastructure layers may be split and abstracted according to the rules of [*Hexagonal Architecture*](<Hexagonal Architecture>) \(or its subtype [*Separated Presentation*](<Hexagonal Architecture#examples--separated-presentation>)\)\.
+- The system can often be extended with [*Scripts*](<Microkernel#interpreter-script-domainspecific-language-dsl>), resulting in a kind of [*Microkernel*](<Microkernel>)\.
 
 
 <p align="center">
@@ -335,12 +335,12 @@ In addition,
 
 ## Monolith: to Services
 
-The final major drawback of [*Monolith*](<Monolith#monolith>) is the cohesiveness of its code\. The rapid start of development begets a major obstacle for project growth: every developer needs to know the entire codebase to be productive and changes made by individual developers overlap and may break each other\. Such distress is usually solved by dividing the project into components along *subdomain boundaries* \(which tend to match [*bounded contexts*](https://martinfowler.com/bliki/BoundedContext.html) \[[DDD](<Appendix B. Books referenced#appendix-b-books-referenced>)\]\)\. However, that requires a lot of work, and good boundaries and APIs are [hard to design](https://martinfowler.com/bliki/MonolithFirst.html)\. Thus many organizations prefer a slower iterative transition\.
+The final major drawback of [*Monolith*](<Monolith>) is the cohesiveness of its code\. The rapid start of development begets a major obstacle for project growth: every developer needs to know the entire codebase to be productive and changes made by individual developers overlap and may break each other\. Such distress is usually solved by dividing the project into components along *subdomain boundaries* \(which tend to match [*bounded contexts*](https://martinfowler.com/bliki/BoundedContext.html) \[[DDD](<Appendix B. Books referenced>)\]\)\. However, that requires a lot of work, and good boundaries and APIs are [hard to design](https://martinfowler.com/bliki/MonolithFirst.html)\. Thus many organizations prefer a slower iterative transition\.
 
-- A *Monolith* can be split into [*Services*](<Services#services>) right away\.
+- A *Monolith* can be split into [*Services*](<Services>) right away\.
 - Or only the new features may be added as new services\.
 - Or the weakly coupled parts of existing functionality may be separated, one at a time\.
-- Some domains allow for sequential [data processing](<Four kinds of software#streaming-continuous-raw-data-input>) best described by [*Pipelines*](<Pipeline#pipeline>)\.
+- Some domains allow for sequential [data processing](<Four kinds of software#streaming-continuous-raw-data-input>) best described by [*Pipelines*](<Pipeline>)\.
 
 
 <p align="center">
@@ -353,7 +353,7 @@ The final major drawback of [*Monolith*](<Monolith#monolith>) is the cohesivenes
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith to Services.png" alt="Monolith to Services" width=100%/>
 </p>
 
-<ins>Patterns</ins>: [Services](<Services#services>)\.
+<ins>Patterns</ins>: [Services](<Services>)\.
 
 <ins>Goal</ins>: facilitate development by multiple teams, improve the code, decouple qualities of subdomains\.
 
@@ -386,13 +386,13 @@ Splitting a *Monolith* into *Services* by subdomain [is risky in the early stage
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith Split Service.png" alt="Monolith Split Service" width=100%/>
 </p>
 
-<ins>Patterns</ins>: [Services](<Services#services>)\.
+<ins>Patterns</ins>: [Services](<Services>)\.
 
 <ins>Goal</ins>: [stop digging](https://en.wikipedia.org/wiki/Law_of_holes), get some work for novices who don’t know the entire project\.
 
 <ins>Prerequisite</ins>: the new functionality you are adding or the part you are splitting is weakly coupled to the bulk of the existing *Monolith*\.
 
-If your [*Monolith*](<Monolith#monolith>) is already hard to manage, but a new functionality is needed, you can try dedicating a separate service to the new feature\(s\)\. This way the *Monolith* does not become larger – it is even possible that you will move a part of its code to the newly established service\.
+If your [*Monolith*](<Monolith>) is already hard to manage, but a new functionality is needed, you can try dedicating a separate service to the new feature\(s\)\. This way the *Monolith* does not become larger – it is even possible that you will move a part of its code to the newly established service\.
 
 If you are not adding a new feature but need to change an old one – use the chance to make the existing *Monolith* smaller by first separating the functionality which you are going to change from its bulk\. At the very minimum this two\-step process lowers the probability of breaking something unrelated to the changes of behavior required\.
 
@@ -424,7 +424,7 @@ If you are not adding a new feature but need to change an old one – use the ch
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith to Pipeline.png" alt="Monolith to Pipeline" width=100%/>
 </p>
 
-<ins>Patterns</ins>: [Pipeline](<Pipeline#pipeline>) \([Services](<Services#services>)\)\.
+<ins>Patterns</ins>: [Pipeline](<Pipeline>) \([Services](<Services>)\)\.
 
 <ins>Goal</ins>: decrease the complexity of the code, make it easy to experiment with the steps of data processing, distribute the task over multiple CPU cores, processors or computers\.
 
@@ -452,20 +452,20 @@ If you can treat your application as a chain of independent steps that transform
 
 As your knowledge of the domain and your business requirements change, you may need to move some functionality between the services to keep them loosely coupled\. Sometimes you have to merge two or three services together\. So it goes\.
 
-Systems of [*Services*](<Services#services>) or [*Pipelines*](<Pipeline#pipeline>) are quite often extended with special kinds of [*layers*](<Layers#layers>):
+Systems of [*Services*](<Services>) or [*Pipelines*](<Pipeline>) are quite often extended with special kinds of [*layers*](<Layers>):
 
-- [*Middleware*](<Middleware#middleware>) takes care of deployment, intercommunication and scaling of services\.
-- [*Shared Repository*](<Shared Repository#shared-repository>) lets services operate on and communicate through [shared data](<Arranging communication#shared-data>)\.
-- [*Proxies*](<Proxy#proxy>) are ready\-to\-use components that add generic functionality to the system\.
-- [*Orchestrator*](<Orchestrator#orchestrator>) encapsulates use cases that involve multiple services, so that the services don’t need to know about each other\.
-- Finally, there are [*Combined Components*](<Combined Component#combined-component>) that implement two or more of the above patterns in a single framework\. 
+- [*Middleware*](<Middleware>) takes care of deployment, intercommunication and scaling of services\.
+- [*Shared Repository*](<Shared Repository>) lets services operate on and communicate through [shared data](<Arranging communication#shared-data>)\.
+- [*Proxies*](<Proxy>) are ready\-to\-use components that add generic functionality to the system\.
+- [*Orchestrator*](<Orchestrator>) encapsulates use cases that involve multiple services, so that the services don’t need to know about each other\.
+- Finally, there are [*Combined Components*](<Combined Component>) that implement two or more of the above patterns in a single framework\. 
 
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith to Services - Further 1.png" alt="Monolith to Services - Further 1" width=100%/>
 </p>
 
-Each service, being a smaller *Monolith*, may evolve on its own\. Most of the evolutions of [*Monolith*](<Monolith#monolith>) are applicable\. The most common examples include:
+Each service, being a smaller *Monolith*, may evolve on its own\. Most of the evolutions of [*Monolith*](<Monolith>) are applicable\. The most common examples include:
 
 - [*Scaled \(Sharded\) Service*](<Services#scaled-service>) with a [*Load Balancer*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) and [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-servicebased-architecture>) to support high load\.
 - [*Layered Service*](<Services#layered-service>) to improve the code structure and decouple deployment of parts of a service\.
@@ -479,11 +479,11 @@ Each service, being a smaller *Monolith*, may evolve on its own\. Most of the ev
 
 ## Monolith: to Plugins
 
-The last group of evolutions which we review does not really change the monolithic nature of the application\. Instead, its goal is to improve the *customizability* of the [*Monolith*](<Monolith#monolith>):
+The last group of evolutions which we review does not really change the monolithic nature of the application\. Instead, its goal is to improve the *customizability* of the [*Monolith*](<Monolith>):
 
-- Vanilla [*Plugins*](<Plugins#plugins>) is the most direct approach which relies on replaceable bits of logic\.
-- [*Hexagonal Architecture*](<Hexagonal Architecture#hexagonal-architecture>) is a subtype of *Plugins* which is all about isolating the main code from any third\-party components it uses\.
-- [*Scripts*](<Microkernel#interpreter-script-domainspecific-language-dsl>) is a kind of [*Microkernel*](<Microkernel#microkernel>) – yet another subtype of *Plugins* – which gives users of the system full control over its behavior\.
+- Vanilla [*Plugins*](<Plugins>) is the most direct approach which relies on replaceable bits of logic\.
+- [*Hexagonal Architecture*](<Hexagonal Architecture>) is a subtype of *Plugins* which is all about isolating the main code from any third\-party components it uses\.
+- [*Scripts*](<Microkernel#interpreter-script-domainspecific-language-dsl>) is a kind of [*Microkernel*](<Microkernel>) – yet another subtype of *Plugins* – which gives users of the system full control over its behavior\.
 
 
 ### Support plugins
@@ -492,7 +492,7 @@ The last group of evolutions which we review does not really change the monolith
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith to Plugins.png" alt="Monolith to Plugins" width=100%/>
 </p>
 
-<ins>Patterns</ins>: [Plugins](<Plugins#plugins>)\.
+<ins>Patterns</ins>: [Plugins](<Plugins>)\.
 
 <ins>Goal</ins>: simplify the customization of the application’s behavior\.
 
@@ -519,7 +519,7 @@ The last group of evolutions which we review does not really change the monolith
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith to Hexagonal.png" alt="Monolith to Hexagonal" width=100%/>
 </p>
 
-<ins>Patterns</ins>: [Hexagonal Architecture](<Hexagonal Architecture#hexagonal-architecture>) \([Plugins](<Plugins#plugins>)\)\.
+<ins>Patterns</ins>: [Hexagonal Architecture](<Hexagonal Architecture>) \([Plugins](<Plugins>)\)\.
 
 <ins>Goal</ins>: isolate the business logic from external dependencies\.
 
@@ -547,7 +547,7 @@ The main business logic will communicate with all the external components throug
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith to Interpreter.png" alt="Monolith to Interpreter" width=100%/>
 </p>
 
-<ins>Patterns</ins>: [Scripts aka Interpreter](<Microkernel#interpreter-script-domainspecific-language-dsl>) \([Microkernel](<Microkernel#microkernel>) \([Plugins](<Plugins#plugins>)\)\)\.
+<ins>Patterns</ins>: [Scripts aka Interpreter](<Microkernel#interpreter-script-domainspecific-language-dsl>) \([Microkernel](<Microkernel>) \([Plugins](<Plugins>)\)\)\.
 
 <ins>Goal</ins>: allow the system’s users to implement their own business logic\.
 
@@ -570,12 +570,12 @@ The main business logic will communicate with all the external components throug
 
 ## Shards: share data
 
-One issue peculiar to [*Shards*](<Shards#shards>) is that of coordinating the instances deployed, especially if their data become coupled\. The most direct solution is to let the instances operate a component that wraps the shared data:
+One issue peculiar to [*Shards*](<Shards>) is that of coordinating the instances deployed, especially if their data become coupled\. The most direct solution is to let the instances operate a component that wraps the shared data:
 
-- If the whole dataset needs to be shared, it can be split into a [*Shared Repository*](<Shared Repository#shared-repository>) layer\. 
+- If the whole dataset needs to be shared, it can be split into a [*Shared Repository*](<Shared Repository>) layer\. 
 - If data collisions are tolerated, [*Space\-Based Architecture*](<Mesh#spacebased-architecture>) promises low latency and dynamic scalability\.
 - If a part of the system’s data becomes coupled, only that part can be moved to a *Shared Repository*, causing each instance to manage two data stores: [private and shared](<Polyglot Persistence#private-and-shared-databases>)\.
-- Another option is to split out a [*service*](<Services#services>) to own the coupled data and always deploy it as a single instance\. The remaining parts of the system become coupled to that service, not each other\.
+- Another option is to split out a [*service*](<Services>) to own the coupled data and always deploy it as a single instance\. The remaining parts of the system become coupled to that service, not each other\.
 
 
 ### Move all the data to a Shared Repository
@@ -584,7 +584,7 @@ One issue peculiar to [*Shards*](<Shards#shards>) is that of coordinating the in
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards to Shared DB.png" alt="Shards to Shared DB" width=100%/>
 </p>
 
-<ins>Patterns</ins>: [Pool](<Shards#stateless-pool-instances-replicated-stateless-services-work-queue>) \([Shards](<Shards#shards>)\), [Shared Database](<Shared Repository#shared-database-integration-database-data-domain-database-of-servicebased-architecture>) \([Shared Repository](<Shared Repository#shared-repository>)\), [Load Balancer](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) \([Proxy](<Proxy#proxy>)\), [Layers](<Layers#layers>)\.
+<ins>Patterns</ins>: [Pool](<Shards#stateless-pool-instances-replicated-stateless-services-work-queue>) \([Shards](<Shards>)\), [Shared Database](<Shared Repository#shared-database-integration-database-data-domain-database-of-servicebased-architecture>) \([Shared Repository](<Shared Repository>)\), [Load Balancer](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) \([Proxy](<Proxy>)\), [Layers](<Layers>)\.
 
 <ins>Goal</ins>: don’t struggle against the coupling of the shards, keep it simple and stupid\.
 
@@ -608,9 +608,9 @@ In case a shard needs to access data owned by any other shard, the prerequisite 
 
 <ins>Further steps</ins>:
 
-- [*Hexagonal Architecture*](<Hexagonal Architecture#hexagonal-architecture>) will let you change your database in the future\.
+- [*Hexagonal Architecture*](<Hexagonal Architecture>) will let you change your database in the future\.
 - [*Space\-Based Architecture*](<Mesh#spacebased-architecture>) decreases latency by co\-locating subsets of the data and your application\.
-- [*Polyglot Persistence*](<Polyglot Persistence#polyglot-persistence>) uses multiple specialized databases, often by separating commands and queries\. That may greatly relieve the primary \(write\) database\.
+- [*Polyglot Persistence*](<Polyglot Persistence>) uses multiple specialized databases, often by separating commands and queries\. That may greatly relieve the primary \(write\) database\.
 - [*CQRS*](<Layered Services#command-query-responsibility-segregation-cqrs>) goes even further by processing read and write requests with dedicated *services*\. 
 
 
@@ -620,7 +620,7 @@ In case a shard needs to access data owned by any other shard, the prerequisite 
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards to Space-Based Architecture.png" alt="Shards to Space-Based Architecture" width=100%/>
 </p>
 
-<ins>Patterns</ins>: [Space\-Based Architecture](<Mesh#spacebased-architecture>) \([Mesh](<Mesh#mesh>), [Shared Repository](<Shared Repository#shared-repository>)\), [Shards](<Shards#shards>), [Layers](<Layers#layers>)\.
+<ins>Patterns</ins>: [Space\-Based Architecture](<Mesh#spacebased-architecture>) \([Mesh](<Mesh>), [Shared Repository](<Shared Repository>)\), [Shards](<Shards>), [Layers](<Layers>)\.
 
 <ins>Goal</ins>: don’t struggle against the coupling between the shards, maintain high performance\.
 
@@ -651,7 +651,7 @@ Though *Space\-Based Architecture* may provide multiple modes of action, includi
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards add Shared DB.png" alt="Shards add Shared DB" width=100%/>
 </p>
 
-<ins>Patterns</ins>: [Shards](<Shards#shards>), [Private and Shared Databases](<Polyglot Persistence#private-and-shared-databases>) \([Polyglot Persistence](<Polyglot Persistence#polyglot-persistence>)\), [Shared Database](<Shared Repository#shared-database-integration-database-data-domain-database-of-servicebased-architecture>) \([Shared Repository](<Shared Repository#shared-repository>)\), [Layers](<Layers#layers>)\.
+<ins>Patterns</ins>: [Shards](<Shards>), [Private and Shared Databases](<Polyglot Persistence#private-and-shared-databases>) \([Polyglot Persistence](<Polyglot Persistence>)\), [Shared Database](<Shared Repository#shared-database-integration-database-data-domain-database-of-servicebased-architecture>) \([Shared Repository](<Shared Repository>)\), [Layers](<Layers>)\.
 
 <ins>Goal</ins>: solve the coupling between shards without losing performance\.
 
@@ -659,7 +659,7 @@ Though *Space\-Based Architecture* may provide multiple modes of action, includi
 
 If a subset of the data is accessed by all the shards, that subset can be moved to a dedicated database, which is likely to be fast if only because it is small\. Using a distributed database that keeps its data synchronized on all the shards may be even faster\.
 
-This approach resembles [*Shared Kernel*](https://ddd-practitioners.com/home/glossary/bounded-context/bounded-context-relationship/shared-kernel/) \[[DDD](<Appendix B. Books referenced#appendix-b-books-referenced>)\]\.
+This approach resembles [*Shared Kernel*](https://ddd-practitioners.com/home/glossary/bounded-context/bounded-context-relationship/shared-kernel/) \[[DDD](<Appendix B. Books referenced>)\]\.
 
 <ins>Pros</ins>: 
 
@@ -677,7 +677,7 @@ This approach resembles [*Shared Kernel*](https://ddd-practitioners.com/home/glo
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards split Shared Service.png" alt="Shards split Shared Service" width=100%/>
 </p>
 
-<ins>Patterns</ins>: [Services](<Services#services>), [Shards](<Shards#shards>)\.
+<ins>Patterns</ins>: [Services](<Services>), [Shards](<Shards>)\.
 
 <ins>Goal</ins>: solve the coupling between the shards in an honorable way\.
 
@@ -685,7 +685,7 @@ This approach resembles [*Shared Kernel*](https://ddd-practitioners.com/home/glo
 
 If a part of the domain is too cohesive to be sharded, we can often move it from the main application into a dedicated service\. That way the main application remains sharded while the new service exists as a single instance\. In rare cases there is a chance to re\-shard the new service with a sharding key which is different from the one used for sharding the main application\.
 
-This approach resembles [*Shared Kernel*](https://ddd-practitioners.com/home/glossary/bounded-context/bounded-context-relationship/shared-kernel/) \[[DDD](<Appendix B. Books referenced#appendix-b-books-referenced>)\]\.
+This approach resembles [*Shared Kernel*](https://ddd-practitioners.com/home/glossary/bounded-context/bounded-context-relationship/shared-kernel/) \[[DDD](<Appendix B. Books referenced>)\]\.
 
 <ins>Pros</ins>: 
 
@@ -703,12 +703,12 @@ This approach resembles [*Shared Kernel*](https://ddd-practitioners.com/home/glo
 
 ## Shards: share logic
 
-Other cases are better solved by extracting the logic that manipulates multiple [*shards*](<Shards#shards>):
+Other cases are better solved by extracting the logic that manipulates multiple [*shards*](<Shards>):
 
-- Splitting a [*service*](<Services#services>) \(as discussed [above](#split-a-service-with-the-coupled-data)\) yields a component that represents both shared data and shared logic\.
-- Adding a [*Middleware*](<Middleware#middleware>) lets the shards communicate with each other without keeping direct connections\. It also may do housekeeping: error recovery, replication, and scaling\.
+- Splitting a [*service*](<Services>) \(as discussed [above](#split-a-service-with-the-coupled-data)\) yields a component that represents both shared data and shared logic\.
+- Adding a [*Middleware*](<Middleware>) lets the shards communicate with each other without keeping direct connections\. It also may do housekeeping: error recovery, replication, and scaling\.
 - A [*Sharding Proxy*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) hides the existence of the shards from clients\.
-- An [*Orchestrator*](<Orchestrator#orchestrator>) calls \(or messages\) multiple shards to serve a user request\. That relieves the shards of the need to coordinate their states and actions by themselves\.
+- An [*Orchestrator*](<Orchestrator>) calls \(or messages\) multiple shards to serve a user request\. That relieves the shards of the need to coordinate their states and actions by themselves\.
 
 
 ### Add a Middleware
@@ -717,7 +717,7 @@ Other cases are better solved by extracting the logic that manipulates multiple 
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards add Middleware.png" alt="Shards add Middleware" width=100%/>
 </p>
 
-<ins>Patterns</ins>: [Shards](<Shards#shards>), [Middleware](<Middleware#middleware>), [Layers](<Layers#layers>)\.
+<ins>Patterns</ins>: [Shards](<Shards>), [Middleware](<Middleware>), [Layers](<Layers>)\.
 
 <ins>Goal</ins>: simplify communication between shards, their deployment, and recovery\.
 
@@ -743,7 +743,7 @@ A *Middleware* transports messages between shards, checks their health and recov
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards add Load Balancer.png" alt="Shards add Load Balancer" width=100%/>
 </p>
 
-<ins>Patterns</ins>: [Shards](<Shards#shards>), [Sharding Proxy](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) \([Proxy](<Proxy#proxy>)\), [Layers](<Layers#layers>)\.
+<ins>Patterns</ins>: [Shards](<Shards>), [Sharding Proxy](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) \([Proxy](<Proxy>)\), [Layers](<Layers>)\.
 
 <ins>Goal</ins>: simplify the code on the client side, hide your implementation from clients\.
 
@@ -770,7 +770,7 @@ The client application may know the address of the shard which serves it and con
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards use Orchestrator.png" alt="Shards use Orchestrator" width=100%/>
 </p>
 
-<ins>Patterns</ins>: [Shards](<Shards#shards>), [Orchestrator](<Orchestrator#orchestrator>), [Layers](<Layers#layers>)\.
+<ins>Patterns</ins>: [Shards](<Shards>), [Orchestrator](<Orchestrator>), [Layers](<Layers>)\.
 
 <ins>Goal</ins>: isolate the shards from awareness of each other\.
 
@@ -801,11 +801,11 @@ When a high\-level scenario uses multiple shards \([*Scatter\-Gather* and *MapRe
 
 ## Layers: make more layers
 
-Not all the layered architectures are equally layered\. A [*Monolith*](<Monolith#monolith>) with a [*Proxy*](<Proxy#proxy>) or database has already stepped into the realm of [*Layers*](<Layers#layers>) but is far from reaping all of its benefits\. It may continue its journey in a few ways that [were earlier discussed](#monolith-to-layers) for *Monolith*:
+Not all the layered architectures are equally layered\. A [*Monolith*](<Monolith>) with a [*Proxy*](<Proxy>) or database has already stepped into the realm of [*Layers*](<Layers>) but is far from reaping all of its benefits\. It may continue its journey in a few ways that [were earlier discussed](#monolith-to-layers) for *Monolith*:
 
 - Employing a *database* \(if you don’t use one\) lets you rely on a thoroughly optimized state\-of\-the\-art subsystem for data processing and storage\.
-- [*Proxies*](<Proxy#proxy>) are similarly reusable generic modules to be added at will\.
-- Implementing an [*Orchestrator*](<Orchestrator#orchestrator>) on top of your system may improve programming experience and runtime performance for your clients\.
+- [*Proxies*](<Proxy>) are similarly reusable generic modules to be added at will\.
+- Implementing an [*Orchestrator*](<Orchestrator>) on top of your system may improve programming experience and runtime performance for your clients\.
 
 
 <p align="center">
@@ -814,7 +814,7 @@ Not all the layered architectures are equally layered\. A [*Monolith*](<Monolith
 
 It is also common to:
 
-- Segregate the business logic into two [*layers*](<Layers#layers>)\.
+- Segregate the business logic into two [*layers*](<Layers>)\.
 
 
 ### Split the business logic into two layers
@@ -823,7 +823,7 @@ It is also common to:
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers Split in Two.png" alt="Layers Split in Two" width=100%/>
 </p>
 
-<ins>Patterns</ins>: [Layers](<Layers#layers>)\.
+<ins>Patterns</ins>: [Layers](<Layers>)\.
 
 <ins>Goal</ins>: let parts of the business logic vary in qualities, improve the structure of the code\.
 
@@ -836,7 +836,7 @@ It is often possible to split a backend into integration \([orchestration](<Arra
 - You get an extra development team\.
 - High\-level use cases may be deployed separately from business rules\.
 - The layers may diverge in technologies and styles\.
-- The code may [become less complex](<Modules and complexity#modules-and-complexity>)\.
+- The code may [become less complex](<Modules and complexity>)\.
 
 
 <ins>Cons</ins>: 
@@ -847,9 +847,9 @@ It is often possible to split a backend into integration \([orchestration](<Arra
 
 ## Layers: help large projects
 
-The main drawback \(and benefit\) of [*Layers*](<Layers#layers>) is that much or all of the business logic is kept together in one or two components\. That allows for easy debugging and fast development in the initial stages of the project but slows down and complicates work as the project [grows in size](<Architecture and product life cycle#youth-development-of-features--fragmented-architectures>)\. The only way for a growing project to survive and continue evolving at a reasonable speed is to divide its business logic into several smaller, thus less [complex](<Modules and complexity#modules-and-complexity>), components that match subdomains \(*bounded contexts* \[[DDD](<Appendix B. Books referenced#appendix-b-books-referenced>)\]\)\. There are several options for such a change whose applicability depends on the domain:
+The main drawback \(and benefit\) of [*Layers*](<Layers>) is that much or all of the business logic is kept together in one or two components\. That allows for easy debugging and fast development in the initial stages of the project but slows down and complicates work as the project [grows in size](<Architecture and product life cycle#youth-development-of-features--fragmented-architectures>)\. The only way for a growing project to survive and continue evolving at a reasonable speed is to divide its business logic into several smaller, thus less [complex](<Modules and complexity>), components that match subdomains \(*bounded contexts* \[[DDD](<Appendix B. Books referenced>)\]\)\. There are several options for such a change whose applicability depends on the domain:
 
-- The middle layer with the main business logic can be divided into [*Services*](<Services#services>) leaving the upper [*Orchestrator*](<Orchestrator#orchestrator>) and lower [*database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-servicebased-architecture>) layers intact for future evolutions\.
+- The middle layer with the main business logic can be divided into [*Services*](<Services>) leaving the upper [*Orchestrator*](<Orchestrator>) and lower [*database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-servicebased-architecture>) layers intact for future evolutions\.
 - Sometimes the business logic can be represented as a set of directed graphs which is known as [*Event\-Driven Architecture*](<Pipeline#choreographed-broker-topology-eventdriven-architecture-eda-event-collaboration>)\.
 - If you are lucky, your domain is naturally a [*Top\-Down Hierarchy*](<Hierarchy#topdown-hierarchy-orchestrator-of-orchestrators-presentationabstractioncontrol-pac-hierarchical-modelviewcontroller-hmvc>)\.
 
@@ -860,13 +860,13 @@ The main drawback \(and benefit\) of [*Layers*](<Layers#layers>) is that much or
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers Split Domain to Services.png" alt="Layers Split Domain to Services" width=100%/>
 </p>
 
-<ins>Patterns</ins>: [Services](<Services#services>), [Shared Database](<Shared Repository#shared-database-integration-database-data-domain-database-of-servicebased-architecture>) \([Shared Repository](<Shared Repository#shared-repository>)\), [Orchestrator](<Orchestrator#orchestrator>)\.
+<ins>Patterns</ins>: [Services](<Services>), [Shared Database](<Shared Repository#shared-database-integration-database-data-domain-database-of-servicebased-architecture>) \([Shared Repository](<Shared Repository>)\), [Orchestrator](<Orchestrator>)\.
 
 <ins>Goal</ins>: make the code simpler and let several teams work on the project efficiently\.
 
 <ins>Prerequisite</ins>: the low\-level business logic comprises loosely coupled subdomains\.
 
-It is very common for a system’s domain to consist of weakly interacting *bounded contexts* \[[DDD](<Appendix B. Books referenced#appendix-b-books-referenced>)\]\. They are integrated through high\-level use cases and/or [relations in data](<Arranging communication#shared-data>)\. For such a system it is relatively easy to divide the domain logic into *Services* while leaving the integration and data layers shared\.
+It is very common for a system’s domain to consist of weakly interacting *bounded contexts* \[[DDD](<Appendix B. Books referenced>)\]\. They are integrated through high\-level use cases and/or [relations in data](<Arranging communication#shared-data>)\. For such a system it is relatively easy to divide the domain logic into *Services* while leaving the integration and data layers shared\.
 
 <ins>Pros</ins>: 
 
@@ -885,8 +885,8 @@ It is very common for a system’s domain to consist of weakly interacting *boun
 <ins>Further steps</ins>:
 
 - Continue by splitting the *Orchestrator* and *database*, resulting in [*Orchestrated Three\-Layered Services*](<Layered Services#orchestrated-threelayered-services>)\.
-- Divide the *Orchestrator* \(by type of client\) into [*Backends for Frontends*](<Backends for Frontends (BFF)#backends-for-frontends-bff>)\.
-- Use multiple databases in [*Polyglot Persistence*](<Polyglot Persistence#polyglot-persistence>)\.
+- Divide the *Orchestrator* \(by type of client\) into [*Backends for Frontends*](<Backends for Frontends (BFF)>)\.
+- Use multiple databases in [*Polyglot Persistence*](<Polyglot Persistence>)\.
 - Scale well with [*Space\-Based Architecture*](<Mesh#spacebased-architecture>)\.
 
 
@@ -896,7 +896,7 @@ It is very common for a system’s domain to consist of weakly interacting *boun
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers Split to Event-Driven Architecture.png" alt="Layers Split to Event-Driven Architecture" width=100%/>
 </p>
 
-<ins>Patterns</ins>: [Event\-Driven Architecture](<Pipeline#choreographed-broker-topology-eventdriven-architecture-eda-event-collaboration>) \([Pipeline](<Pipeline#pipeline>) \([Services](<Services#services>)\)\), [Shared Database](<Shared Repository#shared-database-integration-database-data-domain-database-of-servicebased-architecture>) \([Shared Repository](<Shared Repository#shared-repository>)\)\.
+<ins>Patterns</ins>: [Event\-Driven Architecture](<Pipeline#choreographed-broker-topology-eventdriven-architecture-eda-event-collaboration>) \([Pipeline](<Pipeline>) \([Services](<Services>)\)\), [Shared Database](<Shared Repository#shared-database-integration-database-data-domain-database-of-servicebased-architecture>) \([Shared Repository](<Shared Repository>)\)\.
 
 <ins>Goal</ins>: untangle the code, support multiple teams, improve scalability\.
 
@@ -923,10 +923,10 @@ If your system has a well\-defined workflow for processing every kind of input r
 
 <ins>Further steps</ins>:
 
-- Add a [*Middleware*](<Middleware#middleware>) that supports scaling and failure recovery\.
+- Add a [*Middleware*](<Middleware>) that supports scaling and failure recovery\.
 - Split the *Shared Database* by subdomain, yielding [*Choreographed Two\-Layered Services*](<Layered Services#choreographed-twolayered-services>)\.
 - Scale with [*Space\-Based Architecture*](<Mesh#spacebased-architecture>)\.
-- Extract the logic of use cases into an [*Orchestrator*](<Orchestrator#orchestrator>)\.
+- Extract the logic of use cases into an [*Orchestrator*](<Orchestrator>)\.
 
 
 ### Build a Top\-Down Hierarchy
@@ -935,7 +935,7 @@ If your system has a well\-defined workflow for processing every kind of input r
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers to Hierarchy.png" alt="Layers to Hierarchy" width=100%/>
 </p>
 
-<ins>Patterns</ins>: [Top\-Down Hierarchy](<Hierarchy#topdown-hierarchy-orchestrator-of-orchestrators-presentationabstractioncontrol-pac-hierarchical-modelviewcontroller-hmvc>) \([Hierarchy](<Hierarchy#hierarchy>)\)\.
+<ins>Patterns</ins>: [Top\-Down Hierarchy](<Hierarchy#topdown-hierarchy-orchestrator-of-orchestrators-presentationabstractioncontrol-pac-hierarchical-modelviewcontroller-hmvc>) \([Hierarchy](<Hierarchy>)\)\.
 
 <ins>Goal</ins>: untangle the code, support multiple teams, earn fine\-grained scalability\.
 
@@ -960,7 +960,7 @@ Splitting the lower layers into independent components with identical interfaces
 
 ## Layers: improve performance
 
-There are several ways to improve the performance of a [*layered system*](<Layers#layers>)\. One we have [already discussed](#use-spacebased-architecture) for [*Shards*](<Shards#shards>):
+There are several ways to improve the performance of a [*layered system*](<Layers>)\. One we have [already discussed](#use-spacebased-architecture) for [*Shards*](<Shards>):
 
 - [*Space\-Based Architecture*](<Mesh#spacebased-architecture>) co\-locates the database and business logic and scales both dynamically\.
 
@@ -973,7 +973,7 @@ Others are new here and thus deserve more attention:
 
 - Merging several layers improves latency by eliminating the communication overhead\.
 - Scaling some of the layers may improve throughput but degrade latency\.
-- [*Polyglot Persistence*](<Polyglot Persistence#polyglot-persistence>) is the name for using multiple specialized databases\.
+- [*Polyglot Persistence*](<Polyglot Persistence>) is the name for using multiple specialized databases\.
 
 
 ### Merge several layers
@@ -982,7 +982,7 @@ Others are new here and thus deserve more attention:
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers Merge.png" alt="Layers Merge" width=100%/>
 </p>
 
-<ins>Patterns</ins>: [Layers](<Layers#layers>) or [Monolith](<Monolith#monolith>)
+<ins>Patterns</ins>: [Layers](<Layers>) or [Monolith](<Monolith>)
 
 <ins>Goal</ins>: improve performance\.
 
@@ -1004,7 +1004,7 @@ If your system’s development [is finished](<Architecture and product life cycl
 
 <ins>Further steps</ins>:
 
-- [*Shard*](<Shards#shards>) the entire system\.
+- [*Shard*](<Shards>) the entire system\.
 
 
 ### Scale individual layers
@@ -1013,7 +1013,7 @@ If your system’s development [is finished](<Architecture and product life cycl
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers_ Shard.png" alt="Layers: Shard" width=100%/>
 </p>
 
-<ins>Patterns</ins>: [Layers](<Layers#layers>), [Shards](<Shards#shards>), often [Load Balancer](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) \([Proxy](<Proxy#proxy>)\)\.
+<ins>Patterns</ins>: [Layers](<Layers>), [Shards](<Shards>), often [Load Balancer](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) \([Proxy](<Proxy>)\)\.
 
 <ins>Goal</ins>: scale the system\.
 
@@ -1036,7 +1036,7 @@ Multiple instances or layers can be created, with their number and deployment [v
 <ins>Further steps</ins>:
 
 - [*Space\-Based Architecture*](<Shared Repository#data-grid-of-spacebased-architecture-sba-replicated-cache-distributed-cache>) scales the data layer\.
-- [*Polyglot Persistence*](<Polyglot Persistence#polyglot-persistence>) improves performance of the data layer\.
+- [*Polyglot Persistence*](<Polyglot Persistence>) improves performance of the data layer\.
 
 
 ### Use multiple databases
@@ -1045,7 +1045,7 @@ Multiple instances or layers can be created, with their number and deployment [v
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers to Polyglot Persistence.png" alt="Layers to Polyglot Persistence" width=100%/>
 </p>
 
-<ins>Patterns</ins>: [Layers](<Layers#layers>), [Polyglot Persistence](<Polyglot Persistence#polyglot-persistence>)\.
+<ins>Patterns</ins>: [Layers](<Layers>), [Polyglot Persistence](<Polyglot Persistence>)\.
 
 <ins>Goal</ins>: optimize performance of data processing\.
 
@@ -1071,15 +1071,15 @@ If your types of data or data processing algorithms vary, you may deploy several
 <ins>Further steps</ins>:
 
 - Serve read and write requests with different backends according to [*Command\-Query Responsibility Segregation \(CQRS\)*](<Layered Services#command-query-responsibility-segregation-cqrs>)\.
-- Separate the backend into [*services*](<Services#services>) which match the already separated databases\.
+- Separate the backend into [*services*](<Services>) which match the already separated databases\.
 
 
 ## Layers: gain flexibility
 
-The last group of evolutions to consider is about making the system more adaptable\. We have [already discussed](#monolith-to-plugins) the following evolutions for [*Monolith*](<Monolith#monolith>):
+The last group of evolutions to consider is about making the system more adaptable\. We have [already discussed](#monolith-to-plugins) the following evolutions for [*Monolith*](<Monolith>):
 
-- The behavior of the system may be modified through [*Plugins*](<Plugins#plugins>)\.
-- [*Hexagonal Architecture*](<Hexagonal Architecture#hexagonal-architecture>) protects the business logic from dependencies on libraries and databases\.
+- The behavior of the system may be modified through [*Plugins*](<Plugins>)\.
+- [*Hexagonal Architecture*](<Hexagonal Architecture>) protects the business logic from dependencies on libraries and databases\.
 - [*Scripts*](<Microkernel#interpreter-script-domainspecific-language-dsl>) allow for customization of the system’s logic on a per client basis\.
 
 
@@ -1089,7 +1089,7 @@ The last group of evolutions to consider is about making the system more adaptab
 
 There is also a new evolution that modifies the upper \(orchestration\) layer:
 
-- The *orchestration layer* may be split into [*Backends for Frontends*](<Backends for Frontends (BFF)#backends-for-frontends-bff>) to match the needs of several kinds of clients\.
+- The *orchestration layer* may be split into [*Backends for Frontends*](<Backends for Frontends (BFF)>) to match the needs of several kinds of clients\.
 
 
 ### Divide the orchestration layer into Backends for Frontends
@@ -1098,7 +1098,7 @@ There is also a new evolution that modifies the upper \(orchestration\) layer:
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers to Backends for Frontends.png" alt="Layers to Backends for Frontends" width=100%/>
 </p>
 
-<ins>Patterns</ins>: [Layers](<Layers#layers>), [Backends for Frontends aka BFFs](<Backends for Frontends (BFF)#backends-for-frontends-bff>)\.
+<ins>Patterns</ins>: [Layers](<Layers>), [Backends for Frontends aka BFFs](<Backends for Frontends (BFF)>)\.
 
 <ins>Goal</ins>: let each kind of client get a dedicated development team\.
 
@@ -1125,12 +1125,12 @@ It is possible that your system has different kinds of users, e\.g\. buyers, sel
 
 ## Services: add or remove services
 
-[*Services*](<Services#services>) work well when each service matches a subdomain and is developed by a single team\. If those premises change, you’ll need to restructure the system:
+[*Services*](<Services>) work well when each service matches a subdomain and is developed by a single team\. If those premises change, you’ll need to restructure the system:
 
 - A new feature request may emerge outside of any of the existing subdomains, creating a new service\.
 - A service may grow too large to be developed by a single team, calling for division\.
 - Two services may become so strongly coupled that they fare better when merged together\.
-- The entire system may need to be glued back into a [*Monolith*](<Monolith#monolith>) if domain knowledge changes or interservice communication strongly degrades performance\.
+- The entire system may need to be glued back into a [*Monolith*](<Monolith>) if domain knowledge changes or interservice communication strongly degrades performance\.
 
 
 ### Add or split a service
@@ -1139,7 +1139,7 @@ It is possible that your system has different kinds of users, e\.g\. buyers, sel
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services_ Split.png" alt="Services: Split" width=100%/>
 </p>
 
-<ins>Patterns</ins>: [Services](<Services#services>)\.
+<ins>Patterns</ins>: [Services](<Services>)\.
 
 <ins>Goal</ins>: get one more team to work on the project, decrease the size of an existing service\.
 
@@ -1147,7 +1147,7 @@ It is possible that your system has different kinds of users, e\.g\. buyers, sel
 
 If you need to add a new functionality that does not naturally fit into one of the existing services, you may create a new service and maybe get a new team for it\.
 
-If one of your services has grown too large, you should look for a way to subdivide it \(likely through a [*Cell*](<Services#cell-wso2-definition-service-of-services-domain-uber-definition-cluster>) stage with a shared [*Orchestrator*](<Orchestrator#orchestrator>) and [*database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-servicebased-architecture>)\) to decrease the size and, correspondingly, complexity of its code and get multiple teams to work on the resulting \(sub\)services\. However, that makes sense only if the old service is not highly cohesive – otherwise [the resulting subsystem may be more complex](<Modules and complexity#coupling-and-cohesion>) than the original service\.
+If one of your services has grown too large, you should look for a way to subdivide it \(likely through a [*Cell*](<Services#cell-wso2-definition-service-of-services-domain-uber-definition-cluster>) stage with a shared [*Orchestrator*](<Orchestrator>) and [*database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-servicebased-architecture>)\) to decrease the size and, correspondingly, complexity of its code and get multiple teams to work on the resulting \(sub\)services\. However, that makes sense only if the old service is not highly cohesive – otherwise [the resulting subsystem may be more complex](<Modules and complexity#coupling-and-cohesion>) than the original service\.
 
 <ins>Pros</ins>: 
 
@@ -1170,7 +1170,7 @@ If one of your services has grown too large, you should look for a way to subdiv
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services_ Merge.png" alt="Services: Merge" width=100%/>
 </p>
 
-<ins>Patterns</ins>: [Services](<Services#services>), [Monolith](<Monolith#monolith>) or [Layers](<Layers#layers>)\.
+<ins>Patterns</ins>: [Services](<Services>), [Monolith](<Monolith>) or [Layers](<Layers>)\.
 
 <ins>Goal</ins>: accept the coupling of subdomains and improve performance\.
 
@@ -1180,7 +1180,7 @@ If you see that several services communicate with each other almost as intensely
 
 If your use cases have too high a latency or you pay too much for CPU and traffic, the issue may originate with the interservice communication and merging the services should help\. No services, no pain\.
 
-Alternatively, as domain knowledge changes \[[DDD](<Appendix B. Books referenced#appendix-b-books-referenced>)\], you may have to merge much of the code together only to subdivide it later along updated subdomain boundaries\. Which means you face [lots of work for no reason](https://martinfowler.com/bliki/MonolithFirst.html)\.
+Alternatively, as domain knowledge changes \[[DDD](<Appendix B. Books referenced>)\], you may have to merge much of the code together only to subdivide it later along updated subdomain boundaries\. Which means you face [lots of work for no reason](https://martinfowler.com/bliki/MonolithFirst.html)\.
 
 <ins>Pros</ins>: 
 
@@ -1200,23 +1200,23 @@ Alternatively, as domain knowledge changes \[[DDD](<Appendix B. Books referenced
 
 ## Services: add layers
 
-The most common modifications to a [system of *Services*](<Services#services>) involve supplementary system\-wide *layers* which compensate for the inability of the *Services* to share anything among themselves:
+The most common modifications to a [system of *Services*](<Services>) involve supplementary system\-wide *layers* which compensate for the inability of the *Services* to share anything among themselves:
 
-- A [*Middleware*](<Middleware#middleware>) knows of all the deployed service [instances](<Shards#stateless-pool-instances-replicated-stateless-services-work-queue>)\. It mediates communication between them and may manage their scaling and failure recovery\.
+- A [*Middleware*](<Middleware>) knows of all the deployed service [instances](<Shards#stateless-pool-instances-replicated-stateless-services-work-queue>)\. It mediates communication between them and may manage their scaling and failure recovery\.
 - [*Sidecars*](<Proxy#on-the-system-side-sidecar>) \[[DDS](<Appendix B. Books referenced#ddia>)\] of a [*Service Mesh*](<Mesh#service-mesh>) make a virtual layer of [shared libraries](<Comparison of architectural patterns#sharing-functionality-or-data-among-services>) for the [*Microservices*](<Services#microservices>) it hosts\.
 - A [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-servicebased-architecture>) simplifies the initial phases of development and provides data consistency and [interservice communication](<Arranging communication#shared-data>)\.
-- [*Proxies*](<Proxy#proxy>) stand between the system and its clients and take care of shared aspects that otherwise would need to be implemented by every service\.
-- An [*Orchestrator*](<Orchestrator#orchestrator>) is the single place for the high\-level logic of every use case\.
+- [*Proxies*](<Proxy>) stand between the system and its clients and take care of shared aspects that otherwise would need to be implemented by every service\.
+- An [*Orchestrator*](<Orchestrator>) is the single place for the high\-level logic of every use case\.
 
 
-Those layers may also be merged into [*Combined Components*](<Combined Component#combined-component>):
+Those layers may also be merged into [*Combined Components*](<Combined Component>):
 
-- [*Message Bus*](<Combined Component#message-bus>) is a [*Middleware*](<Middleware#middleware>) that supports multiple protocols\.
-- [*API Gateway*](<Combined Component#api-gateway>) combines [*Gateway*](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>) \(a kind of [*Proxy*](<Proxy#proxy>)\) and [*Orchestrator*](<Orchestrator#orchestrator>)\.
-- [*Event Mediator*](<Combined Component#event-mediator>) is an [*orchestrating*](<Orchestrator#orchestrator>) [*Middleware*](<Middleware#middleware>)\.
-- [*Shared Event Store*](<Combined Component#persistent-event-log-shared-event-store>) combines [*Middleware*](<Middleware#middleware>) and [*Shared Repository*](<Shared Repository#shared-repository>)\.
-- [*Enterprise Service Bus \(ESB\)*](<Combined Component#enterprise-service-bus-esb>) is an [*orchestrating*](<Orchestrator#orchestrator>) [*Message Bus*](<Combined Component#message-bus>)\.
-- [*Space\-Based Architecture*](<Combined Component#middleware-of-spacebased-architecture>) employs all the four layers: [*Gateway*](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>), [*Orchestrator*](<Orchestrator#orchestrator>), [*Shared Repository*](<Shared Repository#shared-repository>) and [*Middleware*](<Middleware#middleware>)\.
+- [*Message Bus*](<Combined Component#message-bus>) is a [*Middleware*](<Middleware>) that supports multiple protocols\.
+- [*API Gateway*](<Combined Component#api-gateway>) combines [*Gateway*](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>) \(a kind of [*Proxy*](<Proxy>)\) and [*Orchestrator*](<Orchestrator>)\.
+- [*Event Mediator*](<Combined Component#event-mediator>) is an [*orchestrating*](<Orchestrator>) [*Middleware*](<Middleware>)\.
+- [*Shared Event Store*](<Combined Component#persistent-event-log-shared-event-store>) combines [*Middleware*](<Middleware>) and [*Shared Repository*](<Shared Repository>)\.
+- [*Enterprise Service Bus \(ESB\)*](<Combined Component#enterprise-service-bus-esb>) is an [*orchestrating*](<Orchestrator>) [*Message Bus*](<Combined Component#message-bus>)\.
+- [*Space\-Based Architecture*](<Combined Component#middleware-of-spacebased-architecture>) employs all the four layers: [*Gateway*](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>), [*Orchestrator*](<Orchestrator>), [*Shared Repository*](<Shared Repository>) and [*Middleware*](<Middleware>)\.
 
 
 ### Add a Middleware
@@ -1225,7 +1225,7 @@ Those layers may also be merged into [*Combined Components*](<Combined Component
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services add Middleware.png" alt="Services add Middleware" width=100%/>
 </p>
 
-<ins>Patterns</ins>: [Middleware](<Middleware#middleware>), [Services](<Services#services>)\.
+<ins>Patterns</ins>: [Middleware](<Middleware>), [Services](<Services>)\.
 
 <ins>Goal</ins>: take care of scaling, recovery, and interservice communication without programming it\.
 
@@ -1256,7 +1256,7 @@ Distributed systems may fail in a zillion ways\. You want to ruminate neither on
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Multifunctional - Service Mesh.png" alt="Multifunctional - Service Mesh" width=100%/>
 </p>
 
-<ins>Patterns</ins>: [Service Mesh](<Mesh#service-mesh>) \([Mesh](<Mesh#mesh>), [Middleware](<Middleware#middleware>)\), [Sidecar](<Proxy#on-the-system-side-sidecar>) \([Proxy](<Proxy#proxy>)\), [Services](<Services#services>)\.
+<ins>Patterns</ins>: [Service Mesh](<Mesh#service-mesh>) \([Mesh](<Mesh>), [Middleware](<Middleware>)\), [Sidecar](<Proxy#on-the-system-side-sidecar>) \([Proxy](<Proxy>)\), [Services](<Services>)\.
 
 <ins>Goal</ins>: support dynamic scaling and interservice communication out of the box; share libraries among the services\.
 
@@ -1283,7 +1283,7 @@ The [*Microservices*](<Services#microservices>) architecture boasts dynamic scal
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services to Shared Database.png" alt="Services to Shared Database" width=100%/>
 </p>
 
-<ins>Patterns</ins>: [Shared Repository](<Shared Repository#shared-repository>), [Services](<Services#services>)\.
+<ins>Patterns</ins>: [Shared Repository](<Shared Repository>), [Services](<Services>)\.
 
 <ins>Goal</ins>: let the services [share data](<Arranging communication#shared-data>), don’t invest in operating multiple databases\.
 
@@ -1307,7 +1307,7 @@ You don’t really need every service to have a private database\. A shared one 
 <ins>Further steps</ins>:
 
 - [*Space\-Based Architecture*](<Mesh#spacebased-architecture>) scales the data layer but it is a simple key\-value store\.
-- [*Polyglot Persistence*](<Polyglot Persistence#polyglot-persistence>) is about having multiple specialized databases\.
+- [*Polyglot Persistence*](<Polyglot Persistence>) is about having multiple specialized databases\.
 
 
 ### Add a Proxy
@@ -1316,7 +1316,7 @@ You don’t really need every service to have a private database\. A shared one 
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services add Proxy.png" alt="Services add Proxy" width=100%/>
 </p>
 
-<ins>Patterns</ins>: [Proxy](<Proxy#proxy>), [Services](<Services#services>)\.
+<ins>Patterns</ins>: [Proxy](<Proxy>), [Services](<Services>)\.
 
 <ins>Goal</ins>: use a common infrastructure component on behalf of your entire system\.
 
@@ -1338,8 +1338,8 @@ Putting a generic component between the system and its clients helps the program
 
 <ins>Further steps</ins>:
 
-- You can always add another kind of [*Proxy*](<Proxy#proxy>)\.
-- If there are multiple clients that differ in their protocols, you can employ a stack of *Proxies* per client, resulting in [*Backends for Frontends*](<Backends for Frontends (BFF)#backends-for-frontends-bff>)\.
+- You can always add another kind of [*Proxy*](<Proxy>)\.
+- If there are multiple clients that differ in their protocols, you can employ a stack of *Proxies* per client, resulting in [*Backends for Frontends*](<Backends for Frontends (BFF)>)\.
 
 
 ### Use an Orchestrator
@@ -1348,13 +1348,13 @@ Putting a generic component between the system and its clients helps the program
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services use Orchestrator.png" alt="Services use Orchestrator" width=100%/>
 </p>
 
-<ins>Patterns</ins>: [Orchestrator](<Orchestrator#orchestrator>), [Services](<Services#services>)\.
+<ins>Patterns</ins>: [Orchestrator](<Orchestrator>), [Services](<Services>)\.
 
 <ins>Goal</ins>: have the high\-level logic of use cases distilled as intelligible code\.
 
 <ins>Prerequisite</ins>: the use cases comprise sequences of high\-level steps \(which is very likely to be true for a system of [*subdomain services*](<Services#whole-subdomain-subdomain-services>)\)\.
 
-When a use case jumps over several services in a dance of [*choreography*](<Arranging communication#choreography>), there is no easy way to understand it as there is no single place to see it in the code\. It may be even worse with [*Pipelined*](<Pipeline#pipeline>) systems where use cases are embodied in the structure of event channels between the components\.
+When a use case jumps over several services in a dance of [*choreography*](<Arranging communication#choreography>), there is no easy way to understand it as there is no single place to see it in the code\. It may be even worse with [*Pipelined*](<Pipeline>) systems where use cases are embodied in the structure of event channels between the components\.
 
 Extract the high\-level business logic from the choreographed services or their interconnections and put it into a dedicated component\.
 
@@ -1376,19 +1376,19 @@ Extract the high\-level business logic from the choreographed services or their 
 
 <ins>Further steps</ins>:
 
-- If there are several clients that strongly vary in workflows, you can apply [*Backends for Frontends*](<Backends for Frontends (BFF)#backends-for-frontends-bff>) with an *Orchestrator* per client\.
+- If there are several clients that strongly vary in workflows, you can apply [*Backends for Frontends*](<Backends for Frontends (BFF)>) with an *Orchestrator* per client\.
 - If the *Orchestrator* grows too large, it [can be divided](<Orchestrator#variants-by-structure-can-be-combined>) into layers, services or both, the latter option resulting in a [*Top\-Down Hierarchy*](<Hierarchy#topdown-hierarchy-orchestrator-of-orchestrators-presentationabstractioncontrol-pac-hierarchical-modelviewcontroller-hmvc>)\.
 - The *Orchestrator* can be [scaled](<Orchestrator#scaled>) and can have its own database\.
 
 
 ## Pipeline:
 
-[*Pipeline*](<Pipeline#pipeline>) [inherits its set of evolutions from *Services*](<Services#evolutions>)\. Components can be added, split in two, merged or replaced\. Many systems employ a [*Middleware*](<Middleware#middleware>) \(pub/sub or pipeline framework\), [*Shared Repository*](<Shared Repository#shared-repository>) \(which may be a database or file system\) or [*Proxies*](<Proxy#proxy>)\.
+[*Pipeline*](<Pipeline>) [inherits its set of evolutions from *Services*](<Services#evolutions>)\. Components can be added, split in two, merged or replaced\. Many systems employ a [*Middleware*](<Middleware>) \(pub/sub or pipeline framework\), [*Shared Repository*](<Shared Repository>) \(which may be a database or file system\) or [*Proxies*](<Proxy>)\.
 
 There are a couple of *Pipeline*\-specific evolutions:
 
 - The first service of the *Pipeline* can be promoted to [*Front Controller*](<Combined Component#front-controller>) \[[SAHP](<Appendix B. Books referenced#posa5>)\] which tracks status updates for every request it handles\.
-- Adding an [*Orchestrator*](<Orchestrator#orchestrator>) turns a [*Pipeline*](<Pipeline#pipeline>) into [*Services*](<Services#services>)\. As the high\-level business logic moves to the orchestration layer, the services don’t need to interact directly, the interservice communication channels disappear and the system becomes identical to [*Orchestrated Services*](<Orchestrator#orchestrator>)\.
+- Adding an [*Orchestrator*](<Orchestrator>) turns a [*Pipeline*](<Pipeline>) into [*Services*](<Services>)\. As the high\-level business logic moves to the orchestration layer, the services don’t need to interact directly, the interservice communication channels disappear and the system becomes identical to [*Orchestrated Services*](<Orchestrator>)\.
 
 
 ### Promote a service to Front Controller
@@ -1397,7 +1397,7 @@ There are a couple of *Pipeline*\-specific evolutions:
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Pipeline promote Front Controller.png" alt="Pipeline promote Front Controller" width=100%/>
 </p>
 
-<ins>Patterns</ins>: [Front Controller](<Polyglot Persistence#query-service-front-controller-data-warehouse-data-lake-aggregate-data-product-quantum-dpq-of-data-mesh>) \([Polyglot Persistence](<Polyglot Persistence#polyglot-persistence>), [Orchestrator](<Orchestrator#orchestrator>)\), [Pipeline](<Pipeline#pipeline>) \([Services](<Services#services>)\)\.
+<ins>Patterns</ins>: [Front Controller](<Polyglot Persistence#query-service-front-controller-data-warehouse-data-lake-aggregate-data-product-quantum-dpq-of-data-mesh>) \([Polyglot Persistence](<Polyglot Persistence>), [Orchestrator](<Orchestrator>)\), [Pipeline](<Pipeline>) \([Services](<Services>)\)\.
 
 <ins>Goal</ins>: allow for clients to query the state of their requests\.
 
@@ -1417,7 +1417,7 @@ If request processing steps require heavy calculations or manual action, clients
 
 <ins>Further steps</ins>:
 
-- The *Front Controller* may be further promoted to [*Orchestrator*](<Orchestrator#orchestrator>) if there is a need to support many complex scenarios\.
+- The *Front Controller* may be further promoted to [*Orchestrator*](<Orchestrator>) if there is a need to support many complex scenarios\.
 
 
 ### Add an Orchestrator
@@ -1426,7 +1426,7 @@ If request processing steps require heavy calculations or manual action, clients
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Pipeline use Orchestrator.png" alt="Pipeline use Orchestrator" width=100%/>
 </p>
 
-<ins>Patterns</ins>: [Orchestrator](<Orchestrator#orchestrator>), [Services](<Services#services>)\.
+<ins>Patterns</ins>: [Orchestrator](<Orchestrator>), [Services](<Services>)\.
 
 <ins>Goal</ins>: support many use cases\.
 
@@ -1453,14 +1453,14 @@ When a [*choreographed*](<Arranging communication#choreography>) system is exten
 
 <ins>Further steps</ins>:
 
-- If there are several clients that strongly vary in workflows, you can apply [*Backends for Frontends*](<Backends for Frontends (BFF)#backends-for-frontends-bff>) with an *Orchestrator* per client\.
+- If there are several clients that strongly vary in workflows, you can apply [*Backends for Frontends*](<Backends for Frontends (BFF)>) with an *Orchestrator* per client\.
 - If the *Orchestrator* grows too large, it can be [divided](<Orchestrator#variants-by-structure-can-be-combined>) into layers, services or both, the latter option resulting in a [*Top\-Down Hierarchy*](<Hierarchy#topdown-hierarchy-orchestrator-of-orchestrators-presentationabstractioncontrol-pac-hierarchical-modelviewcontroller-hmvc>)\.
 - The *Orchestrator* can be [scaled](<Orchestrator#scaled>) and can have its own database\.
 
 
 ## Middleware:
 
-A [*Middleware*](<Middleware#middleware>) is unlikely to be removed \(though it may be replaced\) once it is built into a system\. There are few evolutions as a *Middleware* is a third\-party product and is unlikely to be messed with:
+A [*Middleware*](<Middleware>) is unlikely to be removed \(though it may be replaced\) once it is built into a system\. There are few evolutions as a *Middleware* is a third\-party product and is unlikely to be messed with:
 
 - If the *Middleware* in use does not fit the preferred mode of communication between some of your services, there is an option to deploy a second specialized *Middleware*\.
 - If several existing systems need to be merged, that is accomplished by adding yet another layer of *Middleware*, resulting in a [*Bottom\-Up Hierarchy \(Bus of Buses\)*](<Hierarchy#bottomup-hierarchy-bus-of-buses-network-of-networks>)\.
@@ -1472,7 +1472,7 @@ A [*Middleware*](<Middleware#middleware>) is unlikely to be removed \(though it 
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Middleware add Middleware.png" alt="Middleware add Middleware" width=100%/>
 </p>
 
-<ins>Patterns</ins>: [Middleware](<Middleware#middleware>)\.
+<ins>Patterns</ins>: [Middleware](<Middleware>)\.
 
 <ins>Goal</ins>: support specialized communication between [scaled](<Shards#stateless-pool-instances-replicated-stateless-services-work-queue>) services\.
 
@@ -1497,7 +1497,7 @@ If the current *Middleware* is too generic for the system’s needs, you can add
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Middleware to Bus of Buses.png" alt="Middleware to Bus of Buses" width=100%/>
 </p>
 
-<ins>Patterns</ins>: [Bottom\-up Hierarchy](<Hierarchy#bottomup-hierarchy-bus-of-buses-network-of-networks>) \([Hierarchy](<Hierarchy#hierarchy>), [Middleware](<Middleware#middleware>)\)\.
+<ins>Patterns</ins>: [Bottom\-up Hierarchy](<Hierarchy#bottomup-hierarchy-bus-of-buses-network-of-networks>) \([Hierarchy](<Hierarchy>), [Middleware](<Middleware>)\)\.
 
 <ins>Goal</ins>: integrate two systems without a heavy refactoring\.
 
@@ -1520,10 +1520,10 @@ If we cannot change the way each subsystem’s services use its *Middleware*, we
 
 Once a database appears, it is unlikely to go away\. I see the following evolutions to improve performance of the data layer:
 
-- [*Shard*](<Shards#shards>) the database\.
+- [*Shard*](<Shards>) the database\.
 - Use [*Space\-Based Architecture*](<Shared Repository#data-grid-of-spacebased-architecture-sba-replicated-cache-distributed-cache>) for dynamic scalability\.
 - Divide the data into a private database per service\.
-- Deploy specialized databases \([*Polyglot Persistence*](<Polyglot Persistence#polyglot-persistence>)\)\.
+- Deploy specialized databases \([*Polyglot Persistence*](<Polyglot Persistence>)\)\.
 
 
 ### Shard the database
@@ -1532,13 +1532,13 @@ Once a database appears, it is unlikely to go away\. I see the following evoluti
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Shared Database_ Shard.png" alt="Shared Database: Shard" width=100%/>
 </p>
 
-<ins>Patterns</ins>: [Sharding](<Shards#persistent-slice-sharding-shards-partitions-cells-amazon-definition>) \([Shards](<Shards#shards>)\), [Shared Repository](<Shared Repository#shared-repository>), maybe [Sharding Proxy](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>)\.
+<ins>Patterns</ins>: [Sharding](<Shards#persistent-slice-sharding-shards-partitions-cells-amazon-definition>) \([Shards](<Shards>)\), [Shared Repository](<Shared Repository>), maybe [Sharding Proxy](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>)\.
 
 <ins>Goal</ins>: increase capacity and performance of the database\.
 
 <ins>Prerequisite</ins>: the data is shardable \(consists of independent records\)\.
 
-If your database is overloaded and the data which it contains describes independent entities \(users, companies, sales\) you can deploy multiple instances of the database with subsets of the data distributed among them\. You will need to deploy a *Sharding Proxy* or the services will have to find out which database *shard* to access by themselves, likely through hashing the record’s *primary key* \[[DDIA](<Appendix B. Books referenced#ddd>)\]\. There is also a good chance that several smaller tables will have to be replicated to all the shards or moved to a [dedicated *Shared Database*](<Polyglot Persistence#private-and-shared-databases>) \(resulting in [*Polyglot Persistence*](<Polyglot Persistence#polyglot-persistence>)\)\.
+If your database is overloaded and the data which it contains describes independent entities \(users, companies, sales\) you can deploy multiple instances of the database with subsets of the data distributed among them\. You will need to deploy a *Sharding Proxy* or the services will have to find out which database *shard* to access by themselves, likely through hashing the record’s *primary key* \[[DDIA](<Appendix B. Books referenced#ddd>)\]\. There is also a good chance that several smaller tables will have to be replicated to all the shards or moved to a [dedicated *Shared Database*](<Polyglot Persistence#private-and-shared-databases>) \(resulting in [*Polyglot Persistence*](<Polyglot Persistence>)\)\.
 
 Modern distributed databases support sharding out of the box, but an overgrown table may still impact the performance of the database\.
 
@@ -1558,7 +1558,7 @@ Modern distributed databases support sharding out of the box, but an overgrown t
 
 <ins>Further steps</ins>:
 
-- [*Polyglot Persistence*](<Polyglot Persistence#polyglot-persistence>) or [*CQRS*](<Layered Services#command-query-responsibility-segregation-cqrs>) describe pre\-calculating aggregates into another analytical database \([*Reporting Database*](https://martinfowler.com/bliki/ReportingDatabase.html)\)\.
+- [*Polyglot Persistence*](<Polyglot Persistence>) or [*CQRS*](<Layered Services#command-query-responsibility-segregation-cqrs>) describe pre\-calculating aggregates into another analytical database \([*Reporting Database*](https://martinfowler.com/bliki/ReportingDatabase.html)\)\.
 - [*Space\-Based Architecture*](<Mesh#spacebased-architecture>) may be cheaper as it scales dynamically\. However, in its default and highly performant configuration it is prone to write collisions\.
 
 
@@ -1568,7 +1568,7 @@ Modern distributed databases support sharding out of the box, but an overgrown t
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Shared Database to Space-Based Architecture.png" alt="Shared Database to Space-Based Architecture" width=100%/>
 </p>
 
-<ins>Patterns</ins>: [Space\-Based Architecture](<Mesh#spacebased-architecture>) \([Mesh](<Mesh#mesh>), [Shared Repository](<Shared Repository#shared-repository>)\)\.
+<ins>Patterns</ins>: [Space\-Based Architecture](<Mesh#spacebased-architecture>) \([Mesh](<Mesh>), [Shared Repository](<Shared Repository>)\)\.
 
 <ins>Goal</ins>: scale throughput of the database dynamically\.
 
@@ -1597,13 +1597,13 @@ Modern distributed databases support sharding out of the box, but an overgrown t
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Shared Database to Services.png" alt="Shared Database to Services" width=100%/>
 </p>
 
-<ins>Patterns</ins>: [Services](<Services#services>) or [Shards](<Shards#shards>), [Layers](<Layers#layers>)\.
+<ins>Patterns</ins>: [Services](<Services>) or [Shards](<Shards>), [Layers](<Layers>)\.
 
 <ins>Goal</ins>: decouple the services or shards, remove the performance bottleneck \(*Shared Database*\)\.
 
 <ins>Prerequisite</ins>: the domain data is weakly coupled\.
 
-If the data clearly follows subdomains, it may be possible to subdivide it accordingly\. The services will become [*choreographed*](<Arranging communication#choreography>) \(or [*orchestrated*](<Arranging communication#orchestration>) if they have an [*integration layer*](<Orchestrator#orchestrator>)\) instead of communicating through the [shared data](<Arranging communication#shared-data>)\.
+If the data clearly follows subdomains, it may be possible to subdivide it accordingly\. The services will become [*choreographed*](<Arranging communication#choreography>) \(or [*orchestrated*](<Arranging communication#orchestration>) if they have an [*integration layer*](<Orchestrator>)\) instead of communicating through the [shared data](<Arranging communication#shared-data>)\.
 
 <ins>Pros</ins>: 
 
@@ -1630,7 +1630,7 @@ If the data clearly follows subdomains, it may be possible to subdivide it accor
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Shared Database to Polyglot Persistence.png" alt="Shared Database to Polyglot Persistence" width=100%/>
 </p>
 
-<ins>Patterns</ins>: [Polyglot Persistence](<Polyglot Persistence#polyglot-persistence>)\.
+<ins>Patterns</ins>: [Polyglot Persistence](<Polyglot Persistence>)\.
 
 <ins>Goal</ins>: improve performance and maybe fault tolerance of the data layer\.
 
@@ -1654,12 +1654,12 @@ It is very likely that you can either use [*specialized databases*](<Polyglot Pe
 
 ## Proxy:
 
-It usually makes little sense to get rid of a [*Proxy*](<Proxy#proxy>) once it is integrated into a system\. Its only real drawback is a slight increase in latency for user requests which may be helped through creation of [bypass channels](<Proxy#halfproxy>) between the clients and a service that needs low latency\. The other drawback of the pattern, the *Proxy*’s being a single point of failure, is countered by deploying multiple instances of the *Proxy*\.
+It usually makes little sense to get rid of a [*Proxy*](<Proxy>) once it is integrated into a system\. Its only real drawback is a slight increase in latency for user requests which may be helped through creation of [bypass channels](<Proxy#halfproxy>) between the clients and a service that needs low latency\. The other drawback of the pattern, the *Proxy*’s being a single point of failure, is countered by deploying multiple instances of the *Proxy*\.
 
 As *Proxies* are usually third\-party products, there is very little we can change about them:
 
 - We can add another kind of a *Proxy* on top of the existing one\.
-- We can use a stack of *Proxies* per client, making [*Backends for Frontends*](<Backends for Frontends (BFF)#backends-for-frontends-bff>)\.
+- We can use a stack of *Proxies* per client, making [*Backends for Frontends*](<Backends for Frontends (BFF)>)\.
 
 
 ### Add another Proxy
@@ -1668,7 +1668,7 @@ As *Proxies* are usually third\-party products, there is very little we can chan
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Proxy add Proxy.png" alt="Proxy add Proxy" width=100%/>
 </p>
 
-<ins>Patterns</ins>: [Proxy](<Proxy#proxy>), [Layers](<Layers#layers>)\.
+<ins>Patterns</ins>: [Proxy](<Proxy>), [Layers](<Layers>)\.
 
 <ins>Goal</ins>: avoid implementing generic functionality\.
 
@@ -1696,7 +1696,7 @@ It often makes sense to colocate software *Proxies* or use a multifunctional *Pr
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Proxy to Backends for Frontends.png" alt="Proxy to Backends for Frontends" width=100%/>
 </p>
 
-<ins>Patterns</ins>: [Proxy](<Proxy#proxy>), [Backends for Frontends](<Backends for Frontends (BFF)#backends-for-frontends-bff>)\.
+<ins>Patterns</ins>: [Proxy](<Proxy>), [Backends for Frontends](<Backends for Frontends (BFF)>)\.
 
 <ins>Goal</ins>: let the aspects of communication vary among kinds of clients\.
 
@@ -1716,7 +1716,7 @@ If you have internal and external clients, or admins and users, you may want to 
 
 ## Orchestrator:
 
-Employing an [*Orchestrator*](<Orchestrator#orchestrator>) has two pitfalls:
+Employing an [*Orchestrator*](<Orchestrator>) has two pitfalls:
 
 - The system becomes slower because too much communication is involved\.
 - A single *Orchestrator* may be found to be too large and rigid\.
@@ -1724,9 +1724,9 @@ Employing an [*Orchestrator*](<Orchestrator#orchestrator>) has two pitfalls:
 
 There is one way to counter the first point and more ways to solve the second one:
 
-- Subdivide the *Orchestrator* by the system’s subdomains, forming [*Layered Services*](<Layered Services#layered-services>) and minimizing network communication\.
-- Subdivide the *Orchestrator* by the type of client, forming [*Backends for Frontends*](<Backends for Frontends (BFF)#backends-for-frontends-bff>)\.
-- Add another [*layer*](<Layers#layers>) of orchestration\.
+- Subdivide the *Orchestrator* by the system’s subdomains, forming [*Layered Services*](<Layered Services>) and minimizing network communication\.
+- Subdivide the *Orchestrator* by the type of client, forming [*Backends for Frontends*](<Backends for Frontends (BFF)>)\.
+- Add another [*layer*](<Layers>) of orchestration\.
 - Build a [*Top\-Down Hierarchy*](<Hierarchy#topdown-hierarchy-orchestrator-of-orchestrators-presentationabstractioncontrol-pac-hierarchical-modelviewcontroller-hmvc>)\.
 
 
@@ -1736,7 +1736,7 @@ There is one way to counter the first point and more ways to solve the second on
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Orchestrator to Layered Services.png" alt="Orchestrator to Layered Services" width=100%/>
 </p>
 
-<ins>Patterns</ins>: [Orchestrated Three\-Layered Services](<Layered Services#orchestrated-threelayered-services>) \([Layered Services](<Layered Services#layered-services>) \([Services](<Services#services>), [Layers](<Layers#layers>)\)\)\.
+<ins>Patterns</ins>: [Orchestrated Three\-Layered Services](<Layered Services#orchestrated-threelayered-services>) \([Layered Services](<Layered Services>) \([Services](<Services>), [Layers](<Layers>)\)\)\.
 
 <ins>Goal</ins>: simplify the *Orchestrator*, let the service teams own orchestration, decouple forces for the services, improve performance\.
 
@@ -1769,7 +1769,7 @@ If the *orchestration* logic mostly follows the subdomains, it may be possible t
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Orchestrator to Backends for Frontends.png" alt="Orchestrator to Backends for Frontends" width=100%/>
 </p>
 
-<ins>Patterns</ins>: [Backends for Frontends](<Backends for Frontends (BFF)#backends-for-frontends-bff>), [Orchestrator](<Orchestrator#orchestrator>)\.
+<ins>Patterns</ins>: [Backends for Frontends](<Backends for Frontends (BFF)>), [Orchestrator](<Orchestrator>)\.
 
 <ins>Goal</ins>: simplify the *Orchestrator*, employ a team per client type, decouple qualities for clients\.
 
@@ -1790,8 +1790,8 @@ When use cases for clients vary, it makes sense for each kind of client to have 
 
 <ins>Further steps</ins>:
 
-- You may want to add client\-specific [*Proxies*](<Proxy#proxy>) and, maybe, co\-locate them with the *Orchestrators* to avoid the extra network hop\.
-- Adding another shared [*Orchestrator*](<Orchestrator#orchestrator>) below the ones dedicated to clients creates a place for sharing functionality among the *Orchestrators*\.
+- You may want to add client\-specific [*Proxies*](<Proxy>) and, maybe, co\-locate them with the *Orchestrators* to avoid the extra network hop\.
+- Adding another shared [*Orchestrator*](<Orchestrator>) below the ones dedicated to clients creates a place for sharing functionality among the *Orchestrators*\.
 - If you are running [*Microservices*](<Services#microservices>) over a [*Service Mesh*](<Mesh#service-mesh>), [*Sidecars*](<Proxy#on-the-system-side-sidecar>) \[[DDS](<Appendix B. Books referenced#ddia>)\] may help to share generic code\.
 
 
@@ -1801,7 +1801,7 @@ When use cases for clients vary, it makes sense for each kind of client to have 
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Orchestrator add Orchestrator.png" alt="Orchestrator add Orchestrator" width=100%/>
 </p>
 
-<ins>Patterns</ins>: [Orchestrator](<Orchestrator#orchestrator>), [Layers](<Layers#layers>)\.
+<ins>Patterns</ins>: [Orchestrator](<Orchestrator>), [Layers](<Layers>)\.
 
 <ins>Goal</ins>: implement simple use cases quickly, while still supporting complex ones\.
 
@@ -1824,7 +1824,7 @@ You may use two or three *orchestration frameworks* \(engines\) which differ in 
 
 <ins>Further steps</ins>:
 
-- Divide one or more of the resulting *orchestration layers* to form [*Layered Services*](<Layered Services#layered-services>), [*Backends for Frontends*](<Backends for Frontends (BFF)#backends-for-frontends-bff>), [*Hierarchy*](<Hierarchy#hierarchy>), or [*Cell\-Based Architecture*](<Hierarchy#indepth-hierarchy-cellbased-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services>)\.
+- Divide one or more of the resulting *orchestration layers* to form [*Layered Services*](<Layered Services>), [*Backends for Frontends*](<Backends for Frontends (BFF)>), [*Hierarchy*](<Hierarchy>), or [*Cell\-Based Architecture*](<Hierarchy#indepth-hierarchy-cellbased-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services>)\.
 
 
 ### Form a hierarchy
@@ -1833,7 +1833,7 @@ You may use two or three *orchestration frameworks* \(engines\) which differ in 
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Orchestrator to Hierarchy.png" alt="Orchestrator to Hierarchy" width=100%/>
 </p>
 
-<ins>Patterns</ins>: [Top\-Down Hierarchy](<Hierarchy#topdown-hierarchy-orchestrator-of-orchestrators-presentationabstractioncontrol-pac-hierarchical-modelviewcontroller-hmvc>) \([Hierarchy](<Hierarchy#hierarchy>)\)\.
+<ins>Patterns</ins>: [Top\-Down Hierarchy](<Hierarchy#topdown-hierarchy-orchestrator-of-orchestrators-presentationabstractioncontrol-pac-hierarchical-modelviewcontroller-hmvc>) \([Hierarchy](<Hierarchy>)\)\.
 
 <ins>Goal</ins>: simplify the *Orchestrator* and, if possible, the services\.
 
@@ -1857,7 +1857,7 @@ If an *Orchestrator* becomes too complex, some domains \(e\.g\. IIoT or telecom\
 
 ## Combined Component:
 
-The patterns that involve *orchestration* \([*API Gateway*](<Combined Component#api-gateway>), [*Event Mediator*](<Combined Component#event-mediator>), [*Enterprise Service Bus*](<Combined Component#enterprise-service-bus-esb>)\) may allow for [most of the evolutions](#orchestrator) of the [*Orchestrator*](<Orchestrator#orchestrator>) metapattern by deploying multiple versions of the *Combined Component* that differ in their orchestration logic\. There is also a special evolution:
+The patterns that involve *orchestration* \([*API Gateway*](<Combined Component#api-gateway>), [*Event Mediator*](<Combined Component#event-mediator>), [*Enterprise Service Bus*](<Combined Component#enterprise-service-bus-esb>)\) may allow for [most of the evolutions](#orchestrator) of the [*Orchestrator*](<Orchestrator>) metapattern by deploying multiple versions of the *Combined Component* that differ in their orchestration logic\. There is also a special evolution:
 
 - Replace the *Combined Component* with several specialized ones
 
@@ -1868,9 +1868,9 @@ The patterns that involve *orchestration* \([*API Gateway*](<Combined Component#
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Multifunctional_ Split.png" alt="Multifunctional: Split" width=100%/>
 </p>
 
-<ins>Patterns</ins>: [Layers](<Layers#layers>)\.
+<ins>Patterns</ins>: [Layers](<Layers>)\.
 
-<ins>Goal</ins>: break out of *vendor lock\-in* \[[DDD](<Appendix B. Books referenced#appendix-b-books-referenced>)\], gain flexibility\.
+<ins>Goal</ins>: break out of *vendor lock\-in* \[[DDD](<Appendix B. Books referenced>)\], gain flexibility\.
 
 <ins>Prerequisite</ins>: you have lots of free time\.
 

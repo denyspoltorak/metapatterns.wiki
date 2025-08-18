@@ -39,17 +39,17 @@ By state:
 
 *Shards* are multiple and, in most cases, independent instances of a component or subsystem which the pattern is applied to\. They provide scalability, often redundancy and sometimes locality, at the cost of slicing or duplicating the component’s state \(writable data\), which obviously does not affect inherently stateless components\. Most of this pattern’s specific evolutions look for a way to coordinate shards at the logic or data level\.
 
-> There is a sibling metapattern, [*Mesh*](<Mesh#mesh>), in which instances of a component closely communicate among themselves\. The difference between the patterns lies in the strength of interactions: while each *shard* exists primarily to serve its clients, a *Mesh node*’s priority is preserving the *Mesh* itself from falling prey to entropy, making the *Mesh* into a reliable distributed \(virtual\) layer\. Some systems, such as distributed databases, hold the middle ground – their shards or nodes both intercommunicate intensely and execute a variety of client requests\. 
+> There is a sibling metapattern, [*Mesh*](<Mesh>), in which instances of a component closely communicate among themselves\. The difference between the patterns lies in the strength of interactions: while each *shard* exists primarily to serve its clients, a *Mesh node*’s priority is preserving the *Mesh* itself from falling prey to entropy, making the *Mesh* into a reliable distributed \(virtual\) layer\. Some systems, such as distributed databases, hold the middle ground – their shards or nodes both intercommunicate intensely and execute a variety of client requests\. 
 
 ### Performance
 
-A *shard* retains the performance of the original subsystem \(a [*Monolith*](<Monolith#monolith>) in the simplest case\) as long as it runs independently\. Any task that involves intershard communication has its performance degraded by data serialization and network latency\. And as soon as multiple shards need to synchronize their states you find yourself on the horns of a dilemma: damage data consistency through write conflicts or kill performance with distributed transactions \[[FSA](<Appendix B. Books referenced#eip>)\]\.
+A *shard* retains the performance of the original subsystem \(a [*Monolith*](<Monolith>) in the simplest case\) as long as it runs independently\. Any task that involves intershard communication has its performance degraded by data serialization and network latency\. And as soon as multiple shards need to synchronize their states you find yourself on the horns of a dilemma: damage data consistency through write conflicts or kill performance with distributed transactions \[[FSA](<Appendix B. Books referenced#eip>)\]\.
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Shards.png" alt="Shards" width=100%/>
 </p>
 
-A [*Shared Repository*](<Shared Repository#shared-repository>) \(or its derivation, the [*Space\-Based Architecture*](<Shared Repository#data-grid-of-spacebased-architecture-sba-replicated-cache-distributed-cache>)\) is a common solution to let multiple shards access the same dataset\. However, it does not solve the performance vs consistency conflict \(which is rooted in the [CAP theorem](https://en.wikipedia.org/wiki/CAP_theorem)\) but only encapsulates its complexity inside a ready\-made third\-party component, making your life easier\.
+A [*Shared Repository*](<Shared Repository>) \(or its derivation, the [*Space\-Based Architecture*](<Shared Repository#data-grid-of-spacebased-architecture-sba-replicated-cache-distributed-cache>)\) is a common solution to let multiple shards access the same dataset\. However, it does not solve the performance vs consistency conflict \(which is rooted in the [CAP theorem](https://en.wikipedia.org/wiki/CAP_theorem)\) but only encapsulates its complexity inside a ready\-made third\-party component, making your life easier\.
 
 ### Dependencies
 
@@ -57,7 +57,7 @@ You may need to make sure that all the shards are instances of the same version 
 
 ### Applicability
 
-A *sharded* system features properties of a pattern it replicates \(a single\-component [*Monolith*](<Monolith#monolith>), local [*layered*](<Layers#layers>) application or distributed [*Services*](<Services#services>)\)\. Its peculiarities that originate with the *Shards’* scalability, are listed below\.
+A *sharded* system features properties of a pattern it replicates \(a single\-component [*Monolith*](<Monolith>), local [*layered*](<Layers>) application or distributed [*Services*](<Services>)\)\. Its peculiarities that originate with the *Shards’* scalability, are listed below\.
 
 *Shards* are <ins>good</ins> for:
 
@@ -70,7 +70,7 @@ A *sharded* system features properties of a pattern it replicates \(a single\-co
 
 *Shards’* <ins>weak point</ins> is:
 
-- *Shared data\.* If multiple instances of your application need to modify the same dataset, that means that none of them properly owns the data, thus you have to rely on an external component \(a *data layer*, implying [*Layers*](<Layers#layers>) and [*Space\-Based Architecture*](<Shared Repository#data-grid-of-spacebased-architecture-sba-replicated-cache-distributed-cache>) or another kind of [*Shared Repository*](<Shared Repository#shared-repository>)\)\.
+- *Shared data\.* If multiple instances of your application need to modify the same dataset, that means that none of them properly owns the data, thus you have to rely on an external component \(a *data layer*, implying [*Layers*](<Layers>) and [*Space\-Based Architecture*](<Shared Repository#data-grid-of-spacebased-architecture-sba-replicated-cache-distributed-cache>) or another kind of [*Shared Repository*](<Shared Repository>)\)\.
 
 
 ### Relations
@@ -81,9 +81,9 @@ A *sharded* system features properties of a pattern it replicates \(a single\-co
 
 *Shards*:
 
-- Applies to a [*Monolith*](<Monolith#monolith>) or any kind of subsystem\.
-- Can be extended with [*Middleware*](<Middleware#middleware>), [*Shared Repository*](<Shared Repository#shared-repository>), [*Proxies*](<Proxy#proxy>) or [*Orchestrator*](<Orchestrator#orchestrator>)\.
-- Is the foundation for [*Mesh*](<Mesh#mesh>)\.
+- Applies to a [*Monolith*](<Monolith>) or any kind of subsystem\.
+- Can be extended with [*Middleware*](<Middleware>), [*Shared Repository*](<Shared Repository>), [*Proxies*](<Proxy>) or [*Orchestrator*](<Orchestrator>)\.
+- Is the foundation for [*Mesh*](<Mesh>)\.
 
 
 ## Variants by isolation
@@ -126,7 +126,7 @@ Sharding can often be transparently applied to individual components of [data pr
 
 Many kinds of *Shards* require an external coordinating module \([*Load Balancer*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>)\) to assign tasks to the individual instances\. In some cases the coordinator may be implicit, e\.g\. an OS socket or scheduler\. In others it may be replicated and co\-located with each client \(as an [*Ambassador*](<Proxy#on-the-client-side-ambassador>) \[[DDS](<Appendix B. Books referenced#ddia>)\]\)\.
 
-Shards usually don’t communicate with each other directly\. The common exception is [*Mesh*](<Mesh#mesh>) which includes distributed databases and [*actor*](<Mesh#actors>) systems that explicitly rely on communication between the instances\.
+Shards usually don’t communicate with each other directly\. The common exception is [*Mesh*](<Mesh>) which includes distributed databases and [*actor*](<Mesh#actors>) systems that explicitly rely on communication between the instances\.
 
 There are several subtypes of sharding that differ in the way they handle state:
 
@@ -146,7 +146,7 @@ It usually takes a stand\-alone [*Sharding Proxy*](<Proxy#load-balancer-sharding
 
 - The *Sharding Proxy* may be deployed as a client\-side [*Ambassador*](<Proxy#on-the-client-side-ambassador>) \[[DDS](<Appendix B. Books referenced#ddia>)\] to avoid the extra network hop\. This approach requires a means for keeping the *Ambassadors* up\-to\-date with your system’s code\.
 - You can publish your *sharding function* \[[DDS](<Appendix B. Books referenced#ddia>)\] and the number of shards in your public API to let your clients choose which shard to access without your help\. That may work for internal clients implemented by your or neighbor team\.
-- Finally, each shard may be able to forward client requests to any other shard – making each shard into a *Sharding Proxy* and an entry point into the resulting [*Mesh*](<Mesh#mesh>)\. If your client accesses a wrong shard, the request is still served, though a little slower, through being forwarded between the shards \[[DDIA](https://docs.google.com/document/d/1hzBn-RzzNDcArAWcvXaXgw2nl6O_ryDKE51Xve18zOs/edit?pli=1&tab=t.0#bookmark=kix.p626y6ti2z8d)\]\.
+- Finally, each shard may be able to forward client requests to any other shard – making each shard into a *Sharding Proxy* and an entry point into the resulting [*Mesh*](<Mesh>)\. If your client accesses a wrong shard, the request is still served, though a little slower, through being forwarded between the shards \[[DDIA](https://docs.google.com/document/d/1hzBn-RzzNDcArAWcvXaXgw2nl6O_ryDKE51Xve18zOs/edit?pli=1&tab=t.0#bookmark=kix.p626y6ti2z8d)\]\.
 
 
 *Sharding* solves scaling of an application both in regard to the number of its clients and to the size of its data\. However, it works well only if each client’s data is independent from other clients\. Moreover, if one of the shards crashes, the information it owns becomes unavailable unless *replication* \(see below\) has been set up as well\.
@@ -163,7 +163,7 @@ The hard part comes from the need to keep the replicas’ data in sync\. The ord
 
 Another option found in the field is keeping the replicas only loosely identical\. That happens when isolated cache servers make a [*Caching Layer*](<Proxy#response-cache-readthrough-cache-writethrough-cache-writebehind-cache-cache-caching-layer-distributed-cache-replicated-cache>) \[[DDS](https://docs.google.com/document/d/1hzBn-RzzNDcArAWcvXaXgw2nl6O_ryDKE51Xve18zOs/edit?pli=1&tab=t.0#bookmark=kix.u73du0jufm8a)\]\. As clients tend to send similar requests, the data inside cache is more or less the same by the law or large numbers\.
 
-And if your traffic is read\-heavy, you may turn to [*Polyglot Persistence*](<Polyglot Persistence#polyglot-persistence>) by segregating your replicas into the roles of a fully\-functional *leader* \[[DDIA](<Appendix B. Books referenced#ddd>)\] and [derived, read\-only *followers*](<Polyglot Persistence#readonly-replica>)\. The followers serve only the read requests while the leader processes the write requests which make it update its data and broadcast the changes to all its followers\. And if the leader dies, one of its followers is elected to become a new leader\. As a refinement of this idea, the code of the service itself may be separated into write \(*command*\) and read \(*query*\) services \([*Command Query Responsibility Segregation*](<Layered Services#command-query-responsibility-segregation-cqrs>) aka *CQRS*\)\.
+And if your traffic is read\-heavy, you may turn to [*Polyglot Persistence*](<Polyglot Persistence>) by segregating your replicas into the roles of a fully\-functional *leader* \[[DDIA](<Appendix B. Books referenced#ddd>)\] and [derived, read\-only *followers*](<Polyglot Persistence#readonly-replica>)\. The followers serve only the read requests while the leader processes the write requests which make it update its data and broadcast the changes to all its followers\. And if the leader dies, one of its followers is elected to become a new leader\. As a refinement of this idea, the code of the service itself may be separated into write \(*command*\) and read \(*query*\) services \([*Command Query Responsibility Segregation*](<Layered Services#command-query-responsibility-segregation-cqrs>) aka *CQRS*\)\.
 
 Finally, you can mix sharding and replication to make sure that the data of each shard is replicated, either in whole among identical components \[[DDS](<Appendix B. Books referenced#ddia>)\] or piecemeal all over the system \[[DDIA](<Appendix B. Books referenced#ddd>)\]\. That achieves fault tolerance for volumes of data too large to store unsharded\.
 
@@ -177,7 +177,7 @@ A predefined number \(*pool* \[[POSA3](<Appendix B. Books referenced#posa2>)\]\)
 
 This approach allows for rapid allocation of a worker to any incoming task, but it uses a lot of resources even when there are no requests to serve and the system may still be overwhelmed at peak load\. Moreover, a [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-servicebased-architecture>) is usually involved for the sake of persistent storage, limiting the pattern’s scalability\.
 
-Many cloud services implement dynamic pools, the number of instances growing and shrinking according to the overall load: if all the current instances are busy serving user requests, new instances are created and added to the pool\. If some of the instances are idle for a while, they are destroyed\. Dynamic pooling is often implemented through [*Mesh*](<Mesh#mesh>), as in [*Microservices*](<Mesh#service-mesh>) or [*Space\-Based Architecture*](<Mesh#spacebased-architecture>)\.
+Many cloud services implement dynamic pools, the number of instances growing and shrinking according to the overall load: if all the current instances are busy serving user requests, new instances are created and added to the pool\. If some of the instances are idle for a while, they are destroyed\. Dynamic pooling is often implemented through [*Mesh*](<Mesh>), as in [*Microservices*](<Mesh#service-mesh>) or [*Space\-Based Architecture*](<Mesh#spacebased-architecture>)\.
 
 ### Temporary state: Create on Demand
 
@@ -191,28 +191,28 @@ This approach provides perfect elasticity and flexibility of deployment at the c
 
 ## Evolutions
 
-There are two kinds of evolutions for *Shards*: those intrinsic to the component sharded and those specific to the *Shards* pattern\. All of them are summarized below while [Appendix E](<Appendix E. Evolutions#appendix-e-evolutions>) provides more details on the second kind\.
+There are two kinds of evolutions for *Shards*: those intrinsic to the component sharded and those specific to the *Shards* pattern\. All of them are summarized below while [Appendix E](<Appendix E. Evolutions>) provides more details on the second kind\.
 
 ### Evolutions of a sharded monolith
 
-When *Shards* are applied to a single component, which is a [*Monolith*](<Monolith#monolith>), the resulting \(sub\)system follows most of the [evolutions of *Monolith*](<Monolith#evolutions>):
+When *Shards* are applied to a single component, which is a [*Monolith*](<Monolith>), the resulting \(sub\)system follows most of the [evolutions of *Monolith*](<Monolith#evolutions>):
 
-- [*Layers*](<Layers#layers>) allow for the parts of the system to differ in *qualities* \([*forces*](<Forces, asynchronicity, and distribution#conflicting-forces>)\) and [deployment](<Forces, asynchronicity, and distribution#distribution>)\. Various third\-party components can be integrated and the code becomes better structured\.
-- [*Services*](<Services#services>) or [*Pipeline*](<Pipeline#pipeline>) help to distribute the work among multiple teams and may decrease the project’s complexity if the division yields loosely coupled components\.
-- [*Plugins*](<Plugins#plugins>) and its subtypes, namely [*Hexagonal Architecture*](<Hexagonal Architecture#hexagonal-architecture>) and [*Scripts*](<Microkernel#interpreter-script-domainspecific-language-dsl>), make the system more adaptable\.
+- [*Layers*](<Layers>) allow for the parts of the system to differ in *qualities* \([*forces*](<Forces, asynchronicity, and distribution#conflicting-forces>)\) and [deployment](<Forces, asynchronicity, and distribution#distribution>)\. Various third\-party components can be integrated and the code becomes better structured\.
+- [*Services*](<Services>) or [*Pipeline*](<Pipeline>) help to distribute the work among multiple teams and may decrease the project’s complexity if the division yields loosely coupled components\.
+- [*Plugins*](<Plugins>) and its subtypes, namely [*Hexagonal Architecture*](<Hexagonal Architecture>) and [*Scripts*](<Microkernel#interpreter-script-domainspecific-language-dsl>), make the system more adaptable\.
 
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards - General.png" alt="Shards - General" width=100%/>
 </p>
 
-There is a benefit of such transformations which is important in the context of *Shards*: in many cases the resulting components can be scaled independently, arranging for a better resource utilization by the system \(when compared to scaling a *Monolith*\)\. However, scaling individual services usually requires a [*Load Balancer*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) or [*Middleware*](<Middleware#middleware>) to distribute requests over the scaled instances\.
+There is a benefit of such transformations which is important in the context of *Shards*: in many cases the resulting components can be scaled independently, arranging for a better resource utilization by the system \(when compared to scaling a *Monolith*\)\. However, scaling individual services usually requires a [*Load Balancer*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) or [*Middleware*](<Middleware>) to distribute requests over the scaled instances\.
 
 ### Evolutions that share data
 
 The issue peculiar to *Shards* is that of coordinating deployed instances, especially if their data becomes coupled\. The most direct solution is to let the instances access the shared data:
 
-- If the whole dataset needs to be shared, it can be split into a [*Shared Repository*](<Shared Repository#shared-repository>) layer\. 
+- If the whole dataset needs to be shared, it can be split into a [*Shared Repository*](<Shared Repository>) layer\. 
 
 
 <p align="center">
@@ -233,7 +233,7 @@ The issue peculiar to *Shards* is that of coordinating deployed instances, espec
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards add Shared DB.png" alt="Shards add Shared DB" width=100%/>
 </p>
 
-- Another possible option is to split a [service](<Services#services>) that owns the coupled data and is always deployed as a single instance\. The remaining parts of the system become coupled to that service, not to each other\.
+- Another possible option is to split a [service](<Services>) that owns the coupled data and is always deployed as a single instance\. The remaining parts of the system become coupled to that service, not to each other\.
 
 
 <p align="center">
@@ -244,8 +244,8 @@ The issue peculiar to *Shards* is that of coordinating deployed instances, espec
 
 Other cases are better solved by extracting the logic that manipulates multiple shards:
 
-- Splitting a [service](<Services#services>) \(as discussed above\) yields a component that represents both shared data and shared logic\.
-- Adding a [*Middleware*](<Middleware#middleware>) lets the shards communicate with each other without maintaining direct connections\. It also may do housekeeping: error recovery, replication, and scaling\.
+- Splitting a [service](<Services>) \(as discussed above\) yields a component that represents both shared data and shared logic\.
+- Adding a [*Middleware*](<Middleware>) lets the shards communicate with each other without maintaining direct connections\. It also may do housekeeping: error recovery, replication, and scaling\.
 
 
 <p align="center">
@@ -259,7 +259,7 @@ Other cases are better solved by extracting the logic that manipulates multiple 
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards add Load Balancer.png" alt="Shards add Load Balancer" width=100%/>
 </p>
 
-- An [*Orchestrator*](<Orchestrator#orchestrator>) calls multiple shards to serve a user request\. That relieves the shards of the need to coordinate their states and actions by themselves\.
+- An [*Orchestrator*](<Orchestrator>) calls multiple shards to serve a user request\. That relieves the shards of the need to coordinate their states and actions by themselves\.
 
 
 <p align="center">
@@ -268,5 +268,5 @@ Other cases are better solved by extracting the logic that manipulates multiple 
 
 ## Summary
 
-*Shards* are multiple instances of a component or subsystem which is thus made scalable and more fault tolerant\. *Sharding* does not change the nature of the component it applies to and it usually relies on a [*Load Balancer*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) or [*Middleware*](<Middleware#middleware>) to manage the instances it spawns\. Its main weakness appears when the *shards* need to intercommunicate, often to the end of synchronizing their data\.
+*Shards* are multiple instances of a component or subsystem which is thus made scalable and more fault tolerant\. *Sharding* does not change the nature of the component it applies to and it usually relies on a [*Load Balancer*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) or [*Middleware*](<Middleware>) to manage the instances it spawns\. Its main weakness appears when the *shards* need to intercommunicate, often to the end of synchronizing their data\.
 

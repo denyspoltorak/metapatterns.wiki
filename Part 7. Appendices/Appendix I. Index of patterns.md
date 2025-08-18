@@ -36,7 +36,7 @@
 
 [API Throttling](<Proxy#firewall-api-rate-limiter-api-throttling>)
 
-[Application Layer](<Orchestrator#orchestrator>) \(Orchestrator\)
+[Application Layer](<Orchestrator>) \(Orchestrator\)
 
 [Application Service](<Orchestrator#integration-microservice-application-service>)
 
@@ -50,7 +50,7 @@
 
 [Backend for Frontend](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>) \(adapter\)
 
-[Backends for Frontends](<Backends for Frontends (BFF)#backends-for-frontends-bff>) \(BFF\)
+[Backends for Frontends](<Backends for Frontends (BFF)>) \(BFF\)
 
 [Batch Processing](<Pipeline#batch-processing-offline-system>)
 
@@ -60,7 +60,7 @@
 
 [Bottom\-Up Hierarchy](<Hierarchy#bottomup-hierarchy-bus-of-buses-network-of-networks>)
 
-[Broker](<Middleware#middleware>) \(Middleware\)
+[Broker](<Middleware>) \(Middleware\)
 
 [Broker Topology Event\-Driven Architecture](<Pipeline#choreographed-broker-topology-eventdriven-architecture-eda-event-collaboration>)
 
@@ -92,7 +92,7 @@
 
 [Cluster](<Services#cell-wso2-definition-service-of-services-domain-uber-definition-cluster>) \(group of services\)
 
-[Combined Component](<Combined Component#combined-component>)
+[Combined Component](<Combined Component>)
 
 [Command Query Responsibility Segregation](<Layered Services#command-query-responsibility-segregation-cqrs>) \(CQRS\)
 
@@ -106,9 +106,9 @@
 
 [Content Delivery Network](<Polyglot Persistence#data-file-content-delivery-network-cdn>) \(CDN\)
 
-[Control](<Orchestrator#orchestrator>) \(Orchestrator\)
+[Control](<Orchestrator>) \(Orchestrator\)
 
-[Controller](<Orchestrator#orchestrator>) \(Orchestrator\)
+[Controller](<Orchestrator>) \(Orchestrator\)
 
 [Coordinator](<Orchestrator#orchestrated-saga-saga-orchestrator-saga-execution-component-transaction-script-coordinator>) \(Saga\)
 
@@ -138,7 +138,7 @@
 
 [Dependency Inversion](<Comparison of architectural patterns#dependency-inversion-in-architectural-patterns>)
 
-[Deployment Manager](<Middleware#middleware>)
+[Deployment Manager](<Middleware>)
 
 [Device Drivers](<Services#inexact-device-drivers>)
 
@@ -148,7 +148,7 @@
 
 [Distributed Cache](<Proxy#response-cache-readthrough-cache-writethrough-cache-writebehind-cache-cache-caching-layer-distributed-cache-replicated-cache>)
 
-[Distributed Middleware](<Middleware#middleware>)
+[Distributed Middleware](<Middleware>)
 
 [Distributed Monolith](<Service-Oriented Architecture (SOA)#distributed-monolith>)
 
@@ -202,7 +202,7 @@
 
 [FaaS](<Pipeline#function-as-a-service-faas-nanoservices-pipelined>) \(pipelined\)
 
-[Facade](<Orchestrator#orchestrator>)
+[Facade](<Orchestrator>)
 
 [Firewall](<Proxy#firewall-api-rate-limiter-api-throttling>)
 
@@ -220,7 +220,7 @@
 
 [Gateway Aggregation](<Orchestrator#api-composer-remote-facade-gateway-aggregation-composed-message-processor-scattergather-mapreduce>)
 
-[Grid](<Mesh#mesh>)
+[Grid](<Mesh>)
 
 [Half\-Proxy](<Proxy#halfproxy>)
 
@@ -228,13 +228,13 @@
 
 [Hardware Abstraction Layer](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>) \(HAL\)
 
-[Hexagonal Architecture](<Hexagonal Architecture#hexagonal-architecture>)
+[Hexagonal Architecture](<Hexagonal Architecture>)
 
 [Hexagonal Service](<Services#hexagonal-service>)
 
 [Hierarchical Model\-View\-Controller](<Hierarchy#topdown-hierarchy-orchestrator-of-orchestrators-presentationabstractioncontrol-pac-hierarchical-modelviewcontroller-hmvc>) \(HMVC\)
 
-[Hierarchy](<Hierarchy#hierarchy>)
+[Hierarchy](<Hierarchy>)
 
 [Historical Data](<Polyglot Persistence#historical-data-data-archiving>)
 
@@ -246,7 +246,7 @@
 
 [Ingress Controller](<Proxy#dispatcher-reverse-proxy-ingress-controller-edge-service-microgateway>)
 
-[Instances](<Shards#shards>)
+[Instances](<Shards>)
 
 [Integration Database](<Shared Repository#shared-database-integration-database-data-domain-database-of-servicebased-architecture>)
 
@@ -256,17 +256,17 @@
 
 [Interpreter](<Microkernel#interpreter-script-domainspecific-language-dsl>)
 
-[Layered Architecture](<Layers#layers>)
+[Layered Architecture](<Layers>)
 
-[Layered Microservice Architecture](<Backends for Frontends (BFF)#backends-for-frontends-bff>) \(Backends for Frontends\)
+[Layered Microservice Architecture](<Backends for Frontends (BFF)>) \(Backends for Frontends\)
 
 [Layered Monolith](<Layers#synchronous-layers-layered-monolith>)
 
 [Layered Service](<Services#layered-service>)
 
-[Layered Services](<Layered Services#layered-services>) \(architecture\)
+[Layered Services](<Layered Services>) \(architecture\)
 
-[Layers](<Layers#layers>)
+[Layers](<Layers>)
 
 [Leaf\-Spine Architecture](<Mesh#leafspine-architecture-spineleaf-architecture>)
 
@@ -276,13 +276,13 @@
 
 [Materialized View](<Polyglot Persistence#memory-image-materialized-view>)
 
-[Mediator](<Orchestrator#orchestrator>)
+[Mediator](<Orchestrator>)
 
 [Memory Image](<Polyglot Persistence#memory-image-materialized-view>)
 
-[Mesh](<Mesh#mesh>)
+[Mesh](<Mesh>)
 
-[Message Broker](<Middleware#middleware>)
+[Message Broker](<Middleware>)
 
 [Message Bus](<Combined Component#message-bus>)
 
@@ -294,17 +294,17 @@
 
 [Microgateway](<Proxy#dispatcher-reverse-proxy-ingress-controller-edge-service-microgateway>)
 
-[Microkernel](<Microkernel#microkernel>)
+[Microkernel](<Microkernel>)
 
-[Microkernel](<Plugins#plugins>) \(Plugins\)
+[Microkernel](<Plugins>) \(Plugins\)
 
-[Microkernel Architecture](<Plugins#plugins>) \(Plugins\)
+[Microkernel Architecture](<Plugins>) \(Plugins\)
 
 [Microservices](<Services#microservices>) \(architecture\)
 
 [Microservices](<Services#part-of-a-subdomain-microservices>) \(scope\)
 
-[Middleware](<Middleware#middleware>)
+[Middleware](<Middleware>)
 
 [Model 1](<Hexagonal Architecture#modelviewpresenter-mvp-modelviewadapter-mva-modelviewviewmodel-mvvm-model-1-mvc1-documentview>) \(MVC1\)
 
@@ -322,13 +322,13 @@
 
 [Modulith](<Services#asynchronous-modules-modular-monolith-modulith-embedded-actors>)
 
-[Monolith](<Monolith#monolith>)
+[Monolith](<Monolith>)
 
 [Monolithic Service](<Services#monolithic-service>)
 
-[Multitier Architecture](<Layers#layers>)
+[Multitier Architecture](<Layers>)
 
-[Multi\-Worker](<Orchestrator#orchestrator>)
+[Multi\-Worker](<Orchestrator>)
 
 [Nanoservices](<Services#inexact-nanoservices-api-layer>) \(API layer\)
 
@@ -346,7 +346,7 @@
 
 [Network of Networks](<Hierarchy#bottomup-hierarchy-bus-of-buses-network-of-networks>)
 
-[N\-Tier Architecture](<Layers#layers>)
+[N\-Tier Architecture](<Layers>)
 
 [Offline System](<Pipeline#batch-processing-offline-system>)
 
@@ -360,11 +360,11 @@
 
 [Orchestrated Saga](<Orchestrator#orchestrated-saga-saga-orchestrator-saga-execution-component-transaction-script-coordinator>)
 
-[Orchestrated Services](<Orchestrator#orchestrator>)
+[Orchestrated Services](<Orchestrator>)
 
 [Orchestrated Three\-Layered Services](<Layered Services#orchestrated-threelayered-services>)
 
-[Orchestrator](<Orchestrator#orchestrator>)
+[Orchestrator](<Orchestrator>)
 
 [Orchestrator of Orchestrators](<Hierarchy#topdown-hierarchy-orchestrator-of-orchestrators-presentationabstractioncontrol-pac-hierarchical-modelviewcontroller-hmvc>)
 
@@ -374,17 +374,17 @@
 
 [Persistent Event Log](<Combined Component#persistent-event-log-shared-event-store>)
 
-[Pipeline](<Pipeline#pipeline>)
+[Pipeline](<Pipeline>)
 
 [Pipes and Filters](<Pipeline#pipes-and-filters-workflow-system>)
 
 [Platform Abstraction Layer](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>) \(PAL\)
 
-[Plug\-In Architecture](<Plugins#plugins>)
+[Plug\-In Architecture](<Plugins>)
 
-[Plugins](<Plugins#plugins>)
+[Plugins](<Plugins>)
 
-[Polyglot Persistence](<Polyglot Persistence#polyglot-persistence>)
+[Polyglot Persistence](<Polyglot Persistence>)
 
 [Ports and Adapters](<Hexagonal Architecture#hexagonal-architecture-ports-and-adapters>)
 
@@ -396,9 +396,9 @@
 
 [Process Manager](<Orchestrator#process-manager-orchestrator>)
 
-[Processing Grid](<Orchestrator#orchestrator>) \(Space\-Based Architecture\)
+[Processing Grid](<Orchestrator>) \(Space\-Based Architecture\)
 
-[Proxy](<Proxy#proxy>)
+[Proxy](<Proxy>)
 
 [Published Language](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>)
 
@@ -460,7 +460,7 @@
 
 [Service\-Based Architecture](<Shared Repository#shared-database-integration-database-data-domain-database-of-servicebased-architecture>) \(shared database\)
 
-[Service Layer](<Orchestrator#orchestrator>) \(Orchestrator\)
+[Service Layer](<Orchestrator>) \(Orchestrator\)
 
 [Service Mesh](<Combined Component#service-mesh>)
 
@@ -470,9 +470,9 @@
 
 [Service of Services](<Services#cell-wso2-definition-service-of-services-domain-uber-definition-cluster>)
 
-[Service\-Oriented Architecture](<Service-Oriented Architecture (SOA)#serviceoriented-architecture-soa>) \(SOA\)
+[Service\-Oriented Architecture](<Service-Oriented Architecture (SOA)>) \(SOA\)
 
-[Services](<Services#services>)
+[Services](<Services>)
 
 [Services of Services](<Hierarchy#indepth-hierarchy-cellbased-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services>)
 
@@ -480,7 +480,7 @@
 
 [Sharding Proxy](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>)
 
-[Shards](<Shards#shards>)
+[Shards](<Shards>)
 
 [Shared Database](<Shared Repository#shared-database-integration-database-data-domain-database-of-servicebased-architecture>)
 
@@ -492,7 +492,7 @@
 
 [Shared Memory](<Shared Repository#shared-memory>)
 
-[Shared Repository](<Shared Repository#shared-repository>)
+[Shared Repository](<Shared Repository>)
 
 [Sidecar](<Proxy#on-the-system-side-sidecar>)
 
@@ -528,9 +528,9 @@
 
 [Workflow System](<Pipeline#pipes-and-filters-workflow-system>)
 
-[Workflow Owner](<Orchestrator#orchestrator>) \(Orchestrator\)
+[Workflow Owner](<Orchestrator>) \(Orchestrator\)
 
-[Wrapper Facade](<Orchestrator#orchestrator>) \(Orchestrator\)
+[Wrapper Facade](<Orchestrator>) \(Orchestrator\)
 
 [Write\-Behind Cache](<Proxy#response-cache-readthrough-cache-writethrough-cache-writebehind-cache-cache-caching-layer-distributed-cache-replicated-cache>)
 

@@ -8,9 +8,9 @@
 
 <ins>Known as:</ins> Plug\-In Architecture \[[FSA](<Appendix B. Books referenced#eip>)\], \(misapplied\) Microkernel \(Architecture\) \[[POSA1](<Appendix B. Books referenced#peaa>), [POSA4](<Appendix B. Books referenced#posa3>), [SAP](<Appendix B. Books referenced#sahp>), [FSA](<Appendix B. Books referenced#eip>)\], Plugin \[[PEAA](<Appendix B. Books referenced#mp>)\], Addons, Strategy \[[GoF](<Appendix B. Books referenced#fsa>), [POSA4](<Appendix B. Books referenced#posa3>)\], Reflection \[[POSA1](<Appendix B. Books referenced#peaa>), [POSA4](<Appendix B. Books referenced#posa3>)\], Aspects, Hooks\.
 
-<ins>Variants:</ins> [*Hexagonal Architecture*](<Hexagonal Architecture#hexagonal-architecture>) and [*Microkernel*](<Microkernel#microkernel>) got dedicated chapters\. Plugins have many variations\.
+<ins>Variants:</ins> [*Hexagonal Architecture*](<Hexagonal Architecture>) and [*Microkernel*](<Microkernel>) got dedicated chapters\. Plugins have many variations\.
 
-<ins>Structure:</ins> A [*Monolith*](<Monolith#monolith>) extended with one or more modules that customize its behavior\.
+<ins>Structure:</ins> A [*Monolith*](<Monolith>) extended with one or more modules that customize its behavior\.
 
 <ins>Type:</ins> Implementation, extension\.
 
@@ -71,8 +71,8 @@ Each *plugin* depends on the *core*’s *API* \(for *Addons*\) or *SPI* \(for *P
 
 *Plugins*:
 
-- Implement [*Monolith*](<Monolith#monolith>) or sometimes [*Layers*](<Layers#layers>)\.
-- Extend [*Monolith*](<Monolith#monolith>) or [*Layers*](<Layers#layers>) with one or two layers of services\.
+- Implement [*Monolith*](<Monolith>) or sometimes [*Layers*](<Layers>)\.
+- Extend [*Monolith*](<Monolith>) or [*Layers*](<Layers>) with one or two layers of services\.
 
 
 ## Variants
@@ -103,7 +103,7 @@ A plugin may:
 - Provide input to the core \(as UI screens and [CLI](https://en.wikipedia.org/wiki/Command-line_interface) connections\)\.
 - Receive output from the core \(e\.g\. collection of statistics\)\.
 - Participate in both input and output \(like health check instrumentation\)\.
-- Take the role of [*Controller*](<Orchestrator#orchestrator>) \(*Orchestrator*\) – the plugin processes events from the core and decides on the core’s further behavior\.
+- Take the role of [*Controller*](<Orchestrator>) \(*Orchestrator*\) – the plugin processes events from the core and decides on the core’s further behavior\.
 - Be a data processor – the plugin implements a part of a [data processing](<Four kinds of software#computational-single-run-user-input>) algorithm which is run by the core\. This enables platform\-specific optimizations, like SIMD or DSP\.
 
 
@@ -122,7 +122,7 @@ Plugins come in different sizes:
 
 - Small functions or classes are built into the core\. They seem to implement the *Strategy* \[[GoF](<Appendix B. Books referenced#fsa>)\] / *Plugins* \[[PEAA](<Appendix B. Books referenced#mp>)\] design patterns\.
 - [*Aspects*](https://en.wikipedia.org/wiki/Aspect_(computer_programming)), such as logging and memory management, pervade a system and are accessed from many places in its code\. *Reflection* \[[POSA1](<Appendix B. Books referenced#peaa>), [POSA4](<Appendix B. Books referenced#posa3>)\] probably belongs there\.
-- Modules are plugged in as separate system components\. This kind of *Plugins* matches the topic of this book and is further developed by [*Hexagonal Architecture*](<Hexagonal Architecture#hexagonal-architecture>) and [*Microkernel*](<Microkernel#microkernel>)\.
+- Modules are plugged in as separate system components\. This kind of *Plugins* matches the topic of this book and is further developed by [*Hexagonal Architecture*](<Hexagonal Architecture>) and [*Microkernel*](<Microkernel>)\.
 
 
 ### By the number of instances

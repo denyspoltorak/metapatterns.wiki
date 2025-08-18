@@ -10,8 +10,8 @@
 
 <ins>Aspects:</ins>
 
-- [Middleware](<Middleware#middleware>),
-- [Orchestrator](<Orchestrator#orchestrator>)\.
+- [Middleware](<Middleware>),
+- [Orchestrator](<Orchestrator>)\.
 
 
 <ins>Variants:</ins>
@@ -25,7 +25,7 @@
 - [AUTOSAR Classic Platform](https://www.autosar.org/fileadmin/standards/R20-11/CP/AUTOSAR_EXP_VFB.pdf)\.
 
 
-<ins>Structure:</ins> A layer of [*Orchestrators*](<Orchestrator#orchestrator>) over a [*Middleware*](<Middleware#middleware>) over a layer of [*Services*](<Services#services>)\.
+<ins>Structure:</ins> A layer of [*Orchestrators*](<Orchestrator>) over a [*Middleware*](<Middleware>) over a layer of [*Services*](<Services>)\.
 
 <ins>Type:</ins> Implementation\.
 
@@ -41,7 +41,7 @@
 
 <ins>References:</ins> Microkernel pattern in \[[POSA1](<Appendix B. Books referenced#peaa>)\]\.
 
-While vanilla [*Plugins*](<Plugins#plugins>) and [*Hexagonal Architecture*](<Hexagonal Architecture#hexagonal-architecture>) keep the business logic in the monolithic *core* component, *Microkernel* treats the core as a thin [*Middleware*](<Middleware#middleware>) \(called *microkernel*\) that connects user\-facing applications \(*external services*\) to resource providers \(*internal services*\)\. The *resource* in question can be anything ranging from CPU time or RAM to business functions\. The external services communicate with the microkernel through its *API* while the internal services implement the microkernel's *service provider interfaces* \(*SPIs*\) \(usually there is a kind of internal service and an SPI per resource type\)\.
+While vanilla [*Plugins*](<Plugins>) and [*Hexagonal Architecture*](<Hexagonal Architecture>) keep the business logic in the monolithic *core* component, *Microkernel* treats the core as a thin [*Middleware*](<Middleware>) \(called *microkernel*\) that connects user\-facing applications \(*external services*\) to resource providers \(*internal services*\)\. The *resource* in question can be anything ranging from CPU time or RAM to business functions\. The external services communicate with the microkernel through its *API* while the internal services implement the microkernel's *service provider interfaces* \(*SPIs*\) \(usually there is a kind of internal service and an SPI per resource type\)\.
 
 On one hand, the pattern is very specific and feels esoteric\. On the other – it is indispensable in many domains, with many more real\-life occurrences than would be expected\. *Microkernel* finds its place where there are a variety of applications that need to use multiple shared resources, with each resource being independent of others and requiring complex management\.
 
@@ -81,11 +81,11 @@ The *applications* depend on the *API* of the *microkernel* while the *providers
 
 *Microkernel*:
 
-- Is a specialization of [*Plugins*](<Plugins#plugins>)\.
-- Is related to [*Backends for Frontends*](<Backends for Frontends (BFF)#backends-for-frontends-bff>), which is a layer of [*Orchestrators*](<Orchestrator#orchestrator>) over a layer of [*Services*](<Services#services>); *Microkernel* adds a [*Middleware*](<Middleware#middleware>) in between\.
+- Is a specialization of [*Plugins*](<Plugins>)\.
+- Is related to [*Backends for Frontends*](<Backends for Frontends (BFF)>), which is a layer of [*Orchestrators*](<Orchestrator>) over a layer of [*Services*](<Services>); *Microkernel* adds a [*Middleware*](<Middleware>) in between\.
 - Is a kind of 2\-layered [*SOA*](<Service-Oriented Architecture (SOA)#enterprise-soa>) with an [*ESB*](<Combined Component#enterprise-service-bus-esb>)\.
-- The *microkernel* layer serves as \(implements\) a [*Middleware*](<Middleware#middleware>) for the upper \(*external*\) [*Services*](<Services#services>) and often makes an [*Orchestrator*](<Orchestrator#orchestrator>) for the lower \(*internal*\) *Services*\.
-- May be implemented by [*Mesh*](<Mesh#mesh>)\.
+- The *microkernel* layer serves as \(implements\) a [*Middleware*](<Middleware>) for the upper \(*external*\) [*Services*](<Services>) and often makes an [*Orchestrator*](<Orchestrator>) for the lower \(*internal*\) *Services*\.
+- May be implemented by [*Mesh*](<Mesh>)\.
 
 
 ## Variants
@@ -106,7 +106,7 @@ The original inspiration for *Microkernel*, namely *operating systems*, provides
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Framework.png" alt="Framework" width=100%/>
 </p>
 
-The *microkernel* is a [*Facade*](<Orchestrator#orchestrator>) \[[GoF](<Appendix B. Books referenced#fsa>)\] that integrates a set of libraries and exposes a user\-friendly high\-level interface\. [PAM](https://docs.oracle.com/cd/E23824_01/html/819-2145/pam-01.html) looks like a reasonably good example\.
+The *microkernel* is a [*Facade*](<Orchestrator>) \[[GoF](<Appendix B. Books referenced#fsa>)\] that integrates a set of libraries and exposes a user\-friendly high\-level interface\. [PAM](https://docs.oracle.com/cd/E23824_01/html/819-2145/pam-01.html) looks like a reasonably good example\.
 
 ### Virtualizer, Hypervisor, Container Orchestrator, Distributed Runtime
 
@@ -148,7 +148,7 @@ A [*Saga*](<Orchestrator#orchestrated-saga-saga-orchestrator-saga-execution-comp
 
 The [notorious](https://www.reddit.com/r/embedded/comments/leq366/comment/gmiq6d0/) [automotive standard](https://www.autosar.org/fileadmin/standards/R20-11/CP/AUTOSAR_EXP_VFB.pdf), though promoted as [*SOA*](<Service-Oriented Architecture (SOA)#misapplied-automotive-soa>), is structured as a distributed / virtualized *Microkernel*\. The application layer comprises a network of *software components* spread out over hundreds of chips which are, for some secret reason, called *electronic control units* \(*ECU*s\)\. The communication paths between the software components and much of the code are static \(auto\-generated at compilation time\)\. A software component may access hardware of its ECU via standard interfaces\.
 
-The *microkernel* shows up as *Virtual Functional Bus* \(*VFB*\) which, as a *distributed* [*Middleware*](<Middleware#middleware>), provides communication between the *applications* by virtualizing multiple *Runtime Environments* \(*RTEs*\) – the local [system interfaces](https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_EXP_LayeredSoftwareArchitecture.pdf)\.
+The *microkernel* shows up as *Virtual Functional Bus* \(*VFB*\) which, as a *distributed* [*Middleware*](<Middleware>), provides communication between the *applications* by virtualizing multiple *Runtime Environments* \(*RTEs*\) – the local [system interfaces](https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_EXP_LayeredSoftwareArchitecture.pdf)\.
 
 ## Summary
 

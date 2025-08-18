@@ -4,7 +4,7 @@ Many systems rely on asynchronous communication between their components or are 
 
 ## Requirements and forces
 
-Any software is built to meet a set of \(explicit or implicit\) *requirements*\. As a bare minimum, you as a programmer must have at least a vague vision of how your software is expected to operate\. At the most, business analysts bring you volumes of incomprehensible documentation they wrote for the sole purpose of forcing you to practice \[[DDD](<Appendix B. Books referenced#appendix-b-books-referenced>)\]\.
+Any software is built to meet a set of \(explicit or implicit\) *requirements*\. As a bare minimum, you as a programmer must have at least a vague vision of how your software is expected to operate\. At the most, business analysts bring you volumes of incomprehensible documentation they wrote for the sole purpose of forcing you to practice \[[DDD](<Appendix B. Books referenced>)\]\.
 
 Some requirements are *functional*, others are *non\-functional*\.
 

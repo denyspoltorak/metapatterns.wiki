@@ -1,6 +1,6 @@
 # Monolith
 
-Let’s take a look at the simplest possible [metapattern](<Metapatterns#metapatterns>) – *Monolith* – and see what it can teach us\.
+Let’s take a look at the simplest possible [metapattern](<Metapatterns>) – *Monolith* – and see what it can teach us\.
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Monolith.png" alt="Monolith" width=100%/>
@@ -53,11 +53,11 @@ On one hand, monolithic applications provide perfect opportunities for performan
 
 > There are many kinds of bottlenecks which limit an application’s performance\. As soon as you change your code to use multiple CPU cores you may find that the program’s throughput [is constrained](https://en.wikipedia.org/wiki/Resource_contention) by the speed of your hard drive or network interface\. And when you upgrade those two, you may well hit something more subtle, like OS interrupts or [CPU cache coherence](https://www.youtube.com/watch?v=wGSSUSeaLgA)\. 
 
-Overall, tiny *Monoliths* provide the best latency and throughput per CPU core\. Larger performance\-critical projects may need to partition the code into [*Layers*](<Layers#layers>) or [*Services*](<Services#services>) so that any manually optimized part remains small enough to be manageable\. Higher throughput is attainable through distributing the software over multiple computers: [*Shards*](<Shards#shards>) employ several copies of the whole system while a [*Pipeline*](<Pipeline#pipeline>) may run each step of data processing on a separate server\.
+Overall, tiny *Monoliths* provide the best latency and throughput per CPU core\. Larger performance\-critical projects may need to partition the code into [*Layers*](<Layers>) or [*Services*](<Services>) so that any manually optimized part remains small enough to be manageable\. Higher throughput is attainable through distributing the software over multiple computers: [*Shards*](<Shards>) employ several copies of the whole system while a [*Pipeline*](<Pipeline>) may run each step of data processing on a separate server\.
 
 ### Dependencies
 
-Even though a *Monolith* is a single module, meaning that there are no dependencies among its parts \(in fact, everything depends on everything\), it still may depend on some external components or services which it uses\. Those dependencies tend to cause [*vendor lock\-in*](https://en.wikipedia.org/wiki/Vendor_lock-in) or make the software OS\- or hardware\-dependent\. [*Hexagonal Architecture*](<Hexagonal Architecture#hexagonal-architecture>) \(including [*MVP*](<Hexagonal Architecture#modelviewpresenter-mvp-modelviewadapter-mva-modelviewviewmodel-mvvm-model-1-mvc1-documentview>) and [*MVC*](<Hexagonal Architecture#modelviewcontroller-mvc-actiondomainresponder-adr-resourcemethodrepresentation-rmr-model-2-mvc2-game-development-engine>)\) decouples a monolithic implementation from its dependencies by isolating the latter behind [*Adapters*](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>)\.
+Even though a *Monolith* is a single module, meaning that there are no dependencies among its parts \(in fact, everything depends on everything\), it still may depend on some external components or services which it uses\. Those dependencies tend to cause [*vendor lock\-in*](https://en.wikipedia.org/wiki/Vendor_lock-in) or make the software OS\- or hardware\-dependent\. [*Hexagonal Architecture*](<Hexagonal Architecture>) \(including [*MVP*](<Hexagonal Architecture#modelviewpresenter-mvp-modelviewadapter-mva-modelviewviewmodel-mvvm-model-1-mvc1-documentview>) and [*MVC*](<Hexagonal Architecture#modelviewcontroller-mvc-actiondomainresponder-adr-resourcemethodrepresentation-rmr-model-2-mvc2-game-development-engine>)\) decouples a monolithic implementation from its dependencies by isolating the latter behind [*Adapters*](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>)\.
 
 ### Applicability
 
@@ -66,7 +66,7 @@ Even though a *Monolith* is a single module, meaning that there are no dependenc
 - *Tiny projects\.* The project is relatively small \(below 10 000 lines\) and the requirements will never change \(e\.g\. you need to implement an application for running a specific mathematical calculation or a library supporting a well\-established communication protocol\)\.
 - *Ultra optimization\.* You already have a working and thoroughly optimized system, but you still need that extra 5% performance improvement achievable through merging all the components together\.
 - *Low latency\.* If you need ultra low latency for the entire application, any asynchronous communication between its modules is not a viable option\. Example: high\-frequency trading\.
-- *Prototyping\.* You are writing a prototype in a domain you are not familiar with, gathering requirements in the process\. Chances for a correct initial identification of weakly coupled subdomains \(to become modules or services\) are [quite low](https://martinfowler.com/bliki/MonolithFirst.html) and it is worse to have wrong module boundaries than to use no modules at all\. [At the later stages](<Architecture and product life cycle#architecture-and-product-life-cycle>) of the project, when you will know the domain much better and your users will have approved the initial implementation, you will be able to split the system into components in a much better way, if and when that will be needed\. Nevertheless, you may already know enough to apply [*Layers*](<Layers#layers>) or [*Hexagonal Architecture*](<Hexagonal Architecture#hexagonal-architecture>) which keep the business logic monolithic while isolating it from the periphery and third\-party libraries\.
+- *Prototyping\.* You are writing a prototype in a domain you are not familiar with, gathering requirements in the process\. Chances for a correct initial identification of weakly coupled subdomains \(to become modules or services\) are [quite low](https://martinfowler.com/bliki/MonolithFirst.html) and it is worse to have wrong module boundaries than to use no modules at all\. [At the later stages](<Architecture and product life cycle>) of the project, when you will know the domain much better and your users will have approved the initial implementation, you will be able to split the system into components in a much better way, if and when that will be needed\. Nevertheless, you may already know enough to apply [*Layers*](<Layers>) or [*Hexagonal Architecture*](<Hexagonal Architecture>) which keep the business logic monolithic while isolating it from the periphery and third\-party libraries\.
 - *Quick and dirty\.* You are out of time and money and need to show your customers something right now\. There is no time to think, no money to perfect the code, and no day after tomorrow\.
 
 
@@ -89,8 +89,8 @@ Even though a *Monolith* is a single module, meaning that there are no dependenc
 
 *Monolith*:
 
-- Can be extended with a [*Proxy*](<Proxy#proxy>), or turned into a [*Hexagonal Architecture*](<Hexagonal Architecture#hexagonal-architecture>) or [*Plugins*](<Plugins#plugins>)\.
-- Yields [*Layers*](<Layers#layers>), [*Services*](<Services#services>), or [*Shards*](<Shards#shards>) if divided along the *abstractness*, *subdomain*, or *sharding* dimensions, correspondingly\. All the known architectures are combinations of those three metapatterns\.
+- Can be extended with a [*Proxy*](<Proxy>), or turned into a [*Hexagonal Architecture*](<Hexagonal Architecture>) or [*Plugins*](<Plugins>)\.
+- Yields [*Layers*](<Layers>), [*Services*](<Services>), or [*Shards*](<Shards>) if divided along the *abstractness*, *subdomain*, or *sharding* dimensions, correspondingly\. All the known architectures are combinations of those three metapatterns\.
 - Is the bird’s\-eye view of any architecture\.
 
 
@@ -120,7 +120,7 @@ A true *Monolith* features [no clear internal structure](http://laputan.org/mud/
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Layered Monolith.png" alt="Layered Monolith" width=81%/>
 </p>
 
-When they say [*Layered Monolith*](<Layers#synchronous-layers-layered-monolith>) \[[FSA](<Appendix B. Books referenced#eip>)\], that refers to a non\-distributed application with a layered structure, which is a proper [*Layers*](<Layers#layers>) architecture and will be discussed in the corresponding chapter\. It is called a *Monolith* for the [sole reason that it is not distributed](<Ambiguous patterns#monolith>)\. Nevertheless, *Layers* resemble *Monolith* in many aspects, including easy debugging and the risk of outgrowing the comfort zone of developers\.
+When they say [*Layered Monolith*](<Layers#synchronous-layers-layered-monolith>) \[[FSA](<Appendix B. Books referenced#eip>)\], that refers to a non\-distributed application with a layered structure, which is a proper [*Layers*](<Layers>) architecture and will be discussed in the corresponding chapter\. It is called a *Monolith* for the [sole reason that it is not distributed](<Ambiguous patterns#monolith>)\. Nevertheless, *Layers* resemble *Monolith* in many aspects, including easy debugging and the risk of outgrowing the comfort zone of developers\.
 
 ### \(misapplied\) Modular Monolith \(Modulith\)
 
@@ -128,7 +128,7 @@ When they say [*Layered Monolith*](<Layers#synchronous-layers-layered-monolith>)
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Modular Monolith.png" alt="Modular Monolith" width=88%/>
 </p>
 
-A [*Modular Monolith*](<Services#asynchronous-modules-modular-monolith-modulith-embedded-actors>) \(*Modulith*\) \[[FSA](<Appendix B. Books referenced#eip>)\] is a single\-process application subdivided into modules that correspond to subdomains\. If the modules communicate via in\-process messaging, the architecture is nearly identical to coarse\-grained [*Actors*](<Services#actors>), thus it is a *Monolith* only in name\. *Modulith* [is a kind of](https://en.wikipedia.org/wiki/Duck_typing) [*Services*](<Services#services>) – it supports development by multiple teams and the asynchronous variant is hard to debug\. The relation to *Monolith* is mostly limited to the inability to scale individual parts of the system\.
+A [*Modular Monolith*](<Services#asynchronous-modules-modular-monolith-modulith-embedded-actors>) \(*Modulith*\) \[[FSA](<Appendix B. Books referenced#eip>)\] is a single\-process application subdivided into modules that correspond to subdomains\. If the modules communicate via in\-process messaging, the architecture is nearly identical to coarse\-grained [*Actors*](<Services#actors>), thus it is a *Monolith* only in name\. *Modulith* [is a kind of](https://en.wikipedia.org/wiki/Duck_typing) [*Services*](<Services>) – it supports development by multiple teams and the asynchronous variant is hard to debug\. The relation to *Monolith* is mostly limited to the inability to scale individual parts of the system\.
 
 ### \(inexact\) Plugins and Hexagonal Architecture
 
@@ -136,7 +136,7 @@ A [*Modular Monolith*](<Services#asynchronous-modules-modular-monolith-modulith-
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Hexagonal Monolith.png" alt="Hexagonal Monolith" width=91%/>
 </p>
 
-[*Plugins*](<Plugins#plugins>) \[[FSA](<Appendix B. Books referenced#eip>)\] and [*Hexagonal Architecture*](<Hexagonal Architecture#hexagonal-architecture>) extend a \(sub\)system with external components\. These architectures can be applied to a *Monolith* without drastically changing its properties – it still remains relatively easy to write and debug but hard to support when outgrown\. Therefore, we will not currently discuss these modifications, mainly because each of them has a dedicated chapter\.
+[*Plugins*](<Plugins>) \[[FSA](<Appendix B. Books referenced#eip>)\] and [*Hexagonal Architecture*](<Hexagonal Architecture>) extend a \(sub\)system with external components\. These architectures can be applied to a *Monolith* without drastically changing its properties – it still remains relatively easy to write and debug but hard to support when outgrown\. Therefore, we will not currently discuss these modifications, mainly because each of them has a dedicated chapter\.
 
 ## Variants by the mode of action
 
@@ -224,13 +224,13 @@ Each phase lasts until every object in the system completes its tasks scheduled 
 
 ## Evolutions
 
-Every architecture has drawbacks and tends to evolve in a variety of ways to address them\. Below is a brief summary of common evolutions of *Monolith* with more information available in [Appendix E](<Appendix E. Evolutions#appendix-e-evolutions>)\.
+Every architecture has drawbacks and tends to evolve in a variety of ways to address them\. Below is a brief summary of common evolutions of *Monolith* with more information available in [Appendix E](<Appendix E. Evolutions>)\.
 
 ### Evolutions to Shards
 
-One of the main drawbacks of monolithic architecture is its lack of scalability – a single running instance of your system may not be enough to serve all the clients no matter how many resources you add in\. If that is the case, you should consider [*Shards*](<Shards#shards>) – *multiple instances* of a *Monolith*\. There are following options:
+One of the main drawbacks of monolithic architecture is its lack of scalability – a single running instance of your system may not be enough to serve all the clients no matter how many resources you add in\. If that is the case, you should consider [*Shards*](<Shards>) – *multiple instances* of a *Monolith*\. There are following options:
 
-- Self\-managed [*Shards*](<Shards#persistent-slice-sharding-shards-partitions-cells-amazon-definition>) – each instance owns a part of the system’s data and may communicate with all the other instances \(forming a [*Mesh*](<Mesh#mesh>)\)\.
+- Self\-managed [*Shards*](<Shards#persistent-slice-sharding-shards-partitions-cells-amazon-definition>) – each instance owns a part of the system’s data and may communicate with all the other instances \(forming a [*Mesh*](<Mesh>)\)\.
 
 
 <p align="center">
@@ -260,7 +260,7 @@ One of the main drawbacks of monolithic architecture is its lack of scalability 
 
 ### Evolutions to Layers
 
-Another drawback of *Monolith* is its… er… monolithism\. The entire application exposes a single set of qualities and all its parts \(if they ever emerge\) are deployed together\. However, life awards flexibility: parts of a system may benefit from being written in varying languages and styles, deployed with different frequency and amount of testing, sometimes to specific hardware or end users’ devices\. They may need to [vary in security and scalability](<Forces, asynchronicity, and distribution#distribution>) as well\. Enter [*Layers*](<Layers#layers>) – a subdivision by the *level of abstractness*:
+Another drawback of *Monolith* is its… er… monolithism\. The entire application exposes a single set of qualities and all its parts \(if they ever emerge\) are deployed together\. However, life awards flexibility: parts of a system may benefit from being written in varying languages and styles, deployed with different frequency and amount of testing, sometimes to specific hardware or end users’ devices\. They may need to [vary in security and scalability](<Forces, asynchronicity, and distribution#distribution>) as well\. Enter [*Layers*](<Layers>) – a subdivision by the *level of abstractness*:
 
 - Most *Monoliths* can be divided into 3 or 4 layers of different abstractness\.
 
@@ -276,14 +276,14 @@ Another drawback of *Monolith* is its… er… monolithism\. The entire applicat
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith add Database.png" alt="Monolith add Database" width=100%/>
 </p>
 
-- [*Proxies*](<Proxy#proxy>) \(e\.g\. [*Firewall*](<Proxy#firewall-api-rate-limiter-api-throttling>), [*Cache*](<Proxy#response-cache-readthrough-cache-writethrough-cache-writebehind-cache-cache-caching-layer-distributed-cache-replicated-cache>), [*Reverse Proxy*](<Proxy#dispatcher-reverse-proxy-ingress-controller-edge-service-microgateway>)\) are common additions to the system\.
+- [*Proxies*](<Proxy>) \(e\.g\. [*Firewall*](<Proxy#firewall-api-rate-limiter-api-throttling>), [*Cache*](<Proxy#response-cache-readthrough-cache-writethrough-cache-writebehind-cache-cache-caching-layer-distributed-cache-replicated-cache>), [*Reverse Proxy*](<Proxy#dispatcher-reverse-proxy-ingress-controller-edge-service-microgateway>)\) are common additions to the system\.
 
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith add Proxy.png" alt="Monolith add Proxy" width=100%/>
 </p>
 
-- An [*Orchestrator*](<Orchestrator#orchestrator>) adds a layer of indirection to simplify the system’s external API\.
+- An [*Orchestrator*](<Orchestrator>) adds a layer of indirection to simplify the system’s external API\.
 
 
 <p align="center">
@@ -294,7 +294,7 @@ Another drawback of *Monolith* is its… er… monolithism\. The entire applicat
 
 The final major drawback of *Monolith* is the cohesiveness of its code\. The rapid start of development with *Monolith* begets a major obstacle as the project grows: every developer needs to know the entire codebase to be productive while changes made by individual developers overlap and may break each other\. Such distress is usually solved by dividing the project into modules along *subdomain boundaries* \(which usually match [bounded contexts](https://martinfowler.com/bliki/BoundedContext.html)\)\. However, that requires much work, and good boundaries and APIs are hard to design\. Thus many organizations prefer a slower iterative transition\.
 
-- A *Monolith* can be split into [*Services*](<Services#services>) right away\.
+- A *Monolith* can be split into [*Services*](<Services>) right away\.
 
 
 <p align="center">
@@ -308,7 +308,7 @@ The final major drawback of *Monolith* is the cohesiveness of its code\. The rap
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith Split Service.png" alt="Monolith Split Service" width=100%/>
 </p>
 
-- Some domains allow for sequential data processing best described by [*Pipelines*](<Pipeline#pipeline>)\.
+- Some domains allow for sequential data processing best described by [*Pipelines*](<Pipeline>)\.
 
 
 <p align="center">
@@ -319,21 +319,21 @@ The final major drawback of *Monolith* is the cohesiveness of its code\. The rap
 
 The last group of evolutions does not really change the monolithic nature of the application\. Instead, its goal is to improve the customizability of the *Monolith*:
 
-- Vanilla [*Plugins*](<Plugins#plugins>) is the most direct approach which relies on replaceable bits of logic\.
+- Vanilla [*Plugins*](<Plugins>) is the most direct approach which relies on replaceable bits of logic\.
 
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith to Plugins.png" alt="Monolith to Plugins" width=100%/>
 </p>
 
-- [*Hexagonal Architecture*](<Hexagonal Architecture#hexagonal-architecture>) is a subtype of *Plugins* which is all about isolating the main code from any third\-party components it uses\.
+- [*Hexagonal Architecture*](<Hexagonal Architecture>) is a subtype of *Plugins* which is all about isolating the main code from any third\-party components it uses\.
 
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith to Hexagonal.png" alt="Monolith to Hexagonal" width=100%/>
 </p>
 
-- [*Scripts*](<Microkernel#interpreter-script-domainspecific-language-dsl>) is a kind of [*Microkernel*](<Microkernel#microkernel>) – yet another subtype of *Plugins* – which gives users of the system full control over its behavior\.
+- [*Scripts*](<Microkernel#interpreter-script-domainspecific-language-dsl>) is a kind of [*Microkernel*](<Microkernel>) – yet another subtype of *Plugins* – which gives users of the system full control over its behavior\.
 
 
 <p align="center">

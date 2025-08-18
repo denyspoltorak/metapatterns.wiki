@@ -8,7 +8,7 @@
 
 <ins>Known as:</ins> Polyglot Persistence\.
 
-<ins>Aspects:</ins> those of the [databases](<Shared Repository#shared-repository>) involved\.
+<ins>Aspects:</ins> those of the [databases](<Shared Repository>) involved\.
 
 <ins>Variants:</ins> 
 
@@ -32,7 +32,7 @@ Derived storage:
 
 <ins>Structure:</ins> A layer of data services used by higher\-level components\.
 
-<ins>Type:</ins> Extension, derived from [*Shared Repository*](<Shared Repository#shared-repository>)\.
+<ins>Type:</ins> Extension, derived from [*Shared Repository*](<Shared Repository>)\.
 
 | *Benefits* | *Drawbacks* |
 | --- | --- |
@@ -93,9 +93,9 @@ In general, each service depends on all of the databases which it uses\. There m
 
 *Polyglot Persistence*:
 
-- Extends [*Monolith*](<Monolith#monolith>), [*Shards*](<Shards#shards>), [*Layers*](<Layers#layers>), or [*Services*](<Services#services>)\.
-- Is derived from [*Layers*](<Layers#layers>) \(persistence layer\) or [*Shared Repository*](<Shared Repository#shared-repository>)\.
-- Variants with derived databases have an aspect of [*Pipeline*](<Pipeline#pipeline>) and are closely related to [*CQRS*](<Layered Services#command-query-responsibility-segregation-cqrs>)\.
+- Extends [*Monolith*](<Monolith>), [*Shards*](<Shards>), [*Layers*](<Layers>), or [*Services*](<Services>)\.
+- Is derived from [*Layers*](<Layers>) \(persistence layer\) or [*Shared Repository*](<Shared Repository>)\.
+- Variants with derived databases have an aspect of [*Pipeline*](<Pipeline>) and are closely related to [*CQRS*](<Layered Services#command-query-responsibility-segregation-cqrs>)\.
 
 
 ## Variants with independent storage
@@ -116,7 +116,7 @@ Databases [vary in their optimal use cases](https://www.jamesserra.com/archive/2
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/PP - Private and Shared.png" alt="PP - Private and Shared" width=100%/>
 </p>
 
-If several services or shards become coupled through a subset of the system’s data, that subset can be put into a separate database which is accessible to all the participants\. All the other data remains private to the [shards](<Shards#shards>) or [services](<Services#services>)\.
+If several services or shards become coupled through a subset of the system’s data, that subset can be put into a separate database which is accessible to all the participants\. All the other data remains private to the [shards](<Shards>) or [services](<Services>)\.
 
 ### Data File, Content Delivery Network \(CDN\)
 
@@ -176,7 +176,7 @@ A [*Reporting Database*](https://martinfowler.com/bliki/ReportingDatabase.html) 
 
 A *Query Service* \[[MP](<Appendix B. Books referenced#lddd>)\] \(or *Aggregate Data Product Quantum* of [*Data Mesh*](<Pipeline#data-mesh>) \[[SAHP](<Appendix B. Books referenced#posa5>)\]\) subscribes to events from several full\-featured services and aggregates them into its database, making it a [*CQRS View*](#reporting-database-cqrs-view-database-eventsourced-view-sourcealigned-native-data-product-quantum-dpq-of-data-mesh) of several services or even the whole system\. If any other service or a data analyst needs to process data which belongs to multiple services, it retrieves it from the *Query Service* which has already joined the data streams and represents the join in a convenient way\.
 
-A [*Front Controller*](<Combined Component#front-controller>) \[[SAHP](<Appendix B. Books referenced#posa5>) but [not](<Ambiguous patterns#front-controller>) [PEAA](<Appendix B. Books referenced#mp>)\] is a *Query Service* embedded in the first \(user\-facing\) service of a [*Pipeline*](<Pipeline#pipeline>)\. It collects status updates from downstream components of the *Pipeline* to track the state of every request being processed by the *Pipeline*\.
+A [*Front Controller*](<Combined Component#front-controller>) \[[SAHP](<Appendix B. Books referenced#posa5>) but [not](<Ambiguous patterns#front-controller>) [PEAA](<Appendix B. Books referenced#mp>)\] is a *Query Service* embedded in the first \(user\-facing\) service of a [*Pipeline*](<Pipeline>)\. It collects status updates from downstream components of the *Pipeline* to track the state of every request being processed by the *Pipeline*\.
 
 *Data Warehouse* \[[SAHP](<Appendix B. Books referenced#posa5>)\] and *Data Lake* \[[SAHP](<Appendix B. Books referenced#posa5>)\] are *analytical* databases that connect directly to and import all the data from the *operational* \(main\) databases of all the system’s services\. A *Data Warehouse* translates the imported data into its own unified schema while a *Data Lake* stores the imported data in its original formats\.
 

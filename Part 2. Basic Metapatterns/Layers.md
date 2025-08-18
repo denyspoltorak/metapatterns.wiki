@@ -20,7 +20,7 @@ By isolation:
 
 Examples:
 
-- Domain\-Driven Design \(DDD\) Layers \[[DDD](<Appendix B. Books referenced#appendix-b-books-referenced>)\],
+- Domain\-Driven Design \(DDD\) Layers \[[DDD](<Appendix B. Books referenced>)\],
 - Three\-Tier Architecture,
 - Embedded Systems\.
 
@@ -41,13 +41,13 @@ Examples:
 | Layers with no business logic are reusable |  |
 
 
-<ins>References:</ins> \[[POSA1](<Appendix B. Books referenced#peaa>)\] and \[[FSA](<Appendix B. Books referenced#eip>)\] discuss layered software in depth; \[[DDD](<Appendix B. Books referenced#appendix-b-books-referenced>)\] promotes the layered style; most of the architectures in Herberto Graça’s [Software Architecture Chronicles](https://herbertograca.com/2017/07/03/the-software-architecture-chronicles/) are layered\. The Wiki has a reasonably [good article](https://en.wikipedia.org/wiki/Multitier_architecture)\.
+<ins>References:</ins> \[[POSA1](<Appendix B. Books referenced#peaa>)\] and \[[FSA](<Appendix B. Books referenced#eip>)\] discuss layered software in depth; \[[DDD](<Appendix B. Books referenced>)\] promotes the layered style; most of the architectures in Herberto Graça’s [Software Architecture Chronicles](https://herbertograca.com/2017/07/03/the-software-architecture-chronicles/) are layered\. The Wiki has a reasonably [good article](https://en.wikipedia.org/wiki/Multitier_architecture)\.
 
-*Layering* a system creates interfaces between its levels of abstractness \(high\-level use cases, lower\-level domain logic, infrastructure\) while also retaining monolithic cohesiveness within each of the levels\. That allows both for easy debugging inside each individual layer \(no need to jump into another programming language or re\-attach the debugger to a remote server\) and enough flexibility to have a dedicated development team, tools, deployment, and scaling policies for each\. Though layered code is slightly better than that of [*Monolith*](<Monolith#monolith>), thanks to the separation of concerns, one of the upper \(business logic\) layers may nonetheless grow too large for efficient development\.
+*Layering* a system creates interfaces between its levels of abstractness \(high\-level use cases, lower\-level domain logic, infrastructure\) while also retaining monolithic cohesiveness within each of the levels\. That allows both for easy debugging inside each individual layer \(no need to jump into another programming language or re\-attach the debugger to a remote server\) and enough flexibility to have a dedicated development team, tools, deployment, and scaling policies for each\. Though layered code is slightly better than that of [*Monolith*](<Monolith>), thanks to the separation of concerns, one of the upper \(business logic\) layers may nonetheless grow too large for efficient development\.
 
 Splitting a system into layers tends to resolve conflicts of forces between its abstract and optimized parts: the top\-level business logic changes rapidly and does not require much optimization \(as its methods are called infrequently\), thus it can be written in a high\-level programming language\. In contrast, infrastructure, which is called thousands of times per second, has stable workflows but must be thoroughly optimized and extremely well tested\.
 
-Many patterns have one or more of their layers split by subdomain, resulting in a layer of *services*\. That causes no penalties as long as the services are completely independent \(the original layer had zero coupling between its subdomains\), which happens if each of them deals with a separate subset of requests \(as in [*Backends for Frontends*](<Backends for Frontends (BFF)#backends-for-frontends-bff>)\) or is choreographed by an upper layer \(as in [*Polyglot Persistence*](<Polyglot Persistence#polyglot-persistence>), [*Hexagonal Architecture*](<Hexagonal Architecture#hexagonal-architecture>) or [*Hierarchy*](<Hierarchy#hierarchy>)\) which boils down to the same “separate subset of subrequests” under the hood\. However, if the services which form a layer need to intercommunicate, you immediately get a whole set of troubles with debugging, sharing data, and performance characteristic of the [*Services*](<Services#services>) architecture\.
+Many patterns have one or more of their layers split by subdomain, resulting in a layer of *services*\. That causes no penalties as long as the services are completely independent \(the original layer had zero coupling between its subdomains\), which happens if each of them deals with a separate subset of requests \(as in [*Backends for Frontends*](<Backends for Frontends (BFF)>)\) or is choreographed by an upper layer \(as in [*Polyglot Persistence*](<Polyglot Persistence>), [*Hexagonal Architecture*](<Hexagonal Architecture>) or [*Hierarchy*](<Hierarchy>)\) which boils down to the same “separate subset of subrequests” under the hood\. However, if the services which form a layer need to intercommunicate, you immediately get a whole set of troubles with debugging, sharing data, and performance characteristic of the [*Services*](<Services>) architecture\.
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Misc/Layers of Services.png" alt="Layers of Services" width=100%/>
@@ -97,9 +97,9 @@ Layers can be scaled independently, as [exemplified](<Forces, asynchronicity, an
 
 Usually an upper layer depends on the *API* \(application programming interface\) of the layer directly below it\. That makes sense as the lower the layer is, the more stable it tends to be: a user\-facing software gets updated on a daily or weekly basis while hardware drivers may not change for years\. As every update of a component may destabilize other components that depend on it, it is much more preferable for a quickly evolving component to depend on others instead of the other way round\.
 
-Some domains, including embedded systems and telecom, require their lower layers to be polymorphic as they deal with varied hardware or communication protocols\. In that case an upper layer \(e\.g\. OS kernel\) defines a *service provider interface* \(*SPI*\) which is implemented by every variant of the lower layer \(e\.g\. a device driver\)\. That allows for a single implementation of the upper layer to be interoperable with any subclass of the lower layer\. Such an approach enables [*Plugins*](<Plugins#plugins>), [*Microkernel*](<Microkernel#microkernel>), and [*Hexagonal Architecture*](<Hexagonal Architecture#hexagonal-architecture>)\. 
+Some domains, including embedded systems and telecom, require their lower layers to be polymorphic as they deal with varied hardware or communication protocols\. In that case an upper layer \(e\.g\. OS kernel\) defines a *service provider interface* \(*SPI*\) which is implemented by every variant of the lower layer \(e\.g\. a device driver\)\. That allows for a single implementation of the upper layer to be interoperable with any subclass of the lower layer\. Such an approach enables [*Plugins*](<Plugins>), [*Microkernel*](<Microkernel>), and [*Hexagonal Architecture*](<Hexagonal Architecture>)\. 
 
-There may also be an [*Adapter*](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>) layer between your system’s SPI and an external API\. It is called *Anticorruption Layer* \[[DDD](<Appendix B. Books referenced#appendix-b-books-referenced>)\], [*Database Abstraction Layer*](https://en.wikipedia.org/wiki/Database_abstraction_layer) / *Database Access Layer* \[[POSA4](<Appendix B. Books referenced#posa3>)\] / *Data Mapper* \[[PEAA](<Appendix B. Books referenced#mp>)\], *OS Abstraction Layer* or *Platform Abstraction Layer / Hardware Abstraction Layer*, depending on what kind of component it adapts\.
+There may also be an [*Adapter*](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>) layer between your system’s SPI and an external API\. It is called *Anticorruption Layer* \[[DDD](<Appendix B. Books referenced>)\], [*Database Abstraction Layer*](https://en.wikipedia.org/wiki/Database_abstraction_layer) / *Database Access Layer* \[[POSA4](<Appendix B. Books referenced#posa3>)\] / *Data Mapper* \[[PEAA](<Appendix B. Books referenced#mp>)\], *OS Abstraction Layer* or *Platform Abstraction Layer / Hardware Abstraction Layer*, depending on what kind of component it adapts\.
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Layers-1.png" alt="Layers-1" width=89%/>
@@ -125,7 +125,7 @@ If you ever need to *scale* \(run multiple instances of\) a layer, you may notic
 - *Specialized teams*\. You can have a team per layer: some people, who are proficient in optimization, work on the highly loaded infrastructure, while others talk to the customers and write the business logic\.
 - *Deployment to a specific hardware\.* Frontend instances run on client devices, a backend needs much RAM, the data layer demands a large HDD and security\. There is no way to unite them into a single generic component\.
 - *Flexible scaling\.* It is common to have hundreds or thousands of frontend instances being served by several backend processes that use a single database\.
-- *Real\-time systems*\. Hardware components and network events often need the software to respond within a set time limit\. This is achievable by separating the time\-critical code from normal priority calculations\. See [*Hexagonal Architecture*](<Hexagonal Architecture#hexagonal-architecture>) and [*Microkernel*](<Microkernel#microkernel>) for improved solutions\.
+- *Real\-time systems*\. Hardware components and network events often need the software to respond within a set time limit\. This is achievable by separating the time\-critical code from normal priority calculations\. See [*Hexagonal Architecture*](<Hexagonal Architecture>) and [*Microkernel*](<Microkernel>) for improved solutions\.
 
 
 *Layers* are <ins>bad</ins> for:
@@ -142,16 +142,16 @@ If you ever need to *scale* \(run multiple instances of\) a layer, you may notic
 
 *Layers*:
 
-- Can be applied to the internals of any module, for example, layering [*Services*](<Services#services>) results in [*Layered Services*](<Layered Services#layered-services>)\.
-- Can be altered by [*Plugins*](<Plugins#plugins>) or extended with a [*Proxy*](<Proxy#proxy>), [*Orchestrator*](<Orchestrator#orchestrator>), and/or [*Shared Repository*](<Shared Repository#shared-repository>) to form an extra layer\.
-- Can be implemented by [*Services*](<Services#services>) yielding layers of services present in [*Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)#serviceoriented-architecture-soa>), [*Backends for Frontends*](<Backends for Frontends (BFF)#backends-for-frontends-bff>), or [*Polyglot Persistence*](<Polyglot Persistence#polyglot-persistence>)\.
-- May be closely related to [*Hexagonal Architecture*](<Hexagonal Architecture#hexagonal-architecture>) or the derived [*Separated Presentation*](<Hexagonal Architecture#examples--separated-presentation>)\.
-- A layer often serves as a [*Proxy*](<Proxy#proxy>), [*Orchestrator*](<Orchestrator#orchestrator>), and/or [*\(Shared\) Repository*](<Shared Repository#shared-repository>)\.
+- Can be applied to the internals of any module, for example, layering [*Services*](<Services>) results in [*Layered Services*](<Layered Services>)\.
+- Can be altered by [*Plugins*](<Plugins>) or extended with a [*Proxy*](<Proxy>), [*Orchestrator*](<Orchestrator>), and/or [*Shared Repository*](<Shared Repository>) to form an extra layer\.
+- Can be implemented by [*Services*](<Services>) yielding layers of services present in [*Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)>), [*Backends for Frontends*](<Backends for Frontends (BFF)>), or [*Polyglot Persistence*](<Polyglot Persistence>)\.
+- May be closely related to [*Hexagonal Architecture*](<Hexagonal Architecture>) or the derived [*Separated Presentation*](<Hexagonal Architecture#examples--separated-presentation>)\.
+- A layer often serves as a [*Proxy*](<Proxy>), [*Orchestrator*](<Orchestrator>), and/or [*\(Shared\) Repository*](<Shared Repository>)\.
 
 
 ## Variants by isolation
 
-There are [several grades](<Forces, asynchronicity, and distribution#forces-asynchronicity-and-distribution>) of layer isolation between unstructured [*Monolith*](<Monolith#monolith>) and distributed *Tiers*\. All of them are widely used in practice: each step adds its specific benefits and drawbacks to those of the previous stages until at some point it makes more sense to reject the next deal because its cons are too inconvenient for you\.
+There are [several grades](<Forces, asynchronicity, and distribution>) of layer isolation between unstructured [*Monolith*](<Monolith>) and distributed *Tiers*\. All of them are widely used in practice: each step adds its specific benefits and drawbacks to those of the previous stages until at some point it makes more sense to reject the next deal because its cons are too inconvenient for you\.
 
 ### Synchronous layers, Layered Monolith
 
@@ -218,10 +218,10 @@ The notion of layering seems to be so natural to our minds that most known archi
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/DDD.png" alt="DDD" width=86%/>
 </p>
 
-\[[DDD](<Appendix B. Books referenced#appendix-b-books-referenced>)\] recognizes four layers with the upper layers closer to the user:
+\[[DDD](<Appendix B. Books referenced>)\] recognizes four layers with the upper layers closer to the user:
 
 - *Presentation* \(*User Interface*\) – the user\-facing component \(frontend, UI\)\. It should be highly responsive to the user's input\. See [*Separated Presentation*](<Hexagonal Architecture#examples--separated-presentation>)\.
-- *Application* \(*Integration*, *Service*\) – the high\-level scenarios which build upon the API of the *domain* layer\. It should be easy to change and to deploy\. See [*Orchestrator*](<Orchestrator#orchestrator>)\.
+- *Application* \(*Integration*, *Service*\) – the high\-level scenarios which build upon the API of the *domain* layer\. It should be easy to change and to deploy\. See [*Orchestrator*](<Orchestrator>)\.
 - *Domain* \(*Model*, *Business Rules*\) – the bulk of the mid\- and low\-level business logic\. It should usually be well\-tested and performant\.
 - *Infrastructure* \(*Utility*, *Data Access*\) – the utility components devoid of business logic\. Their stability and performance is business\-critical but updates to their code are rare\.
 
@@ -277,15 +277,15 @@ An example of such a system can be found in an old mobile phone or a digital cam
 
 ## Evolutions
 
-Layers are not without drawbacks which may force your system to evolve\. A summary of such evolutions is given below while more details can be found in [Appendix E](<Appendix E. Evolutions#appendix-e-evolutions>)\.
+Layers are not without drawbacks which may force your system to evolve\. A summary of such evolutions is given below while more details can be found in [Appendix E](<Appendix E. Evolutions>)\.
 
 ### Evolutions that make more layers
 
-Not all the layered architectures are equally layered\. A [*Monolith*](<Monolith#monolith>) with a [*Proxy*](<Proxy#proxy>) or database has already stepped into the realm of *Layers* but is far from reaping all its benefits\. Such a system may continue its course in a few ways that were previously [discussed for *Monolith*](<Monolith#evolutions-to-layers>):
+Not all the layered architectures are equally layered\. A [*Monolith*](<Monolith>) with a [*Proxy*](<Proxy>) or database has already stepped into the realm of *Layers* but is far from reaping all its benefits\. Such a system may continue its course in a few ways that were previously [discussed for *Monolith*](<Monolith#evolutions-to-layers>):
 
 - Employing a *database* \(if you don’t use one\) lets you rely on a thoroughly optimized state\-of\-the\-art subsystem for data processing and storage\.
-- [*Proxies*](<Proxy#proxy>) are similarly reusable generic modules to be added at will\.
-- Implementing an [*Orchestrator*](<Orchestrator#orchestrator>) on top of your system may improve programming experience and runtime performance for your clients\.
+- [*Proxies*](<Proxy>) are similarly reusable generic modules to be added at will\.
+- Implementing an [*Orchestrator*](<Orchestrator>) on top of your system may improve programming experience and runtime performance for your clients\.
 
 
 <p align="center">
@@ -303,9 +303,9 @@ It is also common to:
 
 ### Evolutions that help large projects
 
-The main drawback \(and benefit as well\) of *Layers* is that much or all of the business logic is kept together in one or two components\. That allows for easy debugging and fast development in the initial stages of the project but slows down and complicates work as the project grows in size \[[MP](<Appendix B. Books referenced#lddd>)\]\. The only way for a growing project to survive and continue evolving at a reasonable speed is to divide its business logic into several smaller, [thus less complex](<Modules and complexity#modules-and-complexity>), components that match subdomains \(*bounded contexts* \[[DDD](https://docs.google.com/document/d/1hzBn-RzzNDcArAWcvXaXgw2nl6O_ryDKE51Xve18zOs/edit?pli=1&tab=t.0#bookmark=kix.zhw27orifw3i)\]\)\. There are several options for such a change, with their applicability depending on the domain:
+The main drawback \(and benefit as well\) of *Layers* is that much or all of the business logic is kept together in one or two components\. That allows for easy debugging and fast development in the initial stages of the project but slows down and complicates work as the project grows in size \[[MP](<Appendix B. Books referenced#lddd>)\]\. The only way for a growing project to survive and continue evolving at a reasonable speed is to divide its business logic into several smaller, [thus less complex](<Modules and complexity>), components that match subdomains \(*bounded contexts* \[[DDD](https://docs.google.com/document/d/1hzBn-RzzNDcArAWcvXaXgw2nl6O_ryDKE51Xve18zOs/edit?pli=1&tab=t.0#bookmark=kix.zhw27orifw3i)\]\)\. There are several options for such a change, with their applicability depending on the domain:
 
-- The middle layer with the main business logic can be divided into [*Services*](<Services#services>) leaving the upper [*Orchestrator*](<Orchestrator#orchestrator>) and lower [*database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-servicebased-architecture>) layers intact for future evolutions\.
+- The middle layer with the main business logic can be divided into [*Services*](<Services>) leaving the upper [*Orchestrator*](<Orchestrator>) and lower [*database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-servicebased-architecture>) layers intact for future evolutions\.
 
 
 <p align="center">
@@ -346,14 +346,14 @@ Others are new:
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers Merge.png" alt="Layers Merge" width=100%/>
 </p>
 
-- [Scaling](<Shards#shards>) some of the layers may improve throughput\.
+- [Scaling](<Shards>) some of the layers may improve throughput\.
 
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers_ Shard.png" alt="Layers: Shard" width=100%/>
 </p>
 
-- [*Polyglot Persistence*](<Polyglot Persistence#polyglot-persistence>) is the name for using multiple specialized databases\.
+- [*Polyglot Persistence*](<Polyglot Persistence>) is the name for using multiple specialized databases\.
 
 
 <p align="center">
@@ -364,8 +364,8 @@ Others are new:
 
 The last group of evolutions to consider is about making the system more adaptable\. We have already discussed the following [evolutions for *Monolith*](<Monolith#evolutions-with-plugins>):
 
-- The behavior of the system may be modified with [*Plugins*](<Plugins#plugins>)\.
-- [*Hexagonal Architecture*](<Hexagonal Architecture#hexagonal-architecture>) allows for abstracting the business logic from the technologies used in the project\.
+- The behavior of the system may be modified with [*Plugins*](<Plugins>)\.
+- [*Hexagonal Architecture*](<Hexagonal Architecture>) allows for abstracting the business logic from the technologies used in the project\.
 - [*Scripts*](<Microkernel#interpreter-script-domainspecific-language-dsl>) allow for customization of the system’s logic on a per client basis\.
 
 
@@ -375,7 +375,7 @@ The last group of evolutions to consider is about making the system more adaptab
 
 There is one new evolution which modifies the upper \(*orchestration*\) layer:
 
-- The [orchestration layer](<Orchestrator#orchestrator>) may be split into [*Backends for Frontends*](<Backends for Frontends (BFF)#backends-for-frontends-bff>) to match the individual needs of several kinds of clients\.
+- The [orchestration layer](<Orchestrator>) may be split into [*Backends for Frontends*](<Backends for Frontends (BFF)>) to match the individual needs of several kinds of clients\.
 
 
 <p align="center">

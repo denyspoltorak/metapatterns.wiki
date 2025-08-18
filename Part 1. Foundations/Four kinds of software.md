@@ -54,15 +54,15 @@ After the compensating action is initiated, the model is updated accordingly, an
 - The container will have been restarted successfully and will be serving user requests\.
 
 
-The flow of changes through the system is **M**\-shaped: it starts as a low\-level event, gets interpreted by a hardware driver or protocol stack, and goes up to an [*Orchestrator*](<Orchestrator#orchestrator>), which updates its model and decides if there should be any reaction, which would then go all the way down to the same or another low\-level interface\.
+The flow of changes through the system is **M**\-shaped: it starts as a low\-level event, gets interpreted by a hardware driver or protocol stack, and goes up to an [*Orchestrator*](<Orchestrator>), which updates its model and decides if there should be any reaction, which would then go all the way down to the same or another low\-level interface\.
 
 ### Variants
 
 At the architectural level, control systems are [event\-driven](https://en.wikipedia.org/wiki/Event-driven_programming) – their components communicate by messages\. There are several architectures I am aware of:
 
-- [*Monolith*](<Monolith#monolith>) is the simplest and fastest implementation, usually tiny enough to run everything in a single [super loop](https://blog.mbedded.ninja/programming/design-patterns/how-to-write-super-loops-in-firmware/)\.
+- [*Monolith*](<Monolith>) is the simplest and fastest implementation, usually tiny enough to run everything in a single [super loop](https://blog.mbedded.ninja/programming/design-patterns/how-to-write-super-loops-in-firmware/)\.
 - Plain \([*choreographed*](<Arranging communication#choreography>)\) [*Actors*](<Services#actors>) fit systems of trivial logic but massive scale, like messenger backends\. Each actor models the component \(remote device or user\) it interacts with, and there is no global model except for a registry of actors\.
-- [*Orchestrated*](<Arranging communication#orchestration>) [*modules*](<Services#asynchronous-modules-modular-monolith-modulith-embedded-actors>) are a better solution for complicated \([*cohesive*](<Modules and complexity#coupling-and-cohesion>)\) systems that need centralized management\. The [*Orchestrator*](<Orchestrator#orchestrator>) contains the whole system’s model and integration logic\.
+- [*Orchestrated*](<Arranging communication#orchestration>) [*modules*](<Services#asynchronous-modules-modular-monolith-modulith-embedded-actors>) are a better solution for complicated \([*cohesive*](<Modules and complexity#coupling-and-cohesion>)\) systems that need centralized management\. The [*Orchestrator*](<Orchestrator>) contains the whole system’s model and integration logic\.
 - A [*Hierarchical Orchestrator*](<Hierarchy#topdown-hierarchy-orchestrator-of-orchestrators-presentationabstractioncontrol-pac-hierarchical-modelviewcontroller-hmvc>) can manage even more complex systems\. The *Orchestrator* may run synchronously with polymorphic specialized components or asynchronously\. In the last case each sub\-orchestrator reacts independently based on its own model but also sends a notification to the high\-level component which builds a global strategy and programs the smaller models of sub\-orchestrators\.
 
 
@@ -76,9 +76,9 @@ The following patterns are prominent in control software:
 
 - [*Actors*](<Services#actors>) – partitioning the domain into self\-consistent asynchronous entities allows fine control over the order of execution of system activities, provided that we run a [preemptive scheduler](https://micrium.atlassian.net/wiki/spaces/osiiidoc/pages/131347/Preemptive+Scheduling) \(from [POSIX real\-time threads](https://man7.org/linux/man-pages/man7/sched.7.html) or [RTOS](https://en.wikipedia.org/wiki/Real-time_operating_system)\) – we can assign top priority to reading data from communication interfaces \(which would quickly overflow if the data is not retrieved\), make reacting to events a bit less urgent, and still have leftovers of our CPU time for such long\-running tasks as file access or strategic planning\.
 - [*Proactor*](<Monolith#proactor-one-thread-many-tasks>) \[[POSA2](<Appendix B. Books referenced#posa1>), [POSA4](<Appendix B. Books referenced#posa3>)\] – almost every component is single\-threaded, reactive, and non\-blocking, which makes the system very responsive\. The downside is being unable to represent a multi\-step scenario as a single function, which is usually unimportant as no predefined scenario ever survives event\-driven reality unshattered\. Following a planned path leads directly to your grave\. Proceed stepwise, checking for dangers every millisecond, being ready to jump away from any approaching trouble\.
-- *Mediator* \[[GoF](<Appendix B. Books referenced#fsa>)\] \(a kind of [*Orchestrator*](<Orchestrator#orchestrator>)\) – when you rely on information from and manage several devices or interfaces, you need a single entity that knows what is going on, makes informed decisions and dispatches commands to be executed\. It integrates all the lower\-level components into a coherent system\. It is a *Mediator*\.
-- [*Hexagonal Architecture*](<Hexagonal Architecture#hexagonal-architecture>) – hardware components quickly become obsolete, and if you want your software to survive for a decade, you must be able to change them at will\. And if you want to run, test, and debug your code on your desktop, you often need to [stub](https://martinfowler.com/articles/mocksArentStubs.html) or [mock the hardware](https://stackoverflow.com/questions/38745542/unit-testing-application-interface-to-hardware-to-mock-or-not)\.
-- [*Hierarchy*](<Hierarchy#hierarchy>) – if you manage a variety of interfaces that have the same role \(telephony protocols, account providers, or payment systems\) you want to make them polymorphic towards your main application logic\. In other cases, like [IIoT](https://en.wikipedia.org/wiki/Industrial_internet_of_things), you may need to start reacting immediately with little precision and correct your actions after you have spent more time on better planning, which is achieved through a hierarchy of feedback loops\.
+- *Mediator* \[[GoF](<Appendix B. Books referenced#fsa>)\] \(a kind of [*Orchestrator*](<Orchestrator>)\) – when you rely on information from and manage several devices or interfaces, you need a single entity that knows what is going on, makes informed decisions and dispatches commands to be executed\. It integrates all the lower\-level components into a coherent system\. It is a *Mediator*\.
+- [*Hexagonal Architecture*](<Hexagonal Architecture>) – hardware components quickly become obsolete, and if you want your software to survive for a decade, you must be able to change them at will\. And if you want to run, test, and debug your code on your desktop, you often need to [stub](https://martinfowler.com/articles/mocksArentStubs.html) or [mock the hardware](https://stackoverflow.com/questions/38745542/unit-testing-application-interface-to-hardware-to-mock-or-not)\.
+- [*Hierarchy*](<Hierarchy>) – if you manage a variety of interfaces that have the same role \(telephony protocols, account providers, or payment systems\) you want to make them polymorphic towards your main application logic\. In other cases, like [IIoT](https://en.wikipedia.org/wiki/Industrial_internet_of_things), you may need to start reacting immediately with little precision and correct your actions after you have spent more time on better planning, which is achieved through a hierarchy of feedback loops\.
 
 
 ### Implementation
@@ -156,11 +156,11 @@ A *streaming* system processes a long sequence of similar events or data packets
 - Many UNIX command\-line tools process streams of lines of text, allowing for complex text processing by chaining pre\-existing utilities \[[DDIA](<Appendix B. Books referenced#ddd>)\]\.
 
 
-Streaming usually passes data through a chain of transformations \([*pipeline*](<Pipeline#pipeline>)\) which differ in functionality but stay at about the same level of abstractness – there are no managers or hierarchy\. Such a **–**\-shaped structure allows for all the specialized components to deal with their chunks of the stream in parallel, which increases the system’s throughput but suffers from moderate to high latency\.
+Streaming usually passes data through a chain of transformations \([*pipeline*](<Pipeline>)\) which differ in functionality but stay at about the same level of abstractness – there are no managers or hierarchy\. Such a **–**\-shaped structure allows for all the specialized components to deal with their chunks of the stream in parallel, which increases the system’s throughput but suffers from moderate to high latency\.
 
 ### Variants
 
-As stream\-processing [*Pipelines*](<Pipeline#pipeline>) can exploit multiple CPU cores and specialized hardware, they are found everywhere from lowest\-level firmware to large\-scale distributed systems\. \[[DDIA](<Appendix B. Books referenced#ddd>)\] classifies them into:
+As stream\-processing [*Pipelines*](<Pipeline>) can exploit multiple CPU cores and specialized hardware, they are found everywhere from lowest\-level firmware to large\-scale distributed systems\. \[[DDIA](<Appendix B. Books referenced#ddd>)\] classifies them into:
 
 - [*Stream processing*](<Pipeline#stream-processing-nearline-system>), where the pipeline is always alive waiting for more input to come\.
 - [*Batch processing*](<Pipeline#batch-processing-offline-system>), where the pipeline runs till it finishes processing an input file\.
@@ -204,7 +204,7 @@ Some computational systems are single\-use with a hard\-coded task \(calculation
 Long\-running programs with user input are probably the most common, ancient, and well\-studied kind of software, which also inspired many design patterns\. Those of special significance are:
 
 - [*Interpreter*](<Microkernel#interpreter-script-domainspecific-language-dsl>) \[[GoF](<Appendix B. Books referenced#fsa>)\] that supports very complex user commands\.
-- *Facade* \[[GoF](<Appendix B. Books referenced#fsa>)\] or [*Process Manager*](<Orchestrator#process-manager-orchestrator>) \[[EIP](<Appendix B. Books referenced#deds>)\] \(kinds of [*Orchestrator*](<Orchestrator#orchestrator>)\) that executes a user command as a sequence of calls to lower\-level components\.
+- *Facade* \[[GoF](<Appendix B. Books referenced#fsa>)\] or [*Process Manager*](<Orchestrator#process-manager-orchestrator>) \[[EIP](<Appendix B. Books referenced#deds>)\] \(kinds of [*Orchestrator*](<Orchestrator>)\) that executes a user command as a sequence of calls to lower\-level components\.
 
 
 ### Implementation

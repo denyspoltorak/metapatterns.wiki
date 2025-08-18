@@ -22,7 +22,7 @@
 **GoF** – Design Patterns: Elements of Reusable Object\-Oriented Software\. *Erich Gamma, Richard Helm, Ralph Johnson, and John Vlissides\. Addison\-Wesley \(1994\)\.*
 
 <a name="lddd"></a>
-**LDDD** – Learning Domain\-Driven Design: Aligning Software Architecture and Business Strategy\. *Vlad Khononov\. O’Reilly Media, Inc\. \(2021\)\.* \(Duplicates \[[DDD](#appendix-b-books-referenced)\] thus I marked as \[LDDD\] only patterns not covered by \[[DDD](#appendix-b-books-referenced)\]\)
+**LDDD** – Learning Domain\-Driven Design: Aligning Software Architecture and Business Strategy\. *Vlad Khononov\. O’Reilly Media, Inc\. \(2021\)\.* \(Duplicates \[[DDD](#)\] thus I marked as \[LDDD\] only patterns not covered by \[[DDD](#)\]\)
 
 <a name="mp"></a>
 **MP** – Microservices Patterns: With Examples in Java\. *Chris Richardson\. Manning Publications \(2018\)*\.

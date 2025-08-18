@@ -2,7 +2,7 @@
 
 There are several patterns with no system\-wide layers\. Some of them incorporate two or three orthogonal domains which vary in abstractness to the extent that a service \(limited to a subdomain\) of one domain acts as a layer for another domain\.
 
-### [Layered Services](<Layered Services#layered-services>)
+### [Layered Services](<Layered Services>)
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Layered Services.png" alt="Layered Services" width=100%/>
@@ -12,7 +12,7 @@ There are several patterns with no system\-wide layers\. Some of them incorporat
 
 *<ins>Includes</ins>*: Orchestrated Three\-Layered Services, Choreographed Two\-Layered Services, Command Query Responsibility Segregation \(CQRS\)\.
 
-### [Polyglot Persistence](<Polyglot Persistence#polyglot-persistence>)
+### [Polyglot Persistence](<Polyglot Persistence>)
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Polyglot Persistence.png" alt="Polyglot Persistence" width=100%/>
@@ -22,7 +22,7 @@ There are several patterns with no system\-wide layers\. Some of them incorporat
 
 *<ins>Includes</ins>*: specialized databases, private and shared databases, data file, Content Delivery Network \(CDN\); read\-only replica, Reporting Database, CQRS View Database, Memory Image, Query Service, search index, historical data, Cache\-Aside\.
 
-### [Backends for Frontends](<Backends for Frontends (BFF)#backends-for-frontends-bff>)
+### [Backends for Frontends](<Backends for Frontends (BFF)>)
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Backends for Frontends.png" alt="Backends for Frontends" width=100%/>
@@ -32,7 +32,7 @@ There are several patterns with no system\-wide layers\. Some of them incorporat
 
 *<ins>Includes</ins>*: Layered Microservice Architecture\.
 
-### [Service\-Oriented Architecture](<Service-Oriented Architecture (SOA)#serviceoriented-architecture-soa>)
+### [Service\-Oriented Architecture](<Service-Oriented Architecture (SOA)>)
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Service-Oriented Architecture.png" alt="Service-Oriented Architecture" width=100%/>
@@ -42,7 +42,7 @@ There are several patterns with no system\-wide layers\. Some of them incorporat
 
 *<ins>Includes</ins>*: Segmented Architecture; distributed monolith, enterprise SOA\.
 
-### [Hierarchy](<Hierarchy#hierarchy>)
+### [Hierarchy](<Hierarchy>)
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Hierarchy.png" alt="Hierarchy" width=100%/>

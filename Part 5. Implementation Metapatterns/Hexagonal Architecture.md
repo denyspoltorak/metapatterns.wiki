@@ -42,7 +42,7 @@ Examples – [Separated Presentation](https://martinfowler.com/eaaDev/SeparatedP
 
 <ins>References:</ins> [Herberto Graça’s chronicles](https://herbertograca.com/2017/07/03/the-software-architecture-chronicles/) is the main collection of patterns from this chapter\. *Hexagonal Architecture* has [the original article](https://alistair.cockburn.us/hexagonal-architecture/) and a brief summary of its layered variant in \[[LDDD](<Appendix B. Books referenced#gof>)\]\. Most of the *Separated Presentation* patterns are featured on Wikipedia and there are collections of them from [Martin Fowler](https://martinfowler.com/eaaDev/uiArchs.html), [Anthony Ferrara](https://blog.ircmaxell.com/2014/11/alternatives-to-mvc.html) and [Derek Greer](https://lostechies.com/derekgreer/2007/08/25/interactive-application-architecture/)\.
 
-*Hexagonal Architecture* is a variation of [*Plugins*](<Plugins#plugins>) that aims for total self\-sufficiency of business logic\. Any third\-party tools, whether libraries, services or databases, are hidden behind [*adapters*](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>) \[[GoF](<Appendix B. Books referenced#fsa>)\] that translate the external module’s interface into a *service provider interface* \(*SPI*\) defined by the *core* module and called *port*\. The core’s business logic depends only on the ports that its developers defined – a perfect use of [*dependency inversion*](https://en.wikipedia.org/wiki/Dependency_inversion_principle) – and manipulates interfaces that were designed in the most convenient way\. The benefits of this architecture include the core’s cross\-platform nature, easy development and testing with [stubs or mocks](https://stackoverflow.com/questions/3459287/whats-the-difference-between-a-mock-stub), support for event replay and protection from [vendor lock\-in](https://en.wikipedia.org/wiki/Vendor_lock-in)\. It also allows for replacement of any external library at late stages of the project\. The flexibility is paid for with a somewhat longer system design stage and lost optimization opportunities\. There is also a high risk to design a leaky abstraction – an SPI that looks generic but whose contract matches that of the component it encapsulates, making it much harder than expected to change the component’s vendor\.
+*Hexagonal Architecture* is a variation of [*Plugins*](<Plugins>) that aims for total self\-sufficiency of business logic\. Any third\-party tools, whether libraries, services or databases, are hidden behind [*adapters*](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>) \[[GoF](<Appendix B. Books referenced#fsa>)\] that translate the external module’s interface into a *service provider interface* \(*SPI*\) defined by the *core* module and called *port*\. The core’s business logic depends only on the ports that its developers defined – a perfect use of [*dependency inversion*](https://en.wikipedia.org/wiki/Dependency_inversion_principle) – and manipulates interfaces that were designed in the most convenient way\. The benefits of this architecture include the core’s cross\-platform nature, easy development and testing with [stubs or mocks](https://stackoverflow.com/questions/3459287/whats-the-difference-between-a-mock-stub), support for event replay and protection from [vendor lock\-in](https://en.wikipedia.org/wiki/Vendor_lock-in)\. It also allows for replacement of any external library at late stages of the project\. The flexibility is paid for with a somewhat longer system design stage and lost optimization opportunities\. There is also a high risk to design a leaky abstraction – an SPI that looks generic but whose contract matches that of the component it encapsulates, making it much harder than expected to change the component’s vendor\.
 
 > *Stubs* and *mocks* are [*test doubles*](https://martinfowler.com/bliki/TestDouble.html) – simplistic replacements for real\-world components\. They are used to run the business logic in isolation – without the need to deploy any heavyweight libraries or services the logic may depend upon\. A *stub* supports a single usage scenario in a single test case while a *mock* is more generic – its behavior is programmed on a per test basis\.
 
@@ -50,7 +50,7 @@ Examples – [Separated Presentation](https://martinfowler.com/eaaDev/SeparatedP
 
 *Hexagonal Architecture* is a strange beast performance\-wise\. The generic interfaces \(ports\) between the core and adapters stand in the way of whole\-system optimization and may add context switching\. Still, at the same time, each adapter concentrates all the vendor\-specific code for its external dependency, which makes the adapter a perfect single place for aggressive optimization by an expert or consultant who is proficient with the adapted third\-party software but does not have time to learn the details of your business logic\. Thus, some opportunities for optimization are lost while others emerge\.
 
-In rare cases the system may benefit from direct communication between the adapters\. However, that requires several of them to be compatible or polymorphic, in which case your *Hexagonal Architecture* may in fact be a kind of shallow [*Hierarchy*](<Hierarchy#hierarchy>)\. Examples include a service that uses several databases which are kept in sync through [*Change Data Capture*](https://www.dremio.com/wiki/change-data-capture/) \(*CDC*\) or a telephony gateway that interconnects various kinds of voice devices\.
+In rare cases the system may benefit from direct communication between the adapters\. However, that requires several of them to be compatible or polymorphic, in which case your *Hexagonal Architecture* may in fact be a kind of shallow [*Hierarchy*](<Hierarchy>)\. Examples include a service that uses several databases which are kept in sync through [*Change Data Capture*](https://www.dremio.com/wiki/change-data-capture/) \(*CDC*\) or a telephony gateway that interconnects various kinds of voice devices\.
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Hexagonal Architecture.png" alt="Hexagonal Architecture" width=90%/>
@@ -92,11 +92,11 @@ Each [adapter](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-mes
 
 *Hexagonal Architecture*:
 
-- Is a kind of [*Plugins*](<Plugins#plugins>)\.
-- May be a shallow [*Hierarchy*](<Hierarchy#hierarchy>)\.
-- Implements [*Monolith*](<Monolith#monolith>) or [*Layers*](<Layers#layers>)\.
-- Extends [*Monolith*](<Monolith#monolith>), [*Layers*](<Layers#layers>) or, rarely, [*Services*](<Services#services>) with one or two layers of *services*\.
-- The [*MVC* family of patterns](#modelviewcontroller-mvc-actiondomainresponder-adr-resourcemethodrepresentation-rmr-model-2-mvc2-game-development-engine) is also [derived](<Comparison of architectural patterns#pipelines-in-architectural-patterns>) from [*Pipeline*](<Pipeline#pipeline>)\.
+- Is a kind of [*Plugins*](<Plugins>)\.
+- May be a shallow [*Hierarchy*](<Hierarchy>)\.
+- Implements [*Monolith*](<Monolith>) or [*Layers*](<Layers>)\.
+- Extends [*Monolith*](<Monolith>), [*Layers*](<Layers>) or, rarely, [*Services*](<Services>) with one or two layers of *services*\.
+- The [*MVC* family of patterns](#modelviewcontroller-mvc-actiondomainresponder-adr-resourcemethodrepresentation-rmr-model-2-mvc2-game-development-engine) is also [derived](<Comparison of architectural patterns#pipelines-in-architectural-patterns>) from [*Pipeline*](<Pipeline>)\.
 
 
 ## Variants by placement of adapters
@@ -111,7 +111,7 @@ One possible variation in a distributed or asynchronous *Hexagonal Architecture*
 
 If your team owns the component adapted, the *adapter* may be placed next to it\. That usually makes sense because a single domain message \(in the terms of your business logic\) tends to unroll into a series of calls to an external component\. The fewer messages you send, the faster your system is\.
 
-This resembles [*Sidecar*](https://docs.google.com/document/d/1hzBn-RzzNDcArAWcvXaXgw2nl6O_ryDKE51Xve18zOs/edit?pli=1&tab=t.0#heading=h.d9s7thhgp6q9) \[[DDS](<Appendix B. Books referenced#ddia>)\] and [*Open Host Service*](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>) \[[DDD](<Appendix B. Books referenced#appendix-b-books-referenced>)\]\.
+This resembles [*Sidecar*](https://docs.google.com/document/d/1hzBn-RzzNDcArAWcvXaXgw2nl6O_ryDKE51Xve18zOs/edit?pli=1&tab=t.0#heading=h.d9s7thhgp6q9) \[[DDS](<Appendix B. Books referenced#ddia>)\] and [*Open Host Service*](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>) \[[DDD](<Appendix B. Books referenced>)\]\.
 
 ### Adapters on the core side
 
@@ -121,7 +121,7 @@ This resembles [*Sidecar*](https://docs.google.com/document/d/1hzBn-RzzNDcArAWcv
 
 Sometimes you need to adapt an external service which you don’t control\. In that case the only real option is to place its *adapter* together with your *core* logic\. In theory, the adapter can be deployed as a separate component, maybe in a [*Sidecar*](<Proxy#on-the-system-side-sidecar>) \[[DDS](<Appendix B. Books referenced#ddia>)\], but that may slow down communication\.
 
-This approach resembles [*Ambassador*](https://docs.google.com/document/d/1hzBn-RzzNDcArAWcvXaXgw2nl6O_ryDKE51Xve18zOs/edit?pli=1&tab=t.0#heading=h.ko68gfp4bjq0) \[[DDS](<Appendix B. Books referenced#ddia>)\] and [*Anticorruption Layer*](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>) \[[DDD](<Appendix B. Books referenced#appendix-b-books-referenced>)\]\.
+This approach resembles [*Ambassador*](https://docs.google.com/document/d/1hzBn-RzzNDcArAWcvXaXgw2nl6O_ryDKE51Xve18zOs/edit?pli=1&tab=t.0#heading=h.ko68gfp4bjq0) \[[DDS](<Appendix B. Books referenced#ddia>)\] and [*Anticorruption Layer*](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>) \[[DDD](<Appendix B. Books referenced>)\]\.
 
 ## Examples – Hexagonal Architecture
 
@@ -141,7 +141,7 @@ Just like [*MVC*](#modelviewcontroller-mvc-actiondomainresponder-adr-resourcemet
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Layered Hexagonal.png" alt="Layered Hexagonal" width=100%/>
 </p>
 
-As *Hexagonal Architecture* built upon the [DDD](https://en.wikipedia.org/wiki/Domain-driven_design)’s idea of isolating business logic with [*Adapters*](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>), it was quickly integrated back into DDD \[[LDDD](<Appendix B. Books referenced#gof>)\]\. However, as *Ports and Adapters* appeared later than the [original DDD book](<Appendix B. Books referenced#appendix-b-books-referenced>), there is no universal agreement on how the thing should work:
+As *Hexagonal Architecture* built upon the [DDD](https://en.wikipedia.org/wiki/Domain-driven_design)’s idea of isolating business logic with [*Adapters*](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>), it was quickly integrated back into DDD \[[LDDD](<Appendix B. Books referenced#gof>)\]\. However, as *Ports and Adapters* appeared later than the [original DDD book](<Appendix B. Books referenced>), there is no universal agreement on how the thing should work:
 
 - The cleanest way is for the *domain* layer to have nothing to do with the database – with this approach the *application* asks the [*repository*](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>) \(the database *adapter*\) to create *aggregates* \(domain objects\), then executes its business actions on the aggregates and tells the repository to save the changed aggregates back to the database\.
 - Others say that in practice the logic inside an aggregate may have to read additional information from the database or even depend on the result of persisting parts of the aggregate\. Thus it is the aggregate, not the application, which should save its changes, and the logic of accessing the database leaks into the domain layer\.
@@ -153,9 +153,9 @@ As *Hexagonal Architecture* built upon the [DDD](https://en.wikipedia.org/wiki/D
 
 [*Separated Presentation*](https://martinfowler.com/eaaDev/SeparatedPresentation.html) protects business logic from a dependency on *presentation* \(interactions with the system’s user via a window, command line, or web page\)\. There is a [great variety](https://blog.ircmaxell.com/2014/11/alternatives-to-mvc.html) of such patterns, commonly known as *Model\-View\-Controller* \(MVC\) alternatives\. They are derived from *Hexagonal Architecture* by omitting every component not directly involved in user interactions and make three structurally distinct groups:
 
-- Bidirectional flow – the *view* \(user\-facing component\) both receives input and produces output and there is often an explicit *adapter* between it and the main system, resulting in [*Layers*](<Layers#layers>)\.
-- Unidirectional flow – the *controller* receives input while the *view* produces output, [forming](<Comparison of architectural patterns#modelviewcontroller-mvc>) a kind of [*Pipeline*](<Pipeline#pipeline>)\.
-- Hierarchical with multiple *models*, [discussed](<Hierarchy#topdown-hierarchy-orchestrator-of-orchestrators-presentationabstractioncontrol-pac-hierarchical-modelviewcontroller-hmvc>) in the [*Hierarchy*](<Hierarchy#hierarchy>) chapter\.
+- Bidirectional flow – the *view* \(user\-facing component\) both receives input and produces output and there is often an explicit *adapter* between it and the main system, resulting in [*Layers*](<Layers>)\.
+- Unidirectional flow – the *controller* receives input while the *view* produces output, [forming](<Comparison of architectural patterns#modelviewcontroller-mvc>) a kind of [*Pipeline*](<Pipeline>)\.
+- Hierarchical with multiple *models*, [discussed](<Hierarchy#topdown-hierarchy-orchestrator-of-orchestrators-presentationabstractioncontrol-pac-hierarchical-modelviewcontroller-hmvc>) in the [*Hierarchy*](<Hierarchy>) chapter\.
 
 
 All of them aim at making the business logic presentation\-agnostic \(thus cross\-platform and developed by an independent team\), but differ in their complexity, flexibility and best use cases\.
@@ -166,7 +166,7 @@ All of them aim at making the business logic presentation\-agnostic \(thus cross
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/MVP.png" alt="MVP" width=100%/>
 </p>
 
-*MVP*\-style patterns pass user input and output through one or more presentation [*layers*](<Layers#layers>)\. Each pattern includes:
+*MVP*\-style patterns pass user input and output through one or more presentation [*layers*](<Layers>)\. Each pattern includes:
 
 - *View* – the interface exposed to users\.
 - An optional intermediate layer that translates between the *view* and *model*\. It is the component which differentiates the patterns, both in name and function\.
@@ -211,7 +211,7 @@ Both [*Action\-Domain\-Responder*](https://github.com/pmjones/adr#action-domain-
 A [*game development engine*](https://slideplayer.com/slide/12426213/) creates a higher\-level abstraction over input from mouse / keyboard / joystick and output to sound card / GPU while more powerful engines may also [model physics](https://discussions.unity.com/t/unity3d-architecture/565787) and character interactions\. The role is quite similar to what the original *MVC* did, with a couple of differences:
 
 - Games often have to deal with the low\-level and very chatty interfaces of hardware components, thus the input and output are at the bottom side of the system diagram\.
-- The framework itself makes a cohesive layer, becoming a kind of [*Microkernel*](<Microkernel#microkernel>)\.
+- The framework itself makes a cohesive layer, becoming a kind of [*Microkernel*](<Microkernel>)\.
 
 
 Another difference is that while *MVC* provides for changing target platforms by rewriting its minor components \(*view* and *controller*\), you are very unlikely to change your game framework – instead, it is the framework itself that makes all the platforms look identical to your code\.
