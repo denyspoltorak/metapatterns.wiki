@@ -14,11 +14,11 @@ The latest version of the book is available for free on [GitHub](https://github.
 
 ## Structure of the book
 
-The [first chapter](<Metapatterns#metapatterns>) explains the main idea which makes this book different from others\. The following chapters in the [first part](<Part 1. Introduction#part-1-foundations>) touch on several general topics that are referenced throughout the book\.
+The [first chapter](<Metapatterns#metapatterns>) explains the main idea which makes this book different from others\. The following chapters in the [first part](<Part 1. Foundations#part-1-foundations>) touch on several general topics that are referenced throughout the book\.
 
-The next [four parts](<Part 2. Introduction#part-2-basic-metapatterns>) iterate over *metapatterns* \(clusters of closely related architectural patterns\), starting with the simplest one, namely [*Monolith*](<Monolith#monolith>), then heading towards more complex systems that may be derived from *Monolith* by repeatedly dissecting it with interfaces\. Each chapter describes a group of related patterns that share benefits and drawbacks, adds in a few references to books and websites, and summarizes the ways the patterns can be transformed into other architectures\. The format of these chapters is described in [Appendix F](<Appendix F. Format of a metapattern#appendix-f-format-of-a-metapattern>)\.
+The next [four parts](<Part 2. Basic Metapatterns#part-2-basic-metapatterns>) iterate over *metapatterns* \(clusters of closely related architectural patterns\), starting with the simplest one, namely [*Monolith*](<Monolith#monolith>), then heading towards more complex systems that may be derived from *Monolith* by repeatedly dissecting it with interfaces\. Each chapter describes a group of related patterns that share benefits and drawbacks, adds in a few references to books and websites, and summarizes the ways the patterns can be transformed into other architectures\. The format of these chapters is described in [Appendix F](<Appendix F. Format of a metapattern#appendix-f-format-of-a-metapattern>)\.
 
-The [sixth part](<Part 6. Introduction#part-6-analytics>) of the book is analytics – the fruits of the pattern classification from the earlier parts\.
+The [sixth part](<Part 6. Analytics#part-6-analytics>) of the book is analytics – the fruits of the pattern classification from the earlier parts\.
 
 Finally, there are appendices\. [Appendix B](<Appendix B. Books referenced#appendix-b-books-referenced>) is the list of the books referenced, [Appendix E](<Appendix E. Evolutions#appendix-e-evolutions>) contains detailed evolutions of patterns and [Appendix I](<Appendix I. Index of patterns#appendix-i-index-of-patterns>) is the index of the patterns found in the book\.
 

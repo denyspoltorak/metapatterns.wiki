@@ -7,7 +7,7 @@
 </details>
 
 <details>
-<summary><a href="Part 1. Introduction">Part 1. Foundations</a></summary>
+<summary><a href="Part 1. Foundations">Part 1. Foundations</a></summary>
 
 - [Modules and complexity](<Modules and complexity>)
 - [Forces, asynchronicity, and distribution](<Forces, asynchronicity, and distribution>)
@@ -17,7 +17,7 @@
 </details>
 
 <details>
-<summary><a href="Part 2. Introduction">Part 2. Basic Metapatterns</a></summary>
+<summary><a href="Part 2. Basic Metapatterns">Part 2. Basic Metapatterns</a></summary>
 
 - [Monolith](<Monolith>)
 - [Shards](<Shards>)
@@ -28,7 +28,7 @@
 </details>
 
 <details>
-<summary><a href="Part 3. Introduction">Part 3. Extension Metapatterns</a></summary>
+<summary><a href="Part 3. Extension Metapatterns">Part 3. Extension Metapatterns</a></summary>
 
 - [Middleware](<Middleware>)
 - [Shared Repository](<Shared Repository>)
@@ -39,7 +39,7 @@
 </details>
 
 <details>
-<summary><a href="Part 4. Introduction">Part 4. Fragmented Metapatterns</a></summary>
+<summary><a href="Part 4. Fragmented Metapatterns">Part 4. Fragmented Metapatterns</a></summary>
 
 - [Layered Services](<Layered Services>)
 - [Polyglot Persistence](<Polyglot Persistence>)
@@ -50,7 +50,7 @@
 </details>
 
 <details>
-<summary><a href="Part 5. Introduction">Part 5. Implementation Metapatterns</a></summary>
+<summary><a href="Part 5. Implementation Metapatterns">Part 5. Implementation Metapatterns</a></summary>
 
 - [Plugins](<Plugins>)
 - [Hexagonal Architecture](<Hexagonal Architecture>)
@@ -60,7 +60,7 @@
 </details>
 
 <details>
-<summary><a href="Part 6. Introduction">Part 6. Analytics</a></summary>
+<summary><a href="Part 6. Analytics">Part 6. Analytics</a></summary>
 
 - [Comparison of architectural patterns](<Comparison of architectural patterns>)
 - [Ambiguous patterns](<Ambiguous patterns>)
@@ -71,7 +71,7 @@
 </details>
 
 <details>
-<summary><a href="Part 7. Introduction">Part 7. Appendices</a></summary>
+<summary><a href="Part 7. Appendices">Part 7. Appendices</a></summary>
 
 - [Appendix A. Acknowledgements.](<Appendix A. Acknowledgements>)
 - [Appendix B. Books referenced.](<Appendix B. Books referenced>)
