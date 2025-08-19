@@ -32,7 +32,7 @@ The only case for a plugin to improve performance of a system that I can think u
 
 - The use of *stored procedures* in databases,
 - HFT rules and price tables [uploaded](https://www.youtube.com/watch?v=sX2nF1fW7kI) to a network card or FPGA,
-- Customization of supplier services for varying needs of their client services in [*Domain\-Oriented Microservice Architecture*](<Service-Oriented Architecture (SOA)#domainoriented-microservice-architecture-doma>)\.
+- Customization of supplier services for varying needs of their client services in [*Domain\-Oriented Microservice Architecture*](<Service-Oriented Architecture (SOA)#domain-oriented-microservice-architecture-doma>)\.
 
 
 <p align="center">
@@ -137,7 +137,7 @@ A plugin may be:
 Plugins may be:
 
 - Linked as a binary code called from within the core\.
-- Written in a [*domain\-specific language*](https://en.wikipedia.org/wiki/Domain-specific_language) \(*DSL*\) and [interpreted](<Microkernel#interpreter-script-domainspecific-language-dsl>) by the core\.
+- Written in a [*domain\-specific language*](https://en.wikipedia.org/wiki/Domain-specific_language) \(*DSL*\) and [interpreted](<Microkernel#interpreter-script-domain-specific-language-dsl>) by the core\.
 - Communicated with over a network\.
 
 

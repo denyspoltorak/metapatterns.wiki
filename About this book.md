@@ -78,9 +78,9 @@ Have we been fooled?
 
 ## TLDR
 
-Compare [*Firewall*](<Proxy#firewall-api-rate-limiter-api-throttling>) and [*Response Cache*](<Proxy#response-cache-readthrough-cache-writethrough-cache-writebehind-cache-cache-caching-layer-distributed-cache-replicated-cache>)\. Both represent a system to its users and implement generic aspects of the system’s behavior\. Both are [*Proxies*](<Proxy>)\.
+Compare [*Firewall*](<Proxy#firewall-api-rate-limiter-api-throttling>) and [*Response Cache*](<Proxy#response-cache-read-through-cache-write-through-cache-write-behind-cache-cache-caching-layer-distributed-cache-replicated-cache>)\. Both represent a system to its users and implement generic aspects of the system’s behavior\. Both are [*Proxies*](<Proxy>)\.
 
-Take [*Saga Execution Component*](<Orchestrator#orchestrated-saga-saga-orchestrator-saga-execution-component-transaction-script-coordinator>) and [*API Composer*](<Orchestrator#api-composer-remote-facade-gateway-aggregation-composed-message-processor-scattergather-mapreduce>)\. Both are high\-level services that make a series of calls into an underlying system – they *orchestrate* it\. Both are [*Orchestrators*](<Orchestrator>)\.
+Take [*Saga Execution Component*](<Orchestrator#orchestrated-saga-saga-orchestrator-saga-execution-component-transaction-script-coordinator>) and [*API Composer*](<Orchestrator#api-composer-remote-facade-gateway-aggregation-composed-message-processor-scatter-gather-mapreduce>)\. Both are high\-level services that make a series of calls into an underlying system – they *orchestrate* it\. Both are [*Orchestrators*](<Orchestrator>)\.
 
 It’s that simple and stupid\. We can classify architectural patterns\.
 

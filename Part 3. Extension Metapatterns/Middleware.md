@@ -86,7 +86,7 @@ You may decide to use an [*Anticorruption Layer*](<Proxy#adapter-anticorruption-
 *Middleware*:
 
 - Extends [*Services*](<Services>), [*Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)>), or in rare cases, [*Shards*](<Shards>) or [*Layers*](<Layers>)\.
-- Can make a [*Bus of Buses*](<Hierarchy#bottomup-hierarchy-bus-of-buses-network-of-networks>) \([*Hierarchy*](<Hierarchy>)\) or be merged with other *extension metapatterns* into several kinds of [*Combined Components*](<Combined Component>)\.
+- Can make a [*Bus of Buses*](<Hierarchy#bottom-up-hierarchy-bus-of-buses-network-of-networks>) \([*Hierarchy*](<Hierarchy>)\) or be merged with other *extension metapatterns* into several kinds of [*Combined Components*](<Combined Component>)\.
 - Is closely related to [*Shared Repository*](<Shared Repository>)\. A persistent *Middleware* employs a *Shared Repository*\.
 - Is usually implemented by a [*Mesh*](<Mesh>) or [*Microkernel*](<Microkernel>) \(which is often based on a *Mesh*\)\.
 
@@ -130,7 +130,7 @@ A *Middleware* with a delivery guarantee needs to store messages whose delivery 
 
 - Written to a database of the *broker*\.
 - Persisted in a distributed database in brokerless \([*Mesh*](<Mesh>)\) systems\.
-- Replicated over an in\-memory *Mesh* storage \(like [*Data Grid*](<Shared Repository#data-grid-of-spacebased-architecture-sba-replicated-cache-distributed-cache>)\)\.
+- Replicated over an in\-memory *Mesh* storage \(like [*Data Grid*](<Shared Repository#data-grid-of-space-based-architecture-sba-replicated-cache-distributed-cache>)\)\.
 
 
 If the messages are stored indefinitely, the *Middleware* becomes a *Persistent* [*Event Log*](https://medium.com/sundaytech/event-sourcing-audit-logs-and-event-logs-deb8f3c54663) or even a *Shared* [*Event Store*](https://cloudnative.ly/event-driven-architectures-edas-vs-event-sourcing-c8582578e87) with the schemas of the stored events coupling the involved services \[[DEDS](<Appendix B. Books referenced#dds>)\] just like the database schema does in [*Shared Repository*](<Shared Repository>)\.
@@ -178,7 +178,7 @@ The internals of [*Service Mesh*](<Mesh#service-mesh>) are discussed in the [*Me
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Event Mediator.png" alt="Event Mediator" width=100%/>
 </p>
 
-*Event Mediator* \[[FSA](<Appendix B. Books referenced#eip>)\], which pervades both [*Event\-Driven Architecture*s](<Pipeline#choreographed-broker-topology-eventdriven-architecture-eda-event-collaboration>) and [*Nanoservices*](<Pipeline#function-as-a-service-faas-nanoservices-pipelined>), melds a *Middleware* \(used for delivery of messages\) and an [*Orchestrator*](<Orchestrator>) \(that coordinates high\-level use cases\)\. A message arrives to a service and is responded to without any explicit component on the service’s side – it appears *out of thin Middleware* which implements the entire integration logic\.
+*Event Mediator* \[[FSA](<Appendix B. Books referenced#eip>)\], which pervades both [*Event\-Driven Architecture*s](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>) and [*Nanoservices*](<Pipeline#function-as-a-service-faas-nanoservices-pipelined>), melds a *Middleware* \(used for delivery of messages\) and an [*Orchestrator*](<Orchestrator>) \(that coordinates high\-level use cases\)\. A message arrives to a service and is responded to without any explicit component on the service’s side – it appears *out of thin Middleware* which implements the entire integration logic\.
 
 Slightly more details on the *Event Mediator* are [provided in the *Orchestrator* chapter](<Orchestrator#event-mediator>)\.
 
@@ -213,7 +213,7 @@ A *Middleware* is unlikely to be removed \(though it may be replaced\) once it i
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Middleware add Middleware.png" alt="Middleware add Middleware" width=100%/>
 </p>
 
-- If several existing systems need to be merged, that is accomplished by adding yet another layer of *Middleware*, resulting in a [*Bottom\-up Hierarchy*](<Hierarchy#bottomup-hierarchy-bus-of-buses-network-of-networks>) *\(Bus of Buses\)*\.
+- If several existing systems need to be merged, that is accomplished by adding yet another layer of *Middleware*, resulting in a [*Bottom\-up Hierarchy*](<Hierarchy#bottom-up-hierarchy-bus-of-buses-network-of-networks>) *\(Bus of Buses\)*\.
 
 
 <p align="center">

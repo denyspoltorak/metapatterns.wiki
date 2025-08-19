@@ -47,7 +47,7 @@ A *shard* retains the performance of the original subsystem \(a [*Monolith*](<Mo
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Shards.png" alt="Shards" width=100%/>
 </p>
 
-A [*Shared Repository*](<Shared Repository>) \(or its derivation, the [*Space\-Based Architecture*](<Shared Repository#data-grid-of-spacebased-architecture-sba-replicated-cache-distributed-cache>)\) is a common solution to let multiple shards access the same dataset\. However, it does not solve the performance vs consistency conflict \(which is rooted in the [CAP theorem](https://en.wikipedia.org/wiki/CAP_theorem)\) but only encapsulates its complexity inside a ready\-made third\-party component, making your life easier\.
+A [*Shared Repository*](<Shared Repository>) \(or its derivation, the [*Space\-Based Architecture*](<Shared Repository#data-grid-of-space-based-architecture-sba-replicated-cache-distributed-cache>)\) is a common solution to let multiple shards access the same dataset\. However, it does not solve the performance vs consistency conflict \(which is rooted in the [CAP theorem](https://en.wikipedia.org/wiki/CAP_theorem)\) but only encapsulates its complexity inside a ready\-made third\-party component, making your life easier\.
 
 ### Dependencies
 
@@ -68,7 +68,7 @@ A *sharded* system features properties of a pattern it replicates \(a single\-co
 
 *Shards’* <ins>weak point</ins> is:
 
-- *Shared data\.* If multiple instances of your application need to modify the same dataset, that means that none of them properly owns the data, thus you have to rely on an external component \(a *data layer*, implying [*Layers*](<Layers>) and [*Space\-Based Architecture*](<Shared Repository#data-grid-of-spacebased-architecture-sba-replicated-cache-distributed-cache>) or another kind of [*Shared Repository*](<Shared Repository>)\)\.
+- *Shared data\.* If multiple instances of your application need to modify the same dataset, that means that none of them properly owns the data, thus you have to rely on an external component \(a *data layer*, implying [*Layers*](<Layers>) and [*Space\-Based Architecture*](<Shared Repository#data-grid-of-space-based-architecture-sba-replicated-cache-distributed-cache>) or another kind of [*Shared Repository*](<Shared Repository>)\)\.
 
 
 ### Relations
@@ -120,7 +120,7 @@ Finally, instances of the subsystem may be distributed over a network to achieve
 
 ## Variants by state
 
-Sharding can often be transparently applied to individual components of [data processing](<Four kinds of software#streaming-continuous-raw-data-input>) systems\. That does not hold for [control systems](<Four kinds of software#control-realtime-hardware-input>) which need centralized decisions based on the modeled system’s state, which must be accessible as a whole, thus the main business logic that owns the model \(last known state of the system\) cannot be sharded\.
+Sharding can often be transparently applied to individual components of [data processing](<Four kinds of software#streaming-continuous-raw-data-input>) systems\. That does not hold for [control systems](<Four kinds of software#control-real-time-hardware-input>) which need centralized decisions based on the modeled system’s state, which must be accessible as a whole, thus the main business logic that owns the model \(last known state of the system\) cannot be sharded\.
 
 Many kinds of *Shards* require an external coordinating module \([*Load Balancer*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>)\) to assign tasks to the individual instances\. In some cases the coordinator may be implicit, e\.g\. an OS socket or scheduler\. In others it may be replicated and co\-located with each client \(as an [*Ambassador*](<Proxy#on-the-client-side-ambassador>) \[[DDS](<Appendix B. Books referenced#ddia>)\]\)\.
 
@@ -157,11 +157,11 @@ It usually takes a stand\-alone [*Sharding Proxy*](<Proxy#load-balancer-sharding
 
 *Replicas* \[[DDS](<Appendix B. Books referenced#ddia>)\] are identical copies of a stateful \(sub\)system\. Replication improves the system’s throughput \(as each replica serves client requests\) and its stability \(as a fault in one replica does not affect others which may quickly take up the failed replica’s clients\)\. Replicas may also be used to improve tail latency through [*Request Hedging*](https://grpc.io/docs/guides/request-hedging/): each request is sent to several replicas in parallel and you use the first response which you receive\. Mission\-critical hardware [runs three copies](https://en.wikipedia.org/wiki/Triple_modular_redundancy) and relies on majority voting for computation results\.
 
-The hard part comes from the need to keep the replicas’ data in sync\. The ordinary way is to let the replicas talk to each other on each data update\. If the communication is synchronous that may greatly slow down the processing of requests, while if it is asynchronous the system suffers data conflicts when multiple clients change the same value simultaneously\. Synchronization code is quite complex, thus you will likely use a ready\-made [*Space\-Based Architecture*](<Mesh#spacebased-architecture>) framework instead of writing one of your own\.
+The hard part comes from the need to keep the replicas’ data in sync\. The ordinary way is to let the replicas talk to each other on each data update\. If the communication is synchronous that may greatly slow down the processing of requests, while if it is asynchronous the system suffers data conflicts when multiple clients change the same value simultaneously\. Synchronization code is quite complex, thus you will likely use a ready\-made [*Space\-Based Architecture*](<Mesh#space-based-architecture>) framework instead of writing one of your own\.
 
-Another option found in the field is keeping the replicas only loosely identical\. That happens when isolated cache servers make a [*Caching Layer*](<Proxy#response-cache-readthrough-cache-writethrough-cache-writebehind-cache-cache-caching-layer-distributed-cache-replicated-cache>) \[[DDS](https://docs.google.com/document/d/1hzBn-RzzNDcArAWcvXaXgw2nl6O_ryDKE51Xve18zOs/edit?pli=1&tab=t.0#bookmark=kix.u73du0jufm8a)\]\. As clients tend to send similar requests, the data inside cache is more or less the same by the law or large numbers\.
+Another option found in the field is keeping the replicas only loosely identical\. That happens when isolated cache servers make a [*Caching Layer*](<Proxy#response-cache-read-through-cache-write-through-cache-write-behind-cache-cache-caching-layer-distributed-cache-replicated-cache>) \[[DDS](https://docs.google.com/document/d/1hzBn-RzzNDcArAWcvXaXgw2nl6O_ryDKE51Xve18zOs/edit?pli=1&tab=t.0#bookmark=kix.u73du0jufm8a)\]\. As clients tend to send similar requests, the data inside cache is more or less the same by the law or large numbers\.
 
-And if your traffic is read\-heavy, you may turn to [*Polyglot Persistence*](<Polyglot Persistence>) by segregating your replicas into the roles of a fully\-functional *leader* \[[DDIA](<Appendix B. Books referenced#ddd>)\] and [derived, read\-only *followers*](<Polyglot Persistence#readonly-replica>)\. The followers serve only the read requests while the leader processes the write requests which make it update its data and broadcast the changes to all its followers\. And if the leader dies, one of its followers is elected to become a new leader\. As a refinement of this idea, the code of the service itself may be separated into write \(*command*\) and read \(*query*\) services \([*Command Query Responsibility Segregation*](<Layered Services#command-query-responsibility-segregation-cqrs>) aka *CQRS*\)\.
+And if your traffic is read\-heavy, you may turn to [*Polyglot Persistence*](<Polyglot Persistence>) by segregating your replicas into the roles of a fully\-functional *leader* \[[DDIA](<Appendix B. Books referenced#ddd>)\] and [derived, read\-only *followers*](<Polyglot Persistence#read-only-replica>)\. The followers serve only the read requests while the leader processes the write requests which make it update its data and broadcast the changes to all its followers\. And if the leader dies, one of its followers is elected to become a new leader\. As a refinement of this idea, the code of the service itself may be separated into write \(*command*\) and read \(*query*\) services \([*Command Query Responsibility Segregation*](<Layered Services#command-query-responsibility-segregation-cqrs>) aka *CQRS*\)\.
 
 Finally, you can mix sharding and replication to make sure that the data of each shard is replicated, either in whole among identical components \[[DDS](<Appendix B. Books referenced#ddia>)\] or piecemeal all over the system \[[DDIA](<Appendix B. Books referenced#ddd>)\]\. That achieves fault tolerance for volumes of data too large to store unsharded\.
 
@@ -173,9 +173,9 @@ Finally, you can mix sharding and replication to make sure that the data of each
 
 A predefined number \(*pool* \[[POSA3](<Appendix B. Books referenced#posa2>)\]\) of instances \(*workers*\) is created during the initialization of the system \(*Work Queue* \[[DDS](<Appendix B. Books referenced#ddia>)\]\)\. When the system receives a task, a [*Load Balancer*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) assigns it to one of the idle instances from the pool\. As soon as the instance finishes processing its task it returns to the pool\. The instances don’t store any state while idle, thus they are also called *Replicated Stateless Services* \[[DDS](<Appendix B. Books referenced#ddia>)\]\. A well\-known example of this pattern is [FastCGI](https://en.wikipedia.org/wiki/FastCGI)\.
 
-This approach allows for rapid allocation of a worker to any incoming task, but it uses a lot of resources even when there are no requests to serve and the system may still be overwhelmed at peak load\. Moreover, a [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-servicebased-architecture>) is usually involved for the sake of persistent storage, limiting the pattern’s scalability\.
+This approach allows for rapid allocation of a worker to any incoming task, but it uses a lot of resources even when there are no requests to serve and the system may still be overwhelmed at peak load\. Moreover, a [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) is usually involved for the sake of persistent storage, limiting the pattern’s scalability\.
 
-Many cloud services implement dynamic pools, the number of instances growing and shrinking according to the overall load: if all the current instances are busy serving user requests, new instances are created and added to the pool\. If some of the instances are idle for a while, they are destroyed\. Dynamic pooling is often implemented through [*Mesh*](<Mesh>), as in [*Microservices*](<Mesh#service-mesh>) or [*Space\-Based Architecture*](<Mesh#spacebased-architecture>)\.
+Many cloud services implement dynamic pools, the number of instances growing and shrinking according to the overall load: if all the current instances are busy serving user requests, new instances are created and added to the pool\. If some of the instances are idle for a while, they are destroyed\. Dynamic pooling is often implemented through [*Mesh*](<Mesh>), as in [*Microservices*](<Mesh#service-mesh>) or [*Space\-Based Architecture*](<Mesh#space-based-architecture>)\.
 
 ### Temporary state: Create on Demand
 
@@ -183,7 +183,7 @@ Many cloud services implement dynamic pools, the number of instances growing and
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Shards - Create on Demand.png" alt="Shards - Create on Demand" width=100%/>
 </p>
 
-An instance is created for serving an incoming request and is destroyed when the request processing is finished\. Upon creation it is initialized with all the client\-related data to be able to interact with the client without much help from the backend\. Examples include running web applications in clients’ browsers and client\-dedicated [*actors*](<Services#classlike-actors>) in backends of instant messengers\.
+An instance is created for serving an incoming request and is destroyed when the request processing is finished\. Upon creation it is initialized with all the client\-related data to be able to interact with the client without much help from the backend\. Examples include running web applications in clients’ browsers and client\-dedicated [*actors*](<Services#class-like-actors>) in backends of instant messengers\.
 
 This approach provides perfect elasticity and flexibility of deployment at the cost of slower session establishment and it usually relies on an external shared layer for persistence: instances of a frontend are initialized from and send their updates to a backend which itself uses a database\.
 
@@ -197,7 +197,7 @@ When *Shards* are applied to a single component, which is a [*Monolith*](<Monoli
 
 - [*Layers*](<Layers>) allow for the parts of the system to differ in *qualities* \([*forces*](<Forces, asynchronicity, and distribution#conflicting-forces>)\) and [deployment](<Forces, asynchronicity, and distribution#distribution>)\. Various third\-party components can be integrated and the code becomes better structured\.
 - [*Services*](<Services>) or [*Pipeline*](<Pipeline>) help to distribute the work among multiple teams and may decrease the project’s complexity if the division yields loosely coupled components\.
-- [*Plugins*](<Plugins>) and its subtypes, namely [*Hexagonal Architecture*](<Hexagonal Architecture>) and [*Scripts*](<Microkernel#interpreter-script-domainspecific-language-dsl>), make the system more adaptable\.
+- [*Plugins*](<Plugins>) and its subtypes, namely [*Hexagonal Architecture*](<Hexagonal Architecture>) and [*Scripts*](<Microkernel#interpreter-script-domain-specific-language-dsl>), make the system more adaptable\.
 
 
 <p align="center">
@@ -217,7 +217,7 @@ The issue peculiar to *Shards* is that of coordinating deployed instances, espec
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards to Shared DB.png" alt="Shards to Shared DB" width=100%/>
 </p>
 
-- If data collisions are tolerated, [*Space\-Based Architecture*](<Shared Repository#data-grid-of-spacebased-architecture-sba-replicated-cache-distributed-cache>) promises low latency and dynamic scalability\.
+- If data collisions are tolerated, [*Space\-Based Architecture*](<Shared Repository#data-grid-of-space-based-architecture-sba-replicated-cache-distributed-cache>) promises low latency and dynamic scalability\.
 
 
 <p align="center">

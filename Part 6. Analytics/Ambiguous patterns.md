@@ -22,9 +22,9 @@ The novel misnomers, [*Layered Monolith*](<Layers#synchronous-layers-layered-mon
 
 People [tend to call](http://ithare.com/category/reactors/) any event\-driven service a *Reactor*\. In fact, there are three patterns that describe threading models for an event\-handling system:
 
-- A [*Reactor*](<Monolith#multithreaded-reactor-a-thread-per-task>) \[[POSA2](<Appendix B. Books referenced#posa1>)\] runs each task in a dedicated thread and blocks it on any calls outside of the component\. That allows for normal *imperative programming* but is resource\-consuming and not very responsive or flexible\.
-- A [*Proactor*](<Monolith#proactor-one-thread-many-tasks>) \[[POSA2](<Appendix B. Books referenced#posa1>)\] relies on a single thread to serve all the system’s tasks in an interleaved manner, just like an OS uses a CPU core to run multiple processes\. The resulting non\-blocking code is fragmented \(thus known as *callback hell*\) but it can address any incoming event immediately\. This suits [real\-time control systems](<Four kinds of software#control-realtime-hardware-input>)\.
-- [*Half\-Sync/Half\-Async*](<Monolith#inexact-halfsynchalfasync-coroutines-or-fibers>) \[[POSA2](<Appendix B. Books referenced#posa1>)\] is what we know better as *coroutines* or *fibers* – there are multiple *Reactor*\-like lightweight threads that block on a *Proactor*\-like engine which translates between synchronous calls from the user code and asynchronous system events\.
+- A [*Reactor*](<Monolith#multi-threaded-reactor-a-thread-per-task>) \[[POSA2](<Appendix B. Books referenced#posa1>)\] runs each task in a dedicated thread and blocks it on any calls outside of the component\. That allows for normal *imperative programming* but is resource\-consuming and not very responsive or flexible\.
+- A [*Proactor*](<Monolith#proactor-one-thread-many-tasks>) \[[POSA2](<Appendix B. Books referenced#posa1>)\] relies on a single thread to serve all the system’s tasks in an interleaved manner, just like an OS uses a CPU core to run multiple processes\. The resulting non\-blocking code is fragmented \(thus known as *callback hell*\) but it can address any incoming event immediately\. This suits [real\-time control systems](<Four kinds of software#control-real-time-hardware-input>)\.
+- [*Half\-Sync/Half\-Async*](<Monolith#inexact-half-synchalf-async-coroutines-or-fibers>) \[[POSA2](<Appendix B. Books referenced#posa1>)\] is what we know better as *coroutines* or *fibers* – there are multiple *Reactor*\-like lightweight threads that block on a *Proactor*\-like engine which translates between synchronous calls from the user code and asynchronous system events\.
 
 
 In most cases we’ll hear of *Proactor* being called *Reactor* – probably because *Reactor* was historically the first and the simplest of the three patterns, and it is similar in name to *reactive programming* found in *Proactor*\.
@@ -49,7 +49,7 @@ Thus, here we have two architectural patterns of arguably similar structure \([*
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Ambiguous-DomainServices.png" alt="Ambiguous-DomainServices" width=74%/>
 </p>
 
-I was told that [*Domain Services*](<Services#whole-subdomain-subdomain-services>) of \[[FSA](<Appendix B. Books referenced#eip>)\] are an incorrect term – because a *domain service* is always limited to the [*domain* layer](<Layers#domaindriven-design-ddd-layers>) of \[[DDD](<Appendix B. Books referenced>)\] while those of \[[FSA](<Appendix B. Books referenced#eip>)\] also cover the *application* and, maybe, *infrastructure*\.
+I was told that [*Domain Services*](<Services#whole-subdomain-sub-domain-services>) of \[[FSA](<Appendix B. Books referenced#eip>)\] are an incorrect term – because a *domain service* is always limited to the [*domain* layer](<Layers#domain-driven-design-ddd-layers>) of \[[DDD](<Appendix B. Books referenced>)\] while those of \[[FSA](<Appendix B. Books referenced#eip>)\] also cover the *application* and, maybe, *infrastructure*\.
 
 I believe that both definitions are technically correct, if the difference in the meaning of *domain* is accounted for\. In \[[FSA](<Appendix B. Books referenced#eip>)\] *domain* is almost synonymous with a *bounded context* of \[[DDD](<Appendix B. Books referenced>)\], while \[[DDD](<Appendix B. Books referenced>)\] more often uses that word for the name of its middle layer which contains *business rules*\.
 
@@ -61,7 +61,7 @@ I believe that both definitions are technically correct, if the difference in th
 
 \[[DEDS](<Appendix B. Books referenced#dds>)\] calls anything service\-based a *service\-based architecture*\.
 
-\[[FSA](<Appendix B. Books referenced#eip>)\] differentiates [*Microservices*](<Services#microservices>) and [*Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)>), leaving whatever remains \(large [subdomain\-scale services](<Services#whole-subdomain-subdomain-services>)\) under the name of [*Service\-Based Architecture*](<Services#servicebased-architecture>)\.
+\[[FSA](<Appendix B. Books referenced#eip>)\] differentiates [*Microservices*](<Services#microservices>) and [*Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)>), leaving whatever remains \(large [subdomain\-scale services](<Services#whole-subdomain-sub-domain-services>)\) under the name of [*Service\-Based Architecture*](<Services#service-based-architecture>)\.
 
 Both definitions are technically correct\. One is wider than the other\.
 
@@ -71,9 +71,9 @@ Both definitions are technically correct\. One is wider than the other\.
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Ambiguous-FrontController.png" alt="Ambiguous-FrontController" width=70%/>
 </p>
 
-\[[PEAA](<Appendix B. Books referenced#mp>)\] defines [*Front Controller*](https://learn.microsoft.com/en-us/previous-versions/msp-n-p/ff648617(v=pandp.10)?redirectedfrom=MSDN) as an [*MVC*](<Hexagonal Architecture#modelviewcontroller-mvc-actiondomainresponder-adr-resourcemethodrepresentation-rmr-model-2-mvc2-game-development-engine>) derivative for backend programming\. In this pattern multiple web pages share a request processing component which turns the incoming requests into commands and forwards them to appropriate page classes\.
+\[[PEAA](<Appendix B. Books referenced#mp>)\] defines [*Front Controller*](https://learn.microsoft.com/en-us/previous-versions/msp-n-p/ff648617(v=pandp.10)?redirectedfrom=MSDN) as an [*MVC*](<Hexagonal Architecture#model-view-controller-mvc-action-domain-responder-adr-resource-method-representation-rmr-model-2-mvc2-game-development-engine>) derivative for backend programming\. In this pattern multiple web pages share a request processing component which turns the incoming requests into commands and forwards them to appropriate page classes\.
 
-The definition from \[[SAHP](<Appendix B. Books referenced#posa5>)\] is much more interesting – it describes an [*Choreographed Event\-Driven Architecture*](<Pipeline#choreographed-broker-topology-eventdriven-architecture-eda-event-collaboration>) with a [*Query Service*](<Polyglot Persistence#query-service-front-controller-data-warehouse-data-lake-aggregate-data-product-quantum-dpq-of-data-mesh>) embedded in the first \(client\-facing\) service\. The [*Front Controller*](<Combined Component#front-controller>) subscribes to notifications from downstream services to know the status of every request it has passed to the [*pipeline*](<Pipeline>)\.
+The definition from \[[SAHP](<Appendix B. Books referenced#posa5>)\] is much more interesting – it describes an [*Choreographed Event\-Driven Architecture*](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>) with a [*Query Service*](<Polyglot Persistence#query-service-front-controller-data-warehouse-data-lake-aggregate-data-product-quantum-dpq-of-data-mesh>) embedded in the first \(client\-facing\) service\. The [*Front Controller*](<Combined Component#front-controller>) subscribes to notifications from downstream services to know the status of every request it has passed to the [*pipeline*](<Pipeline>)\.
 
 ### Cells
 
@@ -98,14 +98,14 @@ This case looks like Amazon’s hijacking and redefining a popular emerging tech
 The *Nanoservices* pattern is another emerging technology and it seems to have never been strictly defined\. Most sources agree that a [*nanoservice*](<Services#single-function-faas-nanoservices>) is a cloud\-based function \([*FaaS*](https://en.wikipedia.org/wiki/Function_as_a_service)\), similar to a *service* with a single API method but, just as with the old good [*services*](<Services>), they differ in the ways they use the novel technology:
 
 - Diego Zanon in *Building Serverless Web Applications* proposes a [single layer of nanoservices](<Services#inexact-nanoservices-api-layer>), each implementing a method of the system’s public API, to be used as a thin backend\.
-- [Here](https://increment.com/software-architecture/the-rise-of-nanoservices/) we have nanoservices [built into](<Pipeline#function-as-a-service-faas-nanoservices-pipelined>) a [*Pipeline*](<Pipeline>), similar to [*Choreographed Event\-Driven Architecture*](<Pipeline#choreographed-broker-topology-eventdriven-architecture-eda-event-collaboration>) \[[FSA](<Appendix B. Books referenced#eip>)\]\. 
+- [Here](https://increment.com/software-architecture/the-rise-of-nanoservices/) we have nanoservices [built into](<Pipeline#function-as-a-service-faas-nanoservices-pipelined>) a [*Pipeline*](<Pipeline>), similar to [*Choreographed Event\-Driven Architecture*](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>) \[[FSA](<Appendix B. Books referenced#eip>)\]\. 
 - [Another article](https://medium.com/@ido.vapner/unlocking-the-power-of-nano-services-a-new-era-in-microservices-architecture-22647ea36f22) proposes to [\(re\)use them](<Service-Oriented Architecture (SOA)#nanoservices>) in [*SOA*](<Service-Oriented Architecture (SOA)>) style\.
 
 
 Moreover, there are a couple of sources that call a nanoservice something totally different:
 
 - [There is a concept](https://nanoservices.io/docs/docs/building/introduction/) of nanoservice as a module that can run both as a separate service and as a part of a binary – allowing for a team to choose if they want their system to run as a single process or become distributed\. *Nano\-* is because an in\-process module is more lightweight than a [*microservice*](<Services#microservices>)\. This idea resembles [*Modular Monolith*](<Services#asynchronous-modules-modular-monolith-modulith-embedded-actors>) \[[FSA](<Appendix B. Books referenced#eip>)\] and [*Actor Frameworks*](<Services#actors>)\.
-- And [here](https://dev.to/siy/nanoservices-or-alternative-to-monoliths-and-microservices-12bb) we have something akin to [*Space\-Based Architecture*](<Mesh#spacebased-architecture>) but it is also called *Nanoservices* – as the proposed framework makes new components so easy to create that programmers tend to write many smaller *nanoservices* instead of a single [*microservice*](<Services#part-of-a-subdomain-microservices>)\.
+- And [here](https://dev.to/siy/nanoservices-or-alternative-to-monoliths-and-microservices-12bb) we have something akin to [*Space\-Based Architecture*](<Mesh#space-based-architecture>) but it is also called *Nanoservices* – as the proposed framework makes new components so easy to create that programmers tend to write many smaller *nanoservices* instead of a single [*microservice*](<Services#part-of-a-subdomain-microservices>)\.
 
 
 In my opinion, the disarray happened because the notion of *making smaller microservices* got hyped but was never adopted widely enough to become an industry standard, therefore everybody follows their own vision about what *smaller* means\.

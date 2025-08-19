@@ -61,7 +61,7 @@ At the architectural level, control systems are [event\-driven](https://en.wikip
 - [*Monolith*](<Monolith>) is the simplest and fastest implementation, usually tiny enough to run everything in a single [super loop](https://blog.mbedded.ninja/programming/design-patterns/how-to-write-super-loops-in-firmware/)\.
 - Plain \([*choreographed*](<Arranging communication#choreography>)\) [*Actors*](<Services#actors>) fit systems of trivial logic but massive scale, like messenger backends\. Each actor models the component \(remote device or user\) it interacts with, and there is no global model except for a registry of actors\.
 - [*Orchestrated*](<Arranging communication#orchestration>) [*modules*](<Services#asynchronous-modules-modular-monolith-modulith-embedded-actors>) are a better solution for complicated \([*cohesive*](<Modules and complexity#coupling-and-cohesion>)\) systems that need centralized management\. The [*Orchestrator*](<Orchestrator>) contains the whole system’s model and integration logic\.
-- A [*Hierarchical Orchestrator*](<Hierarchy#topdown-hierarchy-orchestrator-of-orchestrators-presentationabstractioncontrol-pac-hierarchical-modelviewcontroller-hmvc>) can manage even more complex systems\. The *Orchestrator* may run synchronously with polymorphic specialized components or asynchronously\. In the last case each sub\-orchestrator reacts independently based on its own model but also sends a notification to the high\-level component which builds a global strategy and programs the smaller models of sub\-orchestrators\.
+- A [*Hierarchical Orchestrator*](<Hierarchy#top-down-hierarchy-orchestrator-of-orchestrators-presentation-abstraction-control-pac-hierarchical-model-view-controller-hmvc>) can manage even more complex systems\. The *Orchestrator* may run synchronously with polymorphic specialized components or asynchronously\. In the last case each sub\-orchestrator reacts independently based on its own model but also sends a notification to the high\-level component which builds a global strategy and programs the smaller models of sub\-orchestrators\.
 
 
 <p align="center">
@@ -113,7 +113,7 @@ Interactive systems vary in a couple of ways:
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/4Kinds/Interactive - variants 1.png" alt="Interactive - variants 1" width=100%/>
 </p>
 
-- There may be dedicated modules for processing user input and output \([*MVC* family](<Hexagonal Architecture#modelviewcontroller-mvc-actiondomainresponder-adr-resourcemethodrepresentation-rmr-model-2-mvc2-game-development-engine>) of patterns\) or both may pass through the same stack of components \([*MVP* family](<Hexagonal Architecture#modelviewpresenter-mvp-modelviewadapter-mva-modelviewviewmodel-mvvm-model-1-mvc1-documentview>)\)\. The asymmetric approach deals with raw controller input, which is what most games need, while the bidirectional flow operates UI widgets provided by the host OS or GUI framework\.
+- There may be dedicated modules for processing user input and output \([*MVC* family](<Hexagonal Architecture#model-view-controller-mvc-action-domain-responder-adr-resource-method-representation-rmr-model-2-mvc2-game-development-engine>) of patterns\) or both may pass through the same stack of components \([*MVP* family](<Hexagonal Architecture#model-view-presenter-mvp-model-view-adapter-mva-model-view-viewmodel-mvvm-model-1-mvc1-document-view>)\)\. The asymmetric approach deals with raw controller input, which is what most games need, while the bidirectional flow operates UI widgets provided by the host OS or GUI framework\.
 
 
 <p align="center">
@@ -125,9 +125,9 @@ Interactive systems vary in a couple of ways:
 You will likely encounter:
 
 - [*Separated Presentation*](<Hexagonal Architecture#examples--separated-presentation>) – the business logic is unaware of the implementation of the UI layer, though this may not be the case with some games that rely on *game development frameworks*\. This pattern is usually implemented by:
-  - [*Model\-View\-Presenter*](<Hexagonal Architecture#modelviewpresenter-mvp-modelviewadapter-mva-modelviewviewmodel-mvvm-model-1-mvc1-documentview>) \(MVP\) – two input layers, namely: *view* which receives input and shows output and *presenter* which translates between the business logic, called *model*, and the view\.
-  - [*Model\-View\-ViewModel*](<Hexagonal Architecture#modelviewpresenter-mvp-modelviewadapter-mva-modelviewviewmodel-mvvm-model-1-mvc1-documentview>) \(MVVM\) also has two layers, but the intermediate *ViewModel* [binds](https://en.wikipedia.org/wiki/Data_binding) to the view and bears its state\.
-  - [*Model\-View\-Controller*](<Hexagonal Architecture#modelviewcontroller-mvc-actiondomainresponder-adr-resourcemethodrepresentation-rmr-model-2-mvc2-game-development-engine>) \(MVC\) \[[POSA1](<Appendix B. Books referenced#peaa>), [POSA4](<Appendix B. Books referenced#posa3>)\] separates the input \(*controller*\) from the output \(*view*\)\.
+  - [*Model\-View\-Presenter*](<Hexagonal Architecture#model-view-presenter-mvp-model-view-adapter-mva-model-view-viewmodel-mvvm-model-1-mvc1-document-view>) \(MVP\) – two input layers, namely: *view* which receives input and shows output and *presenter* which translates between the business logic, called *model*, and the view\.
+  - [*Model\-View\-ViewModel*](<Hexagonal Architecture#model-view-presenter-mvp-model-view-adapter-mva-model-view-viewmodel-mvvm-model-1-mvc1-document-view>) \(MVVM\) also has two layers, but the intermediate *ViewModel* [binds](https://en.wikipedia.org/wiki/Data_binding) to the view and bears its state\.
+  - [*Model\-View\-Controller*](<Hexagonal Architecture#model-view-controller-mvc-action-domain-responder-adr-resource-method-representation-rmr-model-2-mvc2-game-development-engine>) \(MVC\) \[[POSA1](<Appendix B. Books referenced#peaa>), [POSA4](<Appendix B. Books referenced#posa3>)\] separates the input \(*controller*\) from the output \(*view*\)\.
 - *State* \[[GoF](<Appendix B. Books referenced#fsa>)\], subclassed by \[[POSA4](<Appendix B. Books referenced#posa3>)\] into *Objects for States*, *Methods for States*, and *Collections for States*, is prominent in games, though it may not always be implemented explicitly\.
 - *Flyweight*, *Command*, *Observer* and many other \[[GoF](<Appendix B. Books referenced#fsa>)\] patterns originated with desktop software and [may often appear](https://gameprogrammingpatterns.com/contents.html) in games\.
 
@@ -169,7 +169,7 @@ As stream\-processing [*Pipelines*](<Pipeline>) can exploit multiple CPU cores a
 - [*Pipes and Filters*](<Pipeline#pipes-and-filters-workflow-system>) \[[POSA1](<Appendix B. Books referenced#peaa>), [POSA4](<Appendix B. Books referenced#posa3>)\] is *the* stream processing pattern that describes pipelines: the system is built of *filters* \(individual data processing steps\) connected through *pipes* \(data channels\)\.
 
 
-- [*Choreographed Event\-Driven Architecture*](<Pipeline#choreographed-broker-topology-eventdriven-architecture-eda-event-collaboration>) \(EDA\) \[[SAP](<Appendix B. Books referenced#sahp>), [FSA](<Appendix B. Books referenced#eip>), [DDS](<Appendix B. Books referenced#ddia>)\] and [*Data Mesh*](<Pipeline#data-mesh>) \[[LDDD](<Appendix B. Books referenced#gof>), [SAHP](<Appendix B. Books referenced#posa5>)\] are tree\-like pipelines that process streams of domain events or data, correspondingly\.
+- [*Choreographed Event\-Driven Architecture*](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>) \(EDA\) \[[SAP](<Appendix B. Books referenced#sahp>), [FSA](<Appendix B. Books referenced#eip>), [DDS](<Appendix B. Books referenced#ddia>)\] and [*Data Mesh*](<Pipeline#data-mesh>) \[[LDDD](<Appendix B. Books referenced#gof>), [SAHP](<Appendix B. Books referenced#posa5>)\] are tree\-like pipelines that process streams of domain events or data, correspondingly\.
 
 
 \[[EIP](<Appendix B. Books referenced#deds>)\] is full of patterns for the distributed processing of event streams\.
@@ -201,7 +201,7 @@ Some computational systems are single\-use with a hard\-coded task \(calculation
 
 Long\-running programs with user input are probably the most common, ancient, and well\-studied kind of software, which also inspired many design patterns\. Those of special significance are:
 
-- [*Interpreter*](<Microkernel#interpreter-script-domainspecific-language-dsl>) \[[GoF](<Appendix B. Books referenced#fsa>)\] that supports very complex user commands\.
+- [*Interpreter*](<Microkernel#interpreter-script-domain-specific-language-dsl>) \[[GoF](<Appendix B. Books referenced#fsa>)\] that supports very complex user commands\.
 - *Facade* \[[GoF](<Appendix B. Books referenced#fsa>)\] or [*Process Manager*](<Orchestrator#process-manager-orchestrator>) \[[EIP](<Appendix B. Books referenced#deds>)\] \(kinds of [*Orchestrator*](<Orchestrator>)\) that executes a user command as a sequence of calls to lower\-level components\.
 
 

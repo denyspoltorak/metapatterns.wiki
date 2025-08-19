@@ -81,7 +81,7 @@ See the [*Choreography* chapter](<Arranging communication#choreography>) for mor
 *Pipeline*:
 
 - Is a kind of [*Services*](<Services>) with unidirectional communication and often a single input method\.
-- Is [involved](<Comparison of architectural patterns#pipelines-in-architectural-patterns>) in [*CQRS*](<Layered Services#command-query-responsibility-segregation-cqrs>), [*Polyglot Persistence* with derived databases](<Polyglot Persistence#variants-with-derived-storage>), and [*MVC*](<Hexagonal Architecture#modelviewcontroller-mvc-actiondomainresponder-adr-resourcemethodrepresentation-rmr-model-2-mvc2-game-development-engine>)\.
+- Is [involved](<Comparison of architectural patterns#pipelines-in-architectural-patterns>) in [*CQRS*](<Layered Services#command-query-responsibility-segregation-cqrs>), [*Polyglot Persistence* with derived databases](<Polyglot Persistence#variants-with-derived-storage>), and [*MVC*](<Hexagonal Architecture#model-view-controller-mvc-action-domain-responder-adr-resource-method-representation-rmr-model-2-mvc2-game-development-engine>)\.
 - Can be extended with a [*Proxy*](<Proxy>), [*Middleware*](<Middleware>), or [*Shared Repository*](<Shared Repository>)\.
 
 
@@ -156,16 +156,16 @@ Examples: high performance web services\.
 
 First and foremost, [*Data Mesh*](https://martinfowler.com/articles/data-mesh-principles.html) \[[LDDD](<Appendix B. Books referenced#gof>), [SAHP](<Appendix B. Books referenced#posa5>)\] is not a [*Mesh*](<Mesh>), but rather a *Pipeline*\. This architecture applies [*CQRS*](https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs) on the system level: it separates the interfaces and channels through which the services change their state \(matching *commands* or [*OLTP*](https://en.wikipedia.org/wiki/Online_transaction_processing) of *CQRS*\) and the ones used to retrieve their data \(similar to *queries* or [*OLAP*](https://en.wikipedia.org/wiki/Online_analytical_processing)\)\. That results in two overlapping subsystems, *operational* and *analytical*, that share most of their nodes\.
 
-The *operational system* is an ordinary [*Microservices*](<Services#microservices>) or [*Event\-Driven Architecture*](#choreographed-broker-topology-eventdriven-architecture-eda-event-collaboration)\. 
+The *operational system* is an ordinary [*Microservices*](<Services#microservices>) or [*Event\-Driven Architecture*](#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration)\. 
 
 The *analytical system* contains *Data Product Quanta* \(*DPQ*\) – services that provide convenient access \(streaming, replaying, and possibly querying\) to parts of the system’s data\. The *DPQs* are assembled into a graph akin to *Event\-Driven Architecture*\. There are three kinds of *DPQs* \[[SAHP](<Appendix B. Books referenced#posa5>)\]:
 
-- A *source\-aligned \(native\) DPQ* \(*sDPQ*\) is coupled to an operational service and streams \(or provides queries into\) its data\. It is likely to be implemented as a [*Reporting Database*](<Polyglot Persistence#reporting-database-cqrs-view-database-eventsourced-view-sourcealigned-native-data-product-quantum-dpq-of-data-mesh>)\.
+- A *source\-aligned \(native\) DPQ* \(*sDPQ*\) is coupled to an operational service and streams \(or provides queries into\) its data\. It is likely to be implemented as a [*Reporting Database*](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>)\.
 - An *aggregate DPQ* \(*aDPQ*\) merges and transforms inputs from several sources \(*sDPQs* or other *aDPQs*\)\. It is similar to a [*Query Service*](<Polyglot Persistence#query-service-front-controller-data-warehouse-data-lake-aggregate-data-product-quantum-dpq-of-data-mesh>)\.
 - A *fit\-for\-purpose \(custom\-made\) DPQ* \(*fDPQ*\) is an end\-user \(leaf application\) of the *Data Mesh*’s data\. It may collect a dataset for machine learning or let a business analyst do their research\. *fDPQs* tend to be short\-lived one\-off components\.
 
 
-There is a pragmatic option to allow an operational service to resort to the analytical system’s *DPQs* to query other services’ data instead of messaging them directly or implementing a [*CQRS View*](<Polyglot Persistence#reporting-database-cqrs-view-database-eventsourced-view-sourcealigned-native-data-product-quantum-dpq-of-data-mesh>) and subscribing it to events that flow in the operational system\.
+There is a pragmatic option to allow an operational service to resort to the analytical system’s *DPQs* to query other services’ data instead of messaging them directly or implementing a [*CQRS View*](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>) and subscribing it to events that flow in the operational system\.
 
 ### Function as a Service \(FaaS\), Nanoservices \(pipelined\)
 

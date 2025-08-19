@@ -69,7 +69,7 @@ There is a number of optimizations to skip interlayer calls:
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Layers-caching.png" alt="Layers-caching" width=100%/>
 </p>
 
-*Caching*: an upper layer tends to *model* \(cache last known state of\) the layers below it\. This way it can behave as if it knew the state of the whole system without querying the actual state from the hardware below all the layers\. Such an approach is universal for [*control software*](<Four kinds of software#control-realtime-hardware-input>)\. For example, a network monitoring suite shows you the last known state of all the components it observes without actually querying them – it is subscribed to notifications and remembers what each device has previously reported\.
+*Caching*: an upper layer tends to *model* \(cache last known state of\) the layers below it\. This way it can behave as if it knew the state of the whole system without querying the actual state from the hardware below all the layers\. Such an approach is universal for [*control software*](<Four kinds of software#control-real-time-hardware-input>)\. For example, a network monitoring suite shows you the last known state of all the components it observes without actually querying them – it is subscribed to notifications and remembers what each device has previously reported\.
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Layers-aggregation.png" alt="Layers-aggregation" width=100%/>
@@ -232,7 +232,7 @@ For example, an online banking system comprises:
 - the infrastructure layer with a database and libraries for encryption and interbank communication\.
 
 
-However in practice you are much more likely to encounter the derived [*DDD\-style Hexagonal Architecture*](<Hexagonal Architecture#dddstyle-hexagonal-architecture-onion-architecture-clean-architecture>) than the original *DDD Layers*\.
+However in practice you are much more likely to encounter the derived [*DDD\-style Hexagonal Architecture*](<Hexagonal Architecture#ddd-style-hexagonal-architecture-onion-architecture-clean-architecture>) than the original *DDD Layers*\.
 
 We will often use the DDD naming convention while describing more complex architectures, some of which have all the four layers, while others merge several layers together or omit the frontend and concentrate on the components that contain the business logic\. 
 
@@ -303,21 +303,21 @@ It is also common to:
 
 The main drawback \(and benefit as well\) of *Layers* is that much or all of the business logic is kept together in one or two components\. That allows for easy debugging and fast development in the initial stages of the project but slows down and complicates work as the project grows in size \[[MP](<Appendix B. Books referenced#lddd>)\]\. The only way for a growing project to survive and continue evolving at a reasonable speed is to divide its business logic into several smaller, [thus less complex](<Modules and complexity>), components that match subdomains \(*bounded contexts* \[[DDD](https://docs.google.com/document/d/1hzBn-RzzNDcArAWcvXaXgw2nl6O_ryDKE51Xve18zOs/edit?pli=1&tab=t.0#bookmark=kix.zhw27orifw3i)\]\)\. There are several options for such a change, with their applicability depending on the domain:
 
-- The middle layer with the main business logic can be divided into [*Services*](<Services>) leaving the upper [*Orchestrator*](<Orchestrator>) and lower [*database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-servicebased-architecture>) layers intact for future evolutions\.
+- The middle layer with the main business logic can be divided into [*Services*](<Services>) leaving the upper [*Orchestrator*](<Orchestrator>) and lower [*database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) layers intact for future evolutions\.
 
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers Split Domain to Services.png" alt="Layers Split Domain to Services" width=100%/>
 </p>
 
-- Sometimes the business logic can be represented as a set of directed graphs which is known as [*Event\-Driven Architecture*](<Pipeline#choreographed-broker-topology-eventdriven-architecture-eda-event-collaboration>)\.
+- Sometimes the business logic can be represented as a set of directed graphs which is known as [*Event\-Driven Architecture*](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>)\.
 
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers Split to Event-Driven Architecture.png" alt="Layers Split to Event-Driven Architecture" width=100%/>
 </p>
 
-- If you are lucky, your domain makes a [*Top\-Down Hierarchy*](<Hierarchy#topdown-hierarchy-orchestrator-of-orchestrators-presentationabstractioncontrol-pac-hierarchical-modelviewcontroller-hmvc>)\.
+- If you are lucky, your domain makes a [*Top\-Down Hierarchy*](<Hierarchy#top-down-hierarchy-orchestrator-of-orchestrators-presentation-abstraction-control-pac-hierarchical-model-view-controller-hmvc>)\.
 
 
 <p align="center">
@@ -328,7 +328,7 @@ The main drawback \(and benefit as well\) of *Layers* is that much or all of the
 
 There are several ways to improve the performance of a layered system\. One we have [already discussed for *Shards*](<Shards#evolutions-that-share-data>):
 
-- [*Space\-Based Architecture*](<Mesh#spacebased-architecture>) co\-locates the database and business logic and scales both dynamically\.
+- [*Space\-Based Architecture*](<Mesh#space-based-architecture>) co\-locates the database and business logic and scales both dynamically\.
 
 
 <p align="center">
@@ -364,7 +364,7 @@ The last group of evolutions to consider is about making the system more adaptab
 
 - The behavior of the system may be modified with [*Plugins*](<Plugins>)\.
 - [*Hexagonal Architecture*](<Hexagonal Architecture>) allows for abstracting the business logic from the technologies used in the project\.
-- [*Scripts*](<Microkernel#interpreter-script-domainspecific-language-dsl>) allow for customization of the system’s logic on a per client basis\.
+- [*Scripts*](<Microkernel#interpreter-script-domain-specific-language-dsl>) allow for customization of the system’s logic on a per client basis\.
 
 
 <p align="center">

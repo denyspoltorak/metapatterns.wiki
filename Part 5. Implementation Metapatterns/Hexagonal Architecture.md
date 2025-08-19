@@ -94,7 +94,7 @@ Each [adapter](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-mes
 - May be a shallow [*Hierarchy*](<Hierarchy>)\.
 - Implements [*Monolith*](<Monolith>) or [*Layers*](<Layers>)\.
 - Extends [*Monolith*](<Monolith>), [*Layers*](<Layers>) or, rarely, [*Services*](<Services>) with one or two layers of *services*\.
-- The [*MVC* family of patterns](#modelviewcontroller-mvc-actiondomainresponder-adr-resourcemethodrepresentation-rmr-model-2-mvc2-game-development-engine) is also [derived](<Comparison of architectural patterns#pipelines-in-architectural-patterns>) from [*Pipeline*](<Pipeline>)\.
+- The [*MVC* family of patterns](#model-view-controller-mvc-action-domain-responder-adr-resource-method-representation-rmr-model-2-mvc2-game-development-engine) is also [derived](<Comparison of architectural patterns#pipelines-in-architectural-patterns>) from [*Pipeline*](<Pipeline>)\.
 
 
 ## Variants by placement of adapters
@@ -131,7 +131,7 @@ This approach resembles [*Ambassador*](https://docs.google.com/document/d/1hzBn-
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Monolithic Hexagonal.png" alt="Monolithic Hexagonal" width=100%/>
 </p>
 
-Just like [*MVC*](#modelviewcontroller-mvc-actiondomainresponder-adr-resourcemethodrepresentation-rmr-model-2-mvc2-game-development-engine) it is based on, the original *Hexagonal Architecture* \([*Ports and Adapters*](https://alistair.cockburn.us/hexagonal-architecture/)\) does not care about the contents or structure of its *core* – it is all about isolating the core from the environment\. The core may have layers or modules or even plugins inside, but the pattern has nothing to say about them\.
+Just like [*MVC*](#model-view-controller-mvc-action-domain-responder-adr-resource-method-representation-rmr-model-2-mvc2-game-development-engine) it is based on, the original *Hexagonal Architecture* \([*Ports and Adapters*](https://alistair.cockburn.us/hexagonal-architecture/)\) does not care about the contents or structure of its *core* – it is all about isolating the core from the environment\. The core may have layers or modules or even plugins inside, but the pattern has nothing to say about them\.
 
 ### DDD\-Style Hexagonal Architecture, Onion Architecture, Clean Architecture
 
@@ -152,8 +152,8 @@ As *Hexagonal Architecture* built upon the [DDD](https://en.wikipedia.org/wiki/D
 [*Separated Presentation*](https://martinfowler.com/eaaDev/SeparatedPresentation.html) protects business logic from a dependency on *presentation* \(interactions with the system’s user via a window, command line, or web page\)\. There is a [great variety](https://blog.ircmaxell.com/2014/11/alternatives-to-mvc.html) of such patterns, commonly known as *Model\-View\-Controller* \(MVC\) alternatives\. They are derived from *Hexagonal Architecture* by omitting every component not directly involved in user interactions and make three structurally distinct groups:
 
 - Bidirectional flow – the *view* \(user\-facing component\) both receives input and produces output and there is often an explicit *adapter* between it and the main system, resulting in [*Layers*](<Layers>)\.
-- Unidirectional flow – the *controller* receives input while the *view* produces output, [forming](<Comparison of architectural patterns#modelviewcontroller-mvc>) a kind of [*Pipeline*](<Pipeline>)\.
-- Hierarchical with multiple *models*, [discussed](<Hierarchy#topdown-hierarchy-orchestrator-of-orchestrators-presentationabstractioncontrol-pac-hierarchical-modelviewcontroller-hmvc>) in the [*Hierarchy*](<Hierarchy>) chapter\.
+- Unidirectional flow – the *controller* receives input while the *view* produces output, [forming](<Comparison of architectural patterns#model-view-controller-mvc>) a kind of [*Pipeline*](<Pipeline>)\.
+- Hierarchical with multiple *models*, [discussed](<Hierarchy#top-down-hierarchy-orchestrator-of-orchestrators-presentation-abstraction-control-pac-hierarchical-model-view-controller-hmvc>) in the [*Hierarchy*](<Hierarchy>) chapter\.
 
 
 All of them aim at making the business logic presentation\-agnostic \(thus cross\-platform and developed by an independent team\), but differ in their complexity, flexibility and best use cases\.
@@ -177,7 +177,7 @@ In a [*Model\-View\-Presenter*](https://herbertograca.com/2017/08/17/mvc-and-its
 
 A [*Model\-View\-Adapter*](https://blog.ircmaxell.com/2014/11/alternatives-to-mvc.html#MVA-Model-View-Adapter) \(*MVA*\) is quite similar to *MVP*, but it chooses the adapter on a per session basis while reusing the view\. For example, an unauthorized user, a normal user, and an admin would access the model through different adapters that would show them only the data and actions available with their permissions\.
 
-A [*Model\-View\-ViewModel*](https://herbertograca.com/2017/08/17/mvc-and-its-variants/#model-view-view_model) \(*MVVM*\) uses a stateful intermediary \(*ViewModel* or [*Presentation Model*](https://martinfowler.com/eaaDev/PresentationModel.html)\) which resembles a [*Response Cache*](<Proxy#response-cache-readthrough-cache-writethrough-cache-writebehind-cache-cache-caching-layer-distributed-cache-replicated-cache>), [*Materialized View*](<Polyglot Persistence#memory-image-materialized-view>), [*Reporting Database*](<Polyglot Persistence#reporting-database-cqrs-view-database-eventsourced-view-sourcealigned-native-data-product-quantum-dpq-of-data-mesh>) or *Read Model* of [*CQRS*](<Layered Services#command-query-responsibility-segregation-cqrs>) – it stores all the data shown in the view in a form which is convenient for the view to [bind to](https://en.wikipedia.org/wiki/Data_binding)\. Changes in the view are propagated to the ViewModel which translates them into requests to the underlying application \(the true model\)\. Changes in the model \(independent or resulting from user actions\) are propagated to the ViewModel and, eventually, to the view\.
+A [*Model\-View\-ViewModel*](https://herbertograca.com/2017/08/17/mvc-and-its-variants/#model-view-view_model) \(*MVVM*\) uses a stateful intermediary \(*ViewModel* or [*Presentation Model*](https://martinfowler.com/eaaDev/PresentationModel.html)\) which resembles a [*Response Cache*](<Proxy#response-cache-read-through-cache-write-through-cache-write-behind-cache-cache-caching-layer-distributed-cache-replicated-cache>), [*Materialized View*](<Polyglot Persistence#memory-image-materialized-view>), [*Reporting Database*](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>) or *Read Model* of [*CQRS*](<Layered Services#command-query-responsibility-segregation-cqrs>) – it stores all the data shown in the view in a form which is convenient for the view to [bind to](https://en.wikipedia.org/wiki/Data_binding)\. Changes in the view are propagated to the ViewModel which translates them into requests to the underlying application \(the true model\)\. Changes in the model \(independent or resulting from user actions\) are propagated to the ViewModel and, eventually, to the view\.
 
 All those patterns exploit modern OS or GUI frameworks’ widgets which handle and process mouse and keyboard input, thus [removing](https://mvc.givan.se/papers/Twisting_the_Triad.pdf) the need for a separate \(input\) *controller* \(see below\)\.
 

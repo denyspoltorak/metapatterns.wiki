@@ -49,11 +49,11 @@ The drawbacks are extensive coupling \(it’s hard to alter a thing which is use
 
 ### Performance
 
-A shared database with consistency guarantees \([ACID](https://en.wikipedia.org/wiki/ACID)\) is likely to lower the total resource consumption compared to one database per service \(as the services don’t need to implement and keep updated [*CQRS views*](<Polyglot Persistence#reporting-database-cqrs-view-database-eventsourced-view-sourcealigned-native-data-product-quantum-dpq-of-data-mesh>) \[[DDIA](<Appendix B. Books referenced#ddd>), [MP](<Appendix B. Books referenced#lddd>)\] of other services’ data\) but it increases latency and it may become the system’s performance bottleneck\. Moreover, by using a shared database services lose the ability to choose the database technologies which best fit their tasks and data\.
+A shared database with consistency guarantees \([ACID](https://en.wikipedia.org/wiki/ACID)\) is likely to lower the total resource consumption compared to one database per service \(as the services don’t need to implement and keep updated [*CQRS views*](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>) \[[DDIA](<Appendix B. Books referenced#ddd>), [MP](<Appendix B. Books referenced#lddd>)\] of other services’ data\) but it increases latency and it may become the system’s performance bottleneck\. Moreover, by using a shared database services lose the ability to choose the database technologies which best fit their tasks and data\.
 
 Another danger lies with locking records inside the database\. Different services may use different order of tables in transactions, hitting deadlocks in the database engine which show up as transaction timeouts\.
 
-Non\-transactional distributed databases may be very fast when colocated with the services \(see [*Space\-Based Architecture*](<Mesh#spacebased-architecture>)\) but the resource consumption becomes very high because of the associated data duplication \(as every instance of each service gets a copy of the entire dataset\) and simultaneous writes may corrupt the data \(cause inconsistencies or merge conflicts\)\.
+Non\-transactional distributed databases may be very fast when colocated with the services \(see [*Space\-Based Architecture*](<Mesh#space-based-architecture>)\) but the resource consumption becomes very high because of the associated data duplication \(as every instance of each service gets a copy of the entire dataset\) and simultaneous writes may corrupt the data \(cause inconsistencies or merge conflicts\)\.
 
 ### Dependencies
 
@@ -77,7 +77,7 @@ Still, the DAL does not remove shared dependencies and only adds some flexibilit
 
 - *Data\-centric domains\.* If most of your domain’s data is used in every subdomain, keeping any part of it private to a single service will be a pain in the system design\. Examples include a [ticket reservation system](<Arranging communication#shared-data>) and even the minesweeper game\.
 - *A scalable service\.* When you run several [instances](<Shards#stateless-pool-instances-replicated-stateless-services-work-queue>) of a service, like in [*Microservices*](<Services#microservices>), the instances are likely to be identical and stateless, with the service’s data pushed out to a database shared among the instances\.
-- *Huge datasets*\. Sometimes you may need to deal with a lot of data\. It is unwise \(meaning expensive\) to stream and replicate it between your services just for the sake of ensuring their isolation\. Share it instead\. If the data does not fit in an ordinary database, some kind of [*Space\-Based Architecture*](<Mesh#spacebased-architecture>) \(which [was invented to this end](https://en.wikipedia.org/wiki/Space-based_architecture#History)\) may become your friend\.
+- *Huge datasets*\. Sometimes you may need to deal with a lot of data\. It is unwise \(meaning expensive\) to stream and replicate it between your services just for the sake of ensuring their isolation\. Share it instead\. If the data does not fit in an ordinary database, some kind of [*Space\-Based Architecture*](<Mesh#space-based-architecture>) \(which [was invented to this end](https://en.wikipedia.org/wiki/Space-based_architecture#History)\) may become your friend\.
 - *Quick simple projects\.* Don’t over\-engineer if the project won’t live long enough to benefit from its flexibility\. You may also save a buck or two on the storage\.
 
 
@@ -114,7 +114,7 @@ A *Shared Repository* may provide a generic interface \(e\.g\. SQL\) or a custom
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Shared Database.png" alt="Shared Database" width=93%/>
 </p>
 
-*Shared Database* \[[EIP](<Appendix B. Books referenced#deds>)\], [*Integration Database*](https://martinfowler.com/bliki/IntegrationDatabase.html)*,* or *Data Domain* \[[SAHP](<Appendix B. Books referenced#posa5>)\] is a single database available to several [services](<Services>)\. The services may subscribe to data change triggers in the database itself or notify each other directly about domain events\. The latter is often the case with [*Service\-Based Architecture*](<Services#servicebased-architecture>) \[[FSA](<Appendix B. Books referenced#eip>)\] which consists of large services dedicated to subdomains\.
+*Shared Database* \[[EIP](<Appendix B. Books referenced#deds>)\], [*Integration Database*](https://martinfowler.com/bliki/IntegrationDatabase.html)*,* or *Data Domain* \[[SAHP](<Appendix B. Books referenced#posa5>)\] is a single database available to several [services](<Services>)\. The services may subscribe to data change triggers in the database itself or notify each other directly about domain events\. The latter is often the case with [*Service\-Based Architecture*](<Services#service-based-architecture>) \[[FSA](<Appendix B. Books referenced#eip>)\] which consists of large services dedicated to subdomains\.
 
 ### Blackboard
 
@@ -143,7 +143,7 @@ The main components of the architecture are:
 - *Data Writers* – components that replicate the changes done in the *Data Grid* to the persistent storage to assure that no updates are lost if the system is shut down\. There can be a pair of *Reader* and *Writer* per class of *Processing Units* \(subdomain\) or a global pair that processes all read and write requests\.
 
 
-*SBA* provides nearly perfect scalability \(high read and write throughput as all the data is [cached](<Polyglot Persistence#database-cache-cacheaside>)\) and elasticity \(new instances of *Processing Units* are created and initialized very quickly as they copy their data from already running units with no need to access the *Persistent Database*\)\. Though for smaller datasets the entire database is [replicated](<Shards#persistent-copy-replica>) to every node of the grid \(*Replicated Cache* mode\), *Space\-Based Architecture* also allows the processing of datasets that don’t fit into the memory of a single node by assigning each node a [*shard*](<Shards#persistent-slice-sharding-shards-partitions-cells-amazon-definition>) of the dataset \(*Distributed Cache* mode\)\.
+*SBA* provides nearly perfect scalability \(high read and write throughput as all the data is [cached](<Polyglot Persistence#database-cache-cache-aside>)\) and elasticity \(new instances of *Processing Units* are created and initialized very quickly as they copy their data from already running units with no need to access the *Persistent Database*\)\. Though for smaller datasets the entire database is [replicated](<Shards#persistent-copy-replica>) to every node of the grid \(*Replicated Cache* mode\), *Space\-Based Architecture* also allows the processing of datasets that don’t fit into the memory of a single node by assigning each node a [*shard*](<Shards#persistent-slice-sharding-shards-partitions-cells-amazon-definition>) of the dataset \(*Distributed Cache* mode\)\.
 
 The drawbacks of this architecture include:
 
@@ -200,7 +200,7 @@ Once a database appears, it is unlikely to go away\. I see the following evoluti
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Shared Database_ Shard.png" alt="Shared Database: Shard" width=100%/>
 </p>
 
-- Use [*Space\-Based Architecture*](<Mesh#spacebased-architecture>) for dynamic scalability\.
+- Use [*Space\-Based Architecture*](<Mesh#space-based-architecture>) for dynamic scalability\.
 
 
 <p align="center">
@@ -223,7 +223,7 @@ Once a database appears, it is unlikely to go away\. I see the following evoluti
 
 ## Summary
 
-A *Shared Repository* encapsulates a system’s data, allowing for [data\-centric](<Arranging communication#shared-data>) development and kickstarting [*Service\-Based*](<Services#servicebased-architecture>) architectures through simplifying interservice interactions\. Its downsides are a frozen data schema and limited performance\.
+A *Shared Repository* encapsulates a system’s data, allowing for [data\-centric](<Arranging communication#shared-data>) development and kickstarting [*Service\-Based*](<Services#service-based-architecture>) architectures through simplifying interservice interactions\. Its downsides are a frozen data schema and limited performance\.
 
 | \<\< [Middleware](<Middleware>) | ^ [Part 3\. Extension Metapatterns](<Part 3. Extension Metapatterns>) ^ | [Proxy](<Proxy>) \>\> |
 | --- | --- | --- |

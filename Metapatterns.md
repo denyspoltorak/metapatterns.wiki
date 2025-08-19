@@ -32,7 +32,7 @@ There is a workaround – we can use a projection from the design space into a 2
 
 ## Structure determines architecture
 
-Systems tend to have an internal structure\. Those that don’t are derogatively called [*Big Balls of Mud*](http://www.laputan.org/mud/) for their peculiar properties\. Structure is all about components, their roles and interactions\. Many architectural styles, for example, [*Layers*](<Layers>) and [*Pipeline*](<Pipeline>), are named after their structures, while others, like [*Event\-Driven Architecture*](<Pipeline#choreographed-broker-topology-eventdriven-architecture-eda-event-collaboration>), highlight some of its aspects, hinting that it is the structure which determines principal properties of a system\.
+Systems tend to have an internal structure\. Those that don’t are derogatively called [*Big Balls of Mud*](http://www.laputan.org/mud/) for their peculiar properties\. Structure is all about components, their roles and interactions\. Many architectural styles, for example, [*Layers*](<Layers>) and [*Pipeline*](<Pipeline>), are named after their structures, while others, like [*Event\-Driven Architecture*](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>), highlight some of its aspects, hinting that it is the structure which determines principal properties of a system\.
 
 I am not the first person to reach such a conclusion\. *Metapatterns* – clusters of patterns of similar structure – were [defined](https://softwareresearch.net/fileadmin/user_upload/Documents/publications/conference_proceedings/C010.pdf) shortly after the first collections of design patterns had appeared but they never made a lasting impact on software engineering\. I believe that the approach was applied prematurely to analyze the \[[GoF](<Appendix B. Books referenced#fsa>)\] patterns, which make quite a random and incomplete subset of design patterns, resulting in an overgeneralization\. I intend to plot structures of all the architectural patterns I encounter, group patterns of identical structure together into metapatterns, draw relations between the metapatterns, and maybe show how a system’s structure determines its properties\. Quite an ambitious plan for a short book, isn’t it?
 
@@ -40,7 +40,7 @@ Our set of architectural patterns is still not known to be complete, is not smal
 
 ## The system of coordinates
 
-Inventing a generic coordinate system to fit any pattern’s representation, from [*Iterator*](https://en.wikipedia.org/wiki/Iterator_pattern) \[[GoF](<Appendix B. Books referenced#fsa>)\] to [*Half\-Sync/Half\-Async*](<Monolith#inexact-halfsynchalfasync-coroutines-or-fibers>) \[[POSA2](<Appendix B. Books referenced#posa1>)\], may be too hard, but we surely can find something for architectural patterns, as all of them share the scope, namely the system as a whole\. Which dimensions an implementation of a system would usually be plotted along?
+Inventing a generic coordinate system to fit any pattern’s representation, from [*Iterator*](https://en.wikipedia.org/wiki/Iterator_pattern) \[[GoF](<Appendix B. Books referenced#fsa>)\] to [*Half\-Sync/Half\-Async*](<Monolith#inexact-half-synchalf-async-coroutines-or-fibers>) \[[POSA2](<Appendix B. Books referenced#posa1>)\], may be too hard, but we surely can find something for architectural patterns, as all of them share the scope, namely the system as a whole\. Which dimensions an implementation of a system would usually be plotted along?
 
 1.  *Abstractness* – there are high\-level use cases and low\-level details\. A single highly abstract operation unrolls into many lower\-level ones: Python scripts run on top of a C runtime and assembly drivers; orchestrators call API methods of services, which themselves run SQL queries towards their databases which are full of low\-level computations and disk operations\.
 2.  *Subdomain* – any complex system manages multiple subdomains\. An OS needs to deal with a variety of peripheral devices and protocols: a video card driver has very little resemblance to an HDD driver or to the TCP/IP stack\. An enterprise has multiple departments, each operating a software that fits its needs\.
@@ -74,8 +74,8 @@ Let’s consider the following structure:
 It features two \(or more in real life\) high\-level modules that communicate with/via a lower\-level module\. Which patterns does it match?
 
 - [*Middleware*](<Middleware>) – a software that provides means of communication between other components\.
-- [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-servicebased-architecture>) – a space for other components to store and exchange data\.
-- [*Model\-View\-Controller*](<Hexagonal Architecture#modelviewcontroller-mvc-actiondomainresponder-adr-resourcemethodrepresentation-rmr-model-2-mvc2-game-development-engine>) – a platform\-agnostic business logic with customized means of input and output\.
+- [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) – a space for other components to store and exchange data\.
+- [*Model\-View\-Controller*](<Hexagonal Architecture#model-view-controller-mvc-action-domain-responder-adr-resource-method-representation-rmr-model-2-mvc2-game-development-engine>) – a platform\-agnostic business logic with customized means of input and output\.
 
 
 <p align="center">

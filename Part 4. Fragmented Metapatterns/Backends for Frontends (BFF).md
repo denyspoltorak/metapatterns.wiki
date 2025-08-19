@@ -120,7 +120,7 @@ Clients vary in access mode \(protocol\) and workflow and there is a third\-part
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/BFF - Event mediators.png" alt="BFF - Event mediators" width=100%/>
 </p>
 
-\[[FSA](<Appendix B. Books referenced#eip>)\] mentions that multiple [*Event Mediators*](<Combined Component#event-mediator>) may be deployed in [*Event\-Driven Architecture*](<Pipeline#choreographed-broker-topology-eventdriven-architecture-eda-event-collaboration>) to split the codebase and improve stability\.
+\[[FSA](<Appendix B. Books referenced#eip>)\] mentions that multiple [*Event Mediators*](<Combined Component#event-mediator>) may be deployed in [*Event\-Driven Architecture*](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>) to split the codebase and improve stability\.
 
 ## Evolutions
 

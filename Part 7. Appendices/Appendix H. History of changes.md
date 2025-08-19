@@ -19,7 +19,7 @@
 
 1\.0 \(04\-2025\) – Integrated \[[DEDS](<Appendix B. Books referenced#dds>)\]\. Integration logic \(use cases\) is now in green\. Added [*MVC*\-related patterns](<Hexagonal Architecture#examples--separated-presentation>) and a section on [Programming and architectural paradigms](<Arranging communication#programming-and-architectural-paradigms>)\. Replaced the chapter on [control and processing](https://medium.com/itnext/control-and-processing-software-9011fee8bc66) with a new one about [Four kinds of software](<Four kinds of software>) and added another one called [The heart of software architecture](<The heart of software architecture>)\. Made minor changes all over the book\. Now I know how to generate a table of contents for both EPUB and PDF versions\. Ignored by Wikibooks\.
 
-1\.1 \(07\-2025\) – Lars Noodén edited the book, fixing my poor English\. Patterns are now in *Title Case Italics*\. [*Domain\-Oriented Microservice Architecture*](<Service-Oriented Architecture (SOA)#domainoriented-microservice-architecture-doma>) was added\. There are now short explanation sections \(in gray\) throughout the book\.
+1\.1 \(07\-2025\) – Lars Noodén edited the book, fixing my poor English\. Patterns are now in *Title Case Italics*\. [*Domain\-Oriented Microservice Architecture*](<Service-Oriented Architecture (SOA)#domain-oriented-microservice-architecture-doma>) was added\. There are now short explanation sections \(in gray\) throughout the book\.
 
 | \<\< [Appendix G\. Glossary\.](<Appendix G. Glossary>) | ^ [Part 7\. Appendices](<Part 7. Appendices>) ^ | [Appendix I\. Index of patterns\.](<Appendix I. Index of patterns>) \>\> |
 | --- | --- | --- |

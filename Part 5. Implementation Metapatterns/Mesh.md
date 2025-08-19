@@ -43,7 +43,7 @@ In most \(all?\) implementations the user *application* is colocated with a *nod
 
 *Mesh*, being a *sharded Middleware*, inherits dependencies from both of its parent metapatterns:
 
-- As with [*Middleware*](<Middleware>), the services that run over a *Mesh* depend both on the *Mesh’s API* and on each other \(or on a shared message format, aka [*Stamp Coupling*](<Shared Repository#inexact-stamp-coupling>), or a [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-servicebased-architecture>) if they [use one for communication](<Arranging communication#shared-data>)\)\.
+- As with [*Middleware*](<Middleware>), the services that run over a *Mesh* depend both on the *Mesh’s API* and on each other \(or on a shared message format, aka [*Stamp Coupling*](<Shared Repository#inexact-stamp-coupling>), or a [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) if they [use one for communication](<Arranging communication#shared-data>)\)\.
 - As with [*Shards*](<Shards>), the nodes of the *Mesh* should communicate through a backward\- and forward\-compatible protocol as there will likely be periods of time when multiple versions of the *Mesh* nodes coexist\.
 
 
@@ -153,7 +153,7 @@ Ready\-to\-use *Service Mesh* frameworks are popular with the *Microservices* ar
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Space-Based Architecture.png" alt="Space-Based Architecture" width=100%/>
 </p>
 
-[*Space\-Based Architecture*](https://en.wikipedia.org/wiki/Space-based_architecture) \[[SAP](<Appendix B. Books referenced#sahp>), [FSA](<Appendix B. Books referenced#eip>)\] is a kind of [*Service Mesh*](#service-mesh) with an integrated [*Shared Repository*](<Shared Repository>) \(a [*tuple space*](https://en.wikipedia.org/wiki/Tuple_space) – shared dictionary – called [*Data Grid*](<Shared Repository#data-grid-of-spacebased-architecture-sba-replicated-cache-distributed-cache>)\) and an [*Orchestrator*](<Orchestrator>) \(called *Processing Grid*\)\. The user services are called *Processing Units*\. They may be identical \(making [*Shards*](<Shards>)\) or different \(resulting in [*Services*](<Services>)\)\. This architecture is used for:
+[*Space\-Based Architecture*](https://en.wikipedia.org/wiki/Space-based_architecture) \[[SAP](<Appendix B. Books referenced#sahp>), [FSA](<Appendix B. Books referenced#eip>)\] is a kind of [*Service Mesh*](#service-mesh) with an integrated [*Shared Repository*](<Shared Repository>) \(a [*tuple space*](https://en.wikipedia.org/wiki/Tuple_space) – shared dictionary – called [*Data Grid*](<Shared Repository#data-grid-of-space-based-architecture-sba-replicated-cache-distributed-cache>)\) and an [*Orchestrator*](<Orchestrator>) \(called *Processing Grid*\)\. The user services are called *Processing Units*\. They may be identical \(making [*Shards*](<Shards>)\) or different \(resulting in [*Services*](<Services>)\)\. This architecture is used for:
 
 - Highly scalable systems with relatively small datasets in which case the entire database contents are replicated in the memory of each node\. This works around the throughput and latency limits of a normal database\.
 - Huge datasets, with each node owning a part of the total data\. This hacks around the storage capacity and latency limits of a database which may even be kept out of the loop, leaving the *Mesh* as the only data storage\.

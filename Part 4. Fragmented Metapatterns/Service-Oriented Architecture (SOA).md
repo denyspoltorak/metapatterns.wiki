@@ -69,7 +69,7 @@ Each service of each layer depends on everything it uses\. As a result, developm
 *Service\-Oriented Architecture*:
 
 - Is a stack of [*Layers*](<Layers>) each of which is divided into [*Services*](<Services>)\.
-- Is often extended with an [*Enterprise Service Bus*](<Combined Component#enterprise-service-bus-esb>) \(a kind of [*orchestrating*](<Orchestrator>) [*Middleware*](<Middleware>)\) and one or more [*Shared Databases*](<Shared Repository#shared-database-integration-database-data-domain-database-of-servicebased-architecture>)\.
+- Is often extended with an [*Enterprise Service Bus*](<Combined Component#enterprise-service-bus-esb>) \(a kind of [*orchestrating*](<Orchestrator>) [*Middleware*](<Middleware>)\) and one or more [*Shared Databases*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>)\.
 
 
 ## Variants
@@ -82,7 +82,7 @@ This architecture was hyped at the time when enterprises were expanding by acqui
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Distributed Monolith.png" alt="Distributed Monolith" width=100%/>
 </p>
 
-If a [*Monolith*](<Monolith>) gets too complex and resource\-hungry, the most simple & stupid way out of the trouble is to deploy each of its component modules to separate, dedicated hardware\. The resulting services still communicate synchronously and are subject to domino effect on failure\. Such an architecture may be seen as a \(hopefully\) intermediate structure in transition to more independent and stable event\-driven [*Services*](<Services>) \(or [*Cells*](<Hierarchy#indepth-hierarchy-cellbased-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services>)\)\.
+If a [*Monolith*](<Monolith>) gets too complex and resource\-hungry, the most simple & stupid way out of the trouble is to deploy each of its component modules to separate, dedicated hardware\. The resulting services still communicate synchronously and are subject to domino effect on failure\. Such an architecture may be seen as a \(hopefully\) intermediate structure in transition to more independent and stable event\-driven [*Services*](<Services>) \(or [*Cells*](<Hierarchy#in-depth-hierarchy-cell-based-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services>)\)\.
 
 ### Enterprise SOA
 
@@ -90,7 +90,7 @@ If a [*Monolith*](<Monolith>) gets too complex and resource\-hungry, the most si
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Enterprise SOA.png" alt="Enterprise SOA" width=100%/>
 </p>
 
-Multiple systems of [*Services*](<Services>), each featuring an [*API Gateway*](<Combined Component#api-gateway>) and sometimes a [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-servicebased-architecture>), are integrated, resulting in new cross\-connections\. Much of the orchestration logic is removed from the *API Gateways* and reimplemented in an [*orchestrating*](<Orchestrator>) [*Middleware*](<Middleware>) called [*Enterprise Service Bus* \(*ESB*\)](<Combined Component#enterprise-service-bus-esb>)\. This option allows for fast and only moderately intrusive integration \(as no changes to the services, which implement the mass of the business logic, are required\), but the single [orchestrating](<Arranging communication#orchestration>) component \(*ESB*\) often becomes the bottleneck for future development of the system due to its size and complexity\. It is likely that if the orchestration were encapsulated in the individual *API Gateways*, the system would be easier to deal with \(making what is now [marketed by WSO2](https://github.com/wso2/reference-architecture/blob/master/reference-architecture-cell-based.md) as [*Cell\-Based Architecture*](<Hierarchy#indepth-hierarchy-cellbased-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services>)\)\.
+Multiple systems of [*Services*](<Services>), each featuring an [*API Gateway*](<Combined Component#api-gateway>) and sometimes a [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>), are integrated, resulting in new cross\-connections\. Much of the orchestration logic is removed from the *API Gateways* and reimplemented in an [*orchestrating*](<Orchestrator>) [*Middleware*](<Middleware>) called [*Enterprise Service Bus* \(*ESB*\)](<Combined Component#enterprise-service-bus-esb>)\. This option allows for fast and only moderately intrusive integration \(as no changes to the services, which implement the mass of the business logic, are required\), but the single [orchestrating](<Arranging communication#orchestration>) component \(*ESB*\) often becomes the bottleneck for future development of the system due to its size and complexity\. It is likely that if the orchestration were encapsulated in the individual *API Gateways*, the system would be easier to deal with \(making what is now [marketed by WSO2](https://github.com/wso2/reference-architecture/blob/master/reference-architecture-cell-based.md) as [*Cell\-Based Architecture*](<Hierarchy#in-depth-hierarchy-cell-based-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services>)\)\.
 
 The layers of *SOA* are:
 
@@ -161,7 +161,7 @@ Afterwards you may deal with the remaining orchestration\. The idea is to move t
 Still another step is unbundling the [*Middleware*](<Middleware>), which supports multiple protocols via [*Adapters*](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>):
 
 - If you have a [*Service Mesh*](<Mesh#service-mesh>), an *Adapter* may be put to a [*Sidecar*](<Proxy#on-the-system-side-sidecar>) \[[DDS](<Appendix B. Books referenced#ddia>)\]\.
-- Otherwise there is an option of a [*hierarchical Middleware*](<Hierarchy#bottomup-hierarchy-bus-of-buses-network-of-networks>) \(*Bus of Buses*\) if closely related components share protocols\.
+- Otherwise there is an option of a [*hierarchical Middleware*](<Hierarchy#bottom-up-hierarchy-bus-of-buses-network-of-networks>) \(*Bus of Buses*\) if closely related components share protocols\.
 
 
 Still, the evolution of [*Middleware*](<Middleware>) may not bring any real benefit except for removing the [*ESB*](<Combined Component#enterprise-service-bus-esb>) altogether, which may not be that bad after all when it is not misused\.

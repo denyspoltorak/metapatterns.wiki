@@ -30,7 +30,7 @@ Remarkable features of *Layered Services* include:
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Layered Services - sharding.png" alt="Layered Services - sharding" width=100%/>
 </p>
 
-- The option to establish additional communication channels between lower layers in order to drive [*CQRS*](#command-query-responsibility-segregation-cqrs) databases \([read/write replicas](<Polyglot Persistence#readonly-replica>) of the same database\) or [*CQRS Views*](<Polyglot Persistence#reporting-database-cqrs-view-database-eventsourced-view-sourcealigned-native-data-product-quantum-dpq-of-data-mesh>) \(cached subsets of data from other services\) \[[MP](<Appendix B. Books referenced#lddd>)\]\.
+- The option to establish additional communication channels between lower layers in order to drive [*CQRS*](#command-query-responsibility-segregation-cqrs) databases \([read/write replicas](<Polyglot Persistence#read-only-replica>) of the same database\) or [*CQRS Views*](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>) \(cached subsets of data from other services\) \[[MP](<Appendix B. Books referenced#lddd>)\]\.
 
 
 <p align="center">
@@ -47,7 +47,7 @@ Remarkable features of *Layered Services* include:
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Three-Layered Services.png" alt="Three-Layered Services" width=100%/>
 </p>
 
-Probably the most common backend architecture has [three layers](<Layers#domaindriven-design-ddd-layers>): *application*, *domain*, and *infrastructure* \[[DDD](<Appendix B. Books referenced>)\]\. The application layer [*orchestrates*](<Arranging communication#orchestration>) the domain layer\.
+Probably the most common backend architecture has [three layers](<Layers#domain-driven-design-ddd-layers>): *application*, *domain*, and *infrastructure* \[[DDD](<Appendix B. Books referenced>)\]\. The application layer [*orchestrates*](<Arranging communication#orchestration>) the domain layer\.
 
 If such an architecture is divided into [services](<Services>), each of them receives a part of every layer, including application, which means that now there are as many *Orchestrators* as services\. Each *Orchestrator* implements the API of its service by integrating \(calling or messaging into\) the domain layer of its service and APIs of other services, which makes all the *Orchestrators* interdependent:
 
@@ -67,7 +67,7 @@ The good thing is that the majority of the code belongs to the domain layer whic
 
 - Implement [*Services*](<Services>)\.
 - Are derived from [*Layers*](<Layers>) and [*Services*](<Services>)\.
-- Have multiple [*Integration \(sub\)Services*](<Orchestrator#integration-microservice-application-service>) \([*Orchestrators*](<Orchestrator>)\)\.
+- Have multiple [*Integration \(sub\)Services*](<Orchestrator#integration-micro-service-application-service>) \([*Orchestrators*](<Orchestrator>)\)\.
 
 
 ### Evolutions
@@ -75,7 +75,7 @@ The good thing is that the majority of the code belongs to the domain layer whic
 *Orchestrated Layered Services* may become coupled, which is resolved either by merging their layers:
 
 - A part of or the whole application layer can be merged into a shared [*Orchestrator*](<Orchestrator>)\.
-- Some or all the *databases* can be united into a [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-servicebased-architecture>) or shared as [*Polyglot Persistence*](<Polyglot Persistence>)\.
+- Some or all the *databases* can be united into a [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) or shared as [*Polyglot Persistence*](<Polyglot Persistence>)\.
 
 
 <p align="center">
@@ -84,7 +84,7 @@ The good thing is that the majority of the code belongs to the domain layer whic
 
 or by building derived datasets:
 
-- A [*CQRS View*](<Polyglot Persistence#reporting-database-cqrs-view-database-eventsourced-view-sourcealigned-native-data-product-quantum-dpq-of-data-mesh>) \[[MP](<Appendix B. Books referenced#lddd>)\] inside a service aggregates any events from other services which its owner is interested in\.
+- A [*CQRS View*](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>) \[[MP](<Appendix B. Books referenced#lddd>)\] inside a service aggregates any events from other services which its owner is interested in\.
 - A dedicated [*Query Service*](<Polyglot Persistence#query-service-front-controller-data-warehouse-data-lake-aggregate-data-product-quantum-dpq-of-data-mesh>) \[[MP](<Appendix B. Books referenced#lddd>)\] captures the whole system’s state by subscribing to events from all the services\.
 
 
@@ -126,14 +126,14 @@ Dependencies are identical to those of a [*Pipeline*](<Pipeline>) or [*choreogra
 If *Choreographed Layered Services* become coupled:
 
 - The *business logic* of two or more services can be merged together, resulting in [*Polyglot Persistence*](<Polyglot Persistence>)\.
-- Some databases can be united into a [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-servicebased-architecture>) or shared as [*Polyglot Persistence*](<Polyglot Persistence>)\.
+- Some databases can be united into a [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) or shared as [*Polyglot Persistence*](<Polyglot Persistence>)\.
 
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/Two-Layered Services - 1.png" alt="Two-Layered Services - 1" width=100%/>
 </p>
 
-[*CQRS Views*](<Polyglot Persistence#reporting-database-cqrs-view-database-eventsourced-view-sourcealigned-native-data-product-quantum-dpq-of-data-mesh>) \[[MP](<Appendix B. Books referenced#lddd>)\] or [*Query Services*](<Polyglot Persistence#query-service-front-controller-data-warehouse-data-lake-aggregate-data-product-quantum-dpq-of-data-mesh>) \[[MP](<Appendix B. Books referenced#lddd>)\] are also an option:
+[*CQRS Views*](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>) \[[MP](<Appendix B. Books referenced#lddd>)\] or [*Query Services*](<Polyglot Persistence#query-service-front-controller-data-warehouse-data-lake-aggregate-data-product-quantum-dpq-of-data-mesh>) \[[MP](<Appendix B. Books referenced#lddd>)\] are also an option:
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/Two-Layered Services - 2.png" alt="Two-Layered Services - 2" width=100%/>
@@ -198,7 +198,7 @@ Each backend depends on its database \(its technology and schema\)\. The OLTP to
 - You will usually need a [*Reverse Proxy*](<Proxy#dispatcher-reverse-proxy-ingress-controller-edge-service-microgateway>) or an [*API Gateway*](<Proxy#api-gateway>) to segregate commands from queries\.
 - If the commands and queries become intermixed, the business logic can be merged together but the databases are left separate, resulting in [*Polyglot Persistence*](<Polyglot Persistence>)\.
 - Both read and write backends can be split into [*Layers*](<Layers>) or [*Services*](<Services>) \(yielding [*Cells*](<Services#cell-wso2-definition-service-of-services-domain-uber-definition-cluster>)\)\.
-- Applying [*Space\-Based Architecture*](<Shared Repository#data-grid-of-spacebased-architecture-sba-replicated-cache-distributed-cache>) may further improve performance\.
+- Applying [*Space\-Based Architecture*](<Shared Repository#data-grid-of-space-based-architecture-sba-replicated-cache-distributed-cache>) may further improve performance\.
 - Multiple schemas or even kinds of OLAP databases can be used simultaneously \([*Polyglot Persistence*](<Polyglot Persistence>)\)\.
 
 
