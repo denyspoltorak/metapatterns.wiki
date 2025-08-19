@@ -114,6 +114,6 @@ In my opinion, the disarray happened because the notion of *making smaller micro
 
 A few names of architectural patterns cause confusion as the meaning of each of them changes from source to source\. This book aims at identifying such issues and building a cohesive understanding of software and system architecture, similar to the *ubiquitous language* of \[[DDD](<Appendix B. Books referenced>)\]\.
 
-| \<\< [Comparison of architectural patterns](../Part 6. Analytics/Comparison of architectural patterns.md) | ^ [Part 6\. Analytics](../Part 6. Analytics/Part 6. Analytics.md) ^ | [Architecture and product life cycle](../Part 6. Analytics/Architecture and product life cycle.md) \>\> |
+| \<\< [Comparison of architectural patterns](<Comparison of architectural patterns>) | ^ [Part 6\. Analytics](<Part 6. Analytics>) ^ | [Architecture and product life cycle](<Architecture and product life cycle>) \>\> |
 
 

@@ -93,6 +93,6 @@ This covers a brief summary of possible changes to the architecture under review
 - An optional list of metapatterns that the resulting system may evolve into and their benefits in the context of the current evolution\.
 
 
-| \<\< [Appendix E\. Evolutions\.](../Part 7. Appendices/Appendix E. Evolutions.md) | ^ [Part 7\. Appendices](../Part 7. Appendices/Part 7. Appendices.md) ^ | [Appendix G\. Glossary\.](../Part 7. Appendices/Appendix G. Glossary.md) \>\> |
+| \<\< [Appendix E\. Evolutions\.](<Appendix E. Evolutions>) | ^ [Part 7\. Appendices](<Part 7. Appendices>) ^ | [Appendix G\. Glossary\.](<Appendix G. Glossary>) \>\> |
 
 

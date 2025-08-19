@@ -50,6 +50,6 @@ A *Pipeline* is a kind of *Services* with unidirectional flow\. Each service imp
 
 *<ins>Includes</ins>*: Pipes and Filters, Choreographed Event\-Driven Architecture, and Data Mesh\.
 
-| \<\< [Part 1\. Foundations](../Part 1. Foundations/Part 1. Foundations.md) | ^ [Home](../Home.md) ^ | [Monolith](../Part 2. Basic Metapatterns/Monolith.md) \>\> |
+| \<\< [Part 1\. Foundations](<Part 1. Foundations>) | ^ [Home](<Home>) ^ | [Monolith](<Monolith>) \>\> |
 
 

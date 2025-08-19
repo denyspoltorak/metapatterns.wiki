@@ -219,6 +219,6 @@ Keeping the cache consistent with the main database is the hard part\. There are
 
 *Polyglot Persistence* employs several specialized databases to improve performance, often at the cost of eventual data consistency or implementing transactions in the application\.
 
-| \<\< [Layered Services](../Part 4. Fragmented Metapatterns/Layered Services.md) | ^ [Part 4\. Fragmented Metapatterns](../Part 4. Fragmented Metapatterns/Part 4. Fragmented Metapatterns.md) ^ | [Backends for Frontends \(BFF\)](../Part 4. Fragmented Metapatterns/Backends for Frontends (BFF).md) \>\> |
+| \<\< [Layered Services](<Layered Services>) | ^ [Part 4\. Fragmented Metapatterns](<Part 4. Fragmented Metapatterns>) ^ | [Backends for Frontends \(BFF\)](<Backends for Frontends (BFF)>) \>\> |
 
 

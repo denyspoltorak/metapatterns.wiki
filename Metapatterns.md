@@ -104,6 +104,6 @@ There are three lessons to learn:
 
 Chemistry has the [periodic table](https://en.wikipedia.org/wiki/Periodic_table)\. Biology has the [tree of life](https://en.wikipedia.org/wiki/Tree_of_life_(biology))\. This book strives towards building something of that kind for software and systems architecture\. You can say “That makes no sense\! Chemistry and biology are empirical sciences while software architecture isn’t\!” Is it?
 
-| \<\< [About this book](About this book.md) | ^ [Introduction](Introduction.md) ^ | [Part 1\. Foundations](Part 1. Foundations/Part 1. Foundations.md) \>\> |
+| \<\< [About this book](<About this book>) | ^ [Introduction](<Introduction>) ^ | [Part 1\. Foundations](<Part 1. Foundations>) \>\> |
 
 

@@ -174,6 +174,6 @@ The in\-memory data in the nodes is usually loaded from a *Persistent Database* 
 
 *Mesh* is a layer of intercommunicating instances of an infrastructure component that makes a foundation for running custom services in a distributed environment\. This architecture is famous for its scalability and fault tolerance but is too complex to implement in\-house and may incur performance, administration and development overhead\.
 
-| \<\< [Microkernel](../Part 5. Implementation Metapatterns/Microkernel.md) | ^ [Part 5\. Implementation Metapatterns](../Part 5. Implementation Metapatterns/Part 5. Implementation Metapatterns.md) ^ | [Part 6\. Analytics](../Part 6. Analytics/Part 6. Analytics.md) \>\> |
+| \<\< [Microkernel](<Microkernel>) | ^ [Part 5\. Implementation Metapatterns](<Part 5. Implementation Metapatterns>) ^ | [Part 6\. Analytics](<Part 6. Analytics>) \>\> |
 
 

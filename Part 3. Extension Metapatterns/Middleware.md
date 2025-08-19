@@ -224,6 +224,6 @@ A *Middleware* is unlikely to be removed \(though it may be replaced\) once it i
 
 A *Middleware* is a ready\-to\-use component that provides a system of services with means of communication, scalability, and error recovery\. It is very common in distributed backends\.
 
-| \<\< [Part 3\. Extension Metapatterns](../Part 3. Extension Metapatterns/Part 3. Extension Metapatterns.md) | ^ [Part 3\. Extension Metapatterns](../Part 3. Extension Metapatterns/Part 3. Extension Metapatterns.md) ^ | [Shared Repository](../Part 3. Extension Metapatterns/Shared Repository.md) \>\> |
+| \<\< [Part 3\. Extension Metapatterns](<Part 3. Extension Metapatterns>) | ^ [Part 3\. Extension Metapatterns](<Part 3. Extension Metapatterns>) ^ | [Shared Repository](<Shared Repository>) \>\> |
 
 

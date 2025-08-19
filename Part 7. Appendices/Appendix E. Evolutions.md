@@ -1887,6 +1887,6 @@ If you feel that the *Combined Component* which your system relies on does not c
 - Performance may become worse because there will be more components on the requests’ path and also because the industry\-grade framework that you used could have been highly optimized\.
 
 
-| \<\< [Appendix D\. Disclaimer\.](../Part 7. Appendices/Appendix D. Disclaimer.md) | ^ [Part 7\. Appendices](../Part 7. Appendices/Part 7. Appendices.md) ^ | [Appendix F\. Format of a metapattern\.](../Part 7. Appendices/Appendix F. Format of a metapattern.md) \>\> |
+| \<\< [Appendix D\. Disclaimer\.](<Appendix D. Disclaimer>) | ^ [Part 7\. Appendices](<Part 7. Appendices>) ^ | [Appendix F\. Format of a metapattern\.](<Appendix F. Format of a metapattern>) \>\> |
 
 

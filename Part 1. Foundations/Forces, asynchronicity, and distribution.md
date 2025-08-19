@@ -109,6 +109,6 @@ Any moral? There is one, even a few\.
 - Components that communicate a lot should reside together\. Distributing them may kill performance and even break the consistency of the data\.
 
 
-| \<\< [Modules and complexity](../Part 1. Foundations/Modules and complexity.md) | ^ [Part 1\. Foundations](../Part 1. Foundations/Part 1. Foundations.md) ^ | [Four kinds of software](../Part 1. Foundations/Four kinds of software.md) \>\> |
+| \<\< [Modules and complexity](<Modules and complexity>) | ^ [Part 1\. Foundations](<Part 1. Foundations>) ^ | [Four kinds of software](<Four kinds of software>) \>\> |
 
 

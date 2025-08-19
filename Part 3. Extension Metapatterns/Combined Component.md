@@ -167,6 +167,6 @@ The patterns that involve [*orchestration*](<Arranging communication#orchestrati
 
 A *Combined Component* is a ready\-to\-use framework that may speed up development but will likely constrain your project to follow its guidelines with no regard to your real needs\.
 
-| \<\< [Orchestrator](../Part 3. Extension Metapatterns/Orchestrator.md) | ^ [Part 3\. Extension Metapatterns](../Part 3. Extension Metapatterns/Part 3. Extension Metapatterns.md) ^ | [Part 4\. Fragmented Metapatterns](../Part 4. Fragmented Metapatterns/Part 4. Fragmented Metapatterns.md) \>\> |
+| \<\< [Orchestrator](<Orchestrator>) | ^ [Part 3\. Extension Metapatterns](<Part 3. Extension Metapatterns>) ^ | [Part 4\. Fragmented Metapatterns](<Part 4. Fragmented Metapatterns>) \>\> |
 
 

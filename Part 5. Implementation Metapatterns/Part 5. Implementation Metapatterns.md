@@ -40,6 +40,6 @@ A *Mesh* consists of intercommunicating shards, each of which may host an applic
 
 *<ins>Includes</ins>*: grid; peer\-to\-peer networks, Leaf\-Spine Architecture, Actors, Service Mesh, Space\-Based Architecture\.
 
-| \<\< [Part 4\. Fragmented Metapatterns](../Part 4. Fragmented Metapatterns/Part 4. Fragmented Metapatterns.md) | ^ [Home](../Home.md) ^ | [Plugins](../Part 5. Implementation Metapatterns/Plugins.md) \>\> |
+| \<\< [Part 4\. Fragmented Metapatterns](<Part 4. Fragmented Metapatterns>) | ^ [Home](<Home>) ^ | [Plugins](<Plugins>) \>\> |
 
 
