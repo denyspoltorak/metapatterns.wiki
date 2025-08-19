@@ -480,5 +480,6 @@ Each service starts as either a [*Monolith*](<Monolith>) or as [*Layers*](<Layer
 *Services* deal with large projects by dividing them into subdomain\-aligned components of smaller sizes which can be handled by dedicated teams\. These may vary in technologies and quality attributes\. However, services have a hard time cooperating in anything, from sharing data to debugging, and come with an innate performance penalty\. There are a few options halfway between [*Monolith*](<Monolith>) and *Distributed Services* that have milder benefits and drawbacks\.
 
 | \<\< [Layers](<Layers>) | ^ [Part 2\. Basic Metapatterns](<Part 2. Basic Metapatterns>) ^ | [Pipeline](<Pipeline>) \>\> |
+| --- | --- | --- |
 
 

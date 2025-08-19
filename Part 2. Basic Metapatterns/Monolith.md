@@ -343,5 +343,6 @@ The last group of evolutions does not really change the monolithic nature of the
 A *Monolith* is an unstructured application\. It is the best architecture for rapid prototyping by a small team and it usually grants the best performance to costs ratio\. However, it does not scale, lacks any flexibility and becomes unmanageable as the amount of code grows\.
 
 | \<\< [Part 2\. Basic Metapatterns](<Part 2. Basic Metapatterns>) | ^ [Part 2\. Basic Metapatterns](<Part 2. Basic Metapatterns>) ^ | [Shards](<Shards>) \>\> |
+| --- | --- | --- |
 
 

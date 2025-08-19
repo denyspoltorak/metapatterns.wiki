@@ -269,5 +269,6 @@ Other cases are better solved by extracting the logic that manipulates multiple 
 *Shards* are multiple instances of a component or subsystem which is thus made scalable and more fault tolerant\. *Sharding* does not change the nature of the component it applies to and it usually relies on a [*Load Balancer*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) or [*Middleware*](<Middleware>) to manage the instances it spawns\. Its main weakness appears when the *shards* need to intercommunicate, often to the end of synchronizing their data\.
 
 | \<\< [Monolith](<Monolith>) | ^ [Part 2\. Basic Metapatterns](<Part 2. Basic Metapatterns>) ^ | [Layers](<Layers>) \>\> |
+| --- | --- | --- |
 
 

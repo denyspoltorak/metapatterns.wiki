@@ -359,5 +359,6 @@ There is one way to counter the first point and more than one to solve the secon
  An *Orchestrator* distills the high\-level logic of your system and keeps it together in a layer which integrates other components\. However, the separation of business logic into two layers results in much communication which impairs performance\.
 
 | \<\< [Proxy](<Proxy>) | ^ [Part 3\. Extension Metapatterns](<Part 3. Extension Metapatterns>) ^ | [Combined Component](<Combined Component>) \>\> |
+| --- | --- | --- |
 
 

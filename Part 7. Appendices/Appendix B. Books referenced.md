@@ -49,5 +49,6 @@
 **SAP** – Software Architecture Patterns\. *Mark Richards\. O’Reilly Media, Inc\. \(2015\)\.* \(All of the architectures referenced here are in \[[FSA](#eip)\] as well, but \[SAP\] is free\)
 
 | \<\< [Appendix A\. Acknowledgements\.](<Appendix A. Acknowledgements>) | ^ [Part 7\. Appendices](<Part 7. Appendices>) ^ | [Appendix C\. Copyright\.](<Appendix C. Copyright>) \>\> |
+| --- | --- | --- |
 
 

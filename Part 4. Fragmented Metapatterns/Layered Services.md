@@ -216,5 +216,6 @@ Each backend depends on its database \(its technology and schema\)\. The OLTP to
 
 
 | \<\< [Part 4\. Fragmented Metapatterns](<Part 4. Fragmented Metapatterns>) | ^ [Part 4\. Fragmented Metapatterns](<Part 4. Fragmented Metapatterns>) ^ | [Polyglot Persistence](<Polyglot Persistence>) \>\> |
+| --- | --- | --- |
 
 

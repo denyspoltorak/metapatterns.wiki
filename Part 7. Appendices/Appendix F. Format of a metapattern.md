@@ -94,5 +94,6 @@ This covers a brief summary of possible changes to the architecture under review
 
 
 | \<\< [Appendix E\. Evolutions\.](<Appendix E. Evolutions>) | ^ [Part 7\. Appendices](<Part 7. Appendices>) ^ | [Appendix G\. Glossary\.](<Appendix G. Glossary>) \>\> |
+| --- | --- | --- |
 
 

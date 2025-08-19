@@ -141,5 +141,6 @@ Clients vary in access mode \(protocol\) and workflow and there is a third\-part
 *Backends for Frontends* assigns a [*Proxy*](<Proxy>) and/or an [*Orchestrator*](<Orchestrator>) per each kind of a system’s client to encapsulate client\-specific use cases and protocols\. The drawback is that there is no decent way for sharing functionality between the *BFF*s\.
 
 | \<\< [Polyglot Persistence](<Polyglot Persistence>) | ^ [Part 4\. Fragmented Metapatterns](<Part 4. Fragmented Metapatterns>) ^ | [Service\-Oriented Architecture \(SOA\)](<Service-Oriented Architecture (SOA)>) \>\> |
+| --- | --- | --- |
 
 

@@ -1888,5 +1888,6 @@ If you feel that the *Combined Component* which your system relies on does not c
 
 
 | \<\< [Appendix D\. Disclaimer\.](<Appendix D. Disclaimer>) | ^ [Part 7\. Appendices](<Part 7. Appendices>) ^ | [Appendix F\. Format of a metapattern\.](<Appendix F. Format of a metapattern>) \>\> |
+| --- | --- | --- |
 
 

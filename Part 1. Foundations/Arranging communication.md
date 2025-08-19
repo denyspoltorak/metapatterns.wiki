@@ -400,5 +400,6 @@ By the way, you could have noticed a few odd cases:
 That likely means that our distinction between the modes of communication is a bit artificial and there may be a yet unknown deeper model to look for\.
 
 | \<\< [Four kinds of software](<Four kinds of software>) | ^ [Part 1\. Foundations](<Part 1. Foundations>) ^ | [Part 2\. Basic Metapatterns](<Part 2. Basic Metapatterns>) \>\> |
+| --- | --- | --- |
 
 

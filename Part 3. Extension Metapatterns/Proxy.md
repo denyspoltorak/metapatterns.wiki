@@ -310,5 +310,6 @@ As *Proxies* are usually third\-party products, there is not much we can change 
  A *Proxy* represents your system to its clients and takes care of some aspects of the communication\. It is common to see multiple *Proxies* deployed sequentially as they are often stackable\.
 
 | \<\< [Shared Repository](<Shared Repository>) | ^ [Part 3\. Extension Metapatterns](<Part 3. Extension Metapatterns>) ^ | [Orchestrator](<Orchestrator>) \>\> |
+| --- | --- | --- |
 
 

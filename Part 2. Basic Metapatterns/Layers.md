@@ -385,5 +385,6 @@ There is one new evolution which modifies the upper \(*orchestration*\) layer:
 *Layered architecture* separates the high\-level logic from the low\-level details\. It is superior for medium\-sized projects as it supports rapid development by two or three teams, is flexible enough to resolve conflicting forces, and provides many options for further evolution, which will come in handy when the project grows in size and complexity\.
 
 | \<\< [Shards](<Shards>) | ^ [Part 2\. Basic Metapatterns](<Part 2. Basic Metapatterns>) ^ | [Services](<Services>) \>\> |
+| --- | --- | --- |
 
 

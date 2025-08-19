@@ -173,5 +173,6 @@ In any case, many of the evolutions will likely be very expensive, thus it makes
 *Service\-Oriented Architecture* divides each of the *integration*, *domain*, and *utility* layers into shared services\. The extensive fragmentation and reuse degrade performance and speed of development\. Nevertheless, huge projects are known to survive with this architecture\.
 
 | \<\< [Backends for Frontends \(BFF\)](<Backends for Frontends (BFF)>) | ^ [Part 4\. Fragmented Metapatterns](<Part 4. Fragmented Metapatterns>) ^ | [Hierarchy](<Hierarchy>) \>\> |
+| --- | --- | --- |
 
 

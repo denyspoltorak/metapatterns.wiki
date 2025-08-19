@@ -110,5 +110,6 @@ Any moral? There is one, even a few\.
 
 
 | \<\< [Modules and complexity](<Modules and complexity>) | ^ [Part 1\. Foundations](<Part 1. Foundations>) ^ | [Four kinds of software](<Four kinds of software>) \>\> |
+| --- | --- | --- |
 
 

@@ -202,5 +202,6 @@ There are a couple of pipeline\-specific evolutions, with more details provided 
 A *Pipeline* represents a data processing algorithm as a sequence of steps\. It not only subdivides the system’s code into smaller components but is also very flexible: its parts are easy to add, remove, or replace\. Multiple use cases can be built over the same set of services\. Scalability is good\. Event replay helps with debugging\. However, its operational complexity restricts the architecture to smaller domains with a limited number of scenarios\.
 
 | \<\< [Services](<Services>) | ^ [Part 2\. Basic Metapatterns](<Part 2. Basic Metapatterns>) ^ | [Part 3\. Extension Metapatterns](<Part 3. Extension Metapatterns>) \>\> |
+| --- | --- | --- |
 
 

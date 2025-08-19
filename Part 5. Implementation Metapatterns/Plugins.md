@@ -146,5 +146,6 @@ Plugins may be:
 *Plugins* allow for customization of a component’s behavior at the cost of increased complexity, poor testability and somewhat reduced performance\.
 
 | \<\< [Part 5\. Implementation Metapatterns](<Part 5. Implementation Metapatterns>) | ^ [Part 5\. Implementation Metapatterns](<Part 5. Implementation Metapatterns>) ^ | [Hexagonal Architecture](<Hexagonal Architecture>) \>\> |
+| --- | --- | --- |
 
 

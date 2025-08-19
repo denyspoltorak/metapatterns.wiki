@@ -153,5 +153,6 @@ The *microkernel* shows up as *Virtual Functional Bus* \(*VFB*\) which, as a *di
 *Microkernel* is a ubiquitous approach to sharing resources among consumers, where both resource providers and consumers may be written by external companies\.
 
 | \<\< [Hexagonal Architecture](<Hexagonal Architecture>) | ^ [Part 5\. Implementation Metapatterns](<Part 5. Implementation Metapatterns>) ^ | [Mesh](<Mesh>) \>\> |
+| --- | --- | --- |
 
 

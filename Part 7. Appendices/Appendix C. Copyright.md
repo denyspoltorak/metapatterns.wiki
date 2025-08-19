@@ -141,5 +141,6 @@ For the avoidance of doubt, this Section 4 supplements and does not replace Your
  Nothing in this Public License constitutes or may be interpreted as a limitation upon, or waiver of, any privileges and immunities that apply to the Licensor or You, including from the legal processes of any jurisdiction or authority\.
 
 | \<\< [Appendix B\. Books referenced\.](<Appendix B. Books referenced>) | ^ [Part 7\. Appendices](<Part 7. Appendices>) ^ | [Appendix D\. Disclaimer\.](<Appendix D. Disclaimer>) \>\> |
+| --- | --- | --- |
 
 
