@@ -161,3 +161,6 @@ Uber [compacted](https://www.uber.com/blog/microservice-architecture/) 2200 [*Mi
 
 *Hierarchy* fits a project of any size as it evenly distributes complexity among the system’s many components\. However, it is not without drawbacks in performance, debuggability, and operational complexity\. Moreover, very few domains allow for seamless application of this architecture\.
 
+| \<\< [Service\-Oriented Architecture \(SOA\)](../Part 4. Fragmented Metapatterns/Service-Oriented Architecture (SOA).md) | ^ [Part 4\. Fragmented Metapatterns](../Part 4. Fragmented Metapatterns/Part 4. Fragmented Metapatterns.md) ^ | [Part 5\. Implementation Metapatterns](../Part 5. Implementation Metapatterns/Part 5. Implementation Metapatterns.md) \>\> |
+
+

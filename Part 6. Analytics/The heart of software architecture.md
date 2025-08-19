@@ -337,3 +337,6 @@ There is no universal architecture\. No silver bullet pattern\. Patterns are mer
 
 Software architecture lies lifeless in my hands, devoid of its magical colors, *like the dead iguana*\.
 
+| \<\< [Real\-world inspirations for architectural patterns](../Part 6. Analytics/Real-world inspirations for architectural patterns.md) | ^ [Part 6\. Analytics](../Part 6. Analytics/Part 6. Analytics.md) ^ | [Part 7\. Appendices](../Part 7. Appendices/Part 7. Appendices.md) \>\> |
+
+

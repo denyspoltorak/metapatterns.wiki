@@ -12,3 +12,6 @@ I had no time to research every idea collected while the book was being written 
 
 Other smaller topics that I was able to look into made the following chapters:
 
+| \<\< [Part 5\. Implementation Metapatterns](../Part 5. Implementation Metapatterns/Part 5. Implementation Metapatterns.md) | ^ [Home](../Home.md) ^ | [Comparison of architectural patterns](../Part 6. Analytics/Comparison of architectural patterns.md) \>\> |
+
+

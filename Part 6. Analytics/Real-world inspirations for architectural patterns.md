@@ -260,3 +260,6 @@ An implementation pattern highlights the peculiar internal arrangements of a com
 
 Architectural patterns have parallels in the natural world, our society and/or different levels of computer hardware and software\. Learning about them helps us feel the driving forces behind patterns and be more flexible and creative in using the patterns we know and devising new ones\.
 
+| \<\< [Architecture and product life cycle](../Part 6. Analytics/Architecture and product life cycle.md) | ^ [Part 6\. Analytics](../Part 6. Analytics/Part 6. Analytics.md) ^ | [The heart of software architecture](../Part 6. Analytics/The heart of software architecture.md) \>\> |
+
+

@@ -225,3 +225,6 @@ Once a database appears, it is unlikely to go away\. I see the following evoluti
 
 A *Shared Repository* encapsulates a system’s data, allowing for [data\-centric](<Arranging communication#shared-data>) development and kickstarting [*Service\-Based*](<Services#servicebased-architecture>) architectures through simplifying interservice interactions\. Its downsides are a frozen data schema and limited performance\.
 
+| \<\< [Middleware](../Part 3. Extension Metapatterns/Middleware.md) | ^ [Part 3\. Extension Metapatterns](../Part 3. Extension Metapatterns/Part 3. Extension Metapatterns.md) ^ | [Proxy](../Part 3. Extension Metapatterns/Proxy.md) \>\> |
+
+

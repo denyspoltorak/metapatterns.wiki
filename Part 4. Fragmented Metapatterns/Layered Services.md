@@ -215,3 +215,6 @@ Each backend depends on its database \(its technology and schema\)\. The OLTP to
 - *CQRS* that separates read and write request processing paths\.
 
 
+| \<\< [Part 4\. Fragmented Metapatterns](../Part 4. Fragmented Metapatterns/Part 4. Fragmented Metapatterns.md) | ^ [Part 4\. Fragmented Metapatterns](../Part 4. Fragmented Metapatterns/Part 4. Fragmented Metapatterns.md) ^ | [Polyglot Persistence](../Part 4. Fragmented Metapatterns/Polyglot Persistence.md) \>\> |
+
+

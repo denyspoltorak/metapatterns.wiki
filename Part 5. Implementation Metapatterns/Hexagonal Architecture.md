@@ -222,3 +222,6 @@ Another difference is that while *MVC* provides for changing target platforms by
 
 *Hexagonal Architecture* isolates a component’s business logic from its external dependencies by inserting *adapters* between them\. It protects from *vendor lock\-in* and allows for late changes of third\-party components but requires all the APIs to be designed before programming can start and often hinders performance optimizations\.
 
+| \<\< [Plugins](../Part 5. Implementation Metapatterns/Plugins.md) | ^ [Part 5\. Implementation Metapatterns](../Part 5. Implementation Metapatterns/Part 5. Implementation Metapatterns.md) ^ | [Microkernel](../Part 5. Implementation Metapatterns/Microkernel.md) \>\> |
+
+

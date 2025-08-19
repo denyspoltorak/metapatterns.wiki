@@ -184,3 +184,6 @@
 
 *Workflow* – a sequence of actions \(*messages* or *method calls*\) required to *implement* a *use case*\.
 
+| \<\< [Appendix F\. Format of a metapattern\.](../Part 7. Appendices/Appendix F. Format of a metapattern.md) | ^ [Part 7\. Appendices](../Part 7. Appendices/Part 7. Appendices.md) ^ | [Appendix H\. History of changes\.](../Part 7. Appendices/Appendix H. History of changes.md) \>\> |
+
+

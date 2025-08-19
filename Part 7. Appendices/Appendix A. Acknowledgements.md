@@ -14,3 +14,6 @@ I want to thank everybody who prayed for me\.
 
 This book was made possible by many people who sacrificed their happy years, their limbs and their lives to protect those who stayed behind\.
 
+| \<\< [Part 7\. Appendices](../Part 7. Appendices/Part 7. Appendices.md) | ^ [Part 7\. Appendices](../Part 7. Appendices/Part 7. Appendices.md) ^ | [Appendix B\. Books referenced\.](../Part 7. Appendices/Appendix B. Books referenced.md) \>\> |
+
+

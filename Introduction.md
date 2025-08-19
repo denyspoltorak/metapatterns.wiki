@@ -37,3 +37,6 @@ Please consider sharing your experience as a co\-author of a future version of t
 
 ## Short table of contents
 
+| \<\< [Home](Home.md) | ^ [Home](Home.md) ^ | [About this book](About this book.md) \>\> |
+
+

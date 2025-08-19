@@ -136,3 +136,6 @@ Both approaches, namely keeping all the modules in the global scope and encapsul
 
 Having too many modules causes trouble for the system’s maintainers\. A module may contain other modules\. When a client wants to use a submodule, the wrapping module may extend its interface to forward client’s requests to the submodule or the client may deploy a copy of the submodule for its own use\. Both approaches gave rise to prominent architectures\.
 
+| \<\< [Part 1\. Foundations](../Part 1. Foundations/Part 1. Foundations.md) | ^ [Part 1\. Foundations](../Part 1. Foundations/Part 1. Foundations.md) ^ | [Forces, asynchronicity, and distribution](../Part 1. Foundations/Forces, asynchronicity, and distribution.md) \>\> |
+
+

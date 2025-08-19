@@ -285,3 +285,6 @@ We can discern four kinds of systems that differ in their goals, architecture, a
 
 Complex real\-world software usually involves two or three of these approaches\.
 
+| \<\< [Forces, asynchronicity, and distribution](../Part 1. Foundations/Forces, asynchronicity, and distribution.md) | ^ [Part 1\. Foundations](../Part 1. Foundations/Part 1. Foundations.md) ^ | [Arranging communication](../Part 1. Foundations/Arranging communication.md) \>\> |
+
+

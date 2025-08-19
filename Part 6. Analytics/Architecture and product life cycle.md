@@ -58,3 +58,6 @@ It can happen that you need to step back through the life cycle – for example,
 
 In such cases it may be easier to rewrite the affected components from scratch rather than try to rejuvenate and refit the old code\. Remember that you keep your experience – what was originally implemented as an improvised hack will be accounted for in the redesigned architecture\. This means that every time a component is rewritten adds to its longevity as its architecture fits the domain more closely and needs fewer hacks \(which are inflexible and confusing by definition\) to get to production\.
 
+| \<\< [Ambiguous patterns](../Part 6. Analytics/Ambiguous patterns.md) | ^ [Part 6\. Analytics](../Part 6. Analytics/Part 6. Analytics.md) ^ | [Real\-world inspirations for architectural patterns](../Part 6. Analytics/Real-world inspirations for architectural patterns.md) \>\> |
+
+
