@@ -1,3 +1,5 @@
+## Table of Contents:
+
 <details>
 <summary><a href="Introduction">Introduction</a></summary>
 
@@ -83,7 +85,14 @@
 - [Appendix H. History of changes.](<Appendix H. History of changes>)
 - [Appendix I. Index of patterns.](<Appendix I. Index of patterns>)
 
-
-
-
 </details>
+
+## Fast Navigation:
+
+* [Index of patterns](<Appendix I. Index of patterns>)
+* [Diagrams and notation](<About this book#diagrams>)
+* [The underlying theory](<Metapatterns>)
+
+<p align="center">
+<img src="Pictures/image000.png" alt="image000" width=22%/>
+</p>
