@@ -8,7 +8,7 @@ This site has multiple goals:
 
    You will find here [*Microservices*](<Services#Microservices>) and [*Microkernel*](<Microkernel>) but not [*Test-Driven Development*](https://herbertograca.com/2018/08/27/distillation-of-tdd-where-did-it-all-go-wrong/) (which is a methodology pattern) or [*Dead Letter Channel*](https://www.enterpriseintegrationpatterns.com/patterns/messaging/DeadLetterChannel.html) (a communication pattern).
 
-2. #### Show that the patterns make a hierarchy
+2. #### Show that patterns make a hierarchy
 
    There are way too many patterns. Therefore some of them are similar, as there are only so many different things a human mind can invent. This wiki groups patterns according to their structure and function, and describes specific features, use cases, benefits and drawbacks for each group of patterns as a whole to outline the big picture and avoid repetition. 
 
