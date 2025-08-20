@@ -26,7 +26,7 @@ Places to start:
 * [Diagrams and notation](<About this book#diagrams>)
 * [The underlying theory](<Metapatterns>)
 
-You can download it as a book from [GitHub](https://github.com/denyspoltorak/metapatterns) or [Leanpub](https://leanpub.com/metapatterns)(which also features a few testimonials and a detailed table of contents). The work is licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
+You can download it as a book from [GitHub](https://github.com/denyspoltorak/metapatterns) or [Leanpub](https://leanpub.com/metapatterns) (which also features a few testimonials and a detailed table of contents). The work is licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
 
 Any help with the content, including adding new patterns and correcting the ones already described, is appreciated.
 
