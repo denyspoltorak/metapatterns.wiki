@@ -1,21 +1,3 @@
-**<span style="color:green">Architectural Metapatterns</span>**
-
-*<span style="color:green">The Pattern Language</span>* 
-
-*<span style="color:green">of Software Architecture</span>*
-
-*<span style="color:green">v 1\.1 \(07\-2025\)</span>*
-
-<span style="color:green">Denys Poltorak \(author\)</span>
-
-<span style="color:green">Lars Noodén \(editor\)</span>
-
-<p align="center">
-<img src="Pictures/image000.png" alt="image000" width=22%/>
-</p>
-
-<span style="color:green">Licensed under Creative Commons Attribution 4\.0 International</span>
-
 ## You’ll find inside
 
 - A structured collection of [architectural patterns](https://en.wikipedia.org/wiki/Architectural_pattern) with hundreds of NoUML diagrams\.
