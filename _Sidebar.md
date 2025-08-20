@@ -94,5 +94,5 @@
 * [The underlying theory](<Metapatterns>)
 
 <p align="center">
-<img src="Pictures/image000.png" alt="image000" width=22%/>
+<img src="Pictures/image000.png" alt="CC BY" width=100%/>
 </p>
