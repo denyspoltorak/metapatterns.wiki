@@ -93,6 +93,16 @@
 * [Diagrams and notation](<About this book#diagrams>)
 * [The underlying theory](<Metapatterns>)
 
+## Websites about Patterns:
+
+* [Martin Fowler's Bliki](https://martinfowler.com/architecture/)
+* [Software Architecture Chronicles](https://herbertograca.com/2017/07/03/the-software-architecture-chronicles/)
+* [Enterprise Integration Patterns](https://www.enterpriseintegrationpatterns.com/patterns/messaging/)
+* [Microservices Patterns](https://microservices.io/patterns/index.html)
+* [Gang of Four Design Patterns](https://refactoring.guru/design-patterns)
+* [Game Programming Patterns](https://gameprogrammingpatterns.com/contents.html)
+* [PLoP Archive](https://www.hillside.net/index.php/past-plop-conferences)
+
 <p align="center">
 <img src="Pictures/image000.png" alt="CC BY" width=50%/>
 </p>
