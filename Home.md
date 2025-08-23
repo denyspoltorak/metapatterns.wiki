@@ -1,4 +1,4 @@
-# Architectural Metapatterns
+# Architectural Patterns Wiki
 
 This site has multiple goals:
 
