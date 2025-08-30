@@ -4,7 +4,7 @@
 
 *Knowledge itself is power\.* Sharing data is simple \(& stupid\)\.
 
-<ins>Known as:</ins> Shared Repository \[[POSA4](<Appendix B. Books referenced#posa3>)\]\.
+<ins>Known as:</ins> Shared Repository \[[POSA4](<Appendix B. Books referenced#posa4>)\]\.
 
 <ins>Aspects:</ins>
 
@@ -15,13 +15,13 @@
 
 <ins>Variants:</ins> 
 
-- Shared Database \[[EIP](<Appendix B. Books referenced#deds>)\] / [Integration Database](https://martinfowler.com/bliki/IntegrationDatabase.html) / Data Domain \[[SAHP](<Appendix B. Books referenced#posa5>)\] / Database of Service\-Based Architecture \[[FSA](<Appendix B. Books referenced#eip>)\], 
-- [Blackboard](https://hillside.net/plop/plop97/Proceedings/lalanda.pdf) \[[POSA1](<Appendix B. Books referenced#peaa>), [POSA4](<Appendix B. Books referenced#posa3>)\],
-- Data Grid of [Space\-Based Architecture](https://en.wikipedia.org/wiki/Space-based_architecture) \[[SAP](<Appendix B. Books referenced#sahp>), [FSA](<Appendix B. Books referenced#eip>)\] / Replicated Cache \[[SAHP](<Appendix B. Books referenced#posa5>)\] / Distributed Cache, 
+- Shared Database \[[EIP](<Appendix B. Books referenced#eip>)\] / [Integration Database](https://martinfowler.com/bliki/IntegrationDatabase.html) / Data Domain \[[SAHP](<Appendix B. Books referenced#sahp>)\] / Database of Service\-Based Architecture \[[FSA](<Appendix B. Books referenced#fsa>)\], 
+- [Blackboard](https://hillside.net/plop/plop97/Proceedings/lalanda.pdf) \[[POSA1](<Appendix B. Books referenced#posa1>), [POSA4](<Appendix B. Books referenced#posa4>)\],
+- Data Grid of [Space\-Based Architecture](https://en.wikipedia.org/wiki/Space-based_architecture) \[[SAP](<Appendix B. Books referenced#sap>), [FSA](<Appendix B. Books referenced#fsa>)\] / Replicated Cache \[[SAHP](<Appendix B. Books referenced#sahp>)\] / Distributed Cache, 
 - Shared Memory,
 - Shared File System,
 - \(with a [*Middleware*](<Middleware>)\) Persistent Event Log / Shared Event Store,
-- \(inexact\) Stamp Coupling \[[SAHP](<Appendix B. Books referenced#posa5>)\]\.
+- \(inexact\) Stamp Coupling \[[SAHP](<Appendix B. Books referenced#sahp>)\]\.
 
 
 <ins>Structure:</ins> A layer of data shared among higher\-level components\.
@@ -36,7 +36,7 @@
 | Quick start for a project | Limits scalability |
 
 
-<ins>References:</ins> \[[DDIA](<Appendix B. Books referenced#ddd>)\] is all about databases; \[[FSA](<Appendix B. Books referenced#eip>)\] has chapters on *Service\-Based Architecture* and *Space\-Based Architecture*; \[[DEDS](<Appendix B. Books referenced#dds>)\] deals with *Shared Event Store\.*
+<ins>References:</ins> \[[DDIA](<Appendix B. Books referenced#ddia>)\] is all about databases; \[[FSA](<Appendix B. Books referenced#fsa>)\] has chapters on *Service\-Based Architecture* and *Space\-Based Architecture*; \[[DEDS](<Appendix B. Books referenced#deds>)\] deals with *Shared Event Store\.*
 
 A *Shared Repository* builds communication in the system around its data, which is natural for [data\-centric domains](<Arranging communication#shared-data>) and multiple [instances of a stateless service](<Shards#stateless-pool-instances-replicated-stateless-services-work-queue>) and may often simplify development of a system of [*Services*](<Services>) that need to exchange data\. It covers the following concerns:
 
@@ -49,7 +49,7 @@ The drawbacks are extensive coupling \(it’s hard to alter a thing which is use
 
 ### Performance
 
-A shared database with consistency guarantees \([ACID](https://en.wikipedia.org/wiki/ACID)\) is likely to lower the total resource consumption compared to one database per service \(as the services don’t need to implement and keep updated [*CQRS views*](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>) \[[DDIA](<Appendix B. Books referenced#ddd>), [MP](<Appendix B. Books referenced#lddd>)\] of other services’ data\) but it increases latency and it may become the system’s performance bottleneck\. Moreover, by using a shared database services lose the ability to choose the database technologies which best fit their tasks and data\.
+A shared database with consistency guarantees \([ACID](https://en.wikipedia.org/wiki/ACID)\) is likely to lower the total resource consumption compared to one database per service \(as the services don’t need to implement and keep updated [*CQRS views*](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>) \[[DDIA](<Appendix B. Books referenced#ddia>), [MP](<Appendix B. Books referenced#mp>)\] of other services’ data\) but it increases latency and it may become the system’s performance bottleneck\. Moreover, by using a shared database services lose the ability to choose the database technologies which best fit their tasks and data\.
 
 Another danger lies with locking records inside the database\. Different services may use different order of tables in transactions, hitting deadlocks in the database engine which show up as transaction timeouts\.
 
@@ -63,7 +63,7 @@ Normally, every service depends on the repository\. If the repository does not p
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/SharedRepository-1.png" alt="SharedRepository-1" width=100%/>
 </p>
 
-The dependency on repository technology and a data schema is dangerous for long\-running projects as both of them may need to change sooner or later\. Decoupling the code from the data storage is done with [yet another layer of indirection](https://en.wikipedia.org/wiki/Fundamental_theorem_of_software_engineering) which is called a [*Database Abstraction Layer*](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>) \(*DAL*\), a *Database Access Layer* \[[POSA4](<Appendix B. Books referenced#posa3>)\], or a *Data Mapper* \[[PEAA](<Appendix B. Books referenced#mp>)\]\. The DAL, which translates between the data schema and database’s API on one side and the business logic’s SPI on the other side, may reside inside each service or wrap the database:
+The dependency on repository technology and a data schema is dangerous for long\-running projects as both of them may need to change sooner or later\. Decoupling the code from the data storage is done with [yet another layer of indirection](https://en.wikipedia.org/wiki/Fundamental_theorem_of_software_engineering) which is called a [*Database Abstraction Layer*](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>) \(*DAL*\), a *Database Access Layer* \[[POSA4](<Appendix B. Books referenced#posa4>)\], or a *Data Mapper* \[[PEAA](<Appendix B. Books referenced#peaa>)\]\. The DAL, which translates between the data schema and database’s API on one side and the business logic’s SPI on the other side, may reside inside each service or wrap the database:
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/SharedRepository-2.png" alt="SharedRepository-2" width=100%/>
@@ -106,7 +106,7 @@ Still, the DAL does not remove shared dependencies and only adds some flexibilit
 
 *Shared Repository* is a sibling of [*Middleware*](<Middleware>)\. While a *Middleware* assists direct communication between services \(*shared\-nothing* messaging\), a *Shared Repository* grants them indirect communication through access to an external state \(similar to *shared memory*\) which usually stores all the data for the domain\.
 
-A *Shared Repository* may provide a generic interface \(e\.g\. SQL\) or a custom API \(with a domain\-aware [*Adapter*](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>) / [*ORM*](https://en.wikipedia.org/wiki/Object–relational_mapping) for the database\)\. The *repository* can be anything ranging from a trivial OS file system or a memory block accessible from all the components to an ordinary database to a [*Mesh*](<Mesh>)\-based, distributed [*tuple space*](https://en.wikipedia.org/wiki/Tuple_space):
+A *Shared Repository* may provide a generic interface \(e\.g\. SQL\) or a custom API \(with a domain\-aware [*Adapter*](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>) / [*ORM*](https://en.wikipedia.org/wiki/Object%E2%80%93relational_mapping) for the database\)\. The *repository* can be anything ranging from a trivial OS file system or a memory block accessible from all the components to an ordinary database to a [*Mesh*](<Mesh>)\-based, distributed [*tuple space*](https://en.wikipedia.org/wiki/Tuple_space):
 
 ### Shared Database, Integration Database, Data Domain, Database of Service\-Based Architecture
 
@@ -114,7 +114,7 @@ A *Shared Repository* may provide a generic interface \(e\.g\. SQL\) or a custom
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Shared Database.png" alt="Shared Database" width=93%/>
 </p>
 
-*Shared Database* \[[EIP](<Appendix B. Books referenced#deds>)\], [*Integration Database*](https://martinfowler.com/bliki/IntegrationDatabase.html)*,* or *Data Domain* \[[SAHP](<Appendix B. Books referenced#posa5>)\] is a single database available to several [services](<Services>)\. The services may subscribe to data change triggers in the database itself or notify each other directly about domain events\. The latter is often the case with [*Service\-Based Architecture*](<Services#service-based-architecture>) \[[FSA](<Appendix B. Books referenced#eip>)\] which consists of large services dedicated to subdomains\.
+*Shared Database* \[[EIP](<Appendix B. Books referenced#eip>)\], [*Integration Database*](https://martinfowler.com/bliki/IntegrationDatabase.html)*,* or *Data Domain* \[[SAHP](<Appendix B. Books referenced#sahp>)\] is a single database available to several [services](<Services>)\. The services may subscribe to data change triggers in the database itself or notify each other directly about domain events\. The latter is often the case with [*Service\-Based Architecture*](<Services#service-based-architecture>) \[[FSA](<Appendix B. Books referenced#fsa>)\] which consists of large services dedicated to subdomains\.
 
 ### Blackboard
 
@@ -122,7 +122,7 @@ A *Shared Repository* may provide a generic interface \(e\.g\. SQL\) or a custom
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Blackboard.png" alt="Blackboard" width=100%/>
 </p>
 
-[*Blackboard*](https://hillside.net/plop/plop97/Proceedings/lalanda.pdf) \[[POSA1](<Appendix B. Books referenced#peaa>), [POSA4](<Appendix B. Books referenced#posa3>)\] was used for non\-deterministic calculations where several algorithms were concurring and collaborating to gradually build a solution from incomplete inputs\. The *control* \([*Orchestrator*](<Orchestrator>)\) component schedules the work of several *knowledge sources* \([*Services*](<Services>)\) which encapsulate algorithms for processing the data stored in the *blackboard* \(*Shared Repository*\)\. This approach has likely been superseded by convolutional neural networks\.
+[*Blackboard*](https://hillside.net/plop/plop97/Proceedings/lalanda.pdf) \[[POSA1](<Appendix B. Books referenced#posa1>), [POSA4](<Appendix B. Books referenced#posa4>)\] was used for non\-deterministic calculations where several algorithms were concurring and collaborating to gradually build a solution from incomplete inputs\. The *control* \([*Orchestrator*](<Orchestrator>)\) component schedules the work of several *knowledge sources* \([*Services*](<Services>)\) which encapsulate algorithms for processing the data stored in the *blackboard* \(*Shared Repository*\)\. This approach has likely been superseded by convolutional neural networks\.
 
 Examples: several use cases are [mentioned on Wikipedia](https://en.wikipedia.org/wiki/Blackboard_system)\.
 
@@ -132,12 +132,12 @@ Examples: several use cases are [mentioned on Wikipedia](https://en.wikipedia.or
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Data Grid.png" alt="Data Grid" width=100%/>
 </p>
 
-The [*Space\-Based Architecture*](https://en.wikipedia.org/wiki/Space-based_architecture) \(*SBA*\) \[[SAP](<Appendix B. Books referenced#sahp>), [FSA](<Appendix B. Books referenced#eip>)\] is a [*Service Mesh*](<Mesh#service-mesh>) \(a [*Mesh*](<Mesh>)\-based [*Middleware*](<Middleware>) with at least one [*Proxy*](<Proxy>) per service instance\) which also implements an in\-memory [*tuple space*](https://en.wikipedia.org/wiki/Tuple_space) \(shared dictionary\)\. Although it does not provide a full\-featured database interface it has very good performance, elasticity, and fault tolerance, while some implementations allow for dealing with datasets which are much larger than anything digestible by ordinary databases\. Its drawbacks include write collisions and high operating costs \(huge traffic for data replication and lots of RAM to store the replicas\)\.
+The [*Space\-Based Architecture*](https://en.wikipedia.org/wiki/Space-based_architecture) \(*SBA*\) \[[SAP](<Appendix B. Books referenced#sap>), [FSA](<Appendix B. Books referenced#fsa>)\] is a [*Service Mesh*](<Mesh#service-mesh>) \(a [*Mesh*](<Mesh>)\-based [*Middleware*](<Middleware>) with at least one [*Proxy*](<Proxy>) per service instance\) which also implements an in\-memory [*tuple space*](https://en.wikipedia.org/wiki/Tuple_space) \(shared dictionary\)\. Although it does not provide a full\-featured database interface it has very good performance, elasticity, and fault tolerance, while some implementations allow for dealing with datasets which are much larger than anything digestible by ordinary databases\. Its drawbacks include write collisions and high operating costs \(huge traffic for data replication and lots of RAM to store the replicas\)\.
 
 The main components of the architecture are:
 
 - *Processing Units* – the [*Services*](<Services>) with the business logic\. There may be one class of *Processing Units*, making *SBA* look like [*Pool*](<Shards#stateless-pool-instances-replicated-stateless-services-work-queue>) \([*Shards*](<Shards>)\), or multiple classes, in which case the architecture becomes similar to [*Microservices*](<Services#microservices>) with a *Shared Database*\.
-- *Data Grid* \(*Replicated Cache* \[[SAHP](<Appendix B. Books referenced#posa5>)\]\) – a [*Mesh*](<Mesh>)\-based in\-memory database\. Each node of the *Data Grid* is co\-located with a single instance of a *Processing Unit*, providing the latter with very fast access to the data\. Changes to the data are replicated across the grid by its virtual *Data Replication Engine* which is usually implemented by every node of the grid\.
+- *Data Grid* \(*Replicated Cache* \[[SAHP](<Appendix B. Books referenced#sahp>)\]\) – a [*Mesh*](<Mesh>)\-based in\-memory database\. Each node of the *Data Grid* is co\-located with a single instance of a *Processing Unit*, providing the latter with very fast access to the data\. Changes to the data are replicated across the grid by its virtual *Data Replication Engine* which is usually implemented by every node of the grid\.
 - *Persistent Database* – an external database which the *Data Grid* replicates \(caches\)\. Its schema is encapsulated in the *Readers* and *Writers*\.
 - *Data Readers* – components that read any data unavailable in the *Data Grid* from the *Persistent Database*\. Most cases see *Readers* employed upon starting the system to upload the entire contents of the database into the memory of the nodes\.
 - *Data Writers* – components that replicate the changes done in the *Data Grid* to the persistent storage to assure that no updates are lost if the system is shut down\. There can be a pair of *Reader* and *Writer* per class of *Processing Units* \(subdomain\) or a global pair that processes all read and write requests\.
@@ -167,7 +167,7 @@ Several actors \(processes, modules, device drivers\) communicate through one or
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Shared files.png" alt="Shared files" width=100%/>
 </p>
 
-As a file system is a kind of shared dictionary, writing and reading files can be used to transfer data between applications\. A [data processing](<Four kinds of software#streaming-continuous-raw-data-input>) [*Pipeline*](<Pipeline>) which stores intermediate results in files benefits from the ability to restart its calculation from the last successful step because files are persistent \[[DDIA](<Appendix B. Books referenced#ddd>)\]\.
+As a file system is a kind of shared dictionary, writing and reading files can be used to transfer data between applications\. A [data processing](<Four kinds of software#streaming-continuous-raw-data-input>) [*Pipeline*](<Pipeline>) which stores intermediate results in files benefits from the ability to restart its calculation from the last successful step because files are persistent \[[DDIA](<Appendix B. Books referenced#ddia>)\]\.
 
 ### Persistent Event Log, Shared Event Store
 
@@ -185,9 +185,9 @@ More details are [available](<Combined Component#persistent-event-log-shared-eve
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Stamp Coupling.png" alt="Stamp Coupling" width=96%/>
 </p>
 
-*Stamp Coupling* \[[SAHP](<Appendix B. Books referenced#posa5>)\] happens when a single data structure passes through an entire [*Pipeline*](<Pipeline>), with separate fields of the data structure targeting individual processing steps\.
+*Stamp Coupling* \[[SAHP](<Appendix B. Books referenced#sahp>)\] happens when a single data structure passes through an entire [*Pipeline*](<Pipeline>), with separate fields of the data structure targeting individual processing steps\.
 
-A [*choreographed*](<Arranging communication#choreography>) system with no shared databases does not provide any way to aggregate the data spread over its multiple services\. If we need to collect everything known about a user or purchase, we pass a query message through the system, and every service appends to it whatever it knows of the subject \(just like post offices add their *stamps* to a letter\)\. The unified message becomes a kind of virtual \(temporary\) *Shared Repository* which the services \(*Content Enrichers* according to \[[EIP](<Appendix B. Books referenced#deds>)\]\) write to\. This also manifests in the dependencies: all the services [depend on the format of the query message](<Arranging communication#dependencies-1>) as they would on the schema of a *Shared Repository*, instead of depending on each other, as is usual with *Pipelines*\.
+A [*choreographed*](<Arranging communication#choreography>) system with no shared databases does not provide any way to aggregate the data spread over its multiple services\. If we need to collect everything known about a user or purchase, we pass a query message through the system, and every service appends to it whatever it knows of the subject \(just like post offices add their *stamps* to a letter\)\. The unified message becomes a kind of virtual \(temporary\) *Shared Repository* which the services \(*Content Enrichers* according to \[[EIP](<Appendix B. Books referenced#eip>)\]\) write to\. This also manifests in the dependencies: all the services [depend on the format of the query message](<Arranging communication#dependencies-1>) as they would on the schema of a *Shared Repository*, instead of depending on each other, as is usual with *Pipelines*\.
 
 ## Evolutions
 

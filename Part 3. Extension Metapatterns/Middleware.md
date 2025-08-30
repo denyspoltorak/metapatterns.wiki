@@ -8,19 +8,19 @@
 
 <ins>Aspects:</ins>
 
-- Message Broker \[[POSA1](<Appendix B. Books referenced#peaa>), [POSA4](<Appendix B. Books referenced#posa3>), [EIP](<Appendix B. Books referenced#deds>), [MP](<Appendix B. Books referenced#lddd>)\],
-- Deployment Manager \[[SAP](<Appendix B. Books referenced#sahp>), [FSA](<Appendix B. Books referenced#eip>)\]\.
+- Message Broker \[[POSA1](<Appendix B. Books referenced#posa1>), [POSA4](<Appendix B. Books referenced#posa4>), [EIP](<Appendix B. Books referenced#eip>), [MP](<Appendix B. Books referenced#mp>)\],
+- Deployment Manager \[[SAP](<Appendix B. Books referenced#sap>), [FSA](<Appendix B. Books referenced#fsa>)\]\.
 
 
 <ins>Variants:</ins> Implementations differ in many dimensions\.
 
 The following combined patterns include *Middleware*:
 
-- \(with [*Adapters*](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>)\) Message Bus \[[EIP](<Appendix B. Books referenced#deds>)\],
-- \(with [*Proxies*](<Proxy>)\) Service Mesh \[[FSA](<Appendix B. Books referenced#eip>), [MP](<Appendix B. Books referenced#lddd>)\],
-- \(with an [*Orchestrator*](<Orchestrator>)\) Event Mediator \[[FSA](<Appendix B. Books referenced#eip>)\],
+- \(with [*Adapters*](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>)\) Message Bus \[[EIP](<Appendix B. Books referenced#eip>)\],
+- \(with [*Proxies*](<Proxy>)\) Service Mesh \[[FSA](<Appendix B. Books referenced#fsa>), [MP](<Appendix B. Books referenced#mp>)\],
+- \(with an [*Orchestrator*](<Orchestrator>)\) Event Mediator \[[FSA](<Appendix B. Books referenced#fsa>)\],
 - \(with a [*Shared Repository*](<Shared Repository>)\) Persistent Event Log / Shared Event Store,
-- \(with an [*Orchestrator*](<Orchestrator>) and [*Adapters*](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>)\) [Enterprise Service Bus](https://www.confluent.io/learn/enterprise-service-bus/) \(ESB\) \[[FSA](<Appendix B. Books referenced#eip>)\]\.
+- \(with an [*Orchestrator*](<Orchestrator>) and [*Adapters*](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>)\) [Enterprise Service Bus](https://www.confluent.io/learn/enterprise-service-bus/) \(ESB\) \[[FSA](<Appendix B. Books referenced#fsa>)\]\.
 
 
 <ins>Structure:</ins> A low\-level layer that provides connectivity\.
@@ -34,21 +34,21 @@ The following combined patterns include *Middleware*:
 | Available off the shelf | A generic *Middleware* may not fit specific communication needs |
 
 
-<ins>References:</ins> \[[EIP](<Appendix B. Books referenced#deds>)\] has a lot of content on the implementation of messaging *Middleware*\. \[[POSA4](<Appendix B. Books referenced#posa3>)\] features a chapter on *Middleware*\. However, those books are old\. \[[DEDS](<Appendix B. Books referenced#dds>)\] is about Kafka, but it goes too far advertising it as a [*Shared Event Store*](#persistent-event-log-shared-event-store)\. There is also a [Wikipedia article](https://en.wikipedia.org/wiki/Middleware_(distributed_applications))\.
+<ins>References:</ins> \[[EIP](<Appendix B. Books referenced#eip>)\] has a lot of content on the implementation of messaging *Middleware*\. \[[POSA4](<Appendix B. Books referenced#posa4>)\] features a chapter on *Middleware*\. However, those books are old\. \[[DEDS](<Appendix B. Books referenced#deds>)\] is about Kafka, but it goes too far advertising it as a [*Shared Event Store*](#persistent-event-log-shared-event-store)\. There is also a [Wikipedia article](https://en.wikipedia.org/wiki/Middleware_(distributed_applications))\.
 
 Extracting transport into a separate layer relieves the components that implement business logic of the need to know the addresses and statuses of each other’s instances\. An industrial\-grade, third\-party *Middleware* is likely to be more stable and provide better error recovery than anything an average company can afford to implement on its own\.
 
 A *Middleware* may function as:
 
-- A *Message Broker* \[[POSA1](<Appendix B. Books referenced#peaa>), [POSA4](<Appendix B. Books referenced#posa3>), [EIP](<Appendix B. Books referenced#deds>), [MP](<Appendix B. Books referenced#lddd>)\] which provides a unified means of communication and implements some cross\-cutting concerns like the persisting or logging of messages\.
-- A *Deployment Manager* \[[SAP](<Appendix B. Books referenced#sahp>), [FSA](<Appendix B. Books referenced#eip>)\] which collects telemetry and manages service instances for error recovery and dynamic scaling\.
+- A *Message Broker* \[[POSA1](<Appendix B. Books referenced#posa1>), [POSA4](<Appendix B. Books referenced#posa4>), [EIP](<Appendix B. Books referenced#eip>), [MP](<Appendix B. Books referenced#mp>)\] which provides a unified means of communication and implements some cross\-cutting concerns like the persisting or logging of messages\.
+- A *Deployment Manager* \[[SAP](<Appendix B. Books referenced#sap>), [FSA](<Appendix B. Books referenced#fsa>)\] which collects telemetry and manages service instances for error recovery and dynamic scaling\.
 
 
 As *Middleware* is ubiquitous and does not affect business logic, it is usually omitted from structural diagrams\.
 
 ### Performance
 
-A *Middleware* may negatively affect performance when compared to direct communication between services\. Old implementations \(star topology\) relied on a *Broker* \[[POSA1](<Appendix B. Books referenced#peaa>), [POSA4](<Appendix B. Books referenced#posa3>), [EIP](<Appendix B. Books referenced#deds>)\] that used to add an extra network hop for each message and limited scalability\. Newer [*Mesh*](<Mesh>)\-based variants avoid those drawbacks but are very complex and may have consistency issues \(according to the [CAP theorem](https://en.wikipedia.org/wiki/CAP_theorem)\)\.
+A *Middleware* may negatively affect performance when compared to direct communication between services\. Old implementations \(star topology\) relied on a *Broker* \[[POSA1](<Appendix B. Books referenced#posa1>), [POSA4](<Appendix B. Books referenced#posa4>), [EIP](<Appendix B. Books referenced#eip>)\] that used to add an extra network hop for each message and limited scalability\. Newer [*Mesh*](<Mesh>)\-based variants avoid those drawbacks but are very complex and may have consistency issues \(according to the [CAP theorem](https://en.wikipedia.org/wiki/CAP_theorem)\)\.
 
 A more subtle drawback is that transports supported or recommended by a *Middleware* may be suboptimal for some of the interactions in your system, causing programmers to hack around the limitations or build higher\-level protocols on top of your *Middleware*\. Both cases can be ameliorated by adding means for direct communication between the services to bypass the *Middleware* or by using multiple specialized kinds of *Middleware*\. However, that adds to the complexity of the system – the very issue the *Middleware* promised to help with\.
 
@@ -60,7 +60,7 @@ Each service depends both on the *Middleware* and on the API of every service it
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Middleware.png" alt="Middleware" width=100%/>
 </p>
 
-You may decide to use an [*Anticorruption Layer*](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>) \[[DDD](<Appendix B. Books referenced>)\] over your *Middleware* just in case you may need to change its vendor in the future\.
+You may decide to use an [*Anticorruption Layer*](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>) \[[DDD](<Appendix B. Books referenced#ddd>)\] over your *Middleware* just in case you may need to change its vendor in the future\.
 
 ### Applicability
 
@@ -119,7 +119,7 @@ Control flow may take one or more of the following approaches:
 If the transport \(network\) or the destination fails, a message may not be processed, or may be processed twice because of retries\. A *Middleware* may [promise to deliver messages](https://blog.bytebytego.com/p/at-most-once-at-least-once-exactly):
 
 - *Exactly once*\. This is the slowest case which is [implemented through distributed transactions](https://docs.confluent.io/kafka/design/delivery-semantics.html)\. If the network, *Middleware*, or the message handler fails, there is no side effect, and the whole process of delivering and executing the message is repeated\. The *exactly once* contract is used for financial systems where money should never disappear or duplicate during a transfer\.
-- *At least once*\. On failure the message is redelivered, but the previous message could have already been processed \(if only the confirmation was lost\), thus there is a chance for a message to be processed twice\. If the message is *idempotent* \[[MP](<Appendix B. Books referenced#lddd>)\], meaning that it sets a value \(x = 42\) instead of incrementing or decrementing it \(x = x \+ 2\), then we can more or less safely process it multiple times \(x = 42; x = 42; x = 42;\) and use the relatively fast *exactly once* guarantee\.
+- *At least once*\. On failure the message is redelivered, but the previous message could have already been processed \(if only the confirmation was lost\), thus there is a chance for a message to be processed twice\. If the message is *idempotent* \[[MP](<Appendix B. Books referenced#mp>)\], meaning that it sets a value \(x = 42\) instead of incrementing or decrementing it \(x = x \+ 2\), then we can more or less safely process it multiple times \(x = 42; x = 42; x = 42;\) and use the relatively fast *exactly once* guarantee\.
 - *At most once*\. If anything fails, the message is lost and never retried\. This is the fastest of the three guarantees, suitable for such monitoring applications as weather sensors – it is not too bad if a single temperature measurement disappears when you receive hundreds of them every day\.
 - *At will* \(no guarantee\)\. As with the bare [UDP transport](https://en.wikipedia.org/wiki/User_Datagram_Protocol#Reliability_and_congestion_control), a message may disappear, become duplicated, or arrive out of order\. That fits real\-time streaming protocols \(video or audio calls\) where it is acceptable to skip a frame while a frame coming too late is of no use at all\. Each frame contains its sequence number, and it is up to the application to reorder and deduplicate the frames it receives\.
 
@@ -133,7 +133,7 @@ A *Middleware* with a delivery guarantee needs to store messages whose delivery 
 - Replicated over an in\-memory *Mesh* storage \(like [*Data Grid*](<Shared Repository#data-grid-of-space-based-architecture-sba-replicated-cache-distributed-cache>)\)\.
 
 
-If the messages are stored indefinitely, the *Middleware* becomes a *Persistent* [*Event Log*](https://medium.com/sundaytech/event-sourcing-audit-logs-and-event-logs-deb8f3c54663) or even a *Shared* [*Event Store*](https://cloudnative.ly/event-driven-architectures-edas-vs-event-sourcing-c8582578e87) with the schemas of the stored events coupling the involved services \[[DEDS](<Appendix B. Books referenced#dds>)\] just like the database schema does in [*Shared Repository*](<Shared Repository>)\.
+If the messages are stored indefinitely, the *Middleware* becomes a *Persistent* [*Event Log*](https://medium.com/sundaytech/event-sourcing-audit-logs-and-event-logs-deb8f3c54663) or even a *Shared* [*Event Store*](https://cloudnative.ly/event-driven-architectures-edas-vs-event-sourcing-c8582578e87) with the schemas of the stored events coupling the involved services \[[DEDS](<Appendix B. Books referenced#deds>)\] just like the database schema does in [*Shared Repository*](<Shared Repository>)\.
 
 ### By structure \(Microkernel, Mesh, Broker\)
 
@@ -145,7 +145,7 @@ A *Middleware* may be:
 
 - Implemented by an underlying operating or virtualization system \(see [*Microkernel*](<Microkernel>)\)\.
 - Run as a [*Mesh*](<Mesh>) of identical modules co\-deployed with the distributed components as [*Sidecars*](<Proxy#on-the-system-side-sidecar>)\.
-- Rely on a single *broker* \[[POSA1](<Appendix B. Books referenced#peaa>), [POSA4](<Appendix B. Books referenced#posa3>), [EIP](<Appendix B. Books referenced#deds>)\] for coordination\.
+- Rely on a single *broker* \[[POSA1](<Appendix B. Books referenced#posa1>), [POSA4](<Appendix B. Books referenced#posa4>), [EIP](<Appendix B. Books referenced#eip>)\] for coordination\.
 
 
 The last configuration is simpler but features a single point of failure unless multiple instances of the broker are deployed and kept synchronized\.
@@ -160,7 +160,7 @@ There are several patterns which extend *Middleware* with other functions:
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Message Bus.png" alt="Message Bus" width=100%/>
 </p>
 
-A *Message Bus* \[[EIP](<Appendix B. Books referenced#deds>)\] employs one or more [*Adapters*](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>) per service to let the services intercommunicate even if they differ in protocols\. That helps to integrate legacy services without much change to their code but it degrades overall performance as up to two protocol translations per message are involved\.
+A *Message Bus* \[[EIP](<Appendix B. Books referenced#eip>)\] employs one or more [*Adapters*](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>) per service to let the services intercommunicate even if they differ in protocols\. That helps to integrate legacy services without much change to their code but it degrades overall performance as up to two protocol translations per message are involved\.
 
 ### Service Mesh
 
@@ -168,7 +168,7 @@ A *Message Bus* \[[EIP](<Appendix B. Books referenced#deds>)\] employs one or mo
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Microservices.png" alt="Microservices" width=100%/>
 </p>
 
-*Service Mesh* \[[FSA](<Appendix B. Books referenced#eip>), [MP](<Appendix B. Books referenced#lddd>)\] is a smart [*Mesh*](<Mesh>)\-based *Middleware* that manages service instances and employs at least one co\-located [*Proxy*](<Proxy>) \(called [*Sidecar*](<Proxy#on-the-system-side-sidecar>) \[[DDS](<Appendix B. Books referenced#ddia>)\]\) per service instance deployed\. The *Sidecars* may provide protocol translation and cover cross\-cutting concerns such as encryption or logging\. They make a good place for shared libraries\.
+*Service Mesh* \[[FSA](<Appendix B. Books referenced#fsa>), [MP](<Appendix B. Books referenced#mp>)\] is a smart [*Mesh*](<Mesh>)\-based *Middleware* that manages service instances and employs at least one co\-located [*Proxy*](<Proxy>) \(called [*Sidecar*](<Proxy#on-the-system-side-sidecar>) \[[DDS](<Appendix B. Books referenced#dds>)\]\) per service instance deployed\. The *Sidecars* may provide protocol translation and cover cross\-cutting concerns such as encryption or logging\. They make a good place for shared libraries\.
 
 The internals of [*Service Mesh*](<Mesh#service-mesh>) are discussed in the [*Mesh* chapter](<Mesh>)\.
 
@@ -178,7 +178,7 @@ The internals of [*Service Mesh*](<Mesh#service-mesh>) are discussed in the [*Me
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Event Mediator.png" alt="Event Mediator" width=100%/>
 </p>
 
-*Event Mediator* \[[FSA](<Appendix B. Books referenced#eip>)\], which pervades both [*Event\-Driven Architecture*s](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>) and [*Nanoservices*](<Pipeline#function-as-a-service-faas-nanoservices-pipelined>), melds a *Middleware* \(used for delivery of messages\) and an [*Orchestrator*](<Orchestrator>) \(that coordinates high\-level use cases\)\. A message arrives to a service and is responded to without any explicit component on the service’s side – it appears *out of thin Middleware* which implements the entire integration logic\.
+*Event Mediator* \[[FSA](<Appendix B. Books referenced#fsa>)\], which pervades both [*Event\-Driven Architecture*s](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>) and [*Nanoservices*](<Pipeline#function-as-a-service-faas-nanoservices-pipelined>), melds a *Middleware* \(used for delivery of messages\) and an [*Orchestrator*](<Orchestrator>) \(that coordinates high\-level use cases\)\. A message arrives to a service and is responded to without any explicit component on the service’s side – it appears *out of thin Middleware* which implements the entire integration logic\.
 
 Slightly more details on the *Event Mediator* are [provided in the *Orchestrator* chapter](<Orchestrator#event-mediator>)\.
 
@@ -188,7 +188,7 @@ Slightly more details on the *Event Mediator* are [provided in the *Orchestrator
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Middleware - Shared Event Store.png" alt="Middleware - Shared Event Store" width=100%/>
 </p>
 
-When a *Middleware* persists messages, it takes on the function \(and drawbacks\) of a [*Shared Repository*](<Shared Repository>)\. A *Persistent Event Log* allows to replay incoming events for a given service \(to help a debug session or fix data corrupted by a bug\) while a *Shared Event Store* also captures changes of the internal states of the services \[[DEDS](<Appendix B. Books referenced#dds>)\], [replacing their private databases](https://cloudnative.ly/event-driven-architectures-edas-vs-event-sourcing-c8582578e87)\. However, with either approach, changing an event field impacts all the services that use the event and may involve rewriting the entire event log \(system’s history\) \[[DEDS](<Appendix B. Books referenced#dds>)\]\.
+When a *Middleware* persists messages, it takes on the function \(and drawbacks\) of a [*Shared Repository*](<Shared Repository>)\. A *Persistent Event Log* allows to replay incoming events for a given service \(to help a debug session or fix data corrupted by a bug\) while a *Shared Event Store* also captures changes of the internal states of the services \[[DEDS](<Appendix B. Books referenced#deds>)\], [replacing their private databases](https://cloudnative.ly/event-driven-architectures-edas-vs-event-sourcing-c8582578e87)\. However, with either approach, changing an event field impacts all the services that use the event and may involve rewriting the entire event log \(system’s history\) \[[DEDS](<Appendix B. Books referenced#deds>)\]\.
 
 This pattern is detailed in the [*Combined Component* chapter](<Combined Component#persistent-event-log-shared-event-store>)\.
 
@@ -198,7 +198,7 @@ This pattern is detailed in the [*Combined Component* chapter](<Combined Compone
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Enterprise Service Bus.png" alt="Enterprise Service Bus" width=100%/>
 </p>
 
-[*Enterprise Service Bus*](https://www.confluent.io/learn/enterprise-service-bus/) \(*ESB*\) \[[FSA](<Appendix B. Books referenced#eip>)\] is a mixture of *Message Bus* and *Event Mediator*\. A *ESB* blends a *Middleware* and an [*Orchestrator*](<Orchestrator>) and adds an [*Adapter*](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>) per service as a topping\. It emerged to connect components that originated in incompatible networks of organizations that had been acquired by a corporation\.
+[*Enterprise Service Bus*](https://www.confluent.io/learn/enterprise-service-bus/) \(*ESB*\) \[[FSA](<Appendix B. Books referenced#fsa>)\] is a mixture of *Message Bus* and *Event Mediator*\. A *ESB* blends a *Middleware* and an [*Orchestrator*](<Orchestrator>) and adds an [*Adapter*](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>) per service as a topping\. It emerged to connect components that originated in incompatible networks of organizations that had been acquired by a corporation\.
 
 See the [chapter about *Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)#enterprise-soa>)\.
 

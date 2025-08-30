@@ -34,7 +34,7 @@ Applicable to:
 | The multiple *Orchestrators* are smaller and more cohesive than the original universal one |  |
 
 
-<ins>References:</ins> The [original article](https://samnewman.io/patterns/architectural/bff/), a [smaller one](https://learn.microsoft.com/en-us/azure/architecture/patterns/backends-for-frontends) from Microsoft and an [excerpt](https://microservices.io/patterns/apigateway.html) from \[[MP](<Appendix B. Books referenced#lddd>)\]\. Here are [reference diagrams](https://github.com/wso2/reference-architecture/blob/master/api-driven-microservice-architecture.md) from WSO2 \(notice multiple *Microgateway* \+ *Integration Microservice* pairs\)\.
+<ins>References:</ins> The [original article](https://samnewman.io/patterns/architectural/bff/), a [smaller one](https://learn.microsoft.com/en-us/azure/architecture/patterns/backends-for-frontends) from Microsoft and an [excerpt](https://microservices.io/patterns/apigateway.html) from \[[MP](<Appendix B. Books referenced#mp>)\]\. Here are [reference diagrams](https://github.com/wso2/reference-architecture/blob/master/api-driven-microservice-architecture.md) from WSO2 \(notice multiple *Microgateway* \+ *Integration Microservice* pairs\)\.
 
 If some aspect\(s\) of serving our system’s clients strongly vary by client type \(e\.g\. OLAP vs OLTP, user vs admin, buyer vs seller vs customer support\), it makes sense to use a dedicated component \(the titular *Backend for Frontend* or *BFF*\) per client type to encapsulate the variation\. Protocol variations call for multiple [*Proxies*](<Proxy>), workflow variations – for several [*Orchestrators*](<Orchestrator>), both coming together – for [*API Gateways*](<Combined Component#api-gateway>) or *Proxy \+ Orchestrator* pairs\. It is even possible to vary the *BFF*’s programming language on a per client basis\. The drawback is that once the clients get their dedicated *BFFs* it becomes hard to share a common functionality between them, unless you are willing to add yet another new utility [*service*](<Services>) or [*layer*](<Layers>) that can be used by each of them \(and that will strongly smell of [*SOA*](<Service-Oriented Architecture (SOA)>)\)\.
 
@@ -120,7 +120,7 @@ Clients vary in access mode \(protocol\) and workflow and there is a third\-part
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/BFF - Event mediators.png" alt="BFF - Event mediators" width=100%/>
 </p>
 
-\[[FSA](<Appendix B. Books referenced#eip>)\] mentions that multiple [*Event Mediators*](<Combined Component#event-mediator>) may be deployed in [*Event\-Driven Architecture*](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>) to split the codebase and improve stability\.
+\[[FSA](<Appendix B. Books referenced#fsa>)\] mentions that multiple [*Event Mediators*](<Combined Component#event-mediator>) may be deployed in [*Event\-Driven Architecture*](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>) to split the codebase and improve stability\.
 
 ## Evolutions
 
@@ -129,7 +129,7 @@ Clients vary in access mode \(protocol\) and workflow and there is a third\-part
 - The *BFF*s can be merged into a single [*Orchestrator*](<Orchestrator>) if their functionality becomes mostly identical\.
 - A shared *orchestration* [*layer*](<Layers>) with common functionality may be added for use by the *BFF*s\.
 - A layer of *Integration Services* under the *BFF*s simplifies them by providing shared high\-level APIs for the resulting [*Cells*](<Services#cell-wso2-definition-service-of-services-domain-uber-definition-cluster>)\.
-- [*Sidecars*](<Proxy#on-the-system-side-sidecar>) \[[DDS](<Appendix B. Books referenced#ddia>)\] \(of [*Service Mesh*](<Mesh#service-mesh>)\) are a way to share libraries among the *BFF*s\.
+- [*Sidecars*](<Proxy#on-the-system-side-sidecar>) \[[DDS](<Appendix B. Books referenced#dds>)\] \(of [*Service Mesh*](<Mesh#service-mesh>)\) are a way to share libraries among the *BFF*s\.
 
 
 <p align="center">

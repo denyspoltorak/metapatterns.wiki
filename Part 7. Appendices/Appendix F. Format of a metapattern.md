@@ -5,7 +5,7 @@ The descriptions of most metapatterns follow the same format:
 The structural diagram \(in *abstractness\-subdomain\-sharding* [coordinates](<Metapatterns#the-system-of-coordinates>)\) of a typical application of the metapattern\. Please note that in practice the number and types of components and their interactions may vary:
 
 - Even though most diagrams show 3 *layers* or *services*, there are many 2\-layered or 4\-layered systems, while the number of services may often be greater than 10\.
-- [*Extension metapatterns*](<Real-world inspirations for architectural patterns#extension-metapatterns>) add a *layer* \(or a *layer of services*\) to an existing system, which is shown as [*Services*](<Services>), but may instead comprise [*Shards*](<Shards>), [*Layers*](<Layers>) or even a [*Monolith*](<Monolith>)\.
+- [*Extension metapatterns*](<Part 3. Extension Metapatterns>) add a *layer* \(or a *layer of services*\) to an existing system, which is shown as [*Services*](<Services>), but may instead comprise [*Shards*](<Shards>), [*Layers*](<Layers>) or even a [*Monolith*](<Monolith>)\.
 - Subtypes of [*Hierarchy*](<Hierarchy>) or [*Mesh*](<Mesh>) differ in their topologies\. Only one is shown\.
 - Components of metapatterns may communicate in various ways that include in\-process calls, RPC, asynchronous messaging or streams\. Only one of them is shown\. Optional communication pathways may appear as dashed arrows\.
 
@@ -18,7 +18,7 @@ Most diagrams feature the following colors:
 - *Data* is gray\. It includes business\-critical in\-memory state \(e\.g\. user’s session\) and persistent storage \(in a database or files\)\.
 
 
-*Use cases* and *domain logic* comprise *business logic* \[[PEAA](<Appendix B. Books referenced#mp>)\] – the code that makes your software different from whatever else is on the market\. It is this part of the system which your customers pay for, and it usually is much larger than the other parts, which makes business logic the primary focus of development\.
+*Use cases* and *domain logic* comprise *business logic* \[[PEAA](<Appendix B. Books referenced#peaa>)\] – the code that makes your software different from whatever else is on the market\. It is this part of the system which your customers pay for, and it usually is much larger than the other parts, which makes business logic the primary focus of development\.
 
 In [*choreographed*](<Arranging communication#choreography>) systems use cases are defined by the web of communication channels instead of code inside the system’s components\. That is represented by green arrows and overall lack of green areas on corresponding diagrams\.
 

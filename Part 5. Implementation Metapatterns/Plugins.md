@@ -4,7 +4,7 @@
 
 *Overspecialize, and you breed in weakness\.* Customize the system through attachable modules\.
 
-<ins>Known as:</ins> Plug\-In Architecture \[[FSA](<Appendix B. Books referenced#eip>)\], \(misapplied\) Microkernel \(Architecture\) \[[POSA1](<Appendix B. Books referenced#peaa>), [POSA4](<Appendix B. Books referenced#posa3>), [SAP](<Appendix B. Books referenced#sahp>), [FSA](<Appendix B. Books referenced#eip>)\], Plugin \[[PEAA](<Appendix B. Books referenced#mp>)\], Addons, Strategy \[[GoF](<Appendix B. Books referenced#fsa>), [POSA4](<Appendix B. Books referenced#posa3>)\], Reflection \[[POSA1](<Appendix B. Books referenced#peaa>), [POSA4](<Appendix B. Books referenced#posa3>)\], Aspects, Hooks\.
+<ins>Known as:</ins> Plug\-In Architecture \[[FSA](<Appendix B. Books referenced#fsa>)\], \(misapplied\) Microkernel \(Architecture\) \[[POSA1](<Appendix B. Books referenced#posa1>), [POSA4](<Appendix B. Books referenced#posa4>), [SAP](<Appendix B. Books referenced#sap>), [FSA](<Appendix B. Books referenced#fsa>)\], Plugin \[[PEAA](<Appendix B. Books referenced#peaa>)\], Addons, Strategy \[[GoF](<Appendix B. Books referenced#gof>), [POSA4](<Appendix B. Books referenced#posa4>)\], Reflection \[[POSA1](<Appendix B. Books referenced#posa1>), [POSA4](<Appendix B. Books referenced#posa4>)\], Aspects, Hooks\.
 
 <ins>Variants:</ins> [*Hexagonal Architecture*](<Hexagonal Architecture>) and [*Microkernel*](<Microkernel>) got dedicated chapters\. Plugins have many variations\.
 
@@ -20,7 +20,7 @@
 | The custom pieces may be written in a different programming language or DSL |  |
 
 
-<ins>References:</ins> \[[SAP](<Appendix B. Books referenced#sahp>)\] and \[[FSA](<Appendix B. Books referenced#eip>)\] [mistakenly](<Ambiguous patterns#microkernel>) call this pattern *Microkernel* and dedicate chapters to it\.
+<ins>References:</ins> \[[SAP](<Appendix B. Books referenced#sap>)\] and \[[FSA](<Appendix B. Books referenced#fsa>)\] [mistakenly](<Ambiguous patterns#microkernel>) call this pattern *Microkernel* and dedicate chapters to it\.
 
 Most systems require some extent of customizability all the way from the basic codec selection by a video player to the screens full of tools and wizards unlocked once you upgrade your subscription plan\. This is achieved by keeping the *core* functionality separate from its extensions, which are developed by either your team or external enthusiasts to modify behavior of the system\. The cost of flexibility is paid in complexity of design – the need to predict which aspects should be customizable and which APIs are good for known \(and unknown\) uses by the extensions\. Heavy communication between the core and *plugins* negatively impacts performance\.
 
@@ -75,7 +75,7 @@ Each *plugin* depends on the *core*’s *API* \(for *Addons*\) or *SPI* \(for *P
 
 ## Variants
 
-*Plugins* are highly variable and omnipresent if we take *Strategy* \[[GoF](<Appendix B. Books referenced#fsa>)\] for a kind of plugin:
+*Plugins* are highly variable and omnipresent if we take *Strategy* \[[GoF](<Appendix B. Books referenced#gof>)\] for a kind of plugin:
 
 ### By the direction of control
 
@@ -118,8 +118,8 @@ Plugins may be *built in* or selected dynamically:
 
 Plugins come in different sizes:
 
-- Small functions or classes are built into the core\. They seem to implement the *Strategy* \[[GoF](<Appendix B. Books referenced#fsa>)\] / *Plugins* \[[PEAA](<Appendix B. Books referenced#mp>)\] design patterns\.
-- [*Aspects*](https://en.wikipedia.org/wiki/Aspect_(computer_programming)), such as logging and memory management, pervade a system and are accessed from many places in its code\. *Reflection* \[[POSA1](<Appendix B. Books referenced#peaa>), [POSA4](<Appendix B. Books referenced#posa3>)\] probably belongs there\.
+- Small functions or classes are built into the core\. They seem to implement the *Strategy* \[[GoF](<Appendix B. Books referenced#gof>)\] / *Plugins* \[[PEAA](<Appendix B. Books referenced#peaa>)\] design patterns\.
+- [*Aspects*](https://en.wikipedia.org/wiki/Aspect_(computer_programming)), such as logging and memory management, pervade a system and are accessed from many places in its code\. *Reflection* \[[POSA1](<Appendix B. Books referenced#posa1>), [POSA4](<Appendix B. Books referenced#posa4>)\] probably belongs there\.
 - Modules are plugged in as separate system components\. This kind of *Plugins* matches the topic of this book and is further developed by [*Hexagonal Architecture*](<Hexagonal Architecture>) and [*Microkernel*](<Microkernel>)\.
 
 

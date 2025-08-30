@@ -4,13 +4,13 @@
 
 *Yet another layer of indirection\.* Don’t mix the business logic and implementation details\.
 
-<ins>Known as:</ins> Layers \[[POSA1](<Appendix B. Books referenced#peaa>), [POSA4](<Appendix B. Books referenced#posa3>)\], Layered Architecture \[[SAP](<Appendix B. Books referenced#sahp>), [FSA](<Appendix B. Books referenced#eip>), [LDDD](<Appendix B. Books referenced#gof>)\], Multitier Architecture, and N\-tier Architecture \[[LDDD](<Appendix B. Books referenced#gof>)\]\.
+<ins>Known as:</ins> Layers \[[POSA1](<Appendix B. Books referenced#posa1>), [POSA4](<Appendix B. Books referenced#posa4>)\], Layered Architecture \[[SAP](<Appendix B. Books referenced#sap>), [FSA](<Appendix B. Books referenced#fsa>), [LDDD](<Appendix B. Books referenced#lddd>)\], Multitier Architecture, and N\-tier Architecture \[[LDDD](<Appendix B. Books referenced#lddd>)\]\.
 
 <ins>Variants:</ins> Open or closed, the number of layers\.
 
 By isolation:
 
-- Synchronous layers / Layered Monolith \[[FSA](<Appendix B. Books referenced#eip>)\],
+- Synchronous layers / Layered Monolith \[[FSA](<Appendix B. Books referenced#fsa>)\],
 - Asynchronous layers,
 - A process per layer,
 - Distributed tiers\.
@@ -18,7 +18,7 @@ By isolation:
 
 Examples:
 
-- Domain\-Driven Design \(DDD\) Layers \[[DDD](<Appendix B. Books referenced>)\],
+- Domain\-Driven Design \(DDD\) Layers \[[DDD](<Appendix B. Books referenced#ddd>)\],
 - Three\-Tier Architecture,
 - Embedded Systems\.
 
@@ -39,7 +39,7 @@ Examples:
 | Layers with no business logic are reusable |  |
 
 
-<ins>References:</ins> \[[POSA1](<Appendix B. Books referenced#peaa>)\] and \[[FSA](<Appendix B. Books referenced#eip>)\] discuss layered software in depth; \[[DDD](<Appendix B. Books referenced>)\] promotes the layered style; most of the architectures in Herberto Graça’s [Software Architecture Chronicles](https://herbertograca.com/2017/07/03/the-software-architecture-chronicles/) are layered\. The Wiki has a reasonably [good article](https://en.wikipedia.org/wiki/Multitier_architecture)\.
+<ins>References:</ins> \[[POSA1](<Appendix B. Books referenced#posa1>)\] and \[[FSA](<Appendix B. Books referenced#fsa>)\] discuss layered software in depth; \[[DDD](<Appendix B. Books referenced#ddd>)\] promotes the layered style; most of the architectures in Herberto Graça’s [Software Architecture Chronicles](https://herbertograca.com/2017/07/03/the-software-architecture-chronicles/) are layered\. The Wiki has a reasonably [good article](https://en.wikipedia.org/wiki/Multitier_architecture)\.
 
 *Layering* a system creates interfaces between its levels of abstractness \(high\-level use cases, lower\-level domain logic, infrastructure\) while also retaining monolithic cohesiveness within each of the levels\. That allows both for easy debugging inside each individual layer \(no need to jump into another programming language or re\-attach the debugger to a remote server\) and enough flexibility to have a dedicated development team, tools, deployment, and scaling policies for each\. Though layered code is slightly better than that of [*Monolith*](<Monolith>), thanks to the separation of concerns, one of the upper \(business logic\) layers may nonetheless grow too large for efficient development\.
 
@@ -81,7 +81,7 @@ There is a number of optimizations to skip interlayer calls:
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Layers-batching.png" alt="Layers-batching" width=100%/>
 </p>
 
-*Batching*: an upper layer forms a queue of commands and sends it as a single job to the layer below it\. This takes place in drivers for complex low\-level hardware, like printers, or in database access as *stored procedures*\. \[[POSA4](<Appendix B. Books referenced#posa3>)\] describes the approach as *Combined Method*, *Enumeration Method* and *Batch Method* patterns\. Programming languages and frameworks may implement *foreach* and *map/reduce* which allow for a single command to operate on multiple pieces of data\.
+*Batching*: an upper layer forms a queue of commands and sends it as a single job to the layer below it\. This takes place in drivers for complex low\-level hardware, like printers, or in database access as *stored procedures*\. \[[POSA4](<Appendix B. Books referenced#posa4>)\] describes the approach as *Combined Method*, *Enumeration Method* and *Batch Method* patterns\. Programming languages and frameworks may implement *foreach* and *map/reduce* which allow for a single command to operate on multiple pieces of data\.
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Layers-injection.png" alt="Layers-injection" width=100%/>
@@ -97,7 +97,7 @@ Usually an upper layer depends on the *API* \(application programming interface\
 
 Some domains, including embedded systems and telecom, require their lower layers to be polymorphic as they deal with varied hardware or communication protocols\. In that case an upper layer \(e\.g\. OS kernel\) defines a *service provider interface* \(*SPI*\) which is implemented by every variant of the lower layer \(e\.g\. a device driver\)\. That allows for a single implementation of the upper layer to be interoperable with any subclass of the lower layer\. Such an approach enables [*Plugins*](<Plugins>), [*Microkernel*](<Microkernel>), and [*Hexagonal Architecture*](<Hexagonal Architecture>)\. 
 
-There may also be an [*Adapter*](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>) layer between your system’s SPI and an external API\. It is called *Anticorruption Layer* \[[DDD](<Appendix B. Books referenced>)\], [*Database Abstraction Layer*](https://en.wikipedia.org/wiki/Database_abstraction_layer) / *Database Access Layer* \[[POSA4](<Appendix B. Books referenced#posa3>)\] / *Data Mapper* \[[PEAA](<Appendix B. Books referenced#mp>)\], *OS Abstraction Layer* or *Platform Abstraction Layer / Hardware Abstraction Layer*, depending on what kind of component it adapts\.
+There may also be an [*Adapter*](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>) layer between your system’s SPI and an external API\. It is called *Anticorruption Layer* \[[DDD](<Appendix B. Books referenced#ddd>)\], [*Database Abstraction Layer*](https://en.wikipedia.org/wiki/Database_abstraction_layer) / *Database Access Layer* \[[POSA4](<Appendix B. Books referenced#posa4>)\] / *Data Mapper* \[[PEAA](<Appendix B. Books referenced#peaa>)\], *OS Abstraction Layer* or *Platform Abstraction Layer / Hardware Abstraction Layer*, depending on what kind of component it adapts\.
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Layers-1.png" alt="Layers-1" width=89%/>
@@ -128,7 +128,7 @@ If you ever need to *scale* \(run multiple instances of\) a layer, you may notic
 
 *Layers* are <ins>bad</ins> for:
 
-- *Large projects\.* You are still going to enter *monolithic hell* \[[MP](<Appendix B. Books referenced#lddd>)\] if you reach 1 000 000 lines of code\.
+- *Large projects\.* You are still going to enter *monolithic hell* \[[MP](<Appendix B. Books referenced#mp>)\] if you reach 1 000 000 lines of code\.
 - *Low\-latency decision making*\. If your business logic needs to be applied in real time, you cannot tolerate the extra latency caused by the interlayer communication\.
 
 
@@ -216,7 +216,7 @@ The notion of layering seems to be so natural to our minds that most known archi
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/DDD.png" alt="DDD" width=86%/>
 </p>
 
-\[[DDD](<Appendix B. Books referenced>)\] recognizes four layers with the upper layers closer to the user:
+\[[DDD](<Appendix B. Books referenced#ddd>)\] recognizes four layers with the upper layers closer to the user:
 
 - *Presentation* \(*User Interface*\) – the user\-facing component \(frontend, UI\)\. It should be highly responsive to the user's input\. See [*Separated Presentation*](<Hexagonal Architecture#examples--separated-presentation>)\.
 - *Application* \(*Integration*, *Service*\) – the high\-level scenarios which build upon the API of the *domain* layer\. It should be easy to change and to deploy\. See [*Orchestrator*](<Orchestrator>)\.
@@ -301,7 +301,7 @@ It is also common to:
 
 ### Evolutions that help large projects
 
-The main drawback \(and benefit as well\) of *Layers* is that much or all of the business logic is kept together in one or two components\. That allows for easy debugging and fast development in the initial stages of the project but slows down and complicates work as the project grows in size \[[MP](<Appendix B. Books referenced#lddd>)\]\. The only way for a growing project to survive and continue evolving at a reasonable speed is to divide its business logic into several smaller, [thus less complex](<Modules and complexity>), components that match subdomains \(*bounded contexts* \[[DDD](https://docs.google.com/document/d/1hzBn-RzzNDcArAWcvXaXgw2nl6O_ryDKE51Xve18zOs/edit?pli=1&tab=t.0#bookmark=kix.zhw27orifw3i)\]\)\. There are several options for such a change, with their applicability depending on the domain:
+The main drawback \(and benefit as well\) of *Layers* is that much or all of the business logic is kept together in one or two components\. That allows for easy debugging and fast development in the initial stages of the project but slows down and complicates work as the project grows in size \[[MP](<Appendix B. Books referenced#mp>)\]\. The only way for a growing project to survive and continue evolving at a reasonable speed is to divide its business logic into several smaller, [thus less complex](<Modules and complexity>), components that match subdomains \(*bounded contexts* \[[DDD](https://docs.google.com/document/d/1hzBn-RzzNDcArAWcvXaXgw2nl6O_ryDKE51Xve18zOs/edit?pli=1&tab=t.0#bookmark=kix.zhw27orifw3i)\]\)\. There are several options for such a change, with their applicability depending on the domain:
 
 - The middle layer with the main business logic can be divided into [*Services*](<Services>) leaving the upper [*Orchestrator*](<Orchestrator>) and lower [*database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) layers intact for future evolutions\.
 

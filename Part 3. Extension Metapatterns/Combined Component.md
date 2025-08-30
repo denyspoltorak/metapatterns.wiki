@@ -4,14 +4,14 @@
 
 <ins>Variants:</ins> 
 
-- Message Bus \[[EIP](<Appendix B. Books referenced#deds>)\], 
-- API Gateway \[[MP](<Appendix B. Books referenced#lddd>)\], 
-- Event Mediator \[[FSA](<Appendix B. Books referenced#eip>)\], 
+- Message Bus \[[EIP](<Appendix B. Books referenced#eip>)\], 
+- API Gateway \[[MP](<Appendix B. Books referenced#mp>)\], 
+- Event Mediator \[[FSA](<Appendix B. Books referenced#fsa>)\], 
 - Persistent Event Log / Shared Event Store,
-- Front Controller \[[SAHP](<Appendix B. Books referenced#posa5>) but [not](<Ambiguous patterns#front-controller>) [PEAA](<Appendix B. Books referenced#mp>)\],
-- [Enterprise Service Bus](https://www.confluent.io/learn/enterprise-service-bus/) \[[FSA](<Appendix B. Books referenced#eip>)\],
-- Service Mesh \[[FSA](<Appendix B. Books referenced#eip>)\],
-- Middleware of Space\-Based Architecture \[[SAP](<Appendix B. Books referenced#sahp>), [FSA](<Appendix B. Books referenced#eip>)\]\.
+- Front Controller \[[SAHP](<Appendix B. Books referenced#sahp>) but [not](<Ambiguous patterns#front-controller>) [PEAA](<Appendix B. Books referenced#peaa>)\],
+- [Enterprise Service Bus](https://www.confluent.io/learn/enterprise-service-bus/) \[[FSA](<Appendix B. Books referenced#fsa>)\],
+- Service Mesh \[[FSA](<Appendix B. Books referenced#fsa>)\],
+- Middleware of Space\-Based Architecture \[[SAP](<Appendix B. Books referenced#sap>), [FSA](<Appendix B. Books referenced#fsa>)\]\.
 
 
 <ins>Structure:</ins> Two or more \(usually\) extension patterns combined into a single component\.
@@ -25,7 +25,7 @@
 | Less DevOps effort | May become overcomplicated |
 
 
-<ins>References:</ins> Mostly \[[FSA](<Appendix B. Books referenced#eip>)\], [Microsoft](https://learn.microsoft.com/en-us/azure/architecture/microservices/design/gateway) on *API Gateway*, \[[DEDS](<Appendix B. Books referenced#dds>)\] on *Shared Event Store*\.
+<ins>References:</ins> Mostly \[[FSA](<Appendix B. Books referenced#fsa>)\], [Microsoft](https://learn.microsoft.com/en-us/azure/architecture/microservices/design/gateway) on *API Gateway*, \[[DEDS](<Appendix B. Books referenced#deds>)\] on *Shared Event Store*\.
 
 Two or three metapatterns may be blended together into a *Combined Component* which is usually a ready\-to\-use framework which tries to cover \(and subtly create\) as many project needs as possible to make sure it will never be dropped from the project\. On one hand, such a framework may provide a significant boost to the speed of development\. On the other – it is going to force you into its own area of applicability and keep you bound within it\.
 
@@ -62,7 +62,7 @@ Combined components vary in their structure and properties:
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Message Bus.png" alt="Message Bus" width=100%/>
 </p>
 
-A *Message Bus* \[[EIP](<Appendix B. Books referenced#deds>)\] is a [*Middleware*](<Middleware>) which employs an [*Adapter*](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>) per [*service*](<Services>) allowing services that differ in protocols to intercommunicate\.
+A *Message Bus* \[[EIP](<Appendix B. Books referenced#eip>)\] is a [*Middleware*](<Middleware>) which employs an [*Adapter*](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>) per [*service*](<Services>) allowing services that differ in protocols to intercommunicate\.
 
 ### API Gateway
 
@@ -70,7 +70,7 @@ A *Message Bus* \[[EIP](<Appendix B. Books referenced#deds>)\] is a [*Middleware
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Multifunctional - API Gateway.png" alt="Multifunctional - API Gateway" width=100%/>
 </p>
 
-*API Gateway* \[[MP](<Appendix B. Books referenced#lddd>)\] is a component which processes client requests \(and encapsulates the client protocol\(s\)\) much like a [*Gateway*](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>) \(a kind of [*Proxy*](<Proxy>)\) but it also splits each client request into multiple requests to the underlying services like an [*API Composer*](<Orchestrator#api-composer-remote-facade-gateway-aggregation-composed-message-processor-scatter-gather-mapreduce>) or a [*Process Manager*](<Orchestrator#process-manager-orchestrator>) \([*Orchestrators*](<Orchestrator>)\)\.
+*API Gateway* \[[MP](<Appendix B. Books referenced#mp>)\] is a component which processes client requests \(and encapsulates the client protocol\(s\)\) much like a [*Gateway*](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>) \(a kind of [*Proxy*](<Proxy>)\) but it also splits each client request into multiple requests to the underlying services like an [*API Composer*](<Orchestrator#api-composer-remote-facade-gateway-aggregation-composed-message-processor-scatter-gather-mapreduce>) or a [*Process Manager*](<Orchestrator#process-manager-orchestrator>) \([*Orchestrators*](<Orchestrator>)\)\.
 
 If the orchestration logic of an *API Gateway* needs to become more complex, it makes sense to split it into a separate *Gateway* and *Orchestrator*, rewriting the latter as a custom [*Application Service*](<Orchestrator#integration-micro-service-application-service>)\. When there are multiple types of clients that strongly differ in workflows and protocols, one *API Gateway* per client type is used, resulting in [*Backends for Frontends*](<Backends for Frontends (BFF)>)\. A [*Cell\-Based Architecture*](<Hierarchy#in-depth-hierarchy-cell-based-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services>) relies on *API Gateways* for isolation of its [*Cells*](<Services#cell-wso2-definition-service-of-services-domain-uber-definition-cluster>)\.
 
@@ -82,7 +82,7 @@ Example: a thorough article from [Microsoft](https://learn.microsoft.com/en-us/a
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Multifunctional - Event Mediator.png" alt="Multifunctional - Event Mediator" width=100%/>
 </p>
 
-An *Event Mediator* \[[FSA](<Appendix B. Books referenced#eip>)\] is an *orchestrating* [*Middleware*](<Middleware>)\. It not only receives requests from clients and turns each request into a multi\-step use case \(as does [*Orchestrator*](<Orchestrator>)\) but it also manages instances of the services and acts as the medium which calls them\. Moreover, it seems to be aware of all the kinds of messages in the system and which service each message must be forwarded to, resulting in an overwhelming complexity concentrated in a single component which does not even follow the separation of concerns principle\. \[[FSA](<Appendix B. Books referenced#eip>)\] proposes countering that by using multiple *Event Mediators* [split over the following dimensions](<Orchestrator#variants-by-structure-can-be-combined>):
+An *Event Mediator* \[[FSA](<Appendix B. Books referenced#fsa>)\] is an *orchestrating* [*Middleware*](<Middleware>)\. It not only receives requests from clients and turns each request into a multi\-step use case \(as does [*Orchestrator*](<Orchestrator>)\) but it also manages instances of the services and acts as the medium which calls them\. Moreover, it seems to be aware of all the kinds of messages in the system and which service each message must be forwarded to, resulting in an overwhelming complexity concentrated in a single component which does not even follow the separation of concerns principle\. \[[FSA](<Appendix B. Books referenced#fsa>)\] proposes countering that by using multiple *Event Mediators* [split over the following dimensions](<Orchestrator#variants-by-structure-can-be-combined>):
 
 - Client applications or bounded contexts, dividing the *Event Mediator*’s responsibility by subdomain\.
 - Complexity of a use case, with simple scenarios handled by a simple first\-line *Event Mediator* and the more complicated scenarios being forwarded to second\- and third\-line *Event Mediators* which employ advanced [*orchestration engines*](<Orchestrator>)\.
@@ -92,7 +92,7 @@ Either case, strangely, results in multiple *Middlewares* connected to the same 
 
 The *Event Mediator* pattern seems to be well established but, obviously, it may become quite messy for larger projects with nontrivial interactions\. Such cases may also be solved by separating the *Middleware* from the *Orchestrator* and [dividing the latter](<Orchestrator#variants-by-structure-can-be-combined>) into [*Backends for Frontends*](<Backends for Frontends (BFF)>) or [*Top\-Down Hierarchy*](<Hierarchy#top-down-hierarchy-orchestrator-of-orchestrators-presentation-abstraction-control-pac-hierarchical-model-view-controller-hmvc>)\.
 
-Example: Mediator Topology in the \[[FSA](<Appendix B. Books referenced#eip>)\] chapter on Event\-Driven Architecture\.
+Example: Mediator Topology in the \[[FSA](<Appendix B. Books referenced#fsa>)\] chapter on Event\-Driven Architecture\.
 
 ### Persistent Event Log, Shared Event Store
 
@@ -106,7 +106,7 @@ On the other hand, a shared *Event Store*, which persists changes of internal st
 
 Either case makes changing the event schema troublesome because either all the services that read the event will need to support multiple \(historical\) schemas or you’ll have to overwrite the entire event history, translating the old schema into a new one\.
 
-Example: \[[DEDS](<Appendix B. Books referenced#dds>)\] shows this implemented with Apache Kafka\.
+Example: \[[DEDS](<Appendix B. Books referenced#deds>)\] shows this implemented with Apache Kafka\.
 
 ### Front Controller
 
@@ -114,7 +114,7 @@ Example: \[[DEDS](<Appendix B. Books referenced#dds>)\] shows this implemented w
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Front Controller.png" alt="Front Controller" width=100%/>
 </p>
 
-*Front Controller* \[[SAHP](<Appendix B. Books referenced#posa5>) but [not](<Ambiguous patterns#front-controller>) [PEAA](<Appendix B. Books referenced#mp>)\] is the name for the first \(client\-facing\) service of a [*pipeline*](<Pipeline>) in [*Choreographed Event\-Driven Architecture*](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>) when that service collects information about the status of each request it has processed and forwarded down the *pipeline\.* The status is received by listening for notifications from the downstream services and is readily available for the *Front Controller*’s clients, resembling the function of [*Query Service*](<Polyglot Persistence#query-service-front-controller-data-warehouse-data-lake-aggregate-data-product-quantum-dpq-of-data-mesh>) \([*Polyglot Persistence*](<Polyglot Persistence>)\) and [*Application Service*](<Orchestrator#integration-micro-service-application-service>) \([*Orchestrator*](<Orchestrator>)\)\.
+*Front Controller* \[[SAHP](<Appendix B. Books referenced#sahp>) but [not](<Ambiguous patterns#front-controller>) [PEAA](<Appendix B. Books referenced#peaa>)\] is the name for the first \(client\-facing\) service of a [*pipeline*](<Pipeline>) in [*Choreographed Event\-Driven Architecture*](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>) when that service collects information about the status of each request it has processed and forwarded down the *pipeline\.* The status is received by listening for notifications from the downstream services and is readily available for the *Front Controller*’s clients, resembling the function of [*Query Service*](<Polyglot Persistence#query-service-front-controller-data-warehouse-data-lake-aggregate-data-product-quantum-dpq-of-data-mesh>) \([*Polyglot Persistence*](<Polyglot Persistence>)\) and [*Application Service*](<Orchestrator#integration-micro-service-application-service>) \([*Orchestrator*](<Orchestrator>)\)\.
 
 ### Enterprise Service Bus \(ESB\)
 
@@ -122,9 +122,9 @@ Example: \[[DEDS](<Appendix B. Books referenced#dds>)\] shows this implemented w
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Multifunctional - Enterprise Service Bus.png" alt="Multifunctional - Enterprise Service Bus" width=100%/>
 </p>
 
-An [*Enterprise Service Bus*](https://www.confluent.io/learn/enterprise-service-bus/) \(*ESB*\) \[[FSA](<Appendix B. Books referenced#eip>)\] is a mixture of *Message Bus* \(with a stack of *Adapters* per service\) and *Event Mediator* \(built\-in *Orchestrator*\) which turns this kind of [*Middleware*](<Middleware>) into the core of the system\. The combination of a central role in organizations and its complexity was among the main reasons for the demise of [*Enterprise Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)>)\.
+An [*Enterprise Service Bus*](https://www.confluent.io/learn/enterprise-service-bus/) \(*ESB*\) \[[FSA](<Appendix B. Books referenced#fsa>)\] is a mixture of *Message Bus* \(with a stack of *Adapters* per service\) and *Event Mediator* \(built\-in *Orchestrator*\) which turns this kind of [*Middleware*](<Middleware>) into the core of the system\. The combination of a central role in organizations and its complexity was among the main reasons for the demise of [*Enterprise Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)>)\.
 
-Example: Orchestration\-Driven Service\-Oriented Architecture in \[[FSA](<Appendix B. Books referenced#eip>)\], [how it is born](http://memeagora.blogspot.com/2009/01/tactics-vs-strategy-soa-tarpit-of.html) and [how it dies](http://memeagora.blogspot.com/2009/03/triumph-of-hope-over-reason-soa-tarpit.html) by Neal Ford\.
+Example: Orchestration\-Driven Service\-Oriented Architecture in \[[FSA](<Appendix B. Books referenced#fsa>)\], [how it is born](http://memeagora.blogspot.com/2009/01/tactics-vs-strategy-soa-tarpit-of.html) and [how it dies](http://memeagora.blogspot.com/2009/03/triumph-of-hope-over-reason-soa-tarpit.html) by Neal Ford\.
 
 ### Service Mesh
 
@@ -132,7 +132,7 @@ Example: Orchestration\-Driven Service\-Oriented Architecture in \[[FSA](<Append
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Multifunctional - Service Mesh.png" alt="Multifunctional - Service Mesh" width=100%/>
 </p>
 
-A *Service Mesh* \[[FSA](<Appendix B. Books referenced#eip>)\] is a [*Middleware*](<Middleware>) that employs one or more [*Sidecars*](<Proxy#on-the-system-side-sidecar>) \[[DDS](<Appendix B. Books referenced#ddia>)\] per service as a place for *cross\-cutting concerns* \(logging, observability, encryption, protocol translation\)\. A service accesses its *Sidecar* without performance and stability penalties as they are running on the same machine\. The totality of deployed *Sidecars* makes a system\-wide virtual layer of shared libraries: though the *Sidecars* are physically separate, they are often identical and stateless, so that a service that accesses one *Sidecar* may be thought of as accessing all of them\.
+A *Service Mesh* \[[FSA](<Appendix B. Books referenced#fsa>)\] is a [*Middleware*](<Middleware>) that employs one or more [*Sidecars*](<Proxy#on-the-system-side-sidecar>) \[[DDS](<Appendix B. Books referenced#dds>)\] per service as a place for *cross\-cutting concerns* \(logging, observability, encryption, protocol translation\)\. A service accesses its *Sidecar* without performance and stability penalties as they are running on the same machine\. The totality of deployed *Sidecars* makes a system\-wide virtual layer of shared libraries: though the *Sidecars* are physically separate, they are often identical and stateless, so that a service that accesses one *Sidecar* may be thought of as accessing all of them\.
 
 A *Service* [*Mesh*](<Mesh>) is also responsible for dynamic scaling \(it creates new instances if the load increases and destroys them if they become idle\) and failure recovery of the services\. Last but not least, it provides a messaging infrastructure for the [*Microservices*](<Services#microservices>) to intercommunicate\.
 
@@ -142,12 +142,12 @@ A *Service* [*Mesh*](<Mesh>) is also responsible for dynamic scaling \(it create
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Multifunctional - Space-Based Architecture.png" alt="Multifunctional - Space-Based Architecture" width=100%/>
 </p>
 
-[*Space\-Based Architecture*](<Mesh#space-based-architecture>) \[[SAP](<Appendix B. Books referenced#sahp>), [FSA](<Appendix B. Books referenced#eip>)\] relies on the most complex *Middleware* known – it incorporates all four of the *extension metapatterns*:
+[*Space\-Based Architecture*](<Mesh#space-based-architecture>) \[[SAP](<Appendix B. Books referenced#sap>), [FSA](<Appendix B. Books referenced#fsa>)\] relies on the most complex *Middleware* known – it incorporates all four of the *extension metapatterns*:
 
 - The *Messaging Grid* is a [*Proxy*](<Proxy>) \(combination of [*Gateway*](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>), [*Dispatcher*](<Proxy#dispatcher-reverse-proxy-ingress-controller-edge-service-microgateway>), and [*Load Balancer*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>)\) that receives, preprocesses, and persists client requests\. Simple requests are forwarded to a less loaded *Processing Unit* \(service with business logic\) while complex ones go to the *Processing Grid*\.
 - A *Processing Grid* is an [*Orchestrator*](<Orchestrator>) which manages multi\-step workflows for complex requests\.
 - A [*Data Grid*](<Shared Repository#data-grid-of-space-based-architecture-sba-replicated-cache-distributed-cache>) is a [distributed](<Mesh>) in\-memory [database](<Shared Repository>)\. It is built of caching nodes which are co\-located with instances of *Processing Units*, making the database access extremely fast\. However, the speed and scalability is paid for with stability – any data in RAM is prone to disappearing\. Therefore the *Data Grid* backs up all the changes to a slower *Persistent Database*\.
-- A *Deployment Manager* is a [*Middleware*](<Middleware>) that creates and destroys instances of *Processing Units* \(which are paired to the nodes of the *Data Grid*\), just like [*Service Mesh*](<Mesh#service-mesh>) does for [*Microservices*](<Services#microservices>) \(which are paired to [*Sidecars*](<Proxy#on-the-system-side-sidecar>) \[[DDS](<Appendix B. Books referenced#ddia>)\]\)\. However, in contrast to *Service Mesh*, it does not provide a messaging infrastructure because *Processing Units* communicate by [sharing data](<Arranging communication#shared-data>) via the *Data Grid*, not by sending messages\.
+- A *Deployment Manager* is a [*Middleware*](<Middleware>) that creates and destroys instances of *Processing Units* \(which are paired to the nodes of the *Data Grid*\), just like [*Service Mesh*](<Mesh#service-mesh>) does for [*Microservices*](<Services#microservices>) \(which are paired to [*Sidecars*](<Proxy#on-the-system-side-sidecar>) \[[DDS](<Appendix B. Books referenced#dds>)\]\)\. However, in contrast to *Service Mesh*, it does not provide a messaging infrastructure because *Processing Units* communicate by [sharing data](<Arranging communication#shared-data>) via the *Data Grid*, not by sending messages\.
 
 
 The four layers of the *Space\-Based Architecture*’s *Middleware* are reasonably independent\. Together they make a system that is both more scalable and more complex than *Microservices*\.

@@ -20,9 +20,9 @@ Independent storage:
 Derived storage:
 
 - Read\-Only Replica,
-- [Reporting Database](https://martinfowler.com/bliki/ReportingDatabase.html) / CQRS View Database \[[MP](<Appendix B. Books referenced#lddd>)\] / Event\-Sourced View \[[DEDS](<Appendix B. Books referenced#dds>)\] / Source\-Aligned \(Native\) Data Product Quantum \(DPQ\) of Data Mesh \[[SAHP](<Appendix B. Books referenced#posa5>)\],
-- [Memory Image](https://martinfowler.com/bliki/MemoryImage.html) / Materialized View \[[DDIA](<Appendix B. Books referenced#ddd>)\],
-- Query Service \[[MP](<Appendix B. Books referenced#lddd>)\] / Front Controller \[[SAHP](<Appendix B. Books referenced#posa5>) but [not](<Ambiguous patterns#front-controller>) [PEAA](<Appendix B. Books referenced#mp>)\] / Data Warehouse \[[SAHP](<Appendix B. Books referenced#posa5>)\] / Data Lake \[[SAHP](<Appendix B. Books referenced#posa5>)\] / Aggregate Data Product Quantum \(DPQ\) of Data Mesh \[[SAHP](<Appendix B. Books referenced#posa5>)\],
+- [Reporting Database](https://martinfowler.com/bliki/ReportingDatabase.html) / CQRS View Database \[[MP](<Appendix B. Books referenced#mp>)\] / Event\-Sourced View \[[DEDS](<Appendix B. Books referenced#deds>)\] / Source\-Aligned \(Native\) Data Product Quantum \(DPQ\) of Data Mesh \[[SAHP](<Appendix B. Books referenced#sahp>)\],
+- [Memory Image](https://martinfowler.com/bliki/MemoryImage.html) / Materialized View \[[DDIA](<Appendix B. Books referenced#ddia>)\],
+- Query Service \[[MP](<Appendix B. Books referenced#mp>)\] / Front Controller \[[SAHP](<Appendix B. Books referenced#sahp>) but [not](<Ambiguous patterns#front-controller>) [PEAA](<Appendix B. Books referenced#peaa>)\] / Data Warehouse \[[SAHP](<Appendix B. Books referenced#sahp>)\] / Data Lake \[[SAHP](<Appendix B. Books referenced#sahp>)\] / Aggregate Data Product Quantum \(DPQ\) of Data Mesh \[[SAHP](<Appendix B. Books referenced#sahp>)\],
 - External Search Index,
 - Historical Data / [Data Archiving](https://www.datacore.com/glossary/what-is-data-archiving/),
 - Database Cache / [Cache\-Aside](https://www.enjoyalgorithms.com/blog/cache-aside-caching-strategy)\.
@@ -40,7 +40,7 @@ Derived storage:
 |  | Consistency is hard or slow to achieve |
 
 
-<ins>References:</ins> The [original](https://martinfowler.com/bliki/PolyglotPersistence.html) and closely related [CQRS](https://martinfowler.com/bliki/CQRS.html) articles from Martin Fowler, chapter 7 of \[[MP](<Appendix B. Books referenced#lddd>)\], chapter 11 of \[[DDIA](<Appendix B. Books referenced#ddd>)\] and much information dispersed all over the Web\.
+<ins>References:</ins> The [original](https://martinfowler.com/bliki/PolyglotPersistence.html) and closely related [CQRS](https://martinfowler.com/bliki/CQRS.html) articles from Martin Fowler, chapter 7 of \[[MP](<Appendix B. Books referenced#mp>)\], chapter 11 of \[[DDIA](<Appendix B. Books referenced#ddia>)\] and much information dispersed all over the Web\.
 
 You can choose a dedicated technology for each kind of data or pattern of data access in your system\. That improves performance \(as each database engine is optimized for a few use cases\), distributes load between the databases, and may solve conflicts between forces \(like when you need both low latency and large storage\)\. However, you’ll likely have to hire several experts to get the best use of and to support the multiple databases\. Moreover, having your data spread over multiple databases makes it the application’s responsibility to keep the data in sync \(by implementing some kind of distributed transactions or making sure that the clients don’t get stale data\)\.
 
@@ -126,13 +126,13 @@ Some data is happy to stay in files\. Web frameworks load web page templates fro
 
 ## Variants with derived storage
 
-In other cases there is a single writable database \(*system of record* \[[DDIA](<Appendix B. Books referenced#ddd>)\]\) which is the main *source of truth* from which the other databases are derived\. The primary reason to use several databases is to [relieve the main database of read requests](#read-only-replica) and maybe support some additional qualities: special kinds of queries, aggregation for [*materialized*](#memory-image-materialized-view) and [*CQRS views*](#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh), full text search for [*text indices*](#external-search-index), huge dataset size for [*historical data*](#historical-data-data-archiving) or low latency for an [*in\-memory cache*](#database-cache-cache-aside)\.
+In other cases there is a single writable database \(*system of record* \[[DDIA](<Appendix B. Books referenced#ddia>)\]\) which is the main *source of truth* from which the other databases are derived\. The primary reason to use several databases is to [relieve the main database of read requests](#read-only-replica) and maybe support some additional qualities: special kinds of queries, aggregation for [*materialized*](#memory-image-materialized-view) and [*CQRS views*](#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh), full text search for [*text indices*](#external-search-index), huge dataset size for [*historical data*](#historical-data-data-archiving) or low latency for an [*in\-memory cache*](#database-cache-cache-aside)\.
 
 The updates to the derived databases may come from:
 
-- the main database as [*Change Data Capture*](https://www.dremio.com/wiki/change-data-capture/) \(*CDC*\) \[[DDIA](<Appendix B. Books referenced#ddd>)\] \(a log of changes\),
+- the main database as [*Change Data Capture*](https://www.dremio.com/wiki/change-data-capture/) \(*CDC*\) \[[DDIA](<Appendix B. Books referenced#ddia>)\] \(a log of changes\),
 - the application after it changes the main database \(see caching strategies below\),
-- another service as *event stream* \[[DDIA](<Appendix B. Books referenced#ddd>), [MP](<Appendix B. Books referenced#lddd>)\],
+- another service as *event stream* \[[DDIA](<Appendix B. Books referenced#ddia>), [MP](<Appendix B. Books referenced#mp>)\],
 - a dedicated *indexer* that periodically crawls the main database or web site\.
 
 
@@ -146,7 +146,7 @@ The updates to the derived databases may come from:
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Read-only Replica.png" alt="Read-only Replica" width=71%/>
 </p>
 
-Multiple instances of the database are deployed and one of them is the *leader* \[[DDIA](<Appendix B. Books referenced#ddd>)\] instance which processes all writes to the system’s data\. The changes are then replicated to the other instances \(via [*Change Data Capture*](https://www.dremio.com/wiki/change-data-capture/) \(*CDC*\)\) which are used for read requests\. Distributing workload over multiple instances increases maximum read throughput which the system is capable of, as the database is usually the system’s bottleneck\. Having several running [*replicas*](<Shards#persistent-copy-replica>) greatly improves reliability and allows for nearly instant recovery of database failures as any replica may quickly be promoted to the leader role to serve write traffic\.
+Multiple instances of the database are deployed and one of them is the *leader* \[[DDIA](<Appendix B. Books referenced#ddia>)\] instance which processes all writes to the system’s data\. The changes are then replicated to the other instances \(via [*Change Data Capture*](https://www.dremio.com/wiki/change-data-capture/) \(*CDC*\)\) which are used for read requests\. Distributing workload over multiple instances increases maximum read throughput which the system is capable of, as the database is usually the system’s bottleneck\. Having several running [*replicas*](<Shards#persistent-copy-replica>) greatly improves reliability and allows for nearly instant recovery of database failures as any replica may quickly be promoted to the leader role to serve write traffic\.
 
 ### Reporting Database, CQRS View Database, Event\-Sourced View, Source\-Aligned \(Native\) Data Product Quantum \(DPQ\) of Data Mesh
 
@@ -156,7 +156,7 @@ Multiple instances of the database are deployed and one of them is the *leader* 
 
 It is common wisdom that a database is good for either *OLTP* \(transactions\) or *OLAP* \(queries\)\. Here we have two databases: one optimized for commands \(write traffic protected with transactions\) and another one for complex analytical queries\. The databases differ at least in schema \(OLAP schema is optimized for queries\) and often vary in type \(e\.g\. SQL vs NoSQL\)\.
 
-A [*Reporting Database*](https://martinfowler.com/bliki/ReportingDatabase.html) \(or *Source\-Aligned \(Native\) Data Product Quantum* of [*Data Mesh*](<Pipeline#data-mesh>) \[[SAHP](<Appendix B. Books referenced#posa5>)\]\) derives its data from a write\-enabled database in the same subsystem \(service\) while a *CQRS View* \[[MP](<Appendix B. Books referenced#lddd>)\] or *Event\-Sourced View* \[[DEDS](<Appendix B. Books referenced#dds>)\] is fed a stream of events from another service from which it filters the data relevant to its owner\. This way a *CQRS View* lets its owner service query \(its replica of\) the data that originally belonged to other services\.
+A [*Reporting Database*](https://martinfowler.com/bliki/ReportingDatabase.html) \(or *Source\-Aligned \(Native\) Data Product Quantum* of [*Data Mesh*](<Pipeline#data-mesh>) \[[SAHP](<Appendix B. Books referenced#sahp>)\]\) derives its data from a write\-enabled database in the same subsystem \(service\) while a *CQRS View* \[[MP](<Appendix B. Books referenced#mp>)\] or *Event\-Sourced View* \[[DEDS](<Appendix B. Books referenced#deds>)\] is fed a stream of events from another service from which it filters the data relevant to its owner\. This way a *CQRS View* lets its owner service query \(its replica of\) the data that originally belonged to other services\.
 
 ### Memory Image, Materialized View
 
@@ -164,7 +164,7 @@ A [*Reporting Database*](https://martinfowler.com/bliki/ReportingDatabase.html) 
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Memory Image.png" alt="Memory Image" width=100%/>
 </p>
 
-*Event sourcing* \(of [*Event\-Driven Architecture*](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>) or [*Microservices*](<Services#microservices>)\) is all about changes\. A service persists only *changes* to its data instead of the *current* data\. As a result, the service needs to aggregate its history into a [*Memory Image*](https://martinfowler.com/bliki/MemoryImage.html) \(*Materialized View* \[[DDIA](<Appendix B. Books referenced#ddd>)\]\) by loading a snapshot and replaying any further events to rebuild its current state \(which other architectural styles store in databases\) and start operating\.
+*Event sourcing* \(of [*Event\-Driven Architecture*](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>) or [*Microservices*](<Services#microservices>)\) is all about changes\. A service persists only *changes* to its data instead of the *current* data\. As a result, the service needs to aggregate its history into a [*Memory Image*](https://martinfowler.com/bliki/MemoryImage.html) \(*Materialized View* \[[DDIA](<Appendix B. Books referenced#ddia>)\]\) by loading a snapshot and replaying any further events to rebuild its current state \(which other architectural styles store in databases\) and start operating\.
 
 ### Query Service, Front Controller, Data Warehouse, Data Lake, Aggregate Data Product Quantum \(DPQ\) of Data Mesh
 
@@ -172,11 +172,11 @@ A [*Reporting Database*](https://martinfowler.com/bliki/ReportingDatabase.html) 
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Query Service.png" alt="Query Service" width=100%/>
 </p>
 
-A *Query Service* \[[MP](<Appendix B. Books referenced#lddd>)\] \(or *Aggregate Data Product Quantum* of [*Data Mesh*](<Pipeline#data-mesh>) \[[SAHP](<Appendix B. Books referenced#posa5>)\]\) subscribes to events from several full\-featured services and aggregates them into its database, making it a [*CQRS View*](#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh) of several services or even the whole system\. If any other service or a data analyst needs to process data which belongs to multiple services, it retrieves it from the *Query Service* which has already joined the data streams and represents the join in a convenient way\.
+A *Query Service* \[[MP](<Appendix B. Books referenced#mp>)\] \(or *Aggregate Data Product Quantum* of [*Data Mesh*](<Pipeline#data-mesh>) \[[SAHP](<Appendix B. Books referenced#sahp>)\]\) subscribes to events from several full\-featured services and aggregates them into its database, making it a [*CQRS View*](#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh) of several services or even the whole system\. If any other service or a data analyst needs to process data which belongs to multiple services, it retrieves it from the *Query Service* which has already joined the data streams and represents the join in a convenient way\.
 
-A [*Front Controller*](<Combined Component#front-controller>) \[[SAHP](<Appendix B. Books referenced#posa5>) but [not](<Ambiguous patterns#front-controller>) [PEAA](<Appendix B. Books referenced#mp>)\] is a *Query Service* embedded in the first \(user\-facing\) service of a [*Pipeline*](<Pipeline>)\. It collects status updates from downstream components of the *Pipeline* to track the state of every request being processed by the *Pipeline*\.
+A [*Front Controller*](<Combined Component#front-controller>) \[[SAHP](<Appendix B. Books referenced#sahp>) but [not](<Ambiguous patterns#front-controller>) [PEAA](<Appendix B. Books referenced#peaa>)\] is a *Query Service* embedded in the first \(user\-facing\) service of a [*Pipeline*](<Pipeline>)\. It collects status updates from downstream components of the *Pipeline* to track the state of every request being processed by the *Pipeline*\.
 
-*Data Warehouse* \[[SAHP](<Appendix B. Books referenced#posa5>)\] and *Data Lake* \[[SAHP](<Appendix B. Books referenced#posa5>)\] are *analytical* databases that connect directly to and import all the data from the *operational* \(main\) databases of all the system’s services\. A *Data Warehouse* translates the imported data into its own unified schema while a *Data Lake* stores the imported data in its original formats\.
+*Data Warehouse* \[[SAHP](<Appendix B. Books referenced#sahp>)\] and *Data Lake* \[[SAHP](<Appendix B. Books referenced#sahp>)\] are *analytical* databases that connect directly to and import all the data from the *operational* \(main\) databases of all the system’s services\. A *Data Warehouse* translates the imported data into its own unified schema while a *Data Lake* stores the imported data in its original formats\.
 
 ### External Search Index
 
