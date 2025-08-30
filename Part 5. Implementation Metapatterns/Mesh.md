@@ -13,8 +13,8 @@
 - [Peer\-to\-Peer Networks](https://en.wikipedia.org/wiki/Peer-to-peer),
 - Leaf\-Spine Architecture / [Spine\-Leaf Architecture](https://www.geeksforgeeks.org/spine-leaf-architecture/),
 - Actors,
-- [Service Mesh](https://buoyant.io/service-mesh-manifesto) \[[FSA](<Appendix B. Books referenced#eip>), [MP](<Appendix B. Books referenced#lddd>)\],
-- [Space\-Based Architecture](https://en.wikipedia.org/wiki/Space-based_architecture) \[[SAP](<Appendix B. Books referenced#sahp>), [FSA](<Appendix B. Books referenced#eip>)\]\.
+- [Service Mesh](https://buoyant.io/service-mesh-manifesto) \[[FSA](<Appendix B. Books referenced#fsa>), [MP](<Appendix B. Books referenced#mp>)\],
+- [Space\-Based Architecture](https://en.wikipedia.org/wiki/Space-based_architecture) \[[SAP](<Appendix B. Books referenced#sap>), [FSA](<Appendix B. Books referenced#fsa>)\]\.
 
 
 <ins>Structure:</ins> A system of interconnected [*Shards*](<Shards>) which usually make a [*Middleware*](<Middleware>)\.
@@ -29,7 +29,7 @@
 | Available off the shelf | Unreliable communication must be accounted for in the code |
 
 
-<ins>References:</ins> [Wikipedia](https://en.wikipedia.org/wiki/Network_topology#Classification) and \[[DDIA](<Appendix B. Books referenced#ddd>)\] on topology and protocols\. \[[FSA](<Appendix B. Books referenced#eip>)\] on *Service Mesh* and *Space\-Based Architecture*\. A [long](https://buoyant.io/service-mesh-manifesto) and [short](https://www.oracle.com/cloud/cloud-native/service-mesh/what-is-a-service-mesh/) article on *Service Mesh*\.
+<ins>References:</ins> [Wikipedia](https://en.wikipedia.org/wiki/Network_topology#Classification) and \[[DDIA](<Appendix B. Books referenced#ddia>)\] on topology and protocols\. \[[FSA](<Appendix B. Books referenced#fsa>)\] on *Service Mesh* and *Space\-Based Architecture*\. A [long](https://buoyant.io/service-mesh-manifesto) and [short](https://www.oracle.com/cloud/cloud-native/service-mesh/what-is-a-service-mesh/) article on *Service Mesh*\.
 
 If a system is required to survive faults, all of its components must be both [*sharded*](<Shards>) and interconnected, which makes a *Mesh* – a network of interacting instances \(*nodes*\)\. In most cases the lower layer of a *shard* implements connectivity while the business logic resides in its upper layer\(s\)\. Whilst the connectivity component tends to be identical in every node of a system, the upper components may be identical – forming [*Shards*](<Shards>), or different – forming [*Services*](<Services>)\.
 
@@ -134,10 +134,10 @@ A system of *Actors* may be classified as a *fully connected Mesh* with the acto
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Service Mesh.png" alt="Service Mesh" width=100%/>
 </p>
 
-A [*Service Mesh*](https://buoyant.io/service-mesh-manifesto) \[[FSA](<Appendix B. Books referenced#eip>), [MP](<Appendix B. Books referenced#lddd>)\] is a distributed [*Middleware*](<Middleware>) for running [*Microservices*](<Services#microservices>)\. It is a 2\-layer *Mesh* which contains one or few management nodes \(*control plane*\) and many user nodes \(*data plane*\)\. Each data plane node colocates:
+A [*Service Mesh*](https://buoyant.io/service-mesh-manifesto) \[[FSA](<Appendix B. Books referenced#fsa>), [MP](<Appendix B. Books referenced#mp>)\] is a distributed [*Middleware*](<Middleware>) for running [*Microservices*](<Services#microservices>)\. It is a 2\-layer *Mesh* which contains one or few management nodes \(*control plane*\) and many user nodes \(*data plane*\)\. Each data plane node colocates:
 
 - A *mesh engine node* that deals with connectivity,
-- One or more [*Sidecars*](<Proxy#on-the-system-side-sidecar>) \[[DDS](<Appendix B. Books referenced#ddia>)\] \([*Proxies*](<Proxy>) where the support of *cross\-cutting concerns* – the identical code for use by every service, e\.g\. logging or encryption – resides\),
+- One or more [*Sidecars*](<Proxy#on-the-system-side-sidecar>) \[[DDS](<Appendix B. Books referenced#dds>)\] \([*Proxies*](<Proxy>) where the support of *cross\-cutting concerns* – the identical code for use by every service, e\.g\. logging or encryption – resides\),
 - A user *application* \(*microservice*\) that differs from node to node\.
 
 
@@ -153,7 +153,7 @@ Ready\-to\-use *Service Mesh* frameworks are popular with the *Microservices* ar
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Space-Based Architecture.png" alt="Space-Based Architecture" width=100%/>
 </p>
 
-[*Space\-Based Architecture*](https://en.wikipedia.org/wiki/Space-based_architecture) \[[SAP](<Appendix B. Books referenced#sahp>), [FSA](<Appendix B. Books referenced#eip>)\] is a kind of [*Service Mesh*](#service-mesh) with an integrated [*Shared Repository*](<Shared Repository>) \(a [*tuple space*](https://en.wikipedia.org/wiki/Tuple_space) – shared dictionary – called [*Data Grid*](<Shared Repository#data-grid-of-space-based-architecture-sba-replicated-cache-distributed-cache>)\) and an [*Orchestrator*](<Orchestrator>) \(called *Processing Grid*\)\. The user services are called *Processing Units*\. They may be identical \(making [*Shards*](<Shards>)\) or different \(resulting in [*Services*](<Services>)\)\. This architecture is used for:
+[*Space\-Based Architecture*](https://en.wikipedia.org/wiki/Space-based_architecture) \[[SAP](<Appendix B. Books referenced#sap>), [FSA](<Appendix B. Books referenced#fsa>)\] is a kind of [*Service Mesh*](#service-mesh) with an integrated [*Shared Repository*](<Shared Repository>) \(a [*tuple space*](https://en.wikipedia.org/wiki/Tuple_space) – shared dictionary – called [*Data Grid*](<Shared Repository#data-grid-of-space-based-architecture-sba-replicated-cache-distributed-cache>)\) and an [*Orchestrator*](<Orchestrator>) \(called *Processing Grid*\)\. The user services are called *Processing Units*\. They may be identical \(making [*Shards*](<Shards>)\) or different \(resulting in [*Services*](<Services>)\)\. This architecture is used for:
 
 - Highly scalable systems with relatively small datasets in which case the entire database contents are replicated in the memory of each node\. This works around the throughput and latency limits of a normal database\.
 - Huge datasets, with each node owning a part of the total data\. This hacks around the storage capacity and latency limits of a database which may even be kept out of the loop, leaving the *Mesh* as the only data storage\.

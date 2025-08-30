@@ -73,19 +73,19 @@ At the architectural level, control systems are [event\-driven](https://en.wikip
 The following patterns are prominent in control software:
 
 - [*Actors*](<Services#actors>) – partitioning the domain into self\-consistent asynchronous entities allows fine control over the order of execution of system activities, provided that we run a [preemptive scheduler](https://micrium.atlassian.net/wiki/spaces/osiiidoc/pages/131347/Preemptive+Scheduling) \(from [POSIX real\-time threads](https://man7.org/linux/man-pages/man7/sched.7.html) or [RTOS](https://en.wikipedia.org/wiki/Real-time_operating_system)\) – we can assign top priority to reading data from communication interfaces \(which would quickly overflow if the data is not retrieved\), make reacting to events a bit less urgent, and still have leftovers of our CPU time for such long\-running tasks as file access or strategic planning\.
-- [*Proactor*](<Monolith#proactor-one-thread-many-tasks>) \[[POSA2](<Appendix B. Books referenced#posa1>), [POSA4](<Appendix B. Books referenced#posa3>)\] – almost every component is single\-threaded, reactive, and non\-blocking, which makes the system very responsive\. The downside is being unable to represent a multi\-step scenario as a single function, which is usually unimportant as no predefined scenario ever survives event\-driven reality unshattered\. Following a planned path leads directly to your grave\. Proceed stepwise, checking for dangers every millisecond, being ready to jump away from any approaching trouble\.
-- *Mediator* \[[GoF](<Appendix B. Books referenced#fsa>)\] \(a kind of [*Orchestrator*](<Orchestrator>)\) – when you rely on information from and manage several devices or interfaces, you need a single entity that knows what is going on, makes informed decisions and dispatches commands to be executed\. It integrates all the lower\-level components into a coherent system\. It is a *Mediator*\.
+- [*Proactor*](<Monolith#proactor-one-thread-many-tasks>) \[[POSA2](<Appendix B. Books referenced#posa2>), [POSA4](<Appendix B. Books referenced#posa4>)\] – almost every component is single\-threaded, reactive, and non\-blocking, which makes the system very responsive\. The downside is being unable to represent a multi\-step scenario as a single function, which is usually unimportant as no predefined scenario ever survives event\-driven reality unshattered\. Following a planned path leads directly to your grave\. Proceed stepwise, checking for dangers every millisecond, being ready to jump away from any approaching trouble\.
+- *Mediator* \[[GoF](<Appendix B. Books referenced#gof>)\] \(a kind of [*Orchestrator*](<Orchestrator>)\) – when you rely on information from and manage several devices or interfaces, you need a single entity that knows what is going on, makes informed decisions and dispatches commands to be executed\. It integrates all the lower\-level components into a coherent system\. It is a *Mediator*\.
 - [*Hexagonal Architecture*](<Hexagonal Architecture>) – hardware components quickly become obsolete, and if you want your software to survive for a decade, you must be able to change them at will\. And if you want to run, test, and debug your code on your desktop, you often need to [stub](https://martinfowler.com/articles/mocksArentStubs.html) or [mock the hardware](https://stackoverflow.com/questions/38745542/unit-testing-application-interface-to-hardware-to-mock-or-not)\.
 - [*Hierarchy*](<Hierarchy>) – if you manage a variety of interfaces that have the same role \(telephony protocols, account providers, or payment systems\) you want to make them polymorphic towards your main application logic\. In other cases, like [IIoT](https://en.wikipedia.org/wiki/Industrial_internet_of_things), you may need to start reacting immediately with little precision and correct your actions after you have spent more time on better planning, which is achieved through a hierarchy of feedback loops\.
 
 
 ### Implementation
 
-In the code we may \(or may not\) see *State* \[[GoF](<Appendix B. Books referenced#fsa>)\] \(aka *Objects for States* \[[POSA4](<Appendix B. Books referenced#posa3>)\]\) close to hardware or protocol interfaces, but the higher\-level logic is likely to depend on multiple parameters which would make too many combinations to write down as state classes, thus it tends to be coded as a decision tree instead\.
+In the code we may \(or may not\) see *State* \[[GoF](<Appendix B. Books referenced#gof>)\] \(aka *Objects for States* \[[POSA4](<Appendix B. Books referenced#posa4>)\]\) close to hardware or protocol interfaces, but the higher\-level logic is likely to depend on multiple parameters which would make too many combinations to write down as state classes, thus it tends to be coded as a decision tree instead\.
 
 System components \(*Actors*\) have private in\-memory data and communicate only by messages\. They are usually single\-threaded and non\-blocking \(*Proactor*\) – this way, the only locks in the system are those protecting the *actors*’ message queues and the global memory manager, which don’t contain anything complicated to block on for a noticeable time\. And as nothing ever blocks, the whole system is extremely responsive\.
 
-Messages may be dispatched through multilevel index arrays or *Visitors* \[[GoF](<Appendix B. Books referenced#fsa>)\]\. Message queues may be shared \(a queue per thread priority\) or private \(a queue per component\)\. With shared queues the destination of a message must either be resolvable from its type \(when there is a single instance of every kind of system component\) or stored in the message’s header\.
+Messages may be dispatched through multilevel index arrays or *Visitors* \[[GoF](<Appendix B. Books referenced#gof>)\]\. Message queues may be shared \(a queue per thread priority\) or private \(a queue per component\)\. With shared queues the destination of a message must either be resolvable from its type \(when there is a single instance of every kind of system component\) or stored in the message’s header\.
 
 ## Interactive \(soft real\-time, user input\)
 
@@ -127,9 +127,9 @@ You will likely encounter:
 - [*Separated Presentation*](<Hexagonal Architecture#examples--separated-presentation>) – the business logic is unaware of the implementation of the UI layer, though this may not be the case with some games that rely on *game development frameworks*\. This pattern is usually implemented by:
   - [*Model\-View\-Presenter*](<Hexagonal Architecture#model-view-presenter-mvp-model-view-adapter-mva-model-view-viewmodel-mvvm-model-1-mvc1-document-view>) \(MVP\) – two input layers, namely: *view* which receives input and shows output and *presenter* which translates between the business logic, called *model*, and the view\.
   - [*Model\-View\-ViewModel*](<Hexagonal Architecture#model-view-presenter-mvp-model-view-adapter-mva-model-view-viewmodel-mvvm-model-1-mvc1-document-view>) \(MVVM\) also has two layers, but the intermediate *ViewModel* [binds](https://en.wikipedia.org/wiki/Data_binding) to the view and bears its state\.
-  - [*Model\-View\-Controller*](<Hexagonal Architecture#model-view-controller-mvc-action-domain-responder-adr-resource-method-representation-rmr-model-2-mvc2-game-development-engine>) \(MVC\) \[[POSA1](<Appendix B. Books referenced#peaa>), [POSA4](<Appendix B. Books referenced#posa3>)\] separates the input \(*controller*\) from the output \(*view*\)\.
-- *State* \[[GoF](<Appendix B. Books referenced#fsa>)\], subclassed by \[[POSA4](<Appendix B. Books referenced#posa3>)\] into *Objects for States*, *Methods for States*, and *Collections for States*, is prominent in games, though it may not always be implemented explicitly\.
-- *Flyweight*, *Command*, *Observer* and many other \[[GoF](<Appendix B. Books referenced#fsa>)\] patterns originated with desktop software and [may often appear](https://gameprogrammingpatterns.com/contents.html) in games\.
+  - [*Model\-View\-Controller*](<Hexagonal Architecture#model-view-controller-mvc-action-domain-responder-adr-resource-method-representation-rmr-model-2-mvc2-game-development-engine>) \(MVC\) \[[POSA1](<Appendix B. Books referenced#posa1>), [POSA4](<Appendix B. Books referenced#posa4>)\] separates the input \(*controller*\) from the output \(*view*\)\.
+- *State* \[[GoF](<Appendix B. Books referenced#gof>)\], subclassed by \[[POSA4](<Appendix B. Books referenced#posa4>)\] into *Objects for States*, *Methods for States*, and *Collections for States*, is prominent in games, though it may not always be implemented explicitly\.
+- *Flyweight*, *Command*, *Observer* and many other \[[GoF](<Appendix B. Books referenced#gof>)\] patterns originated with desktop software and [may often appear](https://gameprogrammingpatterns.com/contents.html) in games\.
 
 
 ### Implementation
@@ -151,14 +151,14 @@ A *streaming* system processes a long sequence of similar events or data packets
 - Each party in an audio call or video conference deals with incoming and outgoing media streams\. For example, incoming audio stream processing involves: saving audio packets to a [jitter buffer](https://bloggeek.me/webrtcglossary/jitter-buffer/) to restore their order, [compensation for lost packets](https://en.wikipedia.org/wiki/Packet_loss_concealment), decoding, equalization, and playback\. Outgoing audio passes through the following steps: [echo suppression or cancelation](https://en.wikipedia.org/wiki/Echo_suppression_and_cancellation), noise reduction, equalization, encoding, adding network headers, and sending packets to the network\.
 - An image recognition system applies a [long sequence of transformations](https://keras.io/examples/vision/image_classification_from_scratch/#build-a-model) to every input image\.
 - Hardware often works with streams\. For example, a [CPU instruction pipeline](https://en.wikipedia.org/wiki/Instruction_pipelining) comprises at least: instruction fetching, instruction decoding and register fetching, execution, memory access, and register writeback\. High\-end processors may have up to 20 stages\.
-- Many UNIX command\-line tools process streams of lines of text, allowing for complex text processing by chaining pre\-existing utilities \[[DDIA](<Appendix B. Books referenced#ddd>)\]\.
+- Many UNIX command\-line tools process streams of lines of text, allowing for complex text processing by chaining pre\-existing utilities \[[DDIA](<Appendix B. Books referenced#ddia>)\]\.
 
 
 Streaming usually passes data through a chain of transformations \([*pipeline*](<Pipeline>)\) which differ in functionality but stay at about the same level of abstractness – there are no managers or hierarchy\. Such a **–**\-shaped structure allows for all the specialized components to deal with their chunks of the stream in parallel, which increases the system’s throughput but suffers from moderate to high latency\.
 
 ### Variants
 
-As stream\-processing [*Pipelines*](<Pipeline>) can exploit multiple CPU cores and specialized hardware, they are found everywhere from lowest\-level firmware to large\-scale distributed systems\. \[[DDIA](<Appendix B. Books referenced#ddd>)\] classifies them into:
+As stream\-processing [*Pipelines*](<Pipeline>) can exploit multiple CPU cores and specialized hardware, they are found everywhere from lowest\-level firmware to large\-scale distributed systems\. \[[DDIA](<Appendix B. Books referenced#ddia>)\] classifies them into:
 
 - [*Stream processing*](<Pipeline#stream-processing-nearline-system>), where the pipeline is always alive waiting for more input to come\.
 - [*Batch processing*](<Pipeline#batch-processing-offline-system>), where the pipeline runs till it finishes processing an input file\.
@@ -166,13 +166,13 @@ As stream\-processing [*Pipelines*](<Pipeline>) can exploit multiple CPU cores a
 
 ### Patterns
 
-- [*Pipes and Filters*](<Pipeline#pipes-and-filters-workflow-system>) \[[POSA1](<Appendix B. Books referenced#peaa>), [POSA4](<Appendix B. Books referenced#posa3>)\] is *the* stream processing pattern that describes pipelines: the system is built of *filters* \(individual data processing steps\) connected through *pipes* \(data channels\)\.
+- [*Pipes and Filters*](<Pipeline#pipes-and-filters-workflow-system>) \[[POSA1](<Appendix B. Books referenced#posa1>), [POSA4](<Appendix B. Books referenced#posa4>)\] is *the* stream processing pattern that describes pipelines: the system is built of *filters* \(individual data processing steps\) connected through *pipes* \(data channels\)\.
 
 
-- [*Choreographed Event\-Driven Architecture*](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>) \(EDA\) \[[SAP](<Appendix B. Books referenced#sahp>), [FSA](<Appendix B. Books referenced#eip>), [DDS](<Appendix B. Books referenced#ddia>)\] and [*Data Mesh*](<Pipeline#data-mesh>) \[[LDDD](<Appendix B. Books referenced#gof>), [SAHP](<Appendix B. Books referenced#posa5>)\] are tree\-like pipelines that process streams of domain events or data, correspondingly\.
+- [*Choreographed Event\-Driven Architecture*](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>) \(EDA\) \[[SAP](<Appendix B. Books referenced#sap>), [FSA](<Appendix B. Books referenced#fsa>), [DDS](<Appendix B. Books referenced#dds>)\] and [*Data Mesh*](<Pipeline#data-mesh>) \[[LDDD](<Appendix B. Books referenced#lddd>), [SAHP](<Appendix B. Books referenced#sahp>)\] are tree\-like pipelines that process streams of domain events or data, correspondingly\.
 
 
-\[[EIP](<Appendix B. Books referenced#deds>)\] is full of patterns for the distributed processing of event streams\.
+\[[EIP](<Appendix B. Books referenced#eip>)\] is full of patterns for the distributed processing of event streams\.
 
 ### Implementation
 
@@ -201,8 +201,8 @@ Some computational systems are single\-use with a hard\-coded task \(calculation
 
 Long\-running programs with user input are probably the most common, ancient, and well\-studied kind of software, which also inspired many design patterns\. Those of special significance are:
 
-- [*Interpreter*](<Microkernel#interpreter-script-domain-specific-language-dsl>) \[[GoF](<Appendix B. Books referenced#fsa>)\] that supports very complex user commands\.
-- *Facade* \[[GoF](<Appendix B. Books referenced#fsa>)\] or [*Process Manager*](<Orchestrator#process-manager-orchestrator>) \[[EIP](<Appendix B. Books referenced#deds>)\] \(kinds of [*Orchestrator*](<Orchestrator>)\) that executes a user command as a sequence of calls to lower\-level components\.
+- [*Interpreter*](<Microkernel#interpreter-script-domain-specific-language-dsl>) \[[GoF](<Appendix B. Books referenced#gof>)\] that supports very complex user commands\.
+- *Facade* \[[GoF](<Appendix B. Books referenced#gof>)\] or [*Process Manager*](<Orchestrator#process-manager-orchestrator>) \[[EIP](<Appendix B. Books referenced#eip>)\] \(kinds of [*Orchestrator*](<Orchestrator>)\) that executes a user command as a sequence of calls to lower\-level components\.
 
 
 ### Implementation
@@ -271,7 +271,7 @@ Here we have:
 - A long\-running main application that deals with multiple user requests that often need to be executed quickly, like in *interactive* applications\.
 
 
-\[[DDIA](<Appendix B. Books referenced#ddd>)\] is dedicated to the implementation of databases, which are indeed way more complex and varied than what I outlined above\.
+\[[DDIA](<Appendix B. Books referenced#ddia>)\] is dedicated to the implementation of databases, which are indeed way more complex and varied than what I outlined above\.
 
 ## Summary
 

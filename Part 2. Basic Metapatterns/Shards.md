@@ -4,7 +4,7 @@
 
 *Attack of the clones\.* Solve scalability in the most straightforward manner\.
 
-<ins>Known as:</ins> Shards, Instances, Replicas \[[DDS](<Appendix B. Books referenced#ddia>)\]\.
+<ins>Known as:</ins> Shards, Instances, Replicas \[[DDS](<Appendix B. Books referenced#dds>)\]\.
 
 <ins>Variants:</ins> 
 
@@ -17,9 +17,9 @@ By isolation:
 
 By state:
 
-- Persistent slice: [Sharding](https://learn.microsoft.com/en-us/azure/architecture/patterns/sharding) / Shards \[[DDS](<Appendix B. Books referenced#ddia>)\] / Partitions \[[DDIA](<Appendix B. Books referenced#ddd>)\] / Cells \([Amazon definition](https://docs.aws.amazon.com/wellarchitected/latest/reducing-scope-of-impact-with-cell-based-architecture/what-is-a-cell-based-architecture.html)\),
-- Persistent copy: Replica \[[DDS](<Appendix B. Books referenced#ddia>)\],
-- Stateless: Pool \[[POSA3](<Appendix B. Books referenced#posa2>)\] / Instances / Replicated Stateless Services \[[DDS](<Appendix B. Books referenced#ddia>)\] / Work Queue \[[DDS](<Appendix B. Books referenced#ddia>)\],
+- Persistent slice: [Sharding](https://learn.microsoft.com/en-us/azure/architecture/patterns/sharding) / Shards \[[DDS](<Appendix B. Books referenced#dds>)\] / Partitions \[[DDIA](<Appendix B. Books referenced#ddia>)\] / Cells \([Amazon definition](https://docs.aws.amazon.com/wellarchitected/latest/reducing-scope-of-impact-with-cell-based-architecture/what-is-a-cell-based-architecture.html)\),
+- Persistent copy: Replica \[[DDS](<Appendix B. Books referenced#dds>)\],
+- Stateless: Pool \[[POSA3](<Appendix B. Books referenced#posa3>)\] / Instances / Replicated Stateless Services \[[DDS](<Appendix B. Books referenced#dds>)\] / Work Queue \[[DDS](<Appendix B. Books referenced#dds>)\],
 - Temporary state: Create on Demand\.
 
 
@@ -33,7 +33,7 @@ By state:
 | Good performance |  |
 
 
-<ins>References:</ins> \[[POSA3](<Appendix B. Books referenced#posa2>)\] is dedicated to pooling and resource management; \[[DDS](<Appendix B. Books referenced#ddia>)\] reviews *Shards*, *Replicas* and *Stateless Instances*; \[[DDIA](<Appendix B. Books referenced#ddd>)\] covers sharding and synchronization of *Replicas* in depth; Amazon promotes full\-system sharding as [*Cell\-Based Architecture*](https://docs.aws.amazon.com/wellarchitected/latest/reducing-scope-of-impact-with-cell-based-architecture/what-is-a-cell-based-architecture.html)\.
+<ins>References:</ins> \[[POSA3](<Appendix B. Books referenced#posa3>)\] is dedicated to pooling and resource management; \[[DDS](<Appendix B. Books referenced#dds>)\] reviews *Shards*, *Replicas* and *Stateless Instances*; \[[DDIA](<Appendix B. Books referenced#ddia>)\] covers sharding and synchronization of *Replicas* in depth; Amazon promotes full\-system sharding as [*Cell\-Based Architecture*](https://docs.aws.amazon.com/wellarchitected/latest/reducing-scope-of-impact-with-cell-based-architecture/what-is-a-cell-based-architecture.html)\.
 
 *Shards* are multiple and, in most cases, independent instances of a component or subsystem which the pattern is applied to\. They provide scalability, often redundancy and sometimes locality, at the cost of slicing or duplicating the component’s state \(writable data\), which obviously does not affect inherently stateless components\. Most of this pattern’s specific evolutions look for a way to coordinate shards at the logic or data level\.
 
@@ -41,7 +41,7 @@ By state:
 
 ### Performance
 
-A *shard* retains the performance of the original subsystem \(a [*Monolith*](<Monolith>) in the simplest case\) as long as it runs independently\. Any task that involves intershard communication has its performance degraded by data serialization and network latency\. And as soon as multiple shards need to synchronize their states you find yourself on the horns of a dilemma: damage data consistency through write conflicts or kill performance with distributed transactions \[[FSA](<Appendix B. Books referenced#eip>)\]\.
+A *shard* retains the performance of the original subsystem \(a [*Monolith*](<Monolith>) in the simplest case\) as long as it runs independently\. Any task that involves intershard communication has its performance degraded by data serialization and network latency\. And as soon as multiple shards need to synchronize their states you find yourself on the horns of a dilemma: damage data consistency through write conflicts or kill performance with distributed transactions \[[FSA](<Appendix B. Books referenced#fsa>)\]\.
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Shards.png" alt="Shards" width=100%/>
@@ -122,7 +122,7 @@ Finally, instances of the subsystem may be distributed over a network to achieve
 
 Sharding can often be transparently applied to individual components of [data processing](<Four kinds of software#streaming-continuous-raw-data-input>) systems\. That does not hold for [control systems](<Four kinds of software#control-real-time-hardware-input>) which need centralized decisions based on the modeled system’s state, which must be accessible as a whole, thus the main business logic that owns the model \(last known state of the system\) cannot be sharded\.
 
-Many kinds of *Shards* require an external coordinating module \([*Load Balancer*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>)\) to assign tasks to the individual instances\. In some cases the coordinator may be implicit, e\.g\. an OS socket or scheduler\. In others it may be replicated and co\-located with each client \(as an [*Ambassador*](<Proxy#on-the-client-side-ambassador>) \[[DDS](<Appendix B. Books referenced#ddia>)\]\)\.
+Many kinds of *Shards* require an external coordinating module \([*Load Balancer*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>)\) to assign tasks to the individual instances\. In some cases the coordinator may be implicit, e\.g\. an OS socket or scheduler\. In others it may be replicated and co\-located with each client \(as an [*Ambassador*](<Proxy#on-the-client-side-ambassador>) \[[DDS](<Appendix B. Books referenced#dds>)\]\)\.
 
 Shards usually don’t communicate with each other directly\. The common exception is [*Mesh*](<Mesh>) which includes distributed databases and [*actor*](<Mesh#actors>) systems that explicitly rely on communication between the instances\.
 
@@ -134,16 +134,16 @@ There are several subtypes of sharding that differ in the way they handle state:
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Shards - Sharding.png" alt="Shards - Sharding" width=100%/>
 </p>
 
-*Shards* \[[DDS](<Appendix B. Books referenced#ddia>)\] own the non\-overlapping parts of the system’s state\. For example, a sharded phonebook \(or DNS\) would use one shard for all contacts with initial “A”, another shard for contacts with initial “B” and so on \(in reality they use hashes \[[DDIA](<Appendix B. Books referenced#ddd>)\]\)\. A large wiki or forum may run several servers, each storing a subset of the articles\. This is proper [*sharding*](https://learn.microsoft.com/en-us/azure/architecture/patterns/sharding), which is also called *partitioning* \[[DDIA](<Appendix B. Books referenced#ddd>)\] in the world of databases\.
+*Shards* \[[DDS](<Appendix B. Books referenced#dds>)\] own the non\-overlapping parts of the system’s state\. For example, a sharded phonebook \(or DNS\) would use one shard for all contacts with initial “A”, another shard for contacts with initial “B” and so on \(in reality they use hashes \[[DDIA](<Appendix B. Books referenced#ddia>)\]\)\. A large wiki or forum may run several servers, each storing a subset of the articles\. This is proper [*sharding*](https://learn.microsoft.com/en-us/azure/architecture/patterns/sharding), which is also called *partitioning* \[[DDIA](<Appendix B. Books referenced#ddia>)\] in the world of databases\.
 
-> Names are not evenly distributed among letters\. Many names start with A but few start with Q\. If we use the first letter of a user’s name to assign them to a shard, the shard that serves users whose names start with A will be much more loaded than the one responsible for the letter Q\. Therefore, real\-world systems rely on *hashing* \[[DDIA](<Appendix B. Books referenced#ddd>)\] – calculation of a *checksum* of the user’s name which yields a seemingly random number\. Then we divide the checksum by the total number of shards we have and use the remainder as the id of the shard that has the user’s data\. For example, CRC16\(“Bender”\) = 52722\. If we have 10 shards, Bender goes to \(52722 % 10 = 2\) the 3rd one\. 
+> Names are not evenly distributed among letters\. Many names start with A but few start with Q\. If we use the first letter of a user’s name to assign them to a shard, the shard that serves users whose names start with A will be much more loaded than the one responsible for the letter Q\. Therefore, real\-world systems rely on *hashing* \[[DDIA](<Appendix B. Books referenced#ddia>)\] – calculation of a *checksum* of the user’s name which yields a seemingly random number\. Then we divide the checksum by the total number of shards we have and use the remainder as the id of the shard that has the user’s data\. For example, CRC16\(“Bender”\) = 52722\. If we have 10 shards, Bender goes to \(52722 % 10 = 2\) the 3rd one\. 
 
 *Cells*, according to the [Amazon terminology](https://docs.aws.amazon.com/wellarchitected/latest/reducing-scope-of-impact-with-cell-based-architecture/what-is-a-cell-based-architecture.html), are copies of a whole system deployed to several data centers, each serving local users\. The locality improves latency and saves on Internet traffic while having multiple instances of the system up and running provides availability\. The downside of this approach is its complexity and amount of global traffic needed to keep the *Cells* in sync\.
 
-It usually takes a stand\-alone [*Sharding Proxy*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) \[[DDS](<Appendix B. Books referenced#ddia>)\] – a kind of *Load Balancer* – to route client’s requests to the shard that owns its data\. However, there are other options \[[DDIA](<Appendix B. Books referenced#ddd>)\]:
+It usually takes a stand\-alone [*Sharding Proxy*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) \[[DDS](<Appendix B. Books referenced#dds>)\] – a kind of *Load Balancer* – to route client’s requests to the shard that owns its data\. However, there are other options \[[DDIA](<Appendix B. Books referenced#ddia>)\]:
 
-- The *Sharding Proxy* may be deployed as a client\-side [*Ambassador*](<Proxy#on-the-client-side-ambassador>) \[[DDS](<Appendix B. Books referenced#ddia>)\] to avoid the extra network hop\. This approach requires a means for keeping the *Ambassadors* up\-to\-date with your system’s code\.
-- You can publish your *sharding function* \[[DDS](<Appendix B. Books referenced#ddia>)\] and the number of shards in your public API to let your clients choose which shard to access without your help\. That may work for internal clients implemented by your or neighbor team\.
+- The *Sharding Proxy* may be deployed as a client\-side [*Ambassador*](<Proxy#on-the-client-side-ambassador>) \[[DDS](<Appendix B. Books referenced#dds>)\] to avoid the extra network hop\. This approach requires a means for keeping the *Ambassadors* up\-to\-date with your system’s code\.
+- You can publish your *sharding function* \[[DDS](<Appendix B. Books referenced#dds>)\] and the number of shards in your public API to let your clients choose which shard to access without your help\. That may work for internal clients implemented by your or neighbor team\.
 - Finally, each shard may be able to forward client requests to any other shard – making each shard into a *Sharding Proxy* and an entry point into the resulting [*Mesh*](<Mesh>)\. If your client accesses a wrong shard, the request is still served, though a little slower, through being forwarded between the shards \[[DDIA](https://docs.google.com/document/d/1hzBn-RzzNDcArAWcvXaXgw2nl6O_ryDKE51Xve18zOs/edit?pli=1&tab=t.0#bookmark=kix.p626y6ti2z8d)\]\.
 
 
@@ -155,15 +155,15 @@ It usually takes a stand\-alone [*Sharding Proxy*](<Proxy#load-balancer-sharding
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Shards - Replica.png" alt="Shards - Replica" width=100%/>
 </p>
 
-*Replicas* \[[DDS](<Appendix B. Books referenced#ddia>)\] are identical copies of a stateful \(sub\)system\. Replication improves the system’s throughput \(as each replica serves client requests\) and its stability \(as a fault in one replica does not affect others which may quickly take up the failed replica’s clients\)\. Replicas may also be used to improve tail latency through [*Request Hedging*](https://grpc.io/docs/guides/request-hedging/): each request is sent to several replicas in parallel and you use the first response which you receive\. Mission\-critical hardware [runs three copies](https://en.wikipedia.org/wiki/Triple_modular_redundancy) and relies on majority voting for computation results\.
+*Replicas* \[[DDS](<Appendix B. Books referenced#dds>)\] are identical copies of a stateful \(sub\)system\. Replication improves the system’s throughput \(as each replica serves client requests\) and its stability \(as a fault in one replica does not affect others which may quickly take up the failed replica’s clients\)\. Replicas may also be used to improve tail latency through [*Request Hedging*](https://grpc.io/docs/guides/request-hedging/): each request is sent to several replicas in parallel and you use the first response which you receive\. Mission\-critical hardware [runs three copies](https://en.wikipedia.org/wiki/Triple_modular_redundancy) and relies on majority voting for computation results\.
 
 The hard part comes from the need to keep the replicas’ data in sync\. The ordinary way is to let the replicas talk to each other on each data update\. If the communication is synchronous that may greatly slow down the processing of requests, while if it is asynchronous the system suffers data conflicts when multiple clients change the same value simultaneously\. Synchronization code is quite complex, thus you will likely use a ready\-made [*Space\-Based Architecture*](<Mesh#space-based-architecture>) framework instead of writing one of your own\.
 
 Another option found in the field is keeping the replicas only loosely identical\. That happens when isolated cache servers make a [*Caching Layer*](<Proxy#response-cache-read-through-cache-write-through-cache-write-behind-cache-cache-caching-layer-distributed-cache-replicated-cache>) \[[DDS](https://docs.google.com/document/d/1hzBn-RzzNDcArAWcvXaXgw2nl6O_ryDKE51Xve18zOs/edit?pli=1&tab=t.0#bookmark=kix.u73du0jufm8a)\]\. As clients tend to send similar requests, the data inside cache is more or less the same by the law or large numbers\.
 
-And if your traffic is read\-heavy, you may turn to [*Polyglot Persistence*](<Polyglot Persistence>) by segregating your replicas into the roles of a fully\-functional *leader* \[[DDIA](<Appendix B. Books referenced#ddd>)\] and [derived, read\-only *followers*](<Polyglot Persistence#read-only-replica>)\. The followers serve only the read requests while the leader processes the write requests which make it update its data and broadcast the changes to all its followers\. And if the leader dies, one of its followers is elected to become a new leader\. As a refinement of this idea, the code of the service itself may be separated into write \(*command*\) and read \(*query*\) services \([*Command Query Responsibility Segregation*](<Layered Services#command-query-responsibility-segregation-cqrs>) aka *CQRS*\)\.
+And if your traffic is read\-heavy, you may turn to [*Polyglot Persistence*](<Polyglot Persistence>) by segregating your replicas into the roles of a fully\-functional *leader* \[[DDIA](<Appendix B. Books referenced#ddia>)\] and [derived, read\-only *followers*](<Polyglot Persistence#read-only-replica>)\. The followers serve only the read requests while the leader processes the write requests which make it update its data and broadcast the changes to all its followers\. And if the leader dies, one of its followers is elected to become a new leader\. As a refinement of this idea, the code of the service itself may be separated into write \(*command*\) and read \(*query*\) services \([*Command Query Responsibility Segregation*](<Layered Services#command-query-responsibility-segregation-cqrs>) aka *CQRS*\)\.
 
-Finally, you can mix sharding and replication to make sure that the data of each shard is replicated, either in whole among identical components \[[DDS](<Appendix B. Books referenced#ddia>)\] or piecemeal all over the system \[[DDIA](<Appendix B. Books referenced#ddd>)\]\. That achieves fault tolerance for volumes of data too large to store unsharded\.
+Finally, you can mix sharding and replication to make sure that the data of each shard is replicated, either in whole among identical components \[[DDS](<Appendix B. Books referenced#dds>)\] or piecemeal all over the system \[[DDIA](<Appendix B. Books referenced#ddia>)\]\. That achieves fault tolerance for volumes of data too large to store unsharded\.
 
 ### Stateless: Pool, Instances, Replicated Stateless Services, Work Queue
 
@@ -171,7 +171,7 @@ Finally, you can mix sharding and replication to make sure that the data of each
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Shards - Pool.png" alt="Shards - Pool" width=100%/>
 </p>
 
-A predefined number \(*pool* \[[POSA3](<Appendix B. Books referenced#posa2>)\]\) of instances \(*workers*\) is created during the initialization of the system \(*Work Queue* \[[DDS](<Appendix B. Books referenced#ddia>)\]\)\. When the system receives a task, a [*Load Balancer*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) assigns it to one of the idle instances from the pool\. As soon as the instance finishes processing its task it returns to the pool\. The instances don’t store any state while idle, thus they are also called *Replicated Stateless Services* \[[DDS](<Appendix B. Books referenced#ddia>)\]\. A well\-known example of this pattern is [FastCGI](https://en.wikipedia.org/wiki/FastCGI)\.
+A predefined number \(*pool* \[[POSA3](<Appendix B. Books referenced#posa3>)\]\) of instances \(*workers*\) is created during the initialization of the system \(*Work Queue* \[[DDS](<Appendix B. Books referenced#dds>)\]\)\. When the system receives a task, a [*Load Balancer*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) assigns it to one of the idle instances from the pool\. As soon as the instance finishes processing its task it returns to the pool\. The instances don’t store any state while idle, thus they are also called *Replicated Stateless Services* \[[DDS](<Appendix B. Books referenced#dds>)\]\. A well\-known example of this pattern is [FastCGI](https://en.wikipedia.org/wiki/FastCGI)\.
 
 This approach allows for rapid allocation of a worker to any incoming task, but it uses a lot of resources even when there are no requests to serve and the system may still be overwhelmed at peak load\. Moreover, a [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) is usually involved for the sake of persistent storage, limiting the pattern’s scalability\.
 

@@ -1,5 +1,5 @@
 <a name="ddd"></a>
-**DDD** – Domain\-Driven Design: Tackling Complexity in the Heart of Software\. *Eric Evans\. Addison\-Wesley \(2003\)\.* \(Most of these patterns are also well\-described in \[[LDDD](#gof)\]\)
+**DDD** – Domain\-Driven Design: Tackling Complexity in the Heart of Software\. *Eric Evans\. Addison\-Wesley \(2003\)\.* \(Most of these patterns are also well\-described in \[[LDDD](#lddd)\]\)
 
 <a name="ddia"></a>
 **DDIA** – Designing Data\-Intensive Applications: The Big Ideas Behind Reliable, Scalable, and Maintainable Systems\. *Martin Kleppmann\. O’Reilly Media, Inc\. \(2017\)\.*
@@ -20,7 +20,7 @@
 **GoF** – Design Patterns: Elements of Reusable Object\-Oriented Software\. *Erich Gamma, Richard Helm, Ralph Johnson, and John Vlissides\. Addison\-Wesley \(1994\)\.*
 
 <a name="lddd"></a>
-**LDDD** – Learning Domain\-Driven Design: Aligning Software Architecture and Business Strategy\. *Vlad Khononov\. O’Reilly Media, Inc\. \(2021\)\.* \(Duplicates \[[DDD](#)\] thus I marked as \[LDDD\] only patterns not covered by \[[DDD](#)\]\)
+**LDDD** – Learning Domain\-Driven Design: Aligning Software Architecture and Business Strategy\. *Vlad Khononov\. O’Reilly Media, Inc\. \(2021\)\.* \(Duplicates \[[DDD](#ddd)\] thus I marked as \[LDDD\] only patterns not covered by \[[DDD](#ddd)\]\)
 
 <a name="mp"></a>
 **MP** – Microservices Patterns: With Examples in Java\. *Chris Richardson\. Manning Publications \(2018\)*\.
@@ -46,7 +46,8 @@
 <a name="sahp"></a>
 **SAHP** – Software Architecture: The Hard Parts: Modern Trade\-Off Analyses for Distributed Architectures\. *Neal Ford, Mark Richards, Pramod Sadalage, and Zhamak Dehghani\. O’Reilly Media, Inc\. \(2021\)\.*
 
-**SAP** – Software Architecture Patterns\. *Mark Richards\. O’Reilly Media, Inc\. \(2015\)\.* \(All of the architectures referenced here are in \[[FSA](#eip)\] as well, but \[SAP\] is free\)
+<a name="sap"></a>
+**SAP** – Software Architecture Patterns\. *Mark Richards\. O’Reilly Media, Inc\. \(2015\)\.* \(All of the architectures referenced here are in \[[FSA](#fsa)\] as well, but \[SAP\] is free\)
 
 | \<\< [Appendix A\. Acknowledgements\.](<Appendix A. Acknowledgements>) | ^ [Part 7\. Appendices](<Part 7. Appendices>) ^ | [Appendix C\. Copyright\.](<Appendix C. Copyright>) \>\> |
 | --- | --- | --- |

@@ -4,7 +4,7 @@
 
 *Communism\.* Share resources among consumers\.
 
-<ins>Known as:</ins> Microkernel \[[POSA1](<Appendix B. Books referenced#peaa>), [POSA4](<Appendix B. Books referenced#posa3>) but [not](<Ambiguous patterns#microkernel>) [SAP](<Appendix B. Books referenced#sahp>) and [FSA](<Appendix B. Books referenced#eip>)\]\.
+<ins>Known as:</ins> Microkernel \[[POSA1](<Appendix B. Books referenced#posa1>), [POSA4](<Appendix B. Books referenced#posa4>) but [not](<Ambiguous patterns#microkernel>) [SAP](<Appendix B. Books referenced#sap>) and [FSA](<Appendix B. Books referenced#fsa>)\]\.
 
 <ins>Aspects:</ins>
 
@@ -16,8 +16,8 @@
 
 - Operating System,
 - Software Framework,
-- Virtualizer / Hypervisor / Container Orchestrator \[[DDS](<Appendix B. Books referenced#ddia>)\] / Distributed Runtime,
-- Interpreter \[[GoF](<Appendix B. Books referenced#fsa>)\] / Script / Domain\-Specific Language \(DSL\),
+- Virtualizer / Hypervisor / Container Orchestrator \[[DDS](<Appendix B. Books referenced#dds>)\] / Distributed Runtime,
+- Interpreter \[[GoF](<Appendix B. Books referenced#gof>)\] / Script / Domain\-Specific Language \(DSL\),
 - Configurator / Configuration File,
 - Saga Engine,
 - [AUTOSAR Classic Platform](https://www.autosar.org/fileadmin/standards/R20-11/CP/AUTOSAR_EXP_VFB.pdf)\.
@@ -37,7 +37,7 @@
 | The system is platform\-independent |  |
 
 
-<ins>References:</ins> Microkernel pattern in \[[POSA1](<Appendix B. Books referenced#peaa>)\]\.
+<ins>References:</ins> Microkernel pattern in \[[POSA1](<Appendix B. Books referenced#posa1>)\]\.
 
 While vanilla [*Plugins*](<Plugins>) and [*Hexagonal Architecture*](<Hexagonal Architecture>) keep the business logic in the monolithic *core* component, *Microkernel* treats the core as a thin [*Middleware*](<Middleware>) \(called *microkernel*\) that connects user\-facing applications \(*external services*\) to resource providers \(*internal services*\)\. The *resource* in question can be anything ranging from CPU time or RAM to business functions\. The external services communicate with the microkernel through its *API* while the internal services implement the microkernel's *service provider interfaces* \(*SPIs*\) \(usually there is a kind of internal service and an SPI per resource type\)\.
 
@@ -62,8 +62,8 @@ The *applications* depend on the *API* of the *microkernel* while the *providers
 *Microkernel* is <ins>applicable</ins> in:
 
 - *System programming\.* You manage system resources and services which will be used by untrusted client applications\. Hide the real resources behind a trusted proxy layer\. Be ready to change the hardware platform without affecting existing client code\.
-- *Frameworks that integrate several subdomains\.* The microkernel component coordinates multiple specialized libraries\. Its API is a *Facade* \[[GoF](<Appendix B. Books referenced#fsa>)\] for the managed functionality\.
-- *Scripting or* [*DSL*](https://en.wikipedia.org/wiki/Domain-specific_language)*s\.* The microkernel is an *Interpreter* \[[GoF](<Appendix B. Books referenced#fsa>)\] which lets your clients’ code manage the underlying system\.
+- *Frameworks that integrate several subdomains\.* The microkernel component coordinates multiple specialized libraries\. Its API is a *Facade* \[[GoF](<Appendix B. Books referenced#gof>)\] for the managed functionality\.
+- *Scripting or* [*DSL*](https://en.wikipedia.org/wiki/Domain-specific_language)*s\.* The microkernel is an *Interpreter* \[[GoF](<Appendix B. Books referenced#gof>)\] which lets your clients’ code manage the underlying system\.
 
 
 *Microkernel* <ins>does not fit</ins>:
@@ -104,7 +104,7 @@ The original inspiration for *Microkernel*, namely *operating systems*, provides
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Framework.png" alt="Framework" width=100%/>
 </p>
 
-The *microkernel* is a [*Facade*](<Orchestrator>) \[[GoF](<Appendix B. Books referenced#fsa>)\] that integrates a set of libraries and exposes a user\-friendly high\-level interface\. [PAM](https://docs.oracle.com/cd/E23824_01/html/819-2145/pam-01.html) looks like a reasonably good example\.
+The *microkernel* is a [*Facade*](<Orchestrator>) \[[GoF](<Appendix B. Books referenced#gof>)\] that integrates a set of libraries and exposes a user\-friendly high\-level interface\. [PAM](https://docs.oracle.com/cd/E23824_01/html/819-2145/pam-01.html) looks like a reasonably good example\.
 
 ### Virtualizer, Hypervisor, Container Orchestrator, Distributed Runtime
 
@@ -112,7 +112,7 @@ The *microkernel* is a [*Facade*](<Orchestrator>) \[[GoF](<Appendix B. Books ref
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Virtualizer.png" alt="Virtualizer" width=100%/>
 </p>
 
-*Hypervisors* \(Xen\), PaaS and [FaaS](https://shivangsnewsletter.com/p/why-doesnt-cloudflare-use-containers), *container orchestrators* \(Kubernetes\) \[[DDS](<Appendix B. Books referenced#ddia>)\], and distributed *actor frameworks* \(Akka, Erlang/Elixir/OTP\) use resources of the underlying computer\(s\) to run guest applications\. A hypervisor virtualizes the resources of a single computer while a distributed runtime manages those of multiple servers – in the last case there are several instances of the same kind of an *internal server* which abstracts a host system\.
+*Hypervisors* \(Xen\), PaaS and [FaaS](https://shivangsnewsletter.com/p/why-doesnt-cloudflare-use-containers), *container orchestrators* \(Kubernetes\) \[[DDS](<Appendix B. Books referenced#dds>)\], and distributed *actor frameworks* \(Akka, Erlang/Elixir/OTP\) use resources of the underlying computer\(s\) to run guest applications\. A hypervisor virtualizes the resources of a single computer while a distributed runtime manages those of multiple servers – in the last case there are several instances of the same kind of an *internal server* which abstracts a host system\.
 
 ### Interpreter, Script, Domain\-Specific Language \(DSL\)
 
@@ -120,7 +120,7 @@ The *microkernel* is a [*Facade*](<Orchestrator>) \[[GoF](<Appendix B. Books ref
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Interpreter.png" alt="Interpreter" width=100%/>
 </p>
 
-User\-provided *scripts* are run by an *Interpreter* \[[GoF](<Appendix B. Books referenced#fsa>)\] which also allows them to access a set of installed libraries\. The *Interpreter* is a microkernel, and the syntax of the script or [*DSL*](https://en.wikipedia.org/wiki/Domain-specific_language) it interprets is the microkernel’s API\.
+User\-provided *scripts* are run by an *Interpreter* \[[GoF](<Appendix B. Books referenced#gof>)\] which also allows them to access a set of installed libraries\. The *Interpreter* is a microkernel, and the syntax of the script or [*DSL*](https://en.wikipedia.org/wiki/Domain-specific_language) it interprets is the microkernel’s API\.
 
 ### Configurator, Configuration File
 
@@ -136,7 +136,7 @@ User\-provided *scripts* are run by an *Interpreter* \[[GoF](<Appendix B. Books 
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Saga engine.png" alt="Saga engine" width=100%/>
 </p>
 
-A [*Saga*](<Orchestrator#orchestrated-saga-saga-orchestrator-saga-execution-component-transaction-script-coordinator>) \[[MP](<Appendix B. Books referenced#lddd>)\] orchestrates distributed transactions\. It may be written in a *DSL* which requires a compiler or interpreter, which is a *microkernel*, to execute\.
+A [*Saga*](<Orchestrator#orchestrated-saga-saga-orchestrator-saga-execution-component-transaction-script-coordinator>) \[[MP](<Appendix B. Books referenced#mp>)\] orchestrates distributed transactions\. It may be written in a *DSL* which requires a compiler or interpreter, which is a *microkernel*, to execute\.
 
 ### AUTOSAR Classic Platform
 
