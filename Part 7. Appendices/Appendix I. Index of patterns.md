@@ -534,7 +534,7 @@
 
 [Write\-Through Cache](<Proxy#response-cache-read-through-cache-write-through-cache-write-behind-cache-cache-caching-layer-distributed-cache-replicated-cache>)
 
-| \<\< [Appendix H\. History of changes\.](<Appendix H. History of changes>) | ^ [Part 7\. Appendices](<Part 7. Appendices>) ^ |  |
+| \<\< [Appendix H\. History of changes\.](<Appendix H. History of changes>) | ^ [Part 7\. Appendices](<Part 7. Appendices>) ^ | [Home](<Home>) \>\> |
 | --- | --- | --- |
 
 

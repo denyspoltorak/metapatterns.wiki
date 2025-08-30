@@ -96,7 +96,7 @@ Any help with the content, including adding new patterns and correcting the ones
 - [Appendix I. Index of patterns.](<Appendix I. Index of patterns>)
 
 
-|  |  | [Introduction](<Introduction>) \>\> |
+| \<\< [Appendix I\. Index of patterns\.](<Appendix I. Index of patterns>) |  | [Introduction](<Introduction>) \>\> |
 | --- | --- | --- |
 
 
