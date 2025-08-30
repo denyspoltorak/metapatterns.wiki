@@ -84,6 +84,4 @@
 - [Appendix I. Index of patterns.](<Appendix I. Index of patterns>)
 
 
-
-
 </details>

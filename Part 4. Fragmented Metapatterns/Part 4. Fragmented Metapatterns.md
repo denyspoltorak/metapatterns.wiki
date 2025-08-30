@@ -50,7 +50,7 @@ Some domains allow for hierarchical composition where the functionality is sprea
 
 *<ins>Includes</ins>*: Orchestrator of Orchestrators, Presentation\-Abstraction\-Control \(PAC\) and Hierarchical Model\-View\-Controller \(HMVC\), Bus of Buses, and Cell\-Based \(Microservice\) Architecture \(WSO2 version\) \(Services of Services\)\.
 
-| \<\< [Part 3\. Extension Metapatterns](<Part 3. Extension Metapatterns>) | ^ [Home](<Home>) ^ | [Layered Services](<Layered Services>) \>\> |
+| \<\< [Combined Component](<Combined Component>) | ^ [Home](<Home>) ^ | [Layered Services](<Layered Services>) \>\> |
 | --- | --- | --- |
 
 
