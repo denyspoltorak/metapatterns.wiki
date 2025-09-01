@@ -11,7 +11,7 @@
 <span style="color:green">Lars Noodén \(editor\)</span>
 
 <p align="center">
-<img src="Pictures/image000.png" alt="image000" width=22%/>
+<img src="../Pictures/image000.png" alt="image000" width=22%/>
 </p>
 
 <span style="color:green">Licensed under Creative Commons Attribution 4\.0 International</span>
