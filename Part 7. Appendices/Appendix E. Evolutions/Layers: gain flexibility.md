@@ -1,4 +1,4 @@
-The last group of evolutions to consider is about making the system more adaptable\. We have [[already discussed|Monolith: to Plugins]]) the following evolutions for [*Monolith*](<Monolith>):
+The last group of evolutions to consider is about making the system more adaptable\. We have [[already discussed|Monolith: to Plugins]] the following evolutions for [*Monolith*](<Monolith>):
 
 - The behavior of the system may be modified through [*Plugins*](<Plugins>)\.
 - [*Hexagonal Architecture*](<Hexagonal Architecture>) protects the business logic from dependencies on libraries and databases\.
@@ -45,7 +45,7 @@ It is possible that your system has different kinds of users, e\.g\. buyers, sel
 - [Evolve the *BFFs*](<Backends for Frontends (BFF)#evolutions>) through adding a shared *layer* or [*Sidecars*](<Proxy#on-the-system-side-sidecar>) for common functionality\.
 
 
-| \<\< [[Layers: improve performance|Layers: improve performance]]) | ^ [Appendix E\. Evolutions\.](<Appendix E. Evolutions>) ^ | [[Services: add or remove services|Services: add or remove services]]) \>\> |
+| \<\< [[Layers: improve performance|Layers: improve performance]] | ^ [Appendix E\. Evolutions\.](<Appendix E. Evolutions>) ^ | [[Services: add or remove services|Services: add or remove services]] \>\> |
 | --- | --- | --- |
 
 

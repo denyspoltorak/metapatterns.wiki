@@ -54,7 +54,7 @@ If we cannot change the way each subsystem’s services use its *Middleware*, we
 - There is a new component to fail \(miserably\)\.
 
 
-| \<\< [[Pipeline:|Pipeline:]]) | ^ [Appendix E\. Evolutions\.](<Appendix E. Evolutions>) ^ | [[Shared Repository:|Shared Repository:]]) \>\> |
+| \<\< [[Pipeline:|Pipeline:]] | ^ [Appendix E\. Evolutions\.](<Appendix E. Evolutions>) ^ | [[Shared Repository:|Shared Repository:]] \>\> |
 | --- | --- | --- |
 
 
