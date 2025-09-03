@@ -181,7 +181,7 @@ In addition,
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith to Layers - Further 2.png" alt="Monolith to Layers - Further 2" width=100%/>
 </p>
 
-| \<\< [Monolith: to Shards](<Monolith: to Shards>) | ^ [Appendix E\. Evolutions\.](<Appendix E. Evolutions>) ^ | [Monolith: to Services](<Monolith: to Services>) \>\> |
+| \<\< [[Monolith: to Shards|Monolith: to Shards]]) | ^ [Appendix E\. Evolutions\.](<Appendix E. Evolutions>) ^ | [[Monolith: to Services|Monolith: to Services]]) \>\> |
 | --- | --- | --- |
 
 

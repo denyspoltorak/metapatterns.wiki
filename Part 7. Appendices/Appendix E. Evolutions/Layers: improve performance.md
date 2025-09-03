@@ -1,4 +1,4 @@
-There are several ways to improve the performance of a [*layered system*](<Layers>)\. One we have [already discussed](<Shards: share data#use-space-based-architecture>) for [*Shards*](<Shards>):
+There are several ways to improve the performance of a [*layered system*](<Layers>)\. One we have [[already discussed|Shards: share data#use-space-based-architecture]]) for [*Shards*](<Shards>):
 
 - [*Space\-Based Architecture*](<Mesh#space-based-architecture>) co\-locates the database and business logic and scales both dynamically\.
 
@@ -112,7 +112,7 @@ If your types of data or data processing algorithms vary, you may deploy several
 - Separate the backend into [*services*](<Services>) which match the already separated databases\.
 
 
-| \<\< [Layers: help large projects](<Layers: help large projects>) | ^ [Appendix E\. Evolutions\.](<Appendix E. Evolutions>) ^ | [Layers: gain flexibility](<Layers: gain flexibility>) \>\> |
+| \<\< [[Layers: help large projects|Layers: help large projects]]) | ^ [Appendix E\. Evolutions\.](<Appendix E. Evolutions>) ^ | [[Layers: gain flexibility|Layers: gain flexibility]]) \>\> |
 | --- | --- | --- |
 
 

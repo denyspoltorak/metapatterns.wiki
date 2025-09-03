@@ -1,4 +1,4 @@
-The patterns that involve *orchestration* \([*API Gateway*](<Combined Component#api-gateway>), [*Event Mediator*](<Combined Component#event-mediator>), [*Enterprise Service Bus*](<Combined Component#enterprise-service-bus-esb>)\) may allow for [most of the evolutions](<Orchestrator:>) of the [*Orchestrator*](<Orchestrator>) metapattern by deploying multiple versions of the *Combined Component* that differ in their orchestration logic\. There is also a special evolution:
+The patterns that involve *orchestration* \([*API Gateway*](<Combined Component#api-gateway>), [*Event Mediator*](<Combined Component#event-mediator>), [*Enterprise Service Bus*](<Combined Component#enterprise-service-bus-esb>)\) may allow for [[most of the evolutions|Orchestrator:]]) of the [*Orchestrator*](<Orchestrator>) metapattern by deploying multiple versions of the *Combined Component* that differ in their orchestration logic\. There is also a special evolution:
 
 - Replace the *Combined Component* with several specialized ones
 
@@ -30,7 +30,7 @@ If you feel that the *Combined Component* which your system relies on does not c
 - Performance may become worse because there will be more components on the requests’ path and also because the industry\-grade framework that you used could have been highly optimized\.
 
 
-| \<\< [Orchestrator:](<Orchestrator:>) | ^ [Appendix E\. Evolutions\.](<Appendix E. Evolutions>) ^ | [Appendix F\. Format of a metapattern\.](<Appendix F. Format of a metapattern>) \>\> |
+| \<\< [[Orchestrator:|Orchestrator:]]) | ^ [Appendix E\. Evolutions\.](<Appendix E. Evolutions>) ^ | [Appendix F\. Format of a metapattern\.](<Appendix F. Format of a metapattern>) \>\> |
 | --- | --- | --- |
 
 

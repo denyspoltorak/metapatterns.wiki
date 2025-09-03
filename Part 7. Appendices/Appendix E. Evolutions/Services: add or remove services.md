@@ -71,7 +71,7 @@ Alternatively, as domain knowledge changes \[[DDD](<Appendix B. Books referenced
 - If anything fails, everything fails\.
 
 
-| \<\< [Layers: gain flexibility](<Layers: gain flexibility>) | ^ [Appendix E\. Evolutions\.](<Appendix E. Evolutions>) ^ | [Services: add layers](<Services: add layers>) \>\> |
+| \<\< [[Layers: gain flexibility|Layers: gain flexibility]]) | ^ [Appendix E\. Evolutions\.](<Appendix E. Evolutions>) ^ | [[Services: add layers|Services: add layers]]) \>\> |
 | --- | --- | --- |
 
 
