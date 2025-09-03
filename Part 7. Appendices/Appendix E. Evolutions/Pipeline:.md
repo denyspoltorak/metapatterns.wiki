@@ -73,7 +73,7 @@ When a [*choreographed*](<Choreography>) system is extended with more and more u
 - The *Orchestrator* can be [scaled](<Orchestrator#scaled>) and can have its own database\.
 
 
-| \<\< [Services: add layers](<Services: add layers>) | ^ [Appendix E\. Evolutions\.](<Appendix E. Evolutions>) ^ | [Middleware:](<Middleware:>) \>\> |
+| \<\< [[Services: add layers|Services: add layers]]) | ^ [Appendix E\. Evolutions\.](<Appendix E. Evolutions>) ^ | [[Middleware:|Middleware:]]) \>\> |
 | --- | --- | --- |
 
 

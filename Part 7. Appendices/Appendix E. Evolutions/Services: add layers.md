@@ -179,7 +179,7 @@ Extract the high\-level business logic from the choreographed services or their 
 - The *Orchestrator* can be [scaled](<Orchestrator#scaled>) and can have its own database\.
 
 
-| \<\< [Services: add or remove services](<Services: add or remove services>) | ^ [Appendix E\. Evolutions\.](<Appendix E. Evolutions>) ^ | [Pipeline:](<Pipeline:>) \>\> |
+| \<\< [[Services: add or remove services|Services: add or remove services]]) | ^ [Appendix E\. Evolutions\.](<Appendix E. Evolutions>) ^ | [[Pipeline:|Pipeline:]]) \>\> |
 | --- | --- | --- |
 
 

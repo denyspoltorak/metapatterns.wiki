@@ -58,7 +58,7 @@ If you have internal and external clients, or admins and users, you may want to 
 - More work for admins as the *Proxies* are duplicated\.
 
 
-| \<\< [Shared Repository:](<Shared Repository:>) | ^ [Appendix E\. Evolutions\.](<Appendix E. Evolutions>) ^ | [Orchestrator:](<Orchestrator:>) \>\> |
+| \<\< [[Shared Repository:|Shared Repository:]]) | ^ [Appendix E\. Evolutions\.](<Appendix E. Evolutions>) ^ | [[Orchestrator:|Orchestrator:]]) \>\> |
 | --- | --- | --- |
 
 

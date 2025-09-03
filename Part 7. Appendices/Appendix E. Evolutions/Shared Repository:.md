@@ -132,7 +132,7 @@ It is very likely that you can either use [*specialized databases*](<Polyglot Pe
 - You’ll likely need to work around *replication lag* \[[MP](<Appendix B. Books referenced#mp>)\]\.
 
 
-| \<\< [Middleware:](<Middleware:>) | ^ [Appendix E\. Evolutions\.](<Appendix E. Evolutions>) ^ | [Proxy:](<Proxy:>) \>\> |
+| \<\< [[Middleware:|Middleware:]]) | ^ [Appendix E\. Evolutions\.](<Appendix E. Evolutions>) ^ | [[Proxy:|Proxy:]]) \>\> |
 | --- | --- | --- |
 
 

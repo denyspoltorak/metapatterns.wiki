@@ -1,4 +1,4 @@
-Not all the layered architectures are equally layered\. A [*Monolith*](<Monolith>) with a [*Proxy*](<Proxy>) or database has already stepped into the realm of [*Layers*](<Layers>) but is far from reaping all of its benefits\. It may continue its journey in a few ways that [were earlier discussed](<Monolith: to Layers>) for *Monolith*:
+Not all the layered architectures are equally layered\. A [*Monolith*](<Monolith>) with a [*Proxy*](<Proxy>) or database has already stepped into the realm of [*Layers*](<Layers>) but is far from reaping all of its benefits\. It may continue its journey in a few ways that [[were earlier discussed|Monolith: to Layers]]) for *Monolith*:
 
 - Employing a *database* \(if you don’t use one\) lets you rely on a thoroughly optimized state\-of\-the\-art subsystem for data processing and storage\.
 - [*Proxies*](<Proxy>) are similarly reusable generic modules to be added at will\.
@@ -42,7 +42,7 @@ It is often possible to split a backend into integration \([orchestration](<Orch
 - In\-depth debugging becomes harder\.
 
 
-| \<\< [Shards: share logic](<Shards: share logic>) | ^ [Appendix E\. Evolutions\.](<Appendix E. Evolutions>) ^ | [Layers: help large projects](<Layers: help large projects>) \>\> |
+| \<\< [[Shards: share logic|Shards: share logic]]) | ^ [Appendix E\. Evolutions\.](<Appendix E. Evolutions>) ^ | [[Layers: help large projects|Layers: help large projects]]) \>\> |
 | --- | --- | --- |
 
 

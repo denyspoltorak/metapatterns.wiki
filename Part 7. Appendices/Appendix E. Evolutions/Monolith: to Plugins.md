@@ -87,7 +87,7 @@ The main business logic will communicate with all the external components throug
 - Testability may be an issue\.
 
 
-| \<\< [Monolith: to Services](<Monolith: to Services>) | ^ [Appendix E\. Evolutions\.](<Appendix E. Evolutions>) ^ | [Shards: share data](<Shards: share data>) \>\> |
+| \<\< [[Monolith: to Services|Monolith: to Services]]) | ^ [Appendix E\. Evolutions\.](<Appendix E. Evolutions>) ^ | [[Shards: share data|Shards: share data]]) \>\> |
 | --- | --- | --- |
 
 
