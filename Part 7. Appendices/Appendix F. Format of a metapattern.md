@@ -20,7 +20,7 @@ Most diagrams feature the following colors:
 
 *Use cases* and *domain logic* comprise *business logic* \[[PEAA](<Appendix B. Books referenced#peaa>)\] – the code that makes your software different from whatever else is on the market\. It is this part of the system which your customers pay for, and it usually is much larger than the other parts, which makes business logic the primary focus of development\.
 
-In [*choreographed*](<Arranging communication#choreography>) systems use cases are defined by the web of communication channels instead of code inside the system’s components\. That is represented by green arrows and overall lack of green areas on corresponding diagrams\.
+In [*choreographed*](<Choreography>) systems use cases are defined by the web of communication channels instead of code inside the system’s components\. That is represented by green arrows and overall lack of green areas on corresponding diagrams\.
 
 ### Abstract
 
@@ -93,7 +93,7 @@ This covers a brief summary of possible changes to the architecture under review
 - An optional list of metapatterns that the resulting system may evolve into and their benefits in the context of the current evolution\.
 
 
-| \<\< [Appendix E\. Evolutions\.](<Appendix E. Evolutions>) | ^ [Part 7\. Appendices](<Part 7. Appendices>) ^ | [Appendix G\. Glossary\.](<Appendix G. Glossary>) \>\> |
+| \<\< [Combined Component:](<Combined Component:>) | ^ [Part 7\. Appendices](<Part 7. Appendices>) ^ | [Appendix G\. Glossary\.](<Appendix G. Glossary>) \>\> |
 | --- | --- | --- |
 
 

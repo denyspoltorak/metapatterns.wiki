@@ -50,7 +50,7 @@ A *Pipeline* is a kind of *Services* with unidirectional flow\. Each service imp
 
 *<ins>Includes</ins>*: Pipes and Filters, Choreographed Event\-Driven Architecture, and Data Mesh\.
 
-| \<\< [Arranging communication](<Arranging communication>) | ^ [Home](<Home>) ^ | [Monolith](<Monolith>) \>\> |
+| \<\< [Comparison of the options](<Comparison of the options>) | ^ [Home](<Home>) ^ | [Monolith](<Monolith>) \>\> |
 | --- | --- | --- |
 
 

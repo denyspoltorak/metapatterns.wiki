@@ -43,7 +43,7 @@ In most \(all?\) implementations the user *application* is colocated with a *nod
 
 *Mesh*, being a *sharded Middleware*, inherits dependencies from both of its parent metapatterns:
 
-- As with [*Middleware*](<Middleware>), the services that run over a *Mesh* depend both on the *Mesh’s API* and on each other \(or on a shared message format, aka [*Stamp Coupling*](<Shared Repository#inexact-stamp-coupling>), or a [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) if they [use one for communication](<Arranging communication#shared-data>)\)\.
+- As with [*Middleware*](<Middleware>), the services that run over a *Mesh* depend both on the *Mesh’s API* and on each other \(or on a shared message format, aka [*Stamp Coupling*](<Shared Repository#inexact-stamp-coupling>), or a [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) if they [use one for communication](<Shared data>)\)\.
 - As with [*Shards*](<Shards>), the nodes of the *Mesh* should communicate through a backward\- and forward\-compatible protocol as there will likely be periods of time when multiple versions of the *Mesh* nodes coexist\.
 
 
@@ -143,7 +143,7 @@ A [*Service Mesh*](https://buoyant.io/service-mesh-manifesto) \[[FSA](<Appendix 
 
 The control plane \(re\-\)starts, updates, scales, and collects statistics from the nodes of the data plane\.
 
-*Service Mesh* addresses some of the weaknesses of naive [*Services*](<Services>): it provides tools for centralized management and allows for virtual [sharing](<Comparison of architectural patterns#sharing-functionality-or-data-among-services>) \(through creating physical copies\) of libraries to be accessed by all the service instances\. It also takes care of scaling and load balancing\. 
+*Service Mesh* addresses some of the weaknesses of naive [*Services*](<Services>): it provides tools for centralized management and allows for virtual [sharing](<Sharing functionality or data among services>) \(through creating physical copies\) of libraries to be accessed by all the service instances\. It also takes care of scaling and load balancing\. 
 
 Ready\-to\-use *Service Mesh* frameworks are popular with the *Microservices* architecture\.
 

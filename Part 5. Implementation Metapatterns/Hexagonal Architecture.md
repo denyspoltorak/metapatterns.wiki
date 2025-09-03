@@ -94,7 +94,7 @@ Each [adapter](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-mes
 - May be a shallow [*Hierarchy*](<Hierarchy>)\.
 - Implements [*Monolith*](<Monolith>) or [*Layers*](<Layers>)\.
 - Extends [*Monolith*](<Monolith>), [*Layers*](<Layers>) or, rarely, [*Services*](<Services>) with one or two layers of *services*\.
-- The [*MVC* family of patterns](#model-view-controller-mvc-action-domain-responder-adr-resource-method-representation-rmr-model-2-mvc2-game-development-engine) is also [derived](<Comparison of architectural patterns#pipelines-in-architectural-patterns>) from [*Pipeline*](<Pipeline>)\.
+- The [*MVC* family of patterns](#model-view-controller-mvc-action-domain-responder-adr-resource-method-representation-rmr-model-2-mvc2-game-development-engine) is also [derived](<Pipelines in architectural patterns>) from [*Pipeline*](<Pipeline>)\.
 
 
 ## Variants by placement of adapters
@@ -152,7 +152,7 @@ As *Hexagonal Architecture* built upon the [DDD](https://en.wikipedia.org/wiki/D
 [*Separated Presentation*](https://martinfowler.com/eaaDev/SeparatedPresentation.html) protects business logic from a dependency on *presentation* \(interactions with the system’s user via a window, command line, or web page\)\. There is a [great variety](https://blog.ircmaxell.com/2014/11/alternatives-to-mvc.html) of such patterns, commonly known as *Model\-View\-Controller* \(MVC\) alternatives\. They are derived from *Hexagonal Architecture* by omitting every component not directly involved in user interactions and make three structurally distinct groups:
 
 - Bidirectional flow – the *view* \(user\-facing component\) both receives input and produces output and there is often an explicit *adapter* between it and the main system, resulting in [*Layers*](<Layers>)\.
-- Unidirectional flow – the *controller* receives input while the *view* produces output, [forming](<Comparison of architectural patterns#model-view-controller-mvc>) a kind of [*Pipeline*](<Pipeline>)\.
+- Unidirectional flow – the *controller* receives input while the *view* produces output, [forming](<Pipelines in architectural patterns#model-view-controller-mvc>) a kind of [*Pipeline*](<Pipeline>)\.
 - Hierarchical with multiple *models*, [discussed](<Hierarchy#top-down-hierarchy-orchestrator-of-orchestrators-presentation-abstraction-control-pac-hierarchical-model-view-controller-hmvc>) in the [*Hierarchy*](<Hierarchy>) chapter\.
 
 

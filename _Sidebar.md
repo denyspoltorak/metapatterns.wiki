@@ -13,6 +13,11 @@
 - [Forces, asynchronicity, and distribution](<Forces, asynchronicity, and distribution>)
 - [Four kinds of software](<Four kinds of software>)
 - [Arranging communication](<Arranging communication>)
+  - [Programming and architectural paradigms](<Programming and architectural paradigms>)
+  - [Orchestration](<Orchestration>)
+  - [Choreography](<Choreography>)
+  - [Shared data](<Shared data>)
+  - [Comparison of the options](<Comparison of the options>)
 
 </details>
 
@@ -63,10 +68,17 @@
 <summary><a href="Part 6. Analytics">Part 6. Analytics</a></summary>
 
 - [Comparison of architectural patterns](<Comparison of architectural patterns>)
+  - [Sharing functionality or data among services](<Sharing functionality or data among services>)
+  - [Pipelines in architectural patterns](<Pipelines in architectural patterns>)
+  - [Dependency inversion in architectural patterns](<Dependency inversion in architectural patterns>)
+  - [Indirection in commands and queries](<Indirection in commands and queries>)
 - [Ambiguous patterns](<Ambiguous patterns>)
 - [Architecture and product life cycle](<Architecture and product life cycle>)
 - [Real-world inspirations for architectural patterns](<Real-world inspirations for architectural patterns>)
 - [The heart of software architecture](<The heart of software architecture>)
+  - [Cohesers and decouplers](<Cohesers and decouplers>)
+  - [Deconstructing patterns](<Deconstructing patterns>)
+  - [Choose your own architecture](<Choose your own architecture>)
 
 </details>
 
@@ -78,6 +90,24 @@
 - [Appendix C. Copyright.](<Appendix C. Copyright>)
 - [Appendix D. Disclaimer.](<Appendix D. Disclaimer>)
 - [Appendix E. Evolutions.](<Appendix E. Evolutions>)
+  - [Monolith: to Shards](<Monolith: to Shards>)
+  - [Monolith: to Layers](<Monolith: to Layers>)
+  - [Monolith: to Services](<Monolith: to Services>)
+  - [Monolith: to Plugins](<Monolith: to Plugins>)
+  - [Shards: share data](<Shards: share data>)
+  - [Shards: share logic](<Shards: share logic>)
+  - [Layers: make more layers](<Layers: make more layers>)
+  - [Layers: help large projects](<Layers: help large projects>)
+  - [Layers: improve performance](<Layers: improve performance>)
+  - [Layers: gain flexibility](<Layers: gain flexibility>)
+  - [Services: add or remove services](<Services: add or remove services>)
+  - [Services: add layers](<Services: add layers>)
+  - [Pipeline:](<Pipeline:>)
+  - [Middleware:](<Middleware:>)
+  - [Shared Repository:](<Shared Repository:>)
+  - [Proxy:](<Proxy:>)
+  - [Orchestrator:](<Orchestrator:>)
+  - [Combined Component:](<Combined Component:>)
 - [Appendix F. Format of a metapattern.](<Appendix F. Format of a metapattern>)
 - [Appendix G. Glossary.](<Appendix G. Glossary>)
 - [Appendix H. History of changes.](<Appendix H. History of changes>)

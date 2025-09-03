@@ -58,7 +58,7 @@ There are three ways to build communication in a pipeline, each with different d
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Pipeline.png" alt="Pipeline" width=99%/>
 </p>
 
-See the [*Choreography* chapter](<Arranging communication#choreography>) for more detailed discussion\.
+See the [*Choreography* chapter](<Choreography>) for more detailed discussion\.
 
 ### Applicability
 
@@ -72,7 +72,7 @@ See the [*Choreography* chapter](<Arranging communication#choreography>) for mor
 *Pipeline* <ins>does not work</ins> for:
 
 - *High number of use cases\.* The number of components and their interactions is going to be roughly proportional to the number of supported use cases and will easily overwhelm any developer or architect if new scenarios are added over time\.
-- *Complex use cases*\. Any conditional logic written as two or three lines of code with [*orchestration*](<Arranging communication#orchestration>) is likely to need a separate pipeline and dedicated services with [*choreography*](<Arranging communication#choreography>)\. Errors and corner cases are remarkably difficult to handle \[[FSA](<Appendix B. Books referenced#fsa>)\]\.
+- *Complex use cases*\. Any conditional logic written as two or three lines of code with [*orchestration*](<Orchestration>) is likely to need a separate pipeline and dedicated services with [*choreography*](<Choreography>)\. Errors and corner cases are remarkably difficult to handle \[[FSA](<Appendix B. Books referenced#fsa>)\]\.
 - *Low latency*\. Every step of a data packet along its journey between services takes time, not in the least because of data serialization\. Moreover, the next service in the chain may still be busy processing previous data packets or its activation involves the OS scheduler\.
 
 
@@ -81,7 +81,7 @@ See the [*Choreography* chapter](<Arranging communication#choreography>) for mor
 *Pipeline*:
 
 - Is a kind of [*Services*](<Services>) with unidirectional communication and often a single input method\.
-- Is [involved](<Comparison of architectural patterns#pipelines-in-architectural-patterns>) in [*CQRS*](<Layered Services#command-query-responsibility-segregation-cqrs>), [*Polyglot Persistence* with derived databases](<Polyglot Persistence#variants-with-derived-storage>), and [*MVC*](<Hexagonal Architecture#model-view-controller-mvc-action-domain-responder-adr-resource-method-representation-rmr-model-2-mvc2-game-development-engine>)\.
+- Is [involved](<Pipelines in architectural patterns>) in [*CQRS*](<Layered Services#command-query-responsibility-segregation-cqrs>), [*Polyglot Persistence* with derived databases](<Polyglot Persistence#variants-with-derived-storage>), and [*MVC*](<Hexagonal Architecture#model-view-controller-mvc-action-domain-responder-adr-resource-method-representation-rmr-model-2-mvc2-game-development-engine>)\.
 - Can be extended with a [*Proxy*](<Proxy>), [*Middleware*](<Middleware>), or [*Shared Repository*](<Shared Repository>)\.
 
 
@@ -127,8 +127,8 @@ Examples: Unix shell pipes, processing of video streams, many types of hardware\
 
 In practice, there are [two kinds](https://theburningmonk.com/2020/08/choreography-vs-orchestration-in-the-land-of-serverless/) of *Event\-Driven Architectures*:
 
-- [*Choreographed*](<Arranging communication#choreography>) */ Broker Topology* / [*Event Collaboration*](https://martinfowler.com/eaaDev/EventCollaboration.html) \[[DEDS](<Appendix B. Books referenced#deds>)\] – the events are notifications \(usually via publish/subscribe\) and the services form tree\-like structures, matching our definition of *Pipeline*\.
-- [*Orchestrated*](<Arranging communication#orchestration>) */ Mediator Topology* / [*Request\-Response Collaboration*](https://martinfowler.com/eaaDev/RequestResponseCollaboration.html) – the events are request/confirmation pairs and usually there is a single entity that drives a use case by sending requests and receiving confirmations\. Such a system corresponds to our [*Services*](<Services>) metapattern with the supervisor being an [*Orchestrator*](<Orchestrator>), discussed in a separate chapter\.
+- [*Choreographed*](<Choreography>) */ Broker Topology* / [*Event Collaboration*](https://martinfowler.com/eaaDev/EventCollaboration.html) \[[DEDS](<Appendix B. Books referenced#deds>)\] – the events are notifications \(usually via publish/subscribe\) and the services form tree\-like structures, matching our definition of *Pipeline*\.
+- [*Orchestrated*](<Orchestration>) */ Mediator Topology* / [*Request\-Response Collaboration*](https://martinfowler.com/eaaDev/RequestResponseCollaboration.html) – the events are request/confirmation pairs and usually there is a single entity that drives a use case by sending requests and receiving confirmations\. Such a system corresponds to our [*Services*](<Services>) metapattern with the supervisor being an [*Orchestrator*](<Orchestrator>), discussed in a separate chapter\.
 
 
 An ordinary *Choreographed Event\-Driven Architecture* \[[SAP](<Appendix B. Books referenced#sap>), [FSA](<Appendix B. Books referenced#fsa>), [DDS](<Appendix B. Books referenced#dds>)\] is built as a set of subdomain services \(similar to those of the parent [*Services*](<Services>) metapattern\)\. Each of the services subscribes to notifications from other services which it uses as action/data inputs and produces notifications that other services may rely on\. For example, an email service may subscribe to error notifications from other services in the system to let the users know about troubles that occur while processing their orders\. It will also subscribe to the user data service’s add/edit/delete notifications to keep its user contact database updated\.
