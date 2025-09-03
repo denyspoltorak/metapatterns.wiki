@@ -137,7 +137,7 @@ If an *Orchestrator* becomes too complex, some domains \(e\.g\. IIoT or telecom\
 - Poor latency in global scenarios unless several layers of the *hierarchy* are colocated\.
 
 
-| \<\< [[Proxy:|Proxy:]]) | ^ [Appendix E\. Evolutions\.](<Appendix E. Evolutions>) ^ | [[Combined Component:|Combined Component:]]) \>\> |
+| \<\< [[Proxy:|Proxy:]] | ^ [Appendix E\. Evolutions\.](<Appendix E. Evolutions>) ^ | [[Combined Component:|Combined Component:]] \>\> |
 | --- | --- | --- |
 
 

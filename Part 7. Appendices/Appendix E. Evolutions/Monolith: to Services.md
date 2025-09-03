@@ -140,7 +140,7 @@ Each service, being a smaller *Monolith*, may evolve on its own\. Most of the ev
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith to Services - Further 2.png" alt="Monolith to Services - Further 2" width=100%/>
 </p>
 
-| \<\< [[Monolith: to Layers|Monolith: to Layers]]) | ^ [Appendix E\. Evolutions\.](<Appendix E. Evolutions>) ^ | [[Monolith: to Plugins|Monolith: to Plugins]]) \>\> |
+| \<\< [[Monolith: to Layers|Monolith: to Layers]] | ^ [Appendix E\. Evolutions\.](<Appendix E. Evolutions>) ^ | [[Monolith: to Plugins|Monolith: to Plugins]] \>\> |
 | --- | --- | --- |
 
 

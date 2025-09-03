@@ -109,7 +109,7 @@ Splitting the lower layers into independent components with identical interfaces
 - Latency is suboptimal for system\-wide use cases\.
 
 
-| \<\< [[Layers: make more layers|Layers: make more layers]]) | ^ [Appendix E\. Evolutions\.](<Appendix E. Evolutions>) ^ | [[Layers: improve performance|Layers: improve performance]]) \>\> |
+| \<\< [[Layers: make more layers|Layers: make more layers]] | ^ [Appendix E\. Evolutions\.](<Appendix E. Evolutions>) ^ | [[Layers: improve performance|Layers: improve performance]] \>\> |
 | --- | --- | --- |
 
 

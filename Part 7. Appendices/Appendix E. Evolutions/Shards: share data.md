@@ -129,7 +129,7 @@ This approach resembles [*Shared Kernel*](https://ddd-practitioners.com/home/glo
 - There is a moderate performance penalty for using the extra service\.
 
 
-| \<\< [[Monolith: to Plugins|Monolith: to Plugins]]) | ^ [Appendix E\. Evolutions\.](<Appendix E. Evolutions>) ^ | [[Shards: share logic|Shards: share logic]]) \>\> |
+| \<\< [[Monolith: to Plugins|Monolith: to Plugins]] | ^ [Appendix E\. Evolutions\.](<Appendix E. Evolutions>) ^ | [[Shards: share logic|Shards: share logic]] \>\> |
 | --- | --- | --- |
 
 

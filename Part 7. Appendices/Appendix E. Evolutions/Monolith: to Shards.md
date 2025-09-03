@@ -140,7 +140,7 @@ There are specific evolutions of [*Shards*](<Shards>) that deal with their drawb
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith to Shards - Further 2.png" alt="Monolith to Shards - Further 2" width=100%/>
 </p>
 
-| \<\< [Appendix E\. Evolutions\.](<Appendix E. Evolutions>) | ^ [Appendix E\. Evolutions\.](<Appendix E. Evolutions>) ^ | [[Monolith: to Layers|Monolith: to Layers]]) \>\> |
+| \<\< [Appendix E\. Evolutions\.](<Appendix E. Evolutions>) | ^ [Appendix E\. Evolutions\.](<Appendix E. Evolutions>) ^ | [[Monolith: to Layers|Monolith: to Layers]] \>\> |
 | --- | --- | --- |
 
 
