@@ -17,10 +17,6 @@ I am looking for both inline explanations about individual patterns \(see blocks
 
 Please consider sharing your experience as a co\-author of a future version of this book\.
 
-## Short table of contents
-
-## Contents:
-
 - [About this book](<About this book>)
 - [Metapatterns](<Metapatterns>)
 
