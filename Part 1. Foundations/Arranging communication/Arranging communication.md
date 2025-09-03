@@ -6,6 +6,15 @@ As a project grows, it tends to become subdivided into services, modules, or wha
 
 As integration is not unique to distributed systems – it is present even in smaller programs that need to make data, functions, and classes work together – we’ll take a look at programming and architectural paradigms next\.
 
+## Contents:
+
+- [Programming and architectural paradigms](<Programming and architectural paradigms>)
+- [Orchestration](<Orchestration>)
+- [Choreography](<Choreography>)
+- [Shared data](<Shared data>)
+- [Comparison of the options](<Comparison of the options>)
+
+
 | \<\< [Four kinds of software](<Four kinds of software>) | ^ [Part 1\. Foundations](<Part 1. Foundations>) ^ | [Programming and architectural paradigms](<Programming and architectural paradigms>) \>\> |
 | --- | --- | --- |
 

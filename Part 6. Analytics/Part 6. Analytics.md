@@ -12,6 +12,22 @@ I had no time to research every idea collected while the book was being written 
 
 Other smaller topics that I was able to look into made the following chapters:
 
+## Contents:
+
+- [Comparison of architectural patterns](<Comparison of architectural patterns>)
+  - [Sharing functionality or data among services](<Sharing functionality or data among services>)
+  - [Pipelines in architectural patterns](<Pipelines in architectural patterns>)
+  - [Dependency inversion in architectural patterns](<Dependency inversion in architectural patterns>)
+  - [Indirection in commands and queries](<Indirection in commands and queries>)
+- [Ambiguous patterns](<Ambiguous patterns>)
+- [Architecture and product life cycle](<Architecture and product life cycle>)
+- [Real-world inspirations for architectural patterns](<Real-world inspirations for architectural patterns>)
+- [The heart of software architecture](<The heart of software architecture>)
+  - [Cohesers and decouplers](<Cohesers and decouplers>)
+  - [Deconstructing patterns](<Deconstructing patterns>)
+  - [Choose your own architecture](<Choose your own architecture>)
+
+
 | \<\< [Mesh](<Mesh>) | ^ [Home](<Home>) ^ | [Comparison of architectural patterns](<Comparison of architectural patterns>) \>\> |
 | --- | --- | --- |
 
