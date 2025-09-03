@@ -134,7 +134,7 @@
 
 [Database Abstraction Layer](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>) \(DBAL or DAL\)
 
-[Dependency Inversion](<Comparison of architectural patterns#dependency-inversion-in-architectural-patterns>)
+[Dependency Inversion](<Dependency inversion in architectural patterns>)
 
 [Deployment Manager](<Middleware>)
 

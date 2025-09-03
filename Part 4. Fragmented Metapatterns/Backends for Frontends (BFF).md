@@ -44,7 +44,7 @@ As the multiple *Orchestrators* of *BFF* donâ€™t intercommunicate, the patternâ€
 
 ### Dependencies
 
-Each *BFF* depends on all the services it uses \(usually every service in the system\)\. The services themselves are likely to be independent, as is common in [*orchestrated* systems](<Arranging communication#orchestration>)\.
+Each *BFF* depends on all the services it uses \(usually every service in the system\)\. The services themselves are likely to be independent, as is common in [*orchestrated* systems](<Orchestration>)\.
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Backends for Frontends.png" alt="Backends for Frontends" width=91%/>

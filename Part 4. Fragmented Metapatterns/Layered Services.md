@@ -6,8 +6,8 @@
 
 <ins>Variants:</ins> 
 
-- [Orchestrated](<Arranging communication#orchestration>) Three\-Layered Services,
-- \(*Pipelined*\) [Choreographed](<Arranging communication#choreography>) Two\-Layered Services,
+- [Orchestrated](<Orchestration>) Three\-Layered Services,
+- \(*Pipelined*\) [Choreographed](<Choreography>) Two\-Layered Services,
 - \(*Pipelined*\) Command Query Responsibility Segregation \(CQRS\) \[[MP](<Appendix B. Books referenced#mp>), [LDDD](<Appendix B. Books referenced#lddd>)\]\.
 
 
@@ -47,13 +47,13 @@ Remarkable features of *Layered Services* include:
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Three-Layered Services.png" alt="Three-Layered Services" width=100%/>
 </p>
 
-Probably the most common backend architecture has [three layers](<Layers#domain-driven-design-ddd-layers>): *application*, *domain*, and *infrastructure* \[[DDD](<Appendix B. Books referenced#ddd>)\]\. The application layer [*orchestrates*](<Arranging communication#orchestration>) the domain layer\.
+Probably the most common backend architecture has [three layers](<Layers#domain-driven-design-ddd-layers>): *application*, *domain*, and *infrastructure* \[[DDD](<Appendix B. Books referenced#ddd>)\]\. The application layer [*orchestrates*](<Orchestration>) the domain layer\.
 
 If such an architecture is divided into [services](<Services>), each of them receives a part of every layer, including application, which means that now there are as many *Orchestrators* as services\. Each *Orchestrator* implements the API of its service by integrating \(calling or messaging into\) the domain layer of its service and APIs of other services, which makes all the *Orchestrators* interdependent:
 
 ### Dependencies
 
-The upper \(application\) layer of each service orchestrates both its middle \(domain\) layer and the upper layers of other services, resulting in [mutual orchestration and interdependencies](<Arranging communication#mutual-orchestration>)\.
+The upper \(application\) layer of each service orchestrates both its middle \(domain\) layer and the upper layers of other services, resulting in [mutual orchestration and interdependencies](<Orchestration#mutual-orchestration>)\.
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Mutual Orchestration - 4.png" alt="Mutual Orchestration - 4" width=100%/>
@@ -107,11 +107,11 @@ If the services become too large:
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Two-Layered Services.png" alt="Two-Layered Services" width=99%/>
 </p>
 
-If there is no [*orchestration*](<Arranging communication#orchestration>), there is no role for the *application* layer\. [*Choreographed*](<Arranging communication#choreography>) systems are made up of services that implement individual steps of request processing\. The sequence of actions \(*integration logic*\) which three\-layered systems put in the [*Orchestrators*](<Orchestrator>) now moves to the graph of *event channels* between the services\. This means that with choreography the high\-level part of the business logic \(use cases\) exists outside of the code of the constituent services\.
+If there is no [*orchestration*](<Orchestration>), there is no role for the *application* layer\. [*Choreographed*](<Choreography>) systems are made up of services that implement individual steps of request processing\. The sequence of actions \(*integration logic*\) which three\-layered systems put in the [*Orchestrators*](<Orchestrator>) now moves to the graph of *event channels* between the services\. This means that with choreography the high\-level part of the business logic \(use cases\) exists outside of the code of the constituent services\.
 
 ### Dependencies
 
-Dependencies are identical to those of a [*Pipeline*](<Pipeline>) or [*choreographed*](<Arranging communication#choreography>) [*Services*](<Services>) except that each service also depends on its database\.
+Dependencies are identical to those of a [*Pipeline*](<Pipeline>) or [*choreographed*](<Choreography>) [*Services*](<Services>) except that each service also depends on its database\.
 
 ### Relations
 
@@ -154,7 +154,7 @@ An overgrown service can be:
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/CQRS.png" alt="CQRS" width=100%/>
 </p>
 
-*Command Query Responsibility Segregation* \(*CQRS*\) \[[MP](<Appendix B. Books referenced#mp>), [LDDD](<Appendix B. Books referenced#lddd>)\] is, essentially, the division of a [layered](<Layers>) application or a service into two \(rarely more\) [services](<Services>), one of which is responsible for write access \(handling *commands*\) to the domain data while the other\(s\) deal with read access \(*queries*\), thus [creating](<Comparison of architectural patterns#pipelines-in-architectural-patterns>) a data [*pipeline*](<Pipeline>) \(see the diagram below\)\. Such an architecture makes sense when the write and read operations don’t rely on a common vision \(*model*\) of the domain, for example, writes are individual changes \([*OLTP*](https://en.wikipedia.org/wiki/Online_transaction_processing)\) that require cross\-checks and validation of input while reads show aggregated data \([*OLAP*](https://en.wikipedia.org/wiki/Online_analytical_processing)\) and may take long time to complete \(meaning that [*forces*](<Forces, asynchronicity, and distribution>) for the read and write paths differ\)\. If there is nothing to share in the code, why not separate the implementations?
+*Command Query Responsibility Segregation* \(*CQRS*\) \[[MP](<Appendix B. Books referenced#mp>), [LDDD](<Appendix B. Books referenced#lddd>)\] is, essentially, the division of a [layered](<Layers>) application or a service into two \(rarely more\) [services](<Services>), one of which is responsible for write access \(handling *commands*\) to the domain data while the other\(s\) deal with read access \(*queries*\), thus [creating](<Pipelines in architectural patterns>) a data [*pipeline*](<Pipeline>) \(see the diagram below\)\. Such an architecture makes sense when the write and read operations don’t rely on a common vision \(*model*\) of the domain, for example, writes are individual changes \([*OLTP*](https://en.wikipedia.org/wiki/Online_transaction_processing)\) that require cross\-checks and validation of input while reads show aggregated data \([*OLAP*](https://en.wikipedia.org/wiki/Online_analytical_processing)\) and may take long time to complete \(meaning that [*forces*](<Forces, asynchronicity, and distribution>) for the read and write paths differ\)\. If there is nothing to share in the code, why not separate the implementations?
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/CQRS - pipeline view.png" alt="CQRS - pipeline view" width=100%/>
@@ -210,7 +210,7 @@ Each backend depends on its database \(its technology and schema\)\. The OLTP to
 
 *Layered Services* is an umbrella pattern that conjoins:
 
-- *Three\-Layered Services* where each service [*orchestrates*](<Arranging communication#orchestration>) other services\.
+- *Three\-Layered Services* where each service [*orchestrates*](<Orchestration>) other services\.
 - *Two\-Layered Services* that form a [*Pipeline*](<Pipeline>)\.
 - *CQRS* that separates read and write request processing paths\.
 

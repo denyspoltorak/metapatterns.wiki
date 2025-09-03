@@ -1,4 +1,4 @@
-We’ve seen a single pattern come under many names, as happens with [*Orchestrator*](<Orchestrator>), and also one name used for multiple topologies, as with [*Services*](<Services>), which may [orchestrate each other](<Arranging communication#mutual-orchestration>), make a [*Pipeline*](<Pipeline>), or be components of the [*Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)>) \(*SOA*\)\. On top of that, there are several pattern names that are often believed to be unambiguous while each of them sees conflicting definitions in books or over the web \(thanks to [*Semantic Diffusion*](https://martinfowler.com/bliki/SemanticDiffusion.html) or independent coining of the term by multiple authors\)\. Let’s explore the last kind, which is the most dangerous both for your understanding of other people and for your time wasted in arguments\.
+We’ve seen a single pattern come under many names, as happens with [*Orchestrator*](<Orchestrator>), and also one name used for multiple topologies, as with [*Services*](<Services>), which may [orchestrate each other](<Orchestration#mutual-orchestration>), make a [*Pipeline*](<Pipeline>), or be components of the [*Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)>) \(*SOA*\)\. On top of that, there are several pattern names that are often believed to be unambiguous while each of them sees conflicting definitions in books or over the web \(thanks to [*Semantic Diffusion*](https://martinfowler.com/bliki/SemanticDiffusion.html) or independent coining of the term by multiple authors\)\. Let’s explore the last kind, which is the most dangerous both for your understanding of other people and for your time wasted in arguments\.
 
 ### Monolith
 
@@ -114,7 +114,7 @@ In my opinion, the disarray happened because the notion of *making smaller micro
 
 A few names of architectural patterns cause confusion as the meaning of each of them changes from source to source\. This book aims at identifying such issues and building a cohesive understanding of software and system architecture, similar to the *ubiquitous language* of \[[DDD](<Appendix B. Books referenced#ddd>)\]\.
 
-| \<\< [Comparison of architectural patterns](<Comparison of architectural patterns>) | ^ [Part 6\. Analytics](<Part 6. Analytics>) ^ | [Architecture and product life cycle](<Architecture and product life cycle>) \>\> |
+| \<\< [Indirection in commands and queries](<Indirection in commands and queries>) | ^ [Part 6\. Analytics](<Part 6. Analytics>) ^ | [Architecture and product life cycle](<Architecture and product life cycle>) \>\> |
 | --- | --- | --- |
 
 

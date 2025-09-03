@@ -88,19 +88,19 @@ Multiple [instances](<Shards#stateless-pool-instances-replicated-stateless-servi
 
 ### Dependencies
 
-When we see a service to *request* help from other services and then receive the results \(in a *confirmation* message\), that service [*orchestrates*](<Arranging communication#orchestration>) the services it uses\. Services often orchestrate each other because the subdomain a service is dedicated to is not independent of other subdomains\.
+When we see a service to *request* help from other services and then receive the results \(in a *confirmation* message\), that service [*orchestrates*](<Orchestration>) the services it uses\. Services often orchestrate each other because the subdomain a service is dedicated to is not independent of other subdomains\.
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Services-1.png" alt="Services-1" width=100%/>
 </p>
 
-Another way for services to communicate is [*choreography*](<Arranging communication#choreography>) – when a service sends a *command* or publishes a *notification* and does not expect any response\. This is characteristic of [*Pipelines*](<Pipeline>) which are covered in the next chapter\. Right now we should note that orchestration and choreography may be intermixed, in which case a service depends on all the services it uses or subscribes to\.
+Another way for services to communicate is [*choreography*](<Choreography>) – when a service sends a *command* or publishes a *notification* and does not expect any response\. This is characteristic of [*Pipelines*](<Pipeline>) which are covered in the next chapter\. Right now we should note that orchestration and choreography may be intermixed, in which case a service depends on all the services it uses or subscribes to\.
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Services-2.png" alt="Services-2" width=100%/>
 </p>
 
-If the system relies on notifications \(services publish *domain events*\), it is possible to avoid interservice *queries* \(pairs of a *read* request and confirmation with the data retrieved\) by aggregating data from notifications in a [*CQRS* \(or *materialized*\) *View*](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>) \[[MP](<Appendix B. Books referenced#mp>)\], which can reside [in memory](https://martinfowler.com/bliki/MemoryImage.html) or in a database\. Views can be planted inside every service that needs data owned by other services or can be gathered into a dedicated [*Query Service*](<Polyglot Persistence#query-service-front-controller-data-warehouse-data-lake-aggregate-data-product-quantum-dpq-of-data-mesh>) \[[MP](<Appendix B. Books referenced#mp>)\]\. Though the main goal of *CQRS Views* is to resolve distributed joins from databases of multiple services, they also help [remove dependencies](<Comparison of architectural patterns#query-olap-systems>) in the code of services and optimize out interservice queries, simplifying APIs and improving performance\. Further examples will be discussed in the chapter on [*Polyglot Persistence*](<Polyglot Persistence>)\.
+If the system relies on notifications \(services publish *domain events*\), it is possible to avoid interservice *queries* \(pairs of a *read* request and confirmation with the data retrieved\) by aggregating data from notifications in a [*CQRS* \(or *materialized*\) *View*](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>) \[[MP](<Appendix B. Books referenced#mp>)\], which can reside [in memory](https://martinfowler.com/bliki/MemoryImage.html) or in a database\. Views can be planted inside every service that needs data owned by other services or can be gathered into a dedicated [*Query Service*](<Polyglot Persistence#query-service-front-controller-data-warehouse-data-lake-aggregate-data-product-quantum-dpq-of-data-mesh>) \[[MP](<Appendix B. Books referenced#mp>)\]\. Though the main goal of *CQRS Views* is to resolve distributed joins from databases of multiple services, they also help [remove dependencies](<Indirection in commands and queries#query-olap-systems>) in the code of services and optimize out interservice queries, simplifying APIs and improving performance\. Further examples will be discussed in the chapter on [*Polyglot Persistence*](<Polyglot Persistence>)\.
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Services-3.png" alt="Services-3" width=100%/>
@@ -229,11 +229,11 @@ Another trouble with distributed systems comes from error recovery: if your comp
 
 > If a request is duplicated \(as a slow network, overloaded service, or lost confirmation may cause a retry\), it is important to make sure that the second \(or parallel\) execution of the request does not change the system’s data\. This is achieved either by using [*idempotent*](https://en.wikipedia.org/wiki/Idempotence#Computer_science_examples) logic \(which is based on assignment instead of increasing or decreasing values in place\), or by writing the id of the last processed message to the database \(and checking that the incoming message’s id is greater than the one found in the database\) \[[MP](https://docs.google.com/document/d/1hzBn-RzzNDcArAWcvXaXgw2nl6O_ryDKE51Xve18zOs/edit?pli=1&tab=t.0#bookmark=kix.z69iqvut58vb)\]\.
 
-On the bright side, [*orchestration*](<Arranging communication#orchestration>) is human\- and debugger\-friendly as it keeps consecutive actions close together in the code\. Therefore, synchronous interaction is the default mode of communication in many projects\.
+On the bright side, [*orchestration*](<Orchestration>) is human\- and debugger\-friendly as it keeps consecutive actions close together in the code\. Therefore, synchronous interaction is the default mode of communication in many projects\.
 
 ### Notifications \(pub/sub\) and shared data
 
-A service may do something, publish a notification or write results to a shared datastore for other services to process, and forget about the task as it has completed its role\. [*Choreography*](<Arranging communication#choreography>) is resource\-efficient, but you need to find and read multiple pieces of code which are spread out over several services to understand or debug the whole use case\.
+A service may do something, publish a notification or write results to a shared datastore for other services to process, and forget about the task as it has completed its role\. [*Choreography*](<Choreography>) is resource\-efficient, but you need to find and read multiple pieces of code which are spread out over several services to understand or debug the whole use case\.
 
 ### \(inexact\) No communication
 
@@ -292,7 +292,7 @@ A *layered service* is [divided into *layers*](<Layered Services#orchestrated-th
 
 Layering provides all of the benefits from the [*Layers*](<Layers>) pattern, including support for [conflicting forces](<Forces, asynchronicity, and distribution>), which may manifest, for example, as the ability to deploy the database to a dedicated server in backend or as a very low latency in the hardware\-facing layer of a device driver\.
 
-Another benefit comes from the existence of the upper integration layer which may [orchestrate interactions with other services](<Arranging communication#mutual-orchestration>), isolating the lower layers from external dependencies\.
+Another benefit comes from the existence of the upper integration layer which may [orchestrate interactions with other services](<Orchestration#mutual-orchestration>), isolating the lower layers from external dependencies\.
 
 ### Hexagonal service
 
@@ -344,7 +344,7 @@ This is the simplest use of *Services* where each subdomain gets a dedicated com
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Microservices.png" alt="Microservices" width=100%/>
 </p>
 
-*Microservices* \[[MP](<Appendix B. Books referenced#mp>), [FSA](<Appendix B. Books referenced#fsa>)\] are usually smaller than components of *Service\-Based Architecture* and feature multiple services per subdomain with strict decoupling: no [*Shared Database*](<Shared Repository>), independent \(and often dynamic\) scaling and deployment\. Even [*orchestration*](<Arranging communication#orchestration>) and distributed transactions \([*Sagas*](<Orchestrator#orchestrated-saga-saga-orchestrator-saga-execution-component-transaction-script-coordinator>)\) are considered to be a smell of bad design\.
+*Microservices* \[[MP](<Appendix B. Books referenced#mp>), [FSA](<Appendix B. Books referenced#fsa>)\] are usually smaller than components of *Service\-Based Architecture* and feature multiple services per subdomain with strict decoupling: no [*Shared Database*](<Shared Repository>), independent \(and often dynamic\) scaling and deployment\. Even [*orchestration*](<Orchestration>) and distributed transactions \([*Sagas*](<Orchestrator#orchestrated-saga-saga-orchestrator-saga-execution-component-transaction-script-coordinator>)\) are considered to be a smell of bad design\.
 
 *Microservices* fit loosely coupled domains with parts which [vary drastically](https://medium.com/swlh/stop-this-microservices-madness-8e4e0695805b) in both forces and technologies\. Any attempt to use them for an unfamiliar domain is [calling for trouble](https://martinfowler.com/bliki/MonolithFirst.html)\. Some authors insist that the “micro\-” means that a microservice should not be larger in scope than a couple of weeks of work for a programming team\. That allows rewriting one from scratch instead of refactoring\. Others assert that too high a granularity makes everything [overcomplicated](https://dwmkerr.com/the-death-of-microservice-madness-in-2018/)\. Such a diversity of opinions may mean that the applicability and the very definition of *Microservices* varies from domain to domain\.
 
@@ -415,7 +415,7 @@ The whole system of kernel, drivers, and user applications comprises the [*Micro
 
 ### Evolutions that add layers
 
-The most common modifications of a system of *Services* involve supplementary system\-wide layers which compensate for the inability of the services to [share](<Comparison of architectural patterns#sharing-functionality-or-data-among-services>) anything among themselves:
+The most common modifications of a system of *Services* involve supplementary system\-wide layers which compensate for the inability of the services to [share](<Sharing functionality or data among services>) anything among themselves:
 
 - A [*Middleware*](<Middleware>) tracks all the deployed service instances\. It mediates the communication between them and may manage their scaling and failure recovery\.
 
@@ -431,7 +431,7 @@ The most common modifications of a system of *Services* involve supplementary sy
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Multifunctional - Service Mesh.png" alt="Multifunctional - Service Mesh" width=100%/>
 </p>
 
-- A [*Shared Database*](<Shared Repository>) simplifies the initial phases of development and interservice communication and enables the use of *Services* in [data\-centric domains](<Arranging communication#shared-data>)\.
+- A [*Shared Database*](<Shared Repository>) simplifies the initial phases of development and interservice communication and enables the use of *Services* in [data\-centric domains](<Shared data>)\.
 
 
 <p align="center">
@@ -466,7 +466,7 @@ Those layers may also be consolidated into [*Combined Components*](<Combined Com
 
 Each service starts as either a [*Monolith*](<Monolith>) or as [*Layers*](<Layers>) and may undergo the corresponding evolutions:
 
-- [*Layers*](<Layers>) help to reuse third\-party components \(e\.g\. a database\), organize the code, support conflicting forces and the upper layer of the service may [orchestrate other services](<Arranging communication#mutual-orchestration>)\.
+- [*Layers*](<Layers>) help to reuse third\-party components \(e\.g\. a database\), organize the code, support conflicting forces and the upper layer of the service may [orchestrate other services](<Orchestration#mutual-orchestration>)\.
 - A [*Cell*](#cell-wso2-definition-service-of-services-domain-uber-definition-cluster) is a service which is subdivided into several services that share an [*API Gateway*](<Combined Component#api-gateway>) and may [share a database](<Shared Repository>) and/or a [*Middleware*](<Middleware>)\. All of the components of a *Cell* are usually deployed together\. That helps when dealing with overgrown services without increasing the operational complexity of the system – but only if the *Cell*’s components are loosely coupled\.
 - A service may use a [*Load Balancer*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) or a load balancing [*Middleware*](<Middleware>) to scale\. Its [*instances*](<Shards#stateless-pool-instances-replicated-stateless-services-work-queue>) usually rely on a [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) for persistence\.
 - [*Polyglot Persistence*](<Polyglot Persistence>) or [*CQRS*](<Layered Services#command-query-responsibility-segregation-cqrs>) may be used inside a service to improve the performance of its data layer\.

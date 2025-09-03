@@ -80,7 +80,7 @@ The basic patterns lay the foundation for any system by paving ways to *divide* 
 
 - The pattern got its name from real\-world plumbing\.
 - You’ll see similar arrangements in [cellular metabolism](https://en.wikipedia.org/wiki/Metabolism)\.
-- It is the basis for [functional programming](<Arranging communication#functional-decentralized-streaming-paradigm--choreography>)\.
+- It is the basis for [functional programming](<Programming and architectural paradigms#functional-decentralized-streaming-paradigm--choreography>)\.
 - Linux command line tools are often skillfully composed into pipelines\.
 - Hardware is full of pipelines: from [CPU](https://en.wikipedia.org/wiki/Instruction_pipelining) and [GPU](https://en.wikipedia.org/wiki/Graphics_pipeline) to audio and video processing\.
 - Finally, a UI wizard passes its users through a series of screens\.
