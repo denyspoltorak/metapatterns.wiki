@@ -4,13 +4,13 @@ This site has multiple goals:
 
 1. #### Become a wiki of architectural patterns
 
-   There are many patterns. I invested over a year into collecting architectural patterns and styles that relate to the structure of a system. 
+   There are many patterns here. I invested over a year in collecting architectural patterns and styles that relate to the structure of a system. 
 
    You will find here [*Microservices*](<Services#Microservices>) and [*Microkernel*](<Microkernel>) but not [*Test-Driven Development*](https://herbertograca.com/2018/08/27/distillation-of-tdd-where-did-it-all-go-wrong/) (which is a methodology pattern) or [*Dead Letter Channel*](https://www.enterpriseintegrationpatterns.com/patterns/messaging/DeadLetterChannel.html) (a communication pattern).
 
 2. #### Show that patterns make a hierarchy
 
-   There are way too many patterns. Therefore some of them are similar, as there are only so many different things a human mind can invent. This wiki groups patterns according to their structure and function, and describes specific features, use cases, benefits and drawbacks for each group of patterns as a whole to outline the big picture and avoid repetition. 
+   There are way too many patterns. Thus some of them are similar, as there are only so many different things a human mind can invent. This wiki groups patterns according to their structure and function, and describes specific features, use cases, benefits and drawbacks for each group of patterns as a whole to outline the big picture and avoid repetition. 
 
    For example, [*Scatter-Gather* and *MapReduce*](<Orchestrator#api-composer-remote-facade-gateway-aggregation-composed-message-processor-scatter-gather-mapreduce>) are almost identical (*Scatter-Gather* lacks the Reduce step) while their relation to [*Saga*](<Orchestrator#orchestrated-saga-saga-orchestrator-saga-execution-component-transaction-script-coordinator>) is more remote but still traceable (each of the three patterns coordinates components of a system).
 
@@ -26,9 +26,9 @@ Places to start:
 * [Diagrams and notation](<About this book#diagrams>)
 * [The underlying theory](<Metapatterns>)
 
-You can download it as a book from [GitHub](https://github.com/denyspoltorak/metapatterns) or [Leanpub](https://leanpub.com/metapatterns) (which also features a few testimonials and a detailed table of contents). The work is licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
+You can download this as a book from [GitHub](https://github.com/denyspoltorak/metapatterns) or [Leanpub](https://leanpub.com/metapatterns) (which also features a few testimonials and a detailed table of contents). The work is licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
 
-Any help with the content, including adding new patterns and correcting the ones already described, is appreciated.
+Any help with the content, including adding new patterns or correcting the ones already described, is appreciated.
 
 ## Table of Contents:
 
