@@ -9,7 +9,9 @@ Another drawback of [*Monolith*](<Monolith>) is its … er … monolithism\. The
 ## Divide into Layers
 
 <div align="center">
+<a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Layers.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Layers.png" alt="Monolith to Layers" width=100%/>
+</a>
 </div>
 
 <ins>Patterns</ins>: [Layers](<Layers>)\.
@@ -41,7 +43,9 @@ Most systems apply *layering* by default as it grants a lot of flexibility at ve
 ## Use a database
 
 <div align="center">
+<a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20add%20Database.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20add%20Database.png" alt="Monolith add Database" width=100%/>
+</a>
 </div>
 
 <ins>Patterns</ins>: [Layers](<Layers>), [Shared Database](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) \([Shared Repository](<Shared Repository>)\)\.
@@ -81,7 +85,9 @@ A datastore is non\-trivial to implement\. While ordinary files are good for sma
 ## Add a Proxy
 
 <div align="center">
+<a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20add%20Proxy.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20add%20Proxy.png" alt="Monolith add Proxy" width=100%/>
+</a>
 </div>
 
 <ins>Patterns</ins>: [Layers](<Layers>), [Proxy](<Proxy>)\.
@@ -115,7 +121,9 @@ A *Proxy* is placed between your system and its clients to provide generic funct
 ## Add an Orchestrator
 
 <div align="center">
+<a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20add%20Orchestrator.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20add%20Orchestrator.png" alt="Monolith add Orchestrator" width=100%/>
+</a>
 </div>
 
 <ins>Patterns</ins>: [Layers](<Layers>), [Orchestrator](<Orchestrator>)\.
@@ -166,7 +174,9 @@ Another set of evolutions stems from splitting one or more *layers* into [*Servi
 
 
 <div align="center">
+<a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Layers%20-%20Further%201.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Layers%20-%20Further%201.png" alt="Monolith to Layers - Further 1" width=100%/>
+</a>
 </div>
 
 In addition,
@@ -178,7 +188,9 @@ In addition,
 
 
 <div align="center">
+<a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Layers%20-%20Further%202.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Layers%20-%20Further%202.png" alt="Monolith to Layers - Further 2" width=100%/>
+</a>
 </div>
 
 | \<\< [[Monolith: to Shards|Monolith: to Shards]] | ^ [Appendix E\. Evolutions\.](<Appendix E. Evolutions>) ^ | [[Monolith: to Services|Monolith: to Services]] \>\> |

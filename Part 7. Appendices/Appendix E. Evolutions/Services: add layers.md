@@ -20,7 +20,9 @@ Those layers may also be merged into [*Combined Components*](<Combined Component
 ## Add a Middleware
 
 <div align="center">
+<a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services%20add%20Middleware.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services%20add%20Middleware.png" alt="Services add Middleware" width=100%/>
+</a>
 </div>
 
 <ins>Patterns</ins>: [Middleware](<Middleware>), [Services](<Services>)\.
@@ -51,7 +53,9 @@ Distributed systems may fail in a zillion ways\. You want to ruminate neither on
 ## Use a Service Mesh
 
 <div align="center">
+<a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Multifunctional%20-%20Service%20Mesh.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Multifunctional%20-%20Service%20Mesh.png" alt="Multifunctional - Service Mesh" width=100%/>
+</a>
 </div>
 
 <ins>Patterns</ins>: [Service Mesh](<Mesh#service-mesh>) \([Mesh](<Mesh>), [Middleware](<Middleware>)\), [Sidecar](<Proxy#on-the-system-side-sidecar>) \([Proxy](<Proxy>)\), [Services](<Services>)\.
@@ -78,7 +82,9 @@ The [*Microservices*](<Services#microservices>) architecture boasts dynamic scal
 ## Use a Shared Repository
 
 <div align="center">
+<a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services%20to%20Shared%20Database.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services%20to%20Shared%20Database.png" alt="Services to Shared Database" width=100%/>
+</a>
 </div>
 
 <ins>Patterns</ins>: [Shared Repository](<Shared Repository>), [Services](<Services>)\.
@@ -111,7 +117,9 @@ You don’t really need every service to have a private database\. A shared one 
 ## Add a Proxy
 
 <div align="center">
+<a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services%20add%20Proxy.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services%20add%20Proxy.png" alt="Services add Proxy" width=100%/>
+</a>
 </div>
 
 <ins>Patterns</ins>: [Proxy](<Proxy>), [Services](<Services>)\.
@@ -143,7 +151,9 @@ Putting a generic component between the system and its clients helps the program
 ## Use an Orchestrator
 
 <div align="center">
+<a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services%20use%20Orchestrator.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services%20use%20Orchestrator.png" alt="Services use Orchestrator" width=100%/>
+</a>
 </div>
 
 <ins>Patterns</ins>: [Orchestrator](<Orchestrator>), [Services](<Services>)\.

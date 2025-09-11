@@ -61,7 +61,9 @@ As we see, every \[[GoF](<Appendix B. Books referenced#gof>)\] pattern boils dow
 Finally, let’s close the book by iterating over the metapatterns and looking into their roots through the lens of unification and separation\.
 
 <div align="center">
+<a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Basic.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Basic.png" alt="Basic" width=100%/>
+</a>
 </div>
 
 Basic architectures:
@@ -81,7 +83,9 @@ Basic architectures:
 
 
 <div align="center">
+<a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Extension.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Extension.png" alt="Extension" width=100%/>
+</a>
 </div>
 
 Grouping related functionality:
@@ -103,7 +107,9 @@ Grouping related functionality:
 
 
 <div align="center">
+<a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Fragmented.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Fragmented.png" alt="Fragmented" width=100%/>
+</a>
 </div>
 
 Decoupled systems:
@@ -122,7 +128,9 @@ Decoupled systems:
 
 
 <div align="center">
+<a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Implementation.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Implementation.png" alt="Implementation" width=100%/>
+</a>
 </div>
 
 Component implementation:
