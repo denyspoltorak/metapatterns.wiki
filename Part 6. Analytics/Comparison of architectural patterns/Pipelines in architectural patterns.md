@@ -10,9 +10,9 @@ Staying true to all of these points makes *Pipes and Filters* – one of the old
 
 ## Pipes and Filters
 
-<p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Pipelineliness-PipesAndFilters.png" alt="Pipelineliness-PipesAndFilters" width=100%/>
-</p>
+<div style="text-align:center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Pipelineliness-PipesAndFilters.png" alt="Pipelineliness-PipesAndFilters" style="width:100%"/>
+</div>
 
 [*Pipes and Filters*](<Pipeline#pipes-and-filters-workflow-system>) \[[POSA1](<Appendix B. Books referenced#posa1>)\] is about stepwise [processing of a data stream](<Four kinds of software#streaming-continuous-raw-data-input>)\. Each piece of data \(a video frame, a line of text or a database record\) passes through the entire system\.
 
@@ -20,9 +20,9 @@ This architecture is easy to build and has a wide range of applications, from ha
 
 ## Choreographed Event\-Driven Architecture
 
-<p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Pipelineliness-EventDrivenArchitecture.png" alt="Pipelineliness-EventDrivenArchitecture" width=100%/>
-</p>
+<div style="text-align:center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Pipelineliness-EventDrivenArchitecture.png" alt="Pipelineliness-EventDrivenArchitecture" style="width:100%"/>
+</div>
 
 Relaxing the *type* and loosening the *identity* clauses opens the way to [*Choreographed Event\-Driven Architecture*](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>) \[[SAP](<Appendix B. Books referenced#sap>), [FSA](<Appendix B. Books referenced#fsa>)\], in which a service publishes notifications about anything it does that may be of interest to other services\. In such a system:
 
@@ -34,17 +34,17 @@ This architecture covers way more complex use cases than [*Pipes and Filters*](<
 
 ## Command Query Responsibility Segregation \(CQRS\)
 
-<p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Pipelineliness-CQRS.png" alt="Pipelineliness-CQRS" width=100%/>
-</p>
+<div style="text-align:center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Pipelineliness-CQRS.png" alt="Pipelineliness-CQRS" style="width:100%"/>
+</div>
 
 When data from events is stored for a future use \(as with the aggregation above\), the *type* and *temporal order* are ignored but data *identity* may be retained\. A [*CQRS*\-based system](<Layered Services#command-query-responsibility-segregation-cqrs>) \[[MP](<Appendix B. Books referenced#mp>)\] separates paths for write \(*command*\) and read \(*query*\) requests, making a kind of data processing pipeline with the database in the middle, which stores events for an indeterminate amount of time\. It is the database that reshuffles the order of events, as a record it stores may be queried at any time, maybe in a year from its addition – or never at all\.
 
 ## Model\-View\-Controller \(MVC\)
 
-<p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Pipelineliness-MVC.png" alt="Pipelineliness-MVC" width=100%/>
-</p>
+<div style="text-align:center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Pipelineliness-MVC.png" alt="Pipelineliness-MVC" style="width:100%"/>
+</div>
 
 [*Model\-View\-Controller*](<Hexagonal Architecture#model-view-controller-mvc-action-domain-responder-adr-resource-method-representation-rmr-model-2-mvc2-game-development-engine>) \[[POSA1](<Appendix B. Books referenced#posa1>)\] completely neglects the *type* and *identity* limitations\. It is a coarse\-grained pattern where the input source produces many kinds of events that go to the main module which does something and outputs another stream of events of no obvious relation to the input\. A mouse click does not necessarily result in a screen redraw, while a redraw may happen on timer with no user actions\. In fact, the pattern conjoins two different short pipelines\.
 

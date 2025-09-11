@@ -6,15 +6,15 @@ The project’s expected size is among the main determinants of the project’s 
 
 Therefore, a one day task will likely be [*monolithic*](<Monolith>), a man\-month of work needs [*layering*](<Layers>) while anything larger calls for at least partial separation into *subdomain* [*modules*](<Services#synchronous-modules-modular-monolith-modulith>) or [*services*](<Services#distributed-services-service-based-architecture-space-based-architecture-microservices>)\. Very large projects may require further subdivision into [*Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)>) \(*SOA*\) or [*Cell\-Based Architecture*](<Hierarchy#in-depth-hierarchy-cell-based-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services>) \(a kind of [*Hierarchy*](<Hierarchy>)\)\.
 
-<p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Size-1.png" alt="Size-1" width=100%/>
-</p>
+<div style="text-align:center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Size-1.png" alt="Size-1" style="width:100%"/>
+</div>
 
 Any inherent decoupling within your domain is another factor to consider in the initial design\. For example, the layer with domain logic is very likely to contain independent subdomains which naturally make modules or services at next to no development or runtime cost\. Likewise, [*Top\-Down Hierarchy*](<Hierarchy#top-down-hierarchy-orchestrator-of-orchestrators-presentation-abstraction-control-pac-hierarchical-model-view-controller-hmvc>) is a good fit for a hierarchical domain\. A domain that builds around stepwise processing of data or events may be modeled as a [*Pipeline*](<Pipeline>), which is a very flexible architectural style\.
 
-<p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Size-2.png" alt="Size-2" width=100%/>
-</p>
+<div style="text-align:center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Size-2.png" alt="Size-2" style="width:100%"/>
+</div>
 
 The number of teams you start the project with is also important\. For the teams to be as efficient as possible you want them to be almost independent\. As every team gets ownership of one or two components, you must assure that the architecture has enough modules or services for the teams to specialize, because anything shared will likely become a bottleneck\. For example, you can hardly employ more than 3 teams with a [*layered architecture*](<Layers>) as there are only so many layers in any system\. Thus, having a large number of teams strongly hints at [*Services*](<Services>), [*Pipeline*](<Pipeline>), [*SOA*](<Service-Oriented Architecture (SOA)>), or [*Hierarchy*](<Hierarchy>)\.
 
@@ -26,21 +26,21 @@ We’ve already seen above that hierarchical or pipelined domains enable the use
 
 Sometimes you expect to have many complex use cases which cannot be matched to your subdomains because every scenario involves multiple components, thus spreading over the entire system\. You would usually collect the global use cases into a dedicated component – an [*Orchestrator*](<Orchestrator>)\. And if the *Orchestrator* grows out of control, it is [subdivided](<Orchestrator#variants-by-structure-can-be-combined>) into layers or services\.
 
-<p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Features-1.png" alt="Features-1" width=100%/>
-</p>
+<div style="text-align:center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Features-1.png" alt="Features-1" style="width:100%"/>
+</div>
 
 Other systems are built around data\. You cannot split it into private databases because almost every service needs access to the whole which necessitates a [*Shared Repository*](<Shared Repository>), or the highly performant [*Space\-Based Architecture*](<Shared Repository#data-grid-of-space-based-architecture-sba-replicated-cache-distributed-cache>)\.
 
-<p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Features-2.png" alt="Features-2" width=100%/>
-</p>
+<div style="text-align:center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Features-2.png" alt="Features-2" style="width:100%"/>
+</div>
 
 Once you go distributed, you will likely employ a [*Middleware*](<Middleware>) to centralize communication between your services\. And you will have various [*Proxies*](<Proxy>), such as a [*Firewall*](<Proxy#firewall-api-rate-limiter-api-throttling>), a [*Reverse Proxy*](<Proxy#dispatcher-reverse-proxy-ingress-controller-edge-service-microgateway>), and a [*Response Cache*](<Proxy#response-cache-read-through-cache-write-through-cache-write-behind-cache-cache-caching-layer-distributed-cache-replicated-cache>)\. You may even deploy a *Proxy* per kind of client if the clients vary in protocols, resulting in [*Backends for Frontends*](<Backends for Frontends (BFF)>) \(*BFF*\)\.
 
-<p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Features-3.png" alt="Features-3" width=100%/>
-</p>
+<div style="text-align:center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Features-3.png" alt="Features-3" style="width:100%"/>
+</div>
 
 ## Runtime performance
 
@@ -48,27 +48,27 @@ Moreover, there are non\-functional requirements, such as performance and fault 
 
 High throughput is achieved by [*sharding*](<Shards#persistent-slice-sharding-shards-partitions-cells-amazon-definition>) or [*replicating*](<Shards#persistent-copy-replica>) your business logic or even your data\. Sharding also helps process huge datasets while replication improves fault tolerance\. [*Space\-Based Architecture*](<Combined Component#middleware-of-space-based-architecture>) replicates the entire dataset in memory for faster access\.
 
-<p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Performance-1.png" alt="Performance-1" width=100%/>
-</p>
+<div style="text-align:center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Performance-1.png" alt="Performance-1" style="width:100%"/>
+</div>
 
 Alternatively, you may use several specialized databases \([*Polyglot Persistence*](<Polyglot Persistence>)\) or redesign a highly loaded part of your system as a self\-scaling [*Pipeline*](<Pipeline>)\.
 
-<p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Performance-2.png" alt="Performance-2" width=100%/>
-</p>
+<div style="text-align:center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Performance-2.png" alt="Performance-2" style="width:100%"/>
+</div>
 
 Scalability under uneven load is achieved through [*Function as a Service*](<Services#single-function-faas-nanoservices>) \(*Nanoservices*\), [*Service\-Mesh*](<Combined Component#service-mesh>)\-based [*Microservices*](<Services#microservices>) and, to a greater extent, [*Space\-Based Architecture*](<Mesh#space-based-architecture>)\.
 
-<p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Performance-3.png" alt="Performance-3" width=100%/>
-</p>
+<div style="text-align:center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Performance-3.png" alt="Performance-3" style="width:100%"/>
+</div>
 
 Fault tolerance requires you to have [*replicas*](<Shards#persistent-copy-replica>) of every component, including databases, ideally over multiple data centers\. If you are not that rich, be content with [*Actors*](<Services#actors>) or [*Mesh*](<Mesh>)\.
 
-<p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Performance-4.png" alt="Performance-4" width=100%/>
-</p>
+<div style="text-align:center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Performance-4.png" alt="Performance-4" style="width:100%"/>
+</div>
 
 Low latency makes you place simplified first response logic close to your input, leading to:
 
@@ -77,9 +77,9 @@ Low latency makes you place simplified first response logic close to your input,
 - A [*Hierarchy*](<Hierarchy>) for distributed [*control*](<Four kinds of software#control-real-time-hardware-input>) systems such as [IIoT](https://en.wikipedia.org/wiki/Industrial_internet_of_things)\.
 
 
-<p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Performance-5.png" alt="Performance-5" width=100%/>
-</p>
+<div style="text-align:center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Performance-5.png" alt="Performance-5" style="width:100%"/>
+</div>
 
 ## Flexibility
 
@@ -89,21 +89,21 @@ If it is to survive for a decade, you need [*Hexagonal Architecture*](<Hexagonal
 
 If you mediate between resource or service providers and consumers, you build a [*Microkernel*](<Microkernel>)\.
 
-<p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Flexibility-1.png" alt="Flexibility-1" width=100%/>
-</p>
+<div style="text-align:center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Flexibility-1.png" alt="Flexibility-1" style="width:100%"/>
+</div>
 
 When your teams develop services and you want them to be [less interdependent](<Indirection in commands and queries>), you insert an [*Anticorruption Layer*](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>), [*Open Host Service*](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>), or [*CQRS View*](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>) between them\.
 
-<p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Flexibility-2.png" alt="Flexibility-2" width=100%/>
-</p>
+<div style="text-align:center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Flexibility-2.png" alt="Flexibility-2" style="width:100%"/>
+</div>
 
 When you have built a large system and really need that thorough data analytics, consider implementing a [*Data Mesh*](<Pipeline#data-mesh>)\.
 
-<p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Data Mesh.png" alt="Data Mesh" width=100%/>
-</p>
+<div style="text-align:center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Data%20Mesh.png" alt="Data Mesh" style="width:100%"/>
+</div>
 
 ## Every domain is unique
 

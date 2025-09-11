@@ -7,9 +7,9 @@ The last group of evolutions which we review does not really change the monolith
 
 ## Support plugins
 
-<p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith to Plugins.png" alt="Monolith to Plugins" width=100%/>
-</p>
+<div style="text-align:center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Plugins.png" alt="Monolith to Plugins" style="width:100%"/>
+</div>
 
 <ins>Patterns</ins>: [Plugins](<Plugins>)\.
 
@@ -34,9 +34,9 @@ The last group of evolutions which we review does not really change the monolith
 
 ## Isolate dependencies with Hexagonal Architecture
 
-<p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith to Hexagonal.png" alt="Monolith to Hexagonal" width=100%/>
-</p>
+<div style="text-align:center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Hexagonal.png" alt="Monolith to Hexagonal" style="width:100%"/>
+</div>
 
 <ins>Patterns</ins>: [Hexagonal Architecture](<Hexagonal Architecture>) \([Plugins](<Plugins>)\)\.
 
@@ -62,9 +62,9 @@ The main business logic will communicate with all the external components throug
 
 ## Add an Interpreter \(support Scripts\)
 
-<p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith to Interpreter.png" alt="Monolith to Interpreter" width=100%/>
-</p>
+<div style="text-align:center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Interpreter.png" alt="Monolith to Interpreter" style="width:100%"/>
+</div>
 
 <ins>Patterns</ins>: [Scripts aka Interpreter](<Microkernel#interpreter-script-domain-specific-language-dsl>) \([Microkernel](<Microkernel>) \([Plugins](<Plugins>)\)\)\.
 

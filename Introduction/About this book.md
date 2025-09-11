@@ -26,9 +26,9 @@ This book makes heavy use of diagrams – to the extent that it can be treated a
 
 The diagrams are *NoUML* and most of them belong to one of the following kinds:
 
-<p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Misc/Diagrams.png" alt="Diagrams" width=100%/>
-</p>
+<div style="text-align:center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Misc/Diagrams.png" alt="Diagrams" style="width:100%"/>
+</div>
 
 Please refer to the [following chapter](<Metapatterns#the-system-of-coordinates>) for the legend and the system of coordinates\.
 

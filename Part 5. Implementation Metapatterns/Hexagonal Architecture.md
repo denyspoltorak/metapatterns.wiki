@@ -1,6 +1,6 @@
-<p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Hexagonal Architecture.png" alt="Hexagonal Architecture" width=100%/>
-</p>
+<div style="text-align:center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Hexagonal%20Architecture.png" alt="Hexagonal Architecture" style="width:100%"/>
+</div>
 
 *Trust no one\.* Protect your code from external dependencies\.
 
@@ -50,17 +50,17 @@ Examples – [Separated Presentation](https://martinfowler.com/eaaDev/SeparatedP
 
 In rare cases the system may benefit from direct communication between the adapters\. However, that requires several of them to be compatible or polymorphic, in which case your *Hexagonal Architecture* may in fact be a kind of shallow [*Hierarchy*](<Hierarchy>)\. Examples include a service that uses several databases which are kept in sync through [*Change Data Capture*](https://www.dremio.com/wiki/change-data-capture/) \(*CDC*\) or a telephony gateway that interconnects various kinds of voice devices\.
 
-<p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Hexagonal Architecture.png" alt="Hexagonal Architecture" width=90%/>
-</p>
+<div style="text-align:center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Hexagonal%20Architecture.png" alt="Hexagonal Architecture" style="width:90%"/>
+</div>
 
 ### Dependencies
 
 Each [adapter](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>) breaks the dependency between the core that contains business logic and an adapted component\. This makes all the system’s components mutually independent – and easily interchangeable and evolvable – except for the adapters themselves, which are small enough to be rewritten as need arises\.
 
-<p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Hexagonal Architecture.png" alt="Hexagonal Architecture" width=84%/>
-</p>
+<div style="text-align:center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Hexagonal%20Architecture.png" alt="Hexagonal Architecture" style="width:84%"/>
+</div>
 
 ### Applicability
 
@@ -84,9 +84,9 @@ Each [adapter](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-mes
 
 ### Relations
 
-<p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Relations/Hexagonal Architecture.png" alt="Hexagonal Architecture" width=100%/>
-</p>
+<div style="text-align:center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Relations/Hexagonal%20Architecture.png" alt="Hexagonal Architecture" style="width:100%"/>
+</div>
 
 *Hexagonal Architecture*:
 
@@ -103,9 +103,9 @@ One possible variation in a distributed or asynchronous *Hexagonal Architecture*
 
 ### Adapters on the external component side
 
-<p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Hexagonal - Adapters with Components.png" alt="Hexagonal - Adapters with Components" width=93%/>
-</p>
+<div style="text-align:center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Hexagonal%20-%20Adapters%20with%20Components.png" alt="Hexagonal - Adapters with Components" style="width:93%"/>
+</div>
 
 If your team owns the component adapted, the *adapter* may be placed next to it\. That usually makes sense because a single domain message \(in the terms of your business logic\) tends to unroll into a series of calls to an external component\. The fewer messages you send, the faster your system is\.
 
@@ -113,9 +113,9 @@ This resembles [*Sidecar*](https://docs.google.com/document/d/1hzBn-RzzNDcArAWcv
 
 ### Adapters on the core side
 
-<p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Hexagonal - Adapters with the Core.png" alt="Hexagonal - Adapters with the Core" width=100%/>
-</p>
+<div style="text-align:center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Hexagonal%20-%20Adapters%20with%20the%20Core.png" alt="Hexagonal - Adapters with the Core" style="width:100%"/>
+</div>
 
 Sometimes you need to adapt an external service which you don’t control\. In that case the only real option is to place its *adapter* together with your *core* logic\. In theory, the adapter can be deployed as a separate component, maybe in a [*Sidecar*](<Proxy#on-the-system-side-sidecar>) \[[DDS](<Appendix B. Books referenced#dds>)\], but that may slow down communication\.
 
@@ -127,17 +127,17 @@ This approach resembles [*Ambassador*](https://docs.google.com/document/d/1hzBn-
 
 ### Hexagonal Architecture, Ports and Adapters
 
-<p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Monolithic Hexagonal.png" alt="Monolithic Hexagonal" width=100%/>
-</p>
+<div style="text-align:center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Monolithic%20Hexagonal.png" alt="Monolithic Hexagonal" style="width:100%"/>
+</div>
 
 Just like [*MVC*](#model-view-controller-mvc-action-domain-responder-adr-resource-method-representation-rmr-model-2-mvc2-game-development-engine) it is based on, the original *Hexagonal Architecture* \([*Ports and Adapters*](https://alistair.cockburn.us/hexagonal-architecture/)\) does not care about the contents or structure of its *core* – it is all about isolating the core from the environment\. The core may have layers or modules or even plugins inside, but the pattern has nothing to say about them\.
 
 ### DDD\-Style Hexagonal Architecture, Onion Architecture, Clean Architecture
 
-<p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Layered Hexagonal.png" alt="Layered Hexagonal" width=100%/>
-</p>
+<div style="text-align:center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Layered%20Hexagonal.png" alt="Layered Hexagonal" style="width:100%"/>
+</div>
 
 As *Hexagonal Architecture* built upon the [DDD](https://en.wikipedia.org/wiki/Domain-driven_design)’s idea of isolating business logic with [*Adapters*](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>), it was quickly integrated back into DDD \[[LDDD](<Appendix B. Books referenced#lddd>)\]\. However, as *Ports and Adapters* appeared later than the [original DDD book](<Appendix B. Books referenced#ddd>), there is no universal agreement on how the thing should work:
 
@@ -160,9 +160,9 @@ All of them aim at making the business logic presentation\-agnostic \(thus cross
 
 ### Model\-View\-Presenter \(MVP\), Model\-View\-Adapter \(MVA\), Model\-View\-ViewModel \(MVVM\), Model 1 \(MVC1\), Document\-View
 
-<p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/MVP.png" alt="MVP" width=100%/>
-</p>
+<div style="text-align:center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/MVP.png" alt="MVP" style="width:100%"/>
+</div>
 
 *MVP*\-style patterns pass user input and output through one or more presentation [*layers*](<Layers>)\. Each pattern includes:
 
@@ -181,15 +181,15 @@ A [*Model\-View\-ViewModel*](https://herbertograca.com/2017/08/17/mvc-and-its-va
 
 All those patterns exploit modern OS or GUI frameworks’ widgets which handle and process mouse and keyboard input, thus [removing](https://mvc.givan.se/papers/Twisting_the_Triad.pdf) the need for a separate \(input\) *controller* \(see below\)\.
 
-<p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/MVP - subtypes.png" alt="MVP - subtypes" width=100%/>
-</p>
+<div style="text-align:center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/MVP%20-%20subtypes.png" alt="MVP - subtypes" style="width:100%"/>
+</div>
 
 ### Model\-View\-Controller \(MVC\), Action\-Domain\-Responder \(ADR\), Resource\-Method\-Representation \(RMR\), Model 2 \(MVC2\), Game Development Engine
 
-<p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/MVC.png" alt="MVC" width=100%/>
-</p>
+<div style="text-align:center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/MVC.png" alt="MVC" style="width:100%"/>
+</div>
 
 When your presentation’s input and output diverge \(raw mouse movement vs 3D graphics in UI, HTTP requests vs HTML pages in websites\), it makes sense to separate the presentation layer into dedicated components for input and output\.
 
@@ -214,9 +214,9 @@ A [*game development engine*](https://slideplayer.com/slide/12426213/) creates a
 
 Another difference is that while *MVC* provides for changing target platforms by rewriting its minor components \(*view* and *controller*\), you are very unlikely to change your game framework – instead, it is the framework itself that makes all the platforms look identical to your code\.
 
-<p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/MVC - subtypes.png" alt="MVC - subtypes" width=100%/>
-</p>
+<div style="text-align:center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/MVC%20-%20subtypes.png" alt="MVC - subtypes" style="width:100%"/>
+</div>
 
 ## Summary
 

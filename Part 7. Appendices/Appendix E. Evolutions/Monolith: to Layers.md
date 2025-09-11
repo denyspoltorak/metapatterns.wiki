@@ -8,9 +8,9 @@ Another drawback of [*Monolith*](<Monolith>) is its … er … monolithism\. The
 
 ## Divide into Layers
 
-<p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith to Layers.png" alt="Monolith to Layers" width=100%/>
-</p>
+<div style="text-align:center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Layers.png" alt="Monolith to Layers" style="width:100%"/>
+</div>
 
 <ins>Patterns</ins>: [Layers](<Layers>)\.
 
@@ -40,9 +40,9 @@ Most systems apply *layering* by default as it grants a lot of flexibility at ve
 
 ## Use a database
 
-<p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith add Database.png" alt="Monolith add Database" width=100%/>
-</p>
+<div style="text-align:center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20add%20Database.png" alt="Monolith add Database" style="width:100%"/>
+</div>
 
 <ins>Patterns</ins>: [Layers](<Layers>), [Shared Database](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) \([Shared Repository](<Shared Repository>)\)\.
 
@@ -80,9 +80,9 @@ A datastore is non\-trivial to implement\. While ordinary files are good for sma
 
 ## Add a Proxy
 
-<p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith add Proxy.png" alt="Monolith add Proxy" width=100%/>
-</p>
+<div style="text-align:center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20add%20Proxy.png" alt="Monolith add Proxy" style="width:100%"/>
+</div>
 
 <ins>Patterns</ins>: [Layers](<Layers>), [Proxy](<Proxy>)\.
 
@@ -114,9 +114,9 @@ A *Proxy* is placed between your system and its clients to provide generic funct
 
 ## Add an Orchestrator
 
-<p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith add Orchestrator.png" alt="Monolith add Orchestrator" width=100%/>
-</p>
+<div style="text-align:center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20add%20Orchestrator.png" alt="Monolith add Orchestrator" style="width:100%"/>
+</div>
 
 <ins>Patterns</ins>: [Layers](<Layers>), [Orchestrator](<Orchestrator>)\.
 
@@ -165,9 +165,9 @@ Another set of evolutions stems from splitting one or more *layers* into [*Servi
 - Finally, some domains support [*Hierarchy*](<Hierarchy>) – a tree\-like architecture where each layer takes a share of the system’s functionality\.
 
 
-<p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith to Layers - Further 1.png" alt="Monolith to Layers - Further 1" width=100%/>
-</p>
+<div style="text-align:center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Layers%20-%20Further%201.png" alt="Monolith to Layers - Further 1" style="width:100%"/>
+</div>
 
 In addition,
 
@@ -177,9 +177,9 @@ In addition,
 - The system can often be extended with [*Scripts*](<Microkernel#interpreter-script-domain-specific-language-dsl>), resulting in a kind of [*Microkernel*](<Microkernel>)\.
 
 
-<p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith to Layers - Further 2.png" alt="Monolith to Layers - Further 2" width=100%/>
-</p>
+<div style="text-align:center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Layers%20-%20Further%202.png" alt="Monolith to Layers - Further 2" style="width:100%"/>
+</div>
 
 | \<\< [[Monolith: to Shards|Monolith: to Shards]] | ^ [Appendix E\. Evolutions\.](<Appendix E. Evolutions>) ^ | [[Monolith: to Services|Monolith: to Services]] \>\> |
 | --- | --- | --- |
