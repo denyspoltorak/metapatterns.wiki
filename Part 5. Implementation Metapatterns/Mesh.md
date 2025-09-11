@@ -1,5 +1,7 @@
 <div align="center">
+<a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Mesh.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Mesh.png" alt="Mesh" width=100%/>
+</a>
 </div>
 
 *Hive mind\.* Go decentralized\.
@@ -105,7 +107,9 @@ The connected *nodes* of a *Mesh* may be:
 ### Peer\-to\-Peer Networks
 
 <div align="center">
+<a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/P2P.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/P2P.png" alt="P2P" width=100%/>
+</a>
 </div>
 
 [*Peer to Peer*](https://en.wikipedia.org/wiki/Peer-to-peer) \(*P2P*\) networks are intended for massive resource sharing over unstable connections\. The *resource* in question may be data \(torrents, blockchain, [P2PTV](https://en.wikipedia.org/wiki/P2PTV)\), CPU time \([volunteer computing](https://en.wikipedia.org/wiki/Volunteer_computing), [distributed compilation](https://en.wikipedia.org/wiki/Distcc)\), or Internet access \([Tor](https://en.wikipedia.org/wiki/Tor_(network)), [I2P](https://en.wikipedia.org/wiki/I2P)\)\. In most cases it is shared over an *unstructured* \(as participants join and leave\) *2\-layer* \(there are dedicated servers that register and coordinate users\) network which is [*overlaid*](https://en.wikipedia.org/wiki/Overlay_network) on top of the Internet\. All the leaf nodes run identical narrowly specialized software \(i\.e\. either file sharing or blockchain but not both at once\) which provides the clients with access to resources of other nodes, making a kind of distributed [*Middleware*](<Middleware>) or [*Shared Repository*](<Shared Repository>)\.
@@ -115,7 +119,9 @@ Examples: torrent, onion routing \(Tor\), blockchain\.
 ### Leaf\-Spine Architecture, Spine\-Leaf Architecture
 
 <div align="center">
+<a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Leaf-Spine.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Leaf-Spine.png" alt="Leaf-Spine" width=81%/>
+</a>
 </div>
 
 This [datacenter network architecture](https://www.geeksforgeeks.org/spine-leaf-architecture/) is a rare example of a *structured fully connected Mesh*\. It consists of client\-facing \(*leaf*\) and internal \(*spine*\) switches\. Each *leaf* is connected to every *spine*, allowing for very high bandwidth \(by distributing the traffic over multiple routes\) that is almost insensitive to failures of individual hardware as there are always many parallel connections\.
@@ -123,7 +129,9 @@ This [datacenter network architecture](https://www.geeksforgeeks.org/spine-leaf-
 ### Actors
 
 <div align="center">
+<a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Actors.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Actors.png" alt="Actors" width=100%/>
+</a>
 </div>
 
 A system of *Actors* may be classified as a *fully connected Mesh* with the actors’ message queues being the nodes of the *Mesh*\. Any actor can post messages to the queue of any other actor it knows about, as all the actors share a virtual namespace or physical address space\.
@@ -131,7 +139,9 @@ A system of *Actors* may be classified as a *fully connected Mesh* with the acto
 ### Service Mesh
 
 <div align="center">
+<a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Service%20Mesh.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Service%20Mesh.png" alt="Service Mesh" width=100%/>
+</a>
 </div>
 
 A [*Service Mesh*](https://buoyant.io/service-mesh-manifesto) \[[FSA](<Appendix B. Books referenced#fsa>), [MP](<Appendix B. Books referenced#mp>)\] is a distributed [*Middleware*](<Middleware>) for running [*Microservices*](<Services#microservices>)\. It is a 2\-layer *Mesh* which contains one or few management nodes \(*control plane*\) and many user nodes \(*data plane*\)\. Each data plane node colocates:
@@ -150,7 +160,9 @@ Ready\-to\-use *Service Mesh* frameworks are popular with the *Microservices* ar
 ### Space\-Based Architecture
 
 <div align="center">
+<a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Space-Based%20Architecture.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Space-Based%20Architecture.png" alt="Space-Based Architecture" width=100%/>
+</a>
 </div>
 
 [*Space\-Based Architecture*](https://en.wikipedia.org/wiki/Space-based_architecture) \[[SAP](<Appendix B. Books referenced#sap>), [FSA](<Appendix B. Books referenced#fsa>)\] is a kind of [*Service Mesh*](#service-mesh) with an integrated [*Shared Repository*](<Shared Repository>) \(a [*tuple space*](https://en.wikipedia.org/wiki/Tuple_space) – shared dictionary – called [*Data Grid*](<Shared Repository#data-grid-of-space-based-architecture-sba-replicated-cache-distributed-cache>)\) and an [*Orchestrator*](<Orchestrator>) \(called *Processing Grid*\)\. The user services are called *Processing Units*\. They may be identical \(making [*Shards*](<Shards>)\) or different \(resulting in [*Services*](<Services>)\)\. This architecture is used for:

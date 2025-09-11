@@ -7,13 +7,17 @@ The final major drawback of [*Monolith*](<Monolith>) is the cohesiveness of its 
 
 
 <div align="center">
+<a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith_%20Services%20and%20Pipeline.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith_%20Services%20and%20Pipeline.png" alt="Monolith: Services and Pipeline" width=100%/>
+</a>
 </div>
 
 ## Divide into Services
 
 <div align="center">
+<a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Services.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Services.png" alt="Monolith to Services" width=100%/>
+</a>
 </div>
 
 <ins>Patterns</ins>: [Services](<Services>)\.
@@ -46,7 +50,9 @@ Splitting a *Monolith* into *Services* by subdomain [is risky in the early stage
 ## Add or split a service
 
 <div align="center">
+<a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20Split%20Service.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20Split%20Service.png" alt="Monolith Split Service" width=100%/>
+</a>
 </div>
 
 <ins>Patterns</ins>: [Services](<Services>)\.
@@ -84,7 +90,9 @@ If you are not adding a new feature but need to change an old one – use the ch
 ## Divide into a Pipeline
 
 <div align="center">
+<a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Pipeline.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Pipeline.png" alt="Monolith to Pipeline" width=100%/>
+</a>
 </div>
 
 <ins>Patterns</ins>: [Pipeline](<Pipeline>) \([Services](<Services>)\)\.
@@ -125,7 +133,9 @@ Systems of [*Services*](<Services>) or [*Pipelines*](<Pipeline>) are quite often
 
 
 <div align="center">
+<a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Services%20-%20Further%201.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Services%20-%20Further%201.png" alt="Monolith to Services - Further 1" width=100%/>
+</a>
 </div>
 
 Each service, being a smaller *Monolith*, may evolve on its own\. Most of the evolutions of [*Monolith*](<Monolith>) are applicable\. The most common examples include:
@@ -137,7 +147,9 @@ Each service, being a smaller *Monolith*, may evolve on its own\. Most of the ev
 
 
 <div align="center">
+<a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Services%20-%20Further%202.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Services%20-%20Further%202.png" alt="Monolith to Services - Further 2" width=100%/>
+</a>
 </div>
 
 | \<\< [[Monolith: to Layers|Monolith: to Layers]] | ^ [Appendix E\. Evolutions\.](<Appendix E. Evolutions>) ^ | [[Monolith: to Plugins|Monolith: to Plugins]] \>\> |

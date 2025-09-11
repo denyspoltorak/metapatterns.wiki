@@ -9,7 +9,9 @@ As *Proxies* are usually third\-party products, there is very little we can chan
 ## Add another Proxy
 
 <div align="center">
+<a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Proxy%20add%20Proxy.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Proxy%20add%20Proxy.png" alt="Proxy add Proxy" width=100%/>
+</a>
 </div>
 
 <ins>Patterns</ins>: [Proxy](<Proxy>), [Layers](<Layers>)\.
@@ -37,7 +39,9 @@ It often makes sense to colocate software *Proxies* or use a multifunctional *Pr
 ## Deploy a Proxy per client type
 
 <div align="center">
+<a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Proxy%20to%20Backends%20for%20Frontends.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Proxy%20to%20Backends%20for%20Frontends.png" alt="Proxy to Backends for Frontends" width=100%/>
+</a>
 </div>
 
 <ins>Patterns</ins>: [Proxy](<Proxy>), [Backends for Frontends](<Backends for Frontends (BFF)>)\.
