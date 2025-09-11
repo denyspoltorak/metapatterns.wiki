@@ -3,8 +3,8 @@ There are several ways to improve the performance of a [*layered system*](<Layer
 - [*Space\-Based Architecture*](<Mesh#space-based-architecture>) co\-locates the database and business logic and scales both dynamically\.
 
 
-<div style="text-align:center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20to%20Space-Based%20Architecture.png" alt="Layers to Space-Based Architecture" style="width:100%"/>
+<div align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20to%20Space-Based%20Architecture.png" alt="Layers to Space-Based Architecture" width=100%/>
 </div>
 
 Others are new here and thus deserve more attention:
@@ -16,8 +16,8 @@ Others are new here and thus deserve more attention:
 
 ## Merge several layers
 
-<div style="text-align:center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20Merge.png" alt="Layers Merge" style="width:100%"/>
+<div align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20Merge.png" alt="Layers Merge" width=100%/>
 </div>
 
 <ins>Patterns</ins>: [Layers](<Layers>) or [Monolith](<Monolith>)
@@ -47,8 +47,8 @@ If your system’s development [is finished](<Architecture and product life cycl
 
 ## Scale individual layers
 
-<div style="text-align:center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers_%20Shard.png" alt="Layers: Shard" style="width:100%"/>
+<div align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers_%20Shard.png" alt="Layers: Shard" width=100%/>
 </div>
 
 <ins>Patterns</ins>: [Layers](<Layers>), [Shards](<Shards>), often [Load Balancer](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) \([Proxy](<Proxy>)\)\.
@@ -79,8 +79,8 @@ Multiple instances or layers can be created, with their number and deployment [v
 
 ## Use multiple databases
 
-<div style="text-align:center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20to%20Polyglot%20Persistence.png" alt="Layers to Polyglot Persistence" style="width:100%"/>
+<div align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20to%20Polyglot%20Persistence.png" alt="Layers to Polyglot Persistence" width=100%/>
 </div>
 
 <ins>Patterns</ins>: [Layers](<Layers>), [Polyglot Persistence](<Polyglot Persistence>)\.

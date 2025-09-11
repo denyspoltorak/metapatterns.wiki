@@ -49,8 +49,8 @@ Inventing a generic coordinate system to fit any pattern’s representation, fro
 
 We’ll draw the abstractness axis vertically with higher\-level modules positioned towards the upper side of the diagram, the subdomain axis horizontally, and sharding diagonally\. Here is an \(arbitrary\) example of such a diagram:
 
-<div style="text-align:center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/CQRS%20with%20notes.png" alt="CQRS with notes" style="width:100%"/>
+<div align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/CQRS%20with%20notes.png" alt="CQRS with notes" width=100%/>
 </div>
 
 \(A structural diagram for [*CQRS*](<Layered Services#command-query-responsibility-segregation-cqrs>), adapted from [Udi Dahan’s article](https://udidahan.com/2009/12/09/clarified-cqrs/), to introduce the notation\)
@@ -67,8 +67,8 @@ Godspeed\!
 
 Let’s consider the following structure:
 
-<div style="text-align:center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Example-Undefined.png" alt="Example-Undefined" style="width:93%"/>
+<div align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Example-Undefined.png" alt="Example-Undefined" width=93%/>
 </div>
 
 It features two \(or more in real life\) high\-level modules that communicate with/via a lower\-level module\. Which patterns does it match?
@@ -78,8 +78,8 @@ It features two \(or more in real life\) high\-level modules that communicate wi
 - [*Model\-View\-Controller*](<Hexagonal Architecture#model-view-controller-mvc-action-domain-responder-adr-resource-method-representation-rmr-model-2-mvc2-game-development-engine>) – a platform\-agnostic business logic with customized means of input and output\.
 
 
-<div style="text-align:center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Example-Defined.png" alt="Example-Defined" style="width:100%"/>
+<div align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Example-Defined.png" alt="Example-Defined" width=100%/>
 </div>
 
 My idea of grouping patterns by structure seems to have backfired – we got three distinct patterns that have similar structural diagrams\. The first two of them are related – both implement indirect communication, and their distinction is fading as a *Middleware* may feature a persistent storage for messages while a table in a *Shared Database* may be used to orchestrate services\. The third one is very different – primarily because the bulk of its code, that is its *business logic*, resides in the lower layer, leaving the upper\-level components a minor role\.

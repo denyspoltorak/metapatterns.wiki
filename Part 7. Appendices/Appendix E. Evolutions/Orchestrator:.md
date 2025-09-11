@@ -14,8 +14,8 @@ There is one way to counter the first point and more ways to solve the second on
 
 ## Subdivide to form Layered Services
 
-<div style="text-align:center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Orchestrator%20to%20Layered%20Services.png" alt="Orchestrator to Layered Services" style="width:100%"/>
+<div align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Orchestrator%20to%20Layered%20Services.png" alt="Orchestrator to Layered Services" width=100%/>
 </div>
 
 <ins>Patterns</ins>: [Orchestrated Three\-Layered Services](<Layered Services#orchestrated-three-layered-services>) \([Layered Services](<Layered Services>) \([Services](<Services>), [Layers](<Layers>)\)\)\.
@@ -47,8 +47,8 @@ If the *orchestration* logic mostly follows the subdomains, it may be possible t
 
 ## Subdivide to form Backends for Frontends
 
-<div style="text-align:center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Orchestrator%20to%20Backends%20for%20Frontends.png" alt="Orchestrator to Backends for Frontends" style="width:100%"/>
+<div align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Orchestrator%20to%20Backends%20for%20Frontends.png" alt="Orchestrator to Backends for Frontends" width=100%/>
 </div>
 
 <ins>Patterns</ins>: [Backends for Frontends](<Backends for Frontends (BFF)>), [Orchestrator](<Orchestrator>)\.
@@ -79,8 +79,8 @@ When use cases for clients vary, it makes sense for each kind of client to have 
 
 ## Add a layer of orchestration
 
-<div style="text-align:center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Orchestrator%20add%20Orchestrator.png" alt="Orchestrator add Orchestrator" style="width:100%"/>
+<div align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Orchestrator%20add%20Orchestrator.png" alt="Orchestrator add Orchestrator" width=100%/>
 </div>
 
 <ins>Patterns</ins>: [Orchestrator](<Orchestrator>), [Layers](<Layers>)\.
@@ -111,8 +111,8 @@ You may use two or three *orchestration frameworks* \(engines\) which differ in 
 
 ## Form a hierarchy
 
-<div style="text-align:center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Orchestrator%20to%20Hierarchy.png" alt="Orchestrator to Hierarchy" style="width:100%"/>
+<div align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Orchestrator%20to%20Hierarchy.png" alt="Orchestrator to Hierarchy" width=100%/>
 </div>
 
 <ins>Patterns</ins>: [Top\-Down Hierarchy](<Hierarchy#top-down-hierarchy-orchestrator-of-orchestrators-presentation-abstraction-control-pac-hierarchical-model-view-controller-hmvc>) \([Hierarchy](<Hierarchy>)\)\.
