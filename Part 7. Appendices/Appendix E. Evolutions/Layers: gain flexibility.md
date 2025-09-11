@@ -5,8 +5,8 @@ The last group of evolutions to consider is about making the system more adaptab
 - [*Scripts*](<Microkernel#interpreter-script-domain-specific-language-dsl>) allow for customization of the system’s logic on a per client basis\.
 
 
-<div style="text-align:center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Layers%20-%20Further%202.png" alt="Monolith to Layers - Further 2" style="width:100%"/>
+<div align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Layers%20-%20Further%202.png" alt="Monolith to Layers - Further 2" width=100%/>
 </div>
 
 There is also a new evolution that modifies the upper \(orchestration\) layer:
@@ -16,8 +16,8 @@ There is also a new evolution that modifies the upper \(orchestration\) layer:
 
 ## Divide the orchestration layer into Backends for Frontends
 
-<div style="text-align:center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20to%20Backends%20for%20Frontends.png" alt="Layers to Backends for Frontends" style="width:100%"/>
+<div align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20to%20Backends%20for%20Frontends.png" alt="Layers to Backends for Frontends" width=100%/>
 </div>
 
 <ins>Patterns</ins>: [Layers](<Layers>), [Backends for Frontends aka BFFs](<Backends for Frontends (BFF)>)\.

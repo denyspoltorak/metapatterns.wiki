@@ -5,8 +5,8 @@ The patterns that involve *orchestration* \([*API Gateway*](<Combined Component#
 
 ## Divide into specialized layers
 
-<div style="text-align:center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Multifunctional_%20Split.png" alt="Multifunctional: Split" style="width:100%"/>
+<div align="center">
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Multifunctional_%20Split.png" alt="Multifunctional: Split" width=100%/>
 </div>
 
 <ins>Patterns</ins>: [Layers](<Layers>)\.
