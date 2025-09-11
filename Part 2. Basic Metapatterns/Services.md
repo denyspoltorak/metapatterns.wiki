@@ -271,13 +271,13 @@ A [*nanoservice*](https://medium.com/@ido.vapner/unlocking-the-power-of-nano-ser
 A service is not necessarily monolithic inside\. Because a service is encapsulated from its users by its interface, it can have any kind of internal structure\. The most common cases, which can be intermixed together, are:
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Subtypes of Services.png" alt="Subtypes of Services" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Subtypes%20of%20Services.png" alt="Subtypes of Services" width=100%/>
 </p>
 
 ### Monolithic service
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Service - Monolithic.png" alt="Service - Monolithic" width=27%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Service%20-%20Monolithic.png" alt="Service - Monolithic" width=27%/>
 </p>
 
 A *monolithic service* is a service with no definite internal structure, probably small enough to allow for complete rewrite instead of refactoring – the ideal of proponents of [*Microservices*](#microservices)\. It is simple & stupid to implement but relies on external sources of persistent data\. For example, *device drivers* and [*Actors*](#actors) usually get their \(persisted\) configuration during initialization\. A monolithic backend service may receive all the data it needs in incoming requests, via a query to another service, or by reading it from a [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>)\.
@@ -285,7 +285,7 @@ A *monolithic service* is a service with no definite internal structure, probabl
 ### Layered service
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Service - Layered.png" alt="Service - Layered" width=83%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Service%20-%20Layered.png" alt="Service - Layered" width=83%/>
 </p>
 
 A *layered service* is [divided into *layers*](<Layered Services#orchestrated-three-layered-services>)\. This approach is very common both with backend *\(micro\-\)services*, where at least the database is separated from the business logic, and with *device drivers* in system programming, where hardware\-specific low\-level interrupt handlers and register access are separated from the main logic and high\-level OS interface\.
@@ -297,7 +297,7 @@ Another benefit comes from the existence of the upper integration layer which ma
 ### Hexagonal service
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Service - Hexagonal.png" alt="Service - Hexagonal" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Service%20-%20Hexagonal.png" alt="Service - Hexagonal" width=100%/>
 </p>
 
 A *hexagonal service* has its external dependencies isolated behind vendor\-agnostic interfaces\.
@@ -307,7 +307,7 @@ This is a real\-world application of [*Hexagonal Architecture*](<Hexagonal Archi
 ### Scaled service
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Service - Scaled.png" alt="Service - Scaled" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Service%20-%20Scaled.png" alt="Service - Scaled" width=100%/>
 </p>
 
 With *scaled services* there are multiple [*instances*](<Shards#stateless-pool-instances-replicated-stateless-services-work-queue>) of a service\. In most cases they [*share a database*](<Shared Repository>) \(though sometimes the database may be [*sharded*](<Shards#persistent-slice-sharding-shards-partitions-cells-amazon-definition>) or [*replicated*](<Shards#persistent-copy-replica>) together with the service that uses it\) and get their requests through a [*Load Balancer* or *Sharding Proxy*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>)\.
@@ -315,7 +315,7 @@ With *scaled services* there are multiple [*instances*](<Shards#stateless-pool-i
 ### Cell \(WSO2 definition\) \(service of services\), Domain \(Uber definition\), Cluster
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Service - Cell.png" alt="Service - Cell" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Service%20-%20Cell.png" alt="Service - Cell" width=100%/>
 </p>
 
 When a service is split into a set of subservices, it makes a [*Cell*](https://github.com/wso2/reference-architecture/blob/master/reference-architecture-cell-based.md) \(WSO2 name\), [*Domain*](https://www.uber.com/blog/microservice-architecture/) \(Uber name\), or *Cluster* \[[DEDS](<Appendix B. Books referenced#deds>)\]\. All the incoming communication passes through a [*Cell Gateway*](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>) which encapsulates the *Cell* from its environment\. Outgoing communication may involve the *Cell Gateway* or dedicated [*Adapters*](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>) \(*Anticorruption Layer* \[[DDD](<Appendix B. Books referenced#ddd>)\]\) A *Cell* may deploy its own [*Middleware*](<Middleware>) and/or [*share a database*](<Shared Repository>) among its components\.
@@ -333,7 +333,7 @@ Examples of *Services* include:
 ### Service\-Based Architecture
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Service-Based Architecture.png" alt="Service-Based Architecture" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Service-Based%20Architecture.png" alt="Service-Based Architecture" width=100%/>
 </p>
 
 This is the simplest use of *Services* where each subdomain gets a dedicated component\. A *Service\-Based Architecture* \[[FSA](<Appendix B. Books referenced#fsa>)\] tends to consist of a few coarse\-grained services, some of which may [*share a database*](<Shared Repository>) and have little direct communication\. An [*API Gateway*](<Combined Component#api-gateway>) is often present as well\.
@@ -371,7 +371,7 @@ If we apply a bit of generalization, we can deduce that any server or backend se
 ### \(inexact\) Nanoservices \(API layer\)
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Nanoservices - API Layer.png" alt="Nanoservices - API Layer" width=82%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Nanoservices%20-%20API%20Layer.png" alt="Nanoservices - API Layer" width=82%/>
 </p>
 
 Though *Nanoservices* are defined by their size \(a single function\), not system topology, I want to mention a specific application from Diego Zanon’s book *Building Serverless Web Applications*\. That example is interesting because it comprises a single layer of isolated functions \(each providing a single API method\) which may share functionality by including code from a common repository\. As nanoservices of this kind never interact, the common drawbacks of *Services* \(poor debugging and high latency\) don’t apply to them\.
@@ -403,14 +403,14 @@ The whole system of kernel, drivers, and user applications comprises the [*Micro
 
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services_ Split.png" alt="Services: Split" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services_%20Split.png" alt="Services: Split" width=100%/>
 </p>
 
 - Two services may become so strongly coupled that they fare better if merged together, or the entire system may need to be glued back into a [*Monolith*](<Monolith>) if the domain knowledge changes or if interservice communication strongly degrades performance\.
 
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services_ Merge.png" alt="Services: Merge" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services_%20Merge.png" alt="Services: Merge" width=100%/>
 </p>
 
 ### Evolutions that add layers
@@ -421,35 +421,35 @@ The most common modifications of a system of *Services* involve supplementary sy
 
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services add Middleware.png" alt="Services add Middleware" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services%20add%20Middleware.png" alt="Services add Middleware" width=100%/>
 </p>
 
 - [*Sidecars*](<Proxy#on-the-system-side-sidecar>) \[[DDS](<Appendix B. Books referenced#dds>)\] of a [*Service Mesh*](<Combined Component#service-mesh>) make a virtual layer of shared libraries for the [*Microservices*](#microservices) it hosts\.
 
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Multifunctional - Service Mesh.png" alt="Multifunctional - Service Mesh" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Multifunctional%20-%20Service%20Mesh.png" alt="Multifunctional - Service Mesh" width=100%/>
 </p>
 
 - A [*Shared Database*](<Shared Repository>) simplifies the initial phases of development and interservice communication and enables the use of *Services* in [data\-centric domains](<Shared data>)\.
 
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services to Shared Database.png" alt="Services to Shared Database" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services%20to%20Shared%20Database.png" alt="Services to Shared Database" width=100%/>
 </p>
 
 - [*Proxies*](<Proxy>) stand between the system and its clients and take care of shared aspects that otherwise would need to be implemented by every service\.
 
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services add Proxy.png" alt="Services add Proxy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services%20add%20Proxy.png" alt="Services add Proxy" width=100%/>
 </p>
 
 - An [*Orchestrator*](<Orchestrator>) is the single place where the high\-level logic of all use cases resides\.
 
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services use Orchestrator.png" alt="Services use Orchestrator" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services%20use%20Orchestrator.png" alt="Services use Orchestrator" width=100%/>
 </p>
 
 Those layers may also be consolidated into [*Combined Components*](<Combined Component>):

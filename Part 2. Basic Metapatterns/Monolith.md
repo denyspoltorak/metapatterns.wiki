@@ -107,7 +107,7 @@ As we aspire to build a unified classification for both distributed and local sy
 ### True Monolith, Big Ball of Mud
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/True Monolith.png" alt="True Monolith" width=83%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/True%20Monolith.png" alt="True Monolith" width=83%/>
 </p>
 
 A true *Monolith* features [no clear internal structure](http://laputan.org/mud/)\. If it has any components, they are so tightly coupled that the entire thing behaves as a single cohesive module\. This is what we explore in the current chapter\.
@@ -115,7 +115,7 @@ A true *Monolith* features [no clear internal structure](http://laputan.org/mud/
 ### \(misapplied\) Layered Monolith
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Layered Monolith.png" alt="Layered Monolith" width=81%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Layered%20Monolith.png" alt="Layered Monolith" width=81%/>
 </p>
 
 When they say [*Layered Monolith*](<Layers#synchronous-layers-layered-monolith>) \[[FSA](<Appendix B. Books referenced#fsa>)\], that refers to a non\-distributed application with a layered structure, which is a proper [*Layers*](<Layers>) architecture and will be discussed in the corresponding chapter\. It is called a *Monolith* for the [sole reason that it is not distributed](<Ambiguous patterns#monolith>)\. Nevertheless, *Layers* resemble *Monolith* in many aspects, including easy debugging and the risk of outgrowing the comfort zone of developers\.
@@ -123,7 +123,7 @@ When they say [*Layered Monolith*](<Layers#synchronous-layers-layered-monolith>)
 ### \(misapplied\) Modular Monolith \(Modulith\)
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Modular Monolith.png" alt="Modular Monolith" width=88%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Modular%20Monolith.png" alt="Modular Monolith" width=88%/>
 </p>
 
 A [*Modular Monolith*](<Services#asynchronous-modules-modular-monolith-modulith-embedded-actors>) \(*Modulith*\) \[[FSA](<Appendix B. Books referenced#fsa>)\] is a single\-process application subdivided into modules that correspond to subdomains\. If the modules communicate via in\-process messaging, the architecture is nearly identical to coarse\-grained [*Actors*](<Services#actors>), thus it is a *Monolith* only in name\. *Modulith* [is a kind of](https://en.wikipedia.org/wiki/Duck_typing) [*Services*](<Services>) – it supports development by multiple teams and the asynchronous variant is hard to debug\. The relation to *Monolith* is mostly limited to the inability to scale individual parts of the system\.
@@ -131,7 +131,7 @@ A [*Modular Monolith*](<Services#asynchronous-modules-modular-monolith-modulith-
 ### \(inexact\) Plugins and Hexagonal Architecture
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Hexagonal Monolith.png" alt="Hexagonal Monolith" width=91%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Hexagonal%20Monolith.png" alt="Hexagonal Monolith" width=91%/>
 </p>
 
 [*Plugins*](<Plugins>) \[[FSA](<Appendix B. Books referenced#fsa>)\] and [*Hexagonal Architecture*](<Hexagonal Architecture>) extend a \(sub\)system with external components\. These architectures can be applied to a *Monolith* without drastically changing its properties – it still remains relatively easy to write and debug but hard to support when outgrown\. Therefore, we will not currently discuss these modifications, mainly because each of them has a dedicated chapter\.
@@ -143,13 +143,13 @@ Let’s take a look inside a *Monolith*\.
 Any software module reacts to incoming events or data and produces outgoing events or data\. But there are a few basic ways to implement that cycle:
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Subtypes of Monolith.png" alt="Subtypes of Monolith" width=99%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Subtypes%20of%20Monolith.png" alt="Subtypes of Monolith" width=99%/>
 </p>
 
 ### Single\-threaded Reactor \(one thread, one task\)
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Reactor - Single Thread.png" alt="Reactor - Single Thread" width=99%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Reactor%20-%20Single%20Thread.png" alt="Reactor - Single Thread" width=99%/>
 </p>
 
 In a [*Reactor*](https://www.dre.vanderbilt.edu/~schmidt/PDF/reactor-siemens.pdf) \[[POSA2](<Appendix B. Books referenced#posa2>)\] a single thread waits for an incoming event or data packet, processes it with blocking calls to the underlying OS, hardware, and external dependencies and returns the result, rinse and repeat\.
@@ -159,7 +159,7 @@ That makes sense when the module owns and provides access to a hardware componen
 ### Multi\-threaded Reactor \(a thread per task\)
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Reactor - Multiple Threads.png" alt="Reactor - Multiple Threads" width=99%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Reactor%20-%20Multiple%20Threads.png" alt="Reactor - Multiple Threads" width=99%/>
 </p>
 
 A [*Reactor*](https://www.dre.vanderbilt.edu/~schmidt/PDF/reactor-siemens.pdf) \[[POSA2](<Appendix B. Books referenced#posa2>)\] may employ multiple threads by having a [*pool*](<Shards#stateless-pool-instances-replicated-stateless-services-work-queue>) of them waiting for a request or data to come\. The incoming event activates a thread, which becomes dedicated to processing it, does several blocking calls and, finally, sends back a response\. When the request processing is complete, the thread returns to the pool of idle threads to wait for the next event to process\.
@@ -179,7 +179,7 @@ This approach is good for real\-time systems where thread synchronization is lar
 ### \(inexact\) Half\-Sync/Half\-Async \(coroutines or fibers\)
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Half-Sync Half-Async.png" alt="Half-Sync Half-Async" width=99%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Half-Sync%20Half-Async.png" alt="Half-Sync Half-Async" width=99%/>
 </p>
 
 [*Half\-Sync/Half\-Async*](https://www.dre.vanderbilt.edu/~schmidt/PDF/PLoP-95.pdf) \[[POSA2](<Appendix B. Books referenced#posa2>)\] originally described the interaction between user space and kernel threads in operating systems which is not much different from that behind coroutines and fibers\. A single thread \(or a thread pool with one thread per CPU core\) handles all the incoming events and switches its call stack in the process\.
@@ -197,7 +197,7 @@ Moreover, people [often call](<Ambiguous patterns#reactor>) any event\-driven se
 ### \(inexact\) \(Re\)Actor\-with\-Extractors \(phased processing\)
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Reactor with Extractors.png" alt="Reactor with Extractors" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Reactor%20with%20Extractors.png" alt="Reactor with Extractors" width=100%/>
 </p>
 
 As a bonus, let’s review an [unconventional execution model](http://ithare.com/multi-coring-and-non-blocking-instead-of-multi-threading-with-a-script/3/) that fits game development or other kinds of simulation with many interacting objects\.
@@ -232,28 +232,28 @@ One of the main drawbacks of monolithic architecture is its lack of scalability 
 
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith to Mesh of Shards.png" alt="Monolith to Mesh of Shards" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Mesh%20of%20Shards.png" alt="Monolith to Mesh of Shards" width=100%/>
 </p>
 
 - *Shards* with a [*Sharding Proxy*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) – each instance owns a part of the system’s data and relies on an external component to choose a shard for a client\.
 
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith to Isolated Shards with Load Balancer.png" alt="Monolith to Isolated Shards with Load Balancer" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Isolated%20Shards%20with%20Load%20Balancer.png" alt="Monolith to Isolated Shards with Load Balancer" width=100%/>
 </p>
 
 - A [*Pool*](<Shards#stateless-pool-instances-replicated-stateless-services-work-queue>) of stateless instances with a [*Load Balancer*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) and a [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) – any instance can process any request, but the database limits the throughput\.
 
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith to Stateless Shards with Shared DB.png" alt="Monolith to Stateless Shards with Shared DB" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Stateless%20Shards%20with%20Shared%20DB.png" alt="Monolith to Stateless Shards with Shared DB" width=100%/>
 </p>
 
 - A [*Stateful Instance*](<Shards#temporary-state-create-on-demand>) per client with an external persistent storage – each instance owns the data related to its client and runs in a virtual environment \(i\.e\. web browser or an [*Actor Framework*](<Microkernel#virtualizer-hypervisor-container-orchestrator-distributed-runtime>)\)\.
 
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith to Instance per Client.png" alt="Monolith to Instance per Client" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Instance%20per%20Client.png" alt="Monolith to Instance per Client" width=100%/>
 </p>
 
 ### Evolutions to Layers
@@ -264,28 +264,28 @@ Another drawback of *Monolith* is its… er… monolithism\. The entire applicat
 
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith to Layers.png" alt="Monolith to Layers" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Layers.png" alt="Monolith to Layers" width=100%/>
 </p>
 
 - It is common to see the database separated from the main application\.
 
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith add Database.png" alt="Monolith add Database" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20add%20Database.png" alt="Monolith add Database" width=100%/>
 </p>
 
 - [*Proxies*](<Proxy>) \(e\.g\. [*Firewall*](<Proxy#firewall-api-rate-limiter-api-throttling>), [*Cache*](<Proxy#response-cache-read-through-cache-write-through-cache-write-behind-cache-cache-caching-layer-distributed-cache-replicated-cache>), [*Reverse Proxy*](<Proxy#dispatcher-reverse-proxy-ingress-controller-edge-service-microgateway>)\) are common additions to the system\.
 
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith add Proxy.png" alt="Monolith add Proxy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20add%20Proxy.png" alt="Monolith add Proxy" width=100%/>
 </p>
 
 - An [*Orchestrator*](<Orchestrator>) adds a layer of indirection to simplify the system’s external API\.
 
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith add Orchestrator.png" alt="Monolith add Orchestrator" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20add%20Orchestrator.png" alt="Monolith add Orchestrator" width=100%/>
 </p>
 
 ### Evolutions to Services
@@ -296,21 +296,21 @@ The final major drawback of *Monolith* is the cohesiveness of its code\. The rap
 
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith to Services.png" alt="Monolith to Services" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Services.png" alt="Monolith to Services" width=100%/>
 </p>
 
 - A feature may be added or a weakly coupled part separated into a new service\.
 
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith Split Service.png" alt="Monolith Split Service" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20Split%20Service.png" alt="Monolith Split Service" width=100%/>
 </p>
 
 - Some domains allow for sequential data processing best described by [*Pipelines*](<Pipeline>)\.
 
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith to Pipeline.png" alt="Monolith to Pipeline" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Pipeline.png" alt="Monolith to Pipeline" width=100%/>
 </p>
 
 ### Evolutions with Plugins
@@ -321,21 +321,21 @@ The last group of evolutions does not really change the monolithic nature of the
 
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith to Plugins.png" alt="Monolith to Plugins" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Plugins.png" alt="Monolith to Plugins" width=100%/>
 </p>
 
 - [*Hexagonal Architecture*](<Hexagonal Architecture>) is a subtype of *Plugins* which is all about isolating the main code from any third\-party components it uses\.
 
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith to Hexagonal.png" alt="Monolith to Hexagonal" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Hexagonal.png" alt="Monolith to Hexagonal" width=100%/>
 </p>
 
 - [*Scripts*](<Microkernel#interpreter-script-domain-specific-language-dsl>) is a kind of [*Microkernel*](<Microkernel>) – yet another subtype of *Plugins* – which gives users of the system full control over its behavior\.
 
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith to Interpreter.png" alt="Monolith to Interpreter" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Interpreter.png" alt="Monolith to Interpreter" width=100%/>
 </p>
 
 ## Summary

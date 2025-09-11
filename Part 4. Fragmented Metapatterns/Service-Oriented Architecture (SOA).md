@@ -1,5 +1,5 @@
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Service-Oriented Architecture.png" alt="Service-Oriented Architecture" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Service-Oriented%20Architecture.png" alt="Service-Oriented Architecture" width=100%/>
 </p>
 
 *The whole is equal to the sum of the parts\.* Distributed [Object\-Oriented Design](https://en.wikipedia.org/wiki/Object-oriented_design)\.
@@ -45,7 +45,7 @@ Nevertheless, the pattern allows for good throughput as its stateless components
 Each service of each layer depends on everything it uses\. As a result, development of a low\-level \(utility\) component may be paralyzed because too many services already use it, thus no changes are welcome\. Hence, the team writes a new version of their utility as a new service, which defeats the very idea of component reuse that *SOA* was based on\.
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Service-Oriented Architecture.png" alt="Service-Oriented Architecture" width=88%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Service-Oriented%20Architecture.png" alt="Service-Oriented Architecture" width=88%/>
 </p>
 
 ### Applicability
@@ -79,7 +79,7 @@ This architecture was hyped at the time when enterprises were expanding by acqui
 ### Distributed Monolith
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Distributed Monolith.png" alt="Distributed Monolith" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Distributed%20Monolith.png" alt="Distributed Monolith" width=100%/>
 </p>
 
 If a [*Monolith*](<Monolith>) gets too complex and resource\-hungry, the most simple & stupid way out of the trouble is to deploy each of its component modules to separate, dedicated hardware\. The resulting services still communicate synchronously and are subject to domino effect on failure\. Such an architecture may be seen as a \(hopefully\) intermediate structure in transition to more independent and stable event\-driven [*Services*](<Services>) \(or [*Cells*](<Hierarchy#in-depth-hierarchy-cell-based-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services>)\)\.
@@ -87,7 +87,7 @@ If a [*Monolith*](<Monolith>) gets too complex and resource\-hungry, the most si
 ### Enterprise SOA
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Enterprise SOA.png" alt="Enterprise SOA" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Enterprise%20SOA.png" alt="Enterprise SOA" width=100%/>
 </p>
 
 Multiple systems of [*Services*](<Services>), each featuring an [*API Gateway*](<Combined Component#api-gateway>) and sometimes a [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>), are integrated, resulting in new cross\-connections\. Much of the orchestration logic is removed from the *API Gateways* and reimplemented in an [*orchestrating*](<Orchestrator>) [*Middleware*](<Middleware>) called [*Enterprise Service Bus* \(*ESB*\)](<Combined Component#enterprise-service-bus-esb>)\. This option allows for fast and only moderately intrusive integration \(as no changes to the services, which implement the mass of the business logic, are required\), but the single [orchestrating](<Orchestration>) component \(*ESB*\) often becomes the bottleneck for future development of the system due to its size and complexity\. It is likely that if the orchestration were encapsulated in the individual *API Gateways*, the system would be easier to deal with \(making what is now [marketed by WSO2](https://github.com/wso2/reference-architecture/blob/master/reference-architecture-cell-based.md) as [*Cell\-Based Architecture*](<Hierarchy#in-depth-hierarchy-cell-based-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services>)\)\.
@@ -117,7 +117,7 @@ Uber’s *DOMA* also [makes heavy use](https://www.uber.com/blog/microservice-ar
 ### \(misapplied\) Automotive SOA
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/SOA - AUTOSAR.png" alt="SOA - AUTOSAR" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/SOA%20-%20AUTOSAR.png" alt="SOA - AUTOSAR" width=100%/>
 </p>
 
 *Automotive* architectures are marketed as *SOA*, but the old [*AUTOSAR Classic*](<Microkernel#autosar-classic-platform>) looks more like [*Microkernel*](<Microkernel>) \(which indeed is similar to a 2\-layered *SOA* with an [*ESB*](<Combined Component#enterprise-service-bus-esb>)\) while the newer system diagrams resemble a [*Hierarchy*](<Hierarchy>)\. Therefore, they are addressed in the corresponding chapters\.
@@ -134,14 +134,14 @@ It seems that some proponents of [*Nanoservices*](<Services#single-function-faas
 
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/SOA - 1.png" alt="SOA - 1" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/SOA%20-%201.png" alt="SOA - 1" width=100%/>
 </p>
 
 - Or into [*Sidecars*](<Proxy#on-the-system-side-sidecar>) \[[DDS](<Appendix B. Books referenced#dds>)\] if you employ a [*Service Mesh*](<Mesh#service-mesh>), resulting in much fewer network hops \(thus lower latency\) in request processing, but retaining the inter\-team dependencies\.
 
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/SOA - 2.png" alt="SOA - 2" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/SOA%20-%202.png" alt="SOA - 2" width=100%/>
 </p>
 
 That removes the largest and most obvious part of the fragmentation, making the [*ESB*](<Combined Component#enterprise-service-bus-esb>) \(if you use one\) [*orchestrate*](<Orchestration>) only the *entity* layer\.
@@ -155,7 +155,7 @@ Afterwards you may deal with the remaining orchestration\. The idea is to move t
 
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/SOA - 3.png" alt="SOA - 3" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/SOA%20-%203.png" alt="SOA - 3" width=100%/>
 </p>
 
 Still another step is unbundling the [*Middleware*](<Middleware>), which supports multiple protocols via [*Adapters*](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>):

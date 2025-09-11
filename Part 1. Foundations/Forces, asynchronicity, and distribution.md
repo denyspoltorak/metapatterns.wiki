@@ -79,7 +79,7 @@ Sensors and actuators are cheap and energy\-efficient but dumb devices\. They do
 Here reliability conflicts with accuracy: a human operator makes an accurate estimate of the threat and chooses an appropriate action, but it is not granted that we can always reach the operator\. Thus to be reliable we add an inaccurate but trustworthy fallback reaction\.
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Field Gateway.png" alt="Field Gateway" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Field%20Gateway.png" alt="Field Gateway" width=100%/>
 </p>
 
 A similar pattern can be found with robotics, drones or even computer hardware \(e\.g\. a HDD\): dedicated peripheral controllers supervise their managed devices in real time while a more powerful but less interactive central processor drives the system as a whole\.

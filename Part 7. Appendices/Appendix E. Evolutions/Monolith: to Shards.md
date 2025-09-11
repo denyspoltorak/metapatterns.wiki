@@ -9,7 +9,7 @@ One of the main drawbacks of the monolithic architecture is its lack of scalabil
 ## Implement a Mesh of self\-managed shards
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith to Mesh of Shards.png" alt="Monolith to Mesh of Shards" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Mesh%20of%20Shards.png" alt="Monolith to Mesh of Shards" width=100%/>
 </p>
 
 <ins>Patterns</ins>: [Sharding](<Shards#persistent-slice-sharding-shards-partitions-cells-amazon-definition>) \([Shards](<Shards>)\), [Mesh](<Mesh>)\.
@@ -37,7 +37,7 @@ It is possible to run several instances of an application \(*shards*\), with eac
 ## Split data to isolated shards and add a Sharding Proxy
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith to Isolated Shards with Load Balancer.png" alt="Monolith to Isolated Shards with Load Balancer" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Isolated%20Shards%20with%20Load%20Balancer.png" alt="Monolith to Isolated Shards with Load Balancer" width=100%/>
 </p>
 
 <ins>Patterns</ins>: [Sharding](<Shards#persistent-slice-sharding-shards-partitions-cells-amazon-definition>) \([Shards](<Shards>)\), [Sharding Proxy](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) \([Proxy](<Proxy>)\), [Layers](<Layers>)\.
@@ -63,7 +63,7 @@ If all the data a user operates on, directly or indirectly, is never accessed by
 ## Separate the data layer and add a load balancer
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith to Stateless Shards with Shared DB.png" alt="Monolith to Stateless Shards with Shared DB" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Stateless%20Shards%20with%20Shared%20DB.png" alt="Monolith to Stateless Shards with Shared DB" width=100%/>
 </p>
 
 <ins>Patterns</ins>: [Pool](<Shards#stateless-pool-instances-replicated-stateless-services-work-queue>) \([Shards](<Shards>)\), [Shared Database](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) \([Shared Repository](<Shared Repository>)\), [Load Balancer](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) \([Proxy](<Proxy>)\), [Layers](<Layers>)\.
@@ -91,7 +91,7 @@ As data moves into a dedicated layer, the application becomes stateless and inst
 ## Dedicate an instance to each client
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith to Instance per Client.png" alt="Monolith to Instance per Client" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Instance%20per%20Client.png" alt="Monolith to Instance per Client" width=100%/>
 </p>
 
 <ins>Patterns</ins>: [Create on Demand](<Shards#temporary-state-create-on-demand>) \([Shards](<Shards>)\), [Shared Repository](<Shared Repository>), [Virtualizer](<Microkernel#virtualizer-hypervisor-container-orchestrator-distributed-runtime>) \([Microkernel](<Microkernel>)\), [Layers](<Layers>)\.
@@ -127,7 +127,7 @@ In most cases *sharding* does not change much inside the application, thus the c
 
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith to Shards - Further 1.png" alt="Monolith to Shards - Further 1" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Shards%20-%20Further%201.png" alt="Monolith to Shards - Further 1" width=100%/>
 </p>
 
 There are specific evolutions of [*Shards*](<Shards>) that deal with their drawbacks:
@@ -137,7 +137,7 @@ There are specific evolutions of [*Shards*](<Shards>) that deal with their drawb
 
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith to Shards - Further 2.png" alt="Monolith to Shards - Further 2" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Shards%20-%20Further%202.png" alt="Monolith to Shards - Further 2" width=100%/>
 </p>
 
 | \<\< [Appendix E\. Evolutions\.](<Appendix E. Evolutions>) | ^ [Appendix E\. Evolutions\.](<Appendix E. Evolutions>) ^ | [[Monolith: to Layers|Monolith: to Layers]] \>\> |

@@ -102,7 +102,7 @@ When your teams develop services and you want them to be [less interdependent](<
 When you have built a large system and really need that thorough data analytics, consider implementing a [*Data Mesh*](<Pipeline#data-mesh>)\.
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Data Mesh.png" alt="Data Mesh" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Data%20Mesh.png" alt="Data Mesh" width=100%/>
 </p>
 
 ## Every domain is unique

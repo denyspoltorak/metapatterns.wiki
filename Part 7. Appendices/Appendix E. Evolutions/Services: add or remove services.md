@@ -9,7 +9,7 @@
 ## Add or split a service
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services_ Split.png" alt="Services: Split" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services_%20Split.png" alt="Services: Split" width=100%/>
 </p>
 
 <ins>Patterns</ins>: [Services](<Services>)\.
@@ -40,7 +40,7 @@ If one of your services has grown too large, you should look for a way to subdiv
 ## Merge services
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services_ Merge.png" alt="Services: Merge" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services_%20Merge.png" alt="Services: Merge" width=100%/>
 </p>
 
 <ins>Patterns</ins>: [Services](<Services>), [Monolith](<Monolith>) or [Layers](<Layers>)\.

@@ -50,7 +50,7 @@ Inventing a generic coordinate system to fit any pattern’s representation, fro
 We’ll draw the abstractness axis vertically with higher\-level modules positioned towards the upper side of the diagram, the subdomain axis horizontally, and sharding diagonally\. Here is an \(arbitrary\) example of such a diagram:
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/CQRS with notes.png" alt="CQRS with notes" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/CQRS%20with%20notes.png" alt="CQRS with notes" width=100%/>
 </p>
 
 \(A structural diagram for [*CQRS*](<Layered Services#command-query-responsibility-segregation-cqrs>), adapted from [Udi Dahan’s article](https://udidahan.com/2009/12/09/clarified-cqrs/), to introduce the notation\)

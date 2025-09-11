@@ -9,7 +9,7 @@ Other cases are better solved by extracting the logic that manipulates multiple 
 ## Add a Middleware
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards add Middleware.png" alt="Shards add Middleware" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards%20add%20Middleware.png" alt="Shards add Middleware" width=100%/>
 </p>
 
 <ins>Patterns</ins>: [Shards](<Shards>), [Middleware](<Middleware>), [Layers](<Layers>)\.
@@ -35,7 +35,7 @@ A *Middleware* transports messages between shards, checks their health and recov
 ## Add a Sharding Proxy
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards add Load Balancer.png" alt="Shards add Load Balancer" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards%20add%20Load%20Balancer.png" alt="Shards add Load Balancer" width=100%/>
 </p>
 
 <ins>Patterns</ins>: [Shards](<Shards>), [Sharding Proxy](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) \([Proxy](<Proxy>)\), [Layers](<Layers>)\.
@@ -62,7 +62,7 @@ The client application may know the address of the shard which serves it and con
 ## Move the integration logic into an Orchestrator
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards use Orchestrator.png" alt="Shards use Orchestrator" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards%20use%20Orchestrator.png" alt="Shards use Orchestrator" width=100%/>
 </p>
 
 <ins>Patterns</ins>: [Shards](<Shards>), [Orchestrator](<Orchestrator>), [Layers](<Layers>)\.

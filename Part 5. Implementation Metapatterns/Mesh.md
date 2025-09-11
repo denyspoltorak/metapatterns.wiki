@@ -131,7 +131,7 @@ A system of *Actors* may be classified as a *fully connected Mesh* with the acto
 ### Service Mesh
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Service Mesh.png" alt="Service Mesh" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Service%20Mesh.png" alt="Service Mesh" width=100%/>
 </p>
 
 A [*Service Mesh*](https://buoyant.io/service-mesh-manifesto) \[[FSA](<Appendix B. Books referenced#fsa>), [MP](<Appendix B. Books referenced#mp>)\] is a distributed [*Middleware*](<Middleware>) for running [*Microservices*](<Services#microservices>)\. It is a 2\-layer *Mesh* which contains one or few management nodes \(*control plane*\) and many user nodes \(*data plane*\)\. Each data plane node colocates:
@@ -150,7 +150,7 @@ Ready\-to\-use *Service Mesh* frameworks are popular with the *Microservices* ar
 ### Space\-Based Architecture
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Space-Based Architecture.png" alt="Space-Based Architecture" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Space-Based%20Architecture.png" alt="Space-Based Architecture" width=100%/>
 </p>
 
 [*Space\-Based Architecture*](https://en.wikipedia.org/wiki/Space-based_architecture) \[[SAP](<Appendix B. Books referenced#sap>), [FSA](<Appendix B. Books referenced#fsa>)\] is a kind of [*Service Mesh*](#service-mesh) with an integrated [*Shared Repository*](<Shared Repository>) \(a [*tuple space*](https://en.wikipedia.org/wiki/Tuple_space) – shared dictionary – called [*Data Grid*](<Shared Repository#data-grid-of-space-based-architecture-sba-replicated-cache-distributed-cache>)\) and an [*Orchestrator*](<Orchestrator>) \(called *Processing Grid*\)\. The user services are called *Processing Units*\. They may be identical \(making [*Shards*](<Shards>)\) or different \(resulting in [*Services*](<Services>)\)\. This architecture is used for:

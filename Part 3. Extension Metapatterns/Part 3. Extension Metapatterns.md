@@ -13,7 +13,7 @@ These patterns extend *Services*, *Shards*, or even a *Monolith* with a layer th
 ### [Shared Repository](<Shared Repository>)
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Shared Repository.png" alt="Shared Repository" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Shared%20Repository.png" alt="Shared Repository" width=100%/>
 </p>
 
 A *Shared Repository* stores the system’s data, maintains its integrity through transactions, and may support subscriptions to changes in subsets of the data\. That lets other system components concentrate on implementing the business logic\.

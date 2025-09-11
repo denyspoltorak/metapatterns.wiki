@@ -9,7 +9,7 @@ Once a database appears, it is unlikely to go away\. I see the following evoluti
 ## Shard the database
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Shared Database_ Shard.png" alt="Shared Database: Shard" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Shared%20Database_%20Shard.png" alt="Shared Database: Shard" width=100%/>
 </p>
 
 <ins>Patterns</ins>: [Sharding](<Shards#persistent-slice-sharding-shards-partitions-cells-amazon-definition>) \([Shards](<Shards>)\), [Shared Repository](<Shared Repository>), maybe [Sharding Proxy](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>)\.
@@ -45,7 +45,7 @@ Modern distributed databases support sharding out of the box, but an overgrown t
 ## Use Space\-Based Architecture
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Shared Database to Space-Based Architecture.png" alt="Shared Database to Space-Based Architecture" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Shared%20Database%20to%20Space-Based%20Architecture.png" alt="Shared Database to Space-Based Architecture" width=100%/>
 </p>
 
 <ins>Patterns</ins>: [Space\-Based Architecture](<Mesh#space-based-architecture>) \([Mesh](<Mesh>), [Shared Repository](<Shared Repository>)\)\.
@@ -74,7 +74,7 @@ Modern distributed databases support sharding out of the box, but an overgrown t
 ## Move the data to private databases of services
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Shared Database to Services.png" alt="Shared Database to Services" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Shared%20Database%20to%20Services.png" alt="Shared Database to Services" width=100%/>
 </p>
 
 <ins>Patterns</ins>: [Services](<Services>) or [Shards](<Shards>), [Layers](<Layers>)\.
@@ -107,7 +107,7 @@ If the data clearly follows subdomains, it may be possible to subdivide it accor
 ## Deploy specialized databases
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Shared Database to Polyglot Persistence.png" alt="Shared Database to Polyglot Persistence" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Shared%20Database%20to%20Polyglot%20Persistence.png" alt="Shared Database to Polyglot Persistence" width=100%/>
 </p>
 
 <ins>Patterns</ins>: [Polyglot Persistence](<Polyglot Persistence>)\.

@@ -1,5 +1,5 @@
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Backends for Frontends.png" alt="Backends for Frontends" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Backends%20for%20Frontends.png" alt="Backends for Frontends" width=100%/>
 </p>
 
 *Hire a local guide\.* Dedicate a service for every kind of client\.
@@ -47,7 +47,7 @@ As the multiple *Orchestrators* of *BFF* don’t intercommunicate, the pattern�
 Each *BFF* depends on all the services it uses \(usually every service in the system\)\. The services themselves are likely to be independent, as is common in [*orchestrated* systems](<Orchestration>)\.
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Backends for Frontends.png" alt="Backends for Frontends" width=91%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Backends%20for%20Frontends.png" alt="Backends for Frontends" width=91%/>
 </p>
 
 ### Applicability
@@ -83,7 +83,7 @@ Each *BFF* depends on all the services it uses \(usually every service in the sy
 ### Proxies
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/BFF - Gateways.png" alt="BFF - Gateways" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/BFF%20-%20Gateways.png" alt="BFF - Gateways" width=100%/>
 </p>
 
 Dedicating a [*Gateway*](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>) per client is useful when the clients differ in the mode of access to the system \(protocols / encryption / authorization\) but not in workflows\.
@@ -93,7 +93,7 @@ Multiple *Adapters* match the literal meaning of *Backends for Frontends* – ea
 ### Orchestrators
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/BFF - Orchestrators.png" alt="BFF - Orchestrators" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/BFF%20-%20Orchestrators.png" alt="BFF - Orchestrators" width=100%/>
 </p>
 
 An [*Orchestrator*](<Orchestrator>) per client makes sense if the clients use the system in completely unrelated ways, e\.g\. a shop’s customers have little to share with its administrators\.
@@ -101,7 +101,7 @@ An [*Orchestrator*](<Orchestrator>) per client makes sense if the clients use th
 ### Proxy \+ Orchestrator pairs
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/BFF - Gateways + Orchestrators.png" alt="BFF - Gateways + Orchestrators" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/BFF%20-%20Gateways%20+%20Orchestrators.png" alt="BFF - Gateways + Orchestrators" width=100%/>
 </p>
 
 Clients vary in both access mode \(protocol\) and workflow\. [*Orchestrators*](<Orchestrator>) or [*Proxies*](<Proxy>) may be reused if some kinds of clients share only protocol or application logic\.
@@ -109,7 +109,7 @@ Clients vary in both access mode \(protocol\) and workflow\. [*Orchestrators*](<
 ### API Gateways
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/BFF - API gateways.png" alt="BFF - API gateways" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/BFF%20-%20API%20gateways.png" alt="BFF - API gateways" width=100%/>
 </p>
 
 Clients vary in access mode \(protocol\) and workflow and there is a third\-party [*API Gateway*](<Combined Component#api-gateway>) framework which seems to fit your requirements off the shelf\.
@@ -117,7 +117,7 @@ Clients vary in access mode \(protocol\) and workflow and there is a third\-part
 ### Event Mediators
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/BFF - Event mediators.png" alt="BFF - Event mediators" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/BFF%20-%20Event%20mediators.png" alt="BFF - Event mediators" width=100%/>
 </p>
 
 \[[FSA](<Appendix B. Books referenced#fsa>)\] mentions that multiple [*Event Mediators*](<Combined Component#event-mediator>) may be deployed in [*Event\-Driven Architecture*](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>) to split the codebase and improve stability\.

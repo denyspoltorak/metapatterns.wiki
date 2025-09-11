@@ -108,7 +108,7 @@ A [*Middleware*](<Middleware>) abstracts scaling and/or intercommunication:
 ### Shared Repository
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Shared Repository.png" alt="Shared Repository" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Shared%20Repository.png" alt="Shared Repository" width=100%/>
 </p>
 
 A [*Shared Repository*](<Shared Repository>) provides data storage and/or data change notifications:
@@ -154,7 +154,7 @@ A fragmented pattern uses small specialized components to approach a case which 
 ### Polyglot Persistence
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Polyglot Persistence.png" alt="Polyglot Persistence" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Polyglot%20Persistence.png" alt="Polyglot Persistence" width=100%/>
 </p>
 
 [*Polyglot Persistence*](<Polyglot Persistence>) is about having multiple containers for data:
@@ -167,7 +167,7 @@ A fragmented pattern uses small specialized components to approach a case which 
 ### Backends for Frontends
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Backends for Frontends.png" alt="Backends for Frontends" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Backends%20for%20Frontends.png" alt="Backends for Frontends" width=100%/>
 </p>
 
 [*Backends for Frontends*](<Backends for Frontends (BFF)>) is about treating different kinds of clients individually:
@@ -180,7 +180,7 @@ A fragmented pattern uses small specialized components to approach a case which 
 ### Service\-Oriented Architecture
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Service-Oriented Architecture.png" alt="Service-Oriented Architecture" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Service-Oriented%20Architecture.png" alt="Service-Oriented Architecture" width=100%/>
 </p>
 
 [*SOA*](<Service-Oriented Architecture (SOA)>) applies OOP techniques, including component reuse, to deal with complex systems:
@@ -221,7 +221,7 @@ An implementation pattern highlights the peculiar internal arrangements of a com
 ### Hexagonal Architecture
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Hexagonal Architecture.png" alt="Hexagonal Architecture" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Hexagonal%20Architecture.png" alt="Hexagonal Architecture" width=100%/>
 </p>
 
 [*Hexagonal Architecture*](<Hexagonal Architecture>) protects the internals of a system from its environment:
