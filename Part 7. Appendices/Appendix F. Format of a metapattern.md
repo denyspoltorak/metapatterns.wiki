@@ -5,7 +5,7 @@ The descriptions of most metapatterns follow the same format:
 The structural diagram \(in *abstractness\-subdomain\-sharding* [coordinates](<Metapatterns#the-system-of-coordinates>)\) of a typical application of the metapattern\. Please note that in practice the number and types of components and their interactions may vary:
 
 - Even though most diagrams show 3 *layers* or *services*, there are many 2\-layered or 4\-layered systems, while the number of services may often be greater than 10\.
-- [*Extension metapatterns*](<Part 3. Extension Metapatterns>) add a *layer* \(or a *layer of services*\) to an existing system, which is shown as [*Services*](<Services>), but may instead comprise [*Shards*](<Shards>), [*Layers*](<Layers>) or even a [*Monolith*](<Monolith>)\.
+- [*Extension metapatterns*](<Part 3. Extension metapatterns>) add a *layer* \(or a *layer of services*\) to an existing system, which is shown as [*Services*](<Services>), but may instead comprise [*Shards*](<Shards>), [*Layers*](<Layers>) or even a [*Monolith*](<Monolith>)\.
 - Subtypes of [*Hierarchy*](<Hierarchy>) or [*Mesh*](<Mesh>) differ in their topologies\. Only one is shown\.
 - Components of metapatterns may communicate in various ways that include in\-process calls, RPC, asynchronous messaging or streams\. Only one of them is shown\. Optional communication pathways may appear as dashed arrows\.
 
@@ -93,7 +93,7 @@ This covers a brief summary of possible changes to the architecture under review
 - An optional list of metapatterns that the resulting system may evolve into and their benefits in the context of the current evolution\.
 
 
-| \<\< [[Combined Component:|Combined Component:]] | ^ [Part 7\. Appendices](<Part 7. Appendices>) ^ | [Appendix G\. Glossary\.](<Appendix G. Glossary>) \>\> |
+| \<\< [Evolutions of a Combined Component](<Evolutions of a Combined Component>) | ^ [Part 7\. Appendices](<Part 7. Appendices>) ^ | [Appendix G\. Glossary\.](<Appendix G. Glossary>) \>\> |
 | --- | --- | --- |
 
 

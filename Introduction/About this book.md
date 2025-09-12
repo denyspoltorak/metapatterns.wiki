@@ -12,9 +12,9 @@ The latest version of the book is available for free on [GitHub](https://github.
 
 ## Structure of the book
 
-The [first chapter](<Metapatterns>) explains the main idea which makes this book different from others\. The following chapters in the [first part](<Part 1. Foundations>) touch on several general topics that are referenced throughout the book\.
+The [first chapter](<Metapatterns>) explains the main idea which makes this book different from others\. The following chapters in the [first part](<Part 1. Foundations of software architecture>) touch on several general topics that are referenced throughout the book\.
 
-The next [four parts](<Part 2. Basic Metapatterns>) iterate over *metapatterns* \(clusters of closely related architectural patterns\), starting with the simplest one, namely [*Monolith*](<Monolith>), then heading towards more complex systems that may be derived from *Monolith* by repeatedly dissecting it with interfaces\. Each chapter describes a group of related patterns that share benefits and drawbacks, adds in a few references to books and websites, and summarizes the ways the patterns can be transformed into other architectures\. The format of these chapters is described in [Appendix F](<Appendix F. Format of a metapattern>)\.
+The next [four parts](<Part 2. Basic metapatterns>) iterate over *metapatterns* \(clusters of closely related architectural patterns\), starting with the simplest one, namely [*Monolith*](<Monolith>), then heading towards more complex systems that may be derived from *Monolith* by repeatedly dissecting it with interfaces\. Each chapter describes a group of related patterns that share benefits and drawbacks, adds in a few references to books and websites, and summarizes the ways the patterns can be transformed into other architectures\. The format of these chapters is described in [Appendix F](<Appendix F. Format of a metapattern>)\.
 
 The [sixth part](<Part 6. Analytics>) of the book is analytics – the fruits of the pattern classification from the earlier parts\.
 

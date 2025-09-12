@@ -20,6 +20,8 @@
 
 1\.1 \(07\-2025\) – Lars Noodén edited the book, fixing my poor English\. Patterns are now in *Title Case Italics*\. [*Domain\-Oriented Microservice Architecture*](<Service-Oriented Architecture (SOA)#domain-oriented-microservice-architecture-doma>) was added\. There are now short explanation sections \(in gray\) throughout the book\.
 
+1\.1\.1 \(09\-2025\) – Renamed subchapters of [Appendix E](<Appendix E. Evolutions>)\. Made other minor SEO improvements and bugfixes\.
+
 | \<\< [Appendix G\. Glossary\.](<Appendix G. Glossary>) | ^ [Part 7\. Appendices](<Part 7. Appendices>) ^ | [Appendix I\. Index of patterns\.](<Appendix I. Index of patterns>) \>\> |
 | --- | --- | --- |
 
