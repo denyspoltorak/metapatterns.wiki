@@ -11,7 +11,7 @@ Is there such a set? I believe so\.
 
 ## Architectural patterns
 
-\[[POSA1](<Appendix B. Books referenced#posa1>)\] defines three categories of patterns:
+\[[POSA1](<Books referenced#posa1>)\] defines three categories of patterns:
 
 - *Architectural patterns* which deal with the overall structure of a system and functions of its components\.
 - *Design patterns* which describe relations between objects\.
@@ -20,13 +20,13 @@ Is there such a set? I believe so\.
 
 Architectural patterns are important by [definition](https://martinfowler.com/architecture/) \(*Architecture is about the important stuff\. Whatever that is*\)\. Point 1 \(*importance*\) – checked\.
 
-Any given system has an internal structure\. When its developers talk about *architectural style* \[[POSA1](<Appendix B. Books referenced#posa1>)\] or draw structural diagrams that usually boils down to a composition of two or three well\-known architectural patterns\. Choosing architectural patterns as the subject of our study lets us feed on a large body of books and articles that describe similar designs over and over again\. Moreover, as soon as a system no longer follows the latest fashions, it is widely advertised as a novelty \(or its designers are labeled as old\-fashioned and shortsighted\), thus we may expect to have heard of nearly all of the architectures which are used in practice\. Point 3 \(*completeness*\) – we have more than enough examples to analyze\.
+Any given system has an internal structure\. When its developers talk about *architectural style* \[[POSA1](<Books referenced#posa1>)\] or draw structural diagrams that usually boils down to a composition of two or three well\-known architectural patterns\. Choosing architectural patterns as the subject of our study lets us feed on a large body of books and articles that describe similar designs over and over again\. Moreover, as soon as a system no longer follows the latest fashions, it is widely advertised as a novelty \(or its designers are labeled as old\-fashioned and shortsighted\), thus we may expect to have heard of nearly all of the architectures which are used in practice\. Point 3 \(*completeness*\) – we have more than enough examples to analyze\.
 
 To organize a set of patterns we rely on the concept of
 
 ## Design space
 
-*Design space* \[[POSA1](<Appendix B. Books referenced#posa1>), [POSA5](<Appendix B. Books referenced#posa5>)\] is a model that allocates a dimension for each choice made while architecting the system\. Thus it contains all the possible ways for a system to be designed\. The only trouble – it is multidimensional, maybe infinite, and the dimensions will differ from system to system\.
+*Design space* \[[POSA1](<Books referenced#posa1>), [POSA5](<Books referenced#posa5>)\] is a model that allocates a dimension for each choice made while architecting the system\. Thus it contains all the possible ways for a system to be designed\. The only trouble – it is multidimensional, maybe infinite, and the dimensions will differ from system to system\.
 
 There is a workaround – we can use a projection from the design space into a 2\- or 3\-dimensional space which we are more comfortable with\. However, projection causes a loss of information\. Counterintuitively, that is good for us – similar architectures that differ in small details become identical as soon as the dimensions they differ in disappear\. If we could only find 2 or 3 most important dimensions that apply equally well to each pattern in the set that we want to research, that is architectural patterns, which cover all the known system designs\.
 
@@ -34,13 +34,13 @@ There is a workaround – we can use a projection from the design space into a 2
 
 Systems tend to have an internal structure\. Those that don’t are derogatively called [*Big Balls of Mud*](http://www.laputan.org/mud/) for their peculiar properties\. Structure is all about components, their roles and interactions\. Many architectural styles, for example, [*Layers*](<Layers>) and [*Pipeline*](<Pipeline>), are named after their structures, while others, like [*Event\-Driven Architecture*](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>), highlight some of its aspects, hinting that it is the structure which determines principal properties of a system\.
 
-I am not the first person to reach such a conclusion\. *Metapatterns* – clusters of patterns of similar structure – were [defined](https://softwareresearch.net/fileadmin/user_upload/Documents/publications/conference_proceedings/C010.pdf) shortly after the first collections of design patterns had appeared but they never made a lasting impact on software engineering\. I believe that the approach was applied prematurely to analyze the \[[GoF](<Appendix B. Books referenced#gof>)\] patterns, which make quite a random and incomplete subset of design patterns, resulting in an overgeneralization\. I intend to plot structures of all the architectural patterns I encounter, group patterns of identical structure together into metapatterns, draw relations between the metapatterns, and maybe show how a system’s structure determines its properties\. Quite an ambitious plan for a short book, isn’t it?
+I am not the first person to reach such a conclusion\. *Metapatterns* – clusters of patterns of similar structure – were [defined](https://softwareresearch.net/fileadmin/user_upload/Documents/publications/conference_proceedings/C010.pdf) shortly after the first collections of design patterns had appeared but they never made a lasting impact on software engineering\. I believe that the approach was applied prematurely to analyze the \[[GoF](<Books referenced#gof>)\] patterns, which make quite a random and incomplete subset of design patterns, resulting in an overgeneralization\. I intend to plot structures of all the architectural patterns I encounter, group patterns of identical structure together into metapatterns, draw relations between the metapatterns, and maybe show how a system’s structure determines its properties\. Quite an ambitious plan for a short book, isn’t it?
 
 Our set of architectural patterns is still not known to be complete, is not small and, moreover, the way structural diagrams are drawn differs from source to source – we cannot compare them unless we make up a universal system of coordinates\.
 
 ## The system of coordinates
 
-Inventing a generic coordinate system to fit any pattern’s representation, from [*Iterator*](https://en.wikipedia.org/wiki/Iterator_pattern) \[[GoF](<Appendix B. Books referenced#gof>)\] to [*Half\-Sync/Half\-Async*](<Monolith#inexact-half-synchalf-async-coroutines-or-fibers>) \[[POSA2](<Appendix B. Books referenced#posa2>)\], may be too hard, but we surely can find something for architectural patterns, as all of them share the scope, namely the system as a whole\. Which dimensions an implementation of a system would usually be plotted along?
+Inventing a generic coordinate system to fit any pattern’s representation, from [*Iterator*](https://en.wikipedia.org/wiki/Iterator_pattern) \[[GoF](<Books referenced#gof>)\] to [*Half\-Sync/Half\-Async*](<Monolith#inexact-half-synchalf-async-coroutines-or-fibers>) \[[POSA2](<Books referenced#posa2>)\], may be too hard, but we surely can find something for architectural patterns, as all of them share the scope, namely the system as a whole\. Which dimensions an implementation of a system would usually be plotted along?
 
 1.  *Abstractness* – there are high\-level use cases and low\-level details\. A single highly abstract operation unrolls into many lower\-level ones: Python scripts run on top of a C runtime and assembly drivers; orchestrators call API methods of services, which themselves run SQL queries towards their databases which are full of low\-level computations and disk operations\.
 2.  *Subdomain* – any complex system manages multiple subdomains\. An OS needs to deal with a variety of peripheral devices and protocols: a video card driver has very little resemblance to an HDD driver or to the TCP/IP stack\. An enterprise has multiple departments, each operating a software that fits its needs\.
@@ -92,12 +92,12 @@ My idea of grouping patterns by structure seems to have backfired – we got thr
 
 Notwithstanding, each of the patterns we found is a part of a distinct cluster:
 
-- [*Middleware*](<Middleware>) is also known as *\(Message\) Broker* \[[POSA1](<Appendix B. Books referenced#posa1>), [POSA4](<Appendix B. Books referenced#posa4>), [EIP](<Appendix B. Books referenced#eip>), [MP](<Appendix B. Books referenced#mp>)\] and is an integral part of *Message Bus* \[[EIP](<Appendix B. Books referenced#eip>)\], *Service Mesh* \[[FSA](<Appendix B. Books referenced#fsa>)\], *Event Mediator* \[[FSA](<Appendix B. Books referenced#fsa>)\], *Enterprise Service Bus* \[[FSA](<Appendix B. Books referenced#fsa>)\] and *Space\-Based Architecture* \[[SAP](<Appendix B. Books referenced#sap>), [FSA](<Appendix B. Books referenced#fsa>)\]\.
-- *Shared Database* is a kind of [*Shared Repository*](<Shared Repository>) \[[POSA4](<Appendix B. Books referenced#posa4>)\] \(*Shared Memory*, *Shared File System*\), and the foundation for *Blackboard* \[[POSA1](<Appendix B. Books referenced#posa1>), [POSA4](<Appendix B. Books referenced#posa4>)\], *Space\-Based Architecture* \[[SAP](<Appendix B. Books referenced#sap>), [FSA](<Appendix B. Books referenced#fsa>)\], and *Service\-Based Architecture* \[[FSA](<Appendix B. Books referenced#fsa>)\]\.
-- *Model\-View\-Controller* \[[POSA1](<Appendix B. Books referenced#posa1>), [POSA4](<Appendix B. Books referenced#posa4>)\] is a special kind of [*Hexagonal Architecture*](<Hexagonal Architecture>) \(aka *Ports and Adapters*, *Onion Architecture* and *Clean Architecture*\) which itself is derived from [*Plugins*](<Plugins>) \[[PEAA](<Appendix B. Books referenced#peaa>)\] \(*Addons*, *Plug\-In Architecture* \[[FSA](<Appendix B. Books referenced#fsa>)\], or the misnomer *Microkernel Architecture* \[[SAP](<Appendix B. Books referenced#sap>), [FSA](<Appendix B. Books referenced#fsa>)\]\)\.
+- [*Middleware*](<Middleware>) is also known as *\(Message\) Broker* \[[POSA1](<Books referenced#posa1>), [POSA4](<Books referenced#posa4>), [EIP](<Books referenced#eip>), [MP](<Books referenced#mp>)\] and is an integral part of *Message Bus* \[[EIP](<Books referenced#eip>)\], *Service Mesh* \[[FSA](<Books referenced#fsa>)\], *Event Mediator* \[[FSA](<Books referenced#fsa>)\], *Enterprise Service Bus* \[[FSA](<Books referenced#fsa>)\] and *Space\-Based Architecture* \[[SAP](<Books referenced#sap>), [FSA](<Books referenced#fsa>)\]\.
+- *Shared Database* is a kind of [*Shared Repository*](<Shared Repository>) \[[POSA4](<Books referenced#posa4>)\] \(*Shared Memory*, *Shared File System*\), and the foundation for *Blackboard* \[[POSA1](<Books referenced#posa1>), [POSA4](<Books referenced#posa4>)\], *Space\-Based Architecture* \[[SAP](<Books referenced#sap>), [FSA](<Books referenced#fsa>)\], and *Service\-Based Architecture* \[[FSA](<Books referenced#fsa>)\]\.
+- *Model\-View\-Controller* \[[POSA1](<Books referenced#posa1>), [POSA4](<Books referenced#posa4>)\] is a special kind of [*Hexagonal Architecture*](<Hexagonal Architecture>) \(aka *Ports and Adapters*, *Onion Architecture* and *Clean Architecture*\) which itself is derived from [*Plugins*](<Plugins>) \[[PEAA](<Books referenced#peaa>)\] \(*Addons*, *Plug\-In Architecture* \[[FSA](<Books referenced#fsa>)\], or the misnomer *Microkernel Architecture* \[[SAP](<Books referenced#sap>), [FSA](<Books referenced#fsa>)\]\)\.
 
 
-Our touching on a single geometry of structural diagrams revealed a web of 20 or so pattern names that spreads all around\. With such a pace there is a hope of exploring the whole fabric which is known as *pattern language* \[[GoF](<Appendix B. Books referenced#gof>), [POSA1](<Appendix B. Books referenced#posa1>), [POSA2](<Appendix B. Books referenced#posa2>), [POSA5](<Appendix B. Books referenced#posa5>)\]\.
+Our touching on a single geometry of structural diagrams revealed a web of 20 or so pattern names that spreads all around\. With such a pace there is a hope of exploring the whole fabric which is known as *pattern language* \[[GoF](<Books referenced#gof>), [POSA1](<Books referenced#posa1>), [POSA2](<Books referenced#posa2>), [POSA5](<Books referenced#posa5>)\]\.
 
 There are three lessons to learn:
 
@@ -110,7 +110,7 @@ There are three lessons to learn:
 
 Chemistry has the [periodic table](https://en.wikipedia.org/wiki/Periodic_table)\. Biology has the [tree of life](https://en.wikipedia.org/wiki/Tree_of_life_(biology))\. This book strives towards building something of that kind for software and systems architecture\. You can say “That makes no sense\! Chemistry and biology are empirical sciences while software architecture isn’t\!” Is it?
 
-| \<\< [About this book](<About this book>) | ^ [Introduction](<Introduction>) ^ | [Part 1\. Foundations](<Part 1. Foundations>) \>\> |
+| \<\< [About this book](<About this book>) | ^ [Introduction](<Introduction>) ^ | [Foundations of software architecture](<Foundations of software architecture>) \>\> |
 | --- | --- | --- |
 
 

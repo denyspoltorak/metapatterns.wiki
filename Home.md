@@ -37,7 +37,7 @@ Any help with the content, including adding new patterns or correcting the ones 
 - [About this book](<About this book>)
 - [Metapatterns](<Metapatterns>)
 
-### [Part 1. Foundations](<Part 1. Foundations>)
+### [Foundations of software architecture](<Foundations of software architecture>)
 
 - [Modules and complexity](<Modules and complexity>)
 - [Forces, asynchronicity, and distribution](<Forces, asynchronicity, and distribution>)
@@ -47,9 +47,9 @@ Any help with the content, including adding new patterns or correcting the ones 
   - [Orchestration](<Orchestration>)
   - [Choreography](<Choreography>)
   - [Shared data](<Shared data>)
-  - [Comparison of the options](<Comparison of the options>)
+  - [Comparison of communication styles](<Comparison of communication styles>)
 
-### [Part 2. Basic Metapatterns](<Part 2. Basic Metapatterns>)
+### [Basic metapatterns](<Basic metapatterns>)
 
 - [Monolith](<Monolith>)
 - [Shards](<Shards>)
@@ -57,7 +57,7 @@ Any help with the content, including adding new patterns or correcting the ones 
 - [Services](<Services>)
 - [Pipeline](<Pipeline>)
 
-### [Part 3. Extension Metapatterns](<Part 3. Extension Metapatterns>)
+### [Extension metapatterns](<Extension metapatterns>)
 
 - [Middleware](<Middleware>)
 - [Shared Repository](<Shared Repository>)
@@ -65,7 +65,7 @@ Any help with the content, including adding new patterns or correcting the ones 
 - [Orchestrator](<Orchestrator>)
 - [Combined Component](<Combined Component>)
 
-### [Part 4. Fragmented Metapatterns](<Part 4. Fragmented Metapatterns>)
+### [Fragmented metapatterns](<Fragmented metapatterns>)
 
 - [Layered Services](<Layered Services>)
 - [Polyglot Persistence](<Polyglot Persistence>)
@@ -73,14 +73,14 @@ Any help with the content, including adding new patterns or correcting the ones 
 - [Service-Oriented Architecture (SOA)](<Service-Oriented Architecture (SOA)>)
 - [Hierarchy](<Hierarchy>)
 
-### [Part 5. Implementation Metapatterns](<Part 5. Implementation Metapatterns>)
+### [Implementation metapatterns](<Implementation metapatterns>)
 
 - [Plugins](<Plugins>)
 - [Hexagonal Architecture](<Hexagonal Architecture>)
 - [Microkernel](<Microkernel>)
 - [Mesh](<Mesh>)
 
-### [Part 6. Analytics](<Part 6. Analytics>)
+### [Analytics](<Analytics>)
 
 - [Comparison of architectural patterns](<Comparison of architectural patterns>)
   - [Sharing functionality or data among services](<Sharing functionality or data among services>)
@@ -95,38 +95,38 @@ Any help with the content, including adding new patterns or correcting the ones 
   - [Deconstructing patterns](<Deconstructing patterns>)
   - [Choose your own architecture](<Choose your own architecture>)
 
-### [Part 7. Appendices](<Part 7. Appendices>)
+### [Appendices](<Appendices>)
 
-- [Appendix A. Acknowledgements.](<Appendix A. Acknowledgements>)
-- [Appendix B. Books referenced.](<Appendix B. Books referenced>)
-- [Appendix C. Copyright.](<Appendix C. Copyright>)
-- [Appendix D. Disclaimer.](<Appendix D. Disclaimer>)
-- [Appendix E. Evolutions.](<Appendix E. Evolutions>)
-  - [[Monolith: to Shards|Monolith: to Shards]]
-  - [[Monolith: to Layers|Monolith: to Layers]]
-  - [[Monolith: to Services|Monolith: to Services]]
-  - [[Monolith: to Plugins|Monolith: to Plugins]]
-  - [[Shards: share data|Shards: share data]]
-  - [[Shards: share logic|Shards: share logic]]
-  - [[Layers: make more layers|Layers: make more layers]]
-  - [[Layers: help large projects|Layers: help large projects]]
-  - [[Layers: improve performance|Layers: improve performance]]
-  - [[Layers: gain flexibility|Layers: gain flexibility]]
-  - [[Services: add or remove services|Services: add or remove services]]
-  - [[Services: add layers|Services: add layers]]
-  - [[Pipeline:|Pipeline:]]
-  - [[Middleware:|Middleware:]]
-  - [[Shared Repository:|Shared Repository:]]
-  - [[Proxy:|Proxy:]]
-  - [[Orchestrator:|Orchestrator:]]
-  - [[Combined Component:|Combined Component:]]
-- [Appendix F. Format of a metapattern.](<Appendix F. Format of a metapattern>)
-- [Appendix G. Glossary.](<Appendix G. Glossary>)
-- [Appendix H. History of changes.](<Appendix H. History of changes>)
-- [Appendix I. Index of patterns.](<Appendix I. Index of patterns>)
+- [Acknowledgements](<Acknowledgements>)
+- [Books referenced](<Books referenced>)
+- [Copyright](<Copyright>)
+- [Disclaimer](<Disclaimer>)
+- [Evolutions](<Evolutions>)
+  - [Evolutions of a Monolith that lead to Shards](<Evolutions of a Monolith that lead to Shards>)
+  - [Evolutions of a Monolith that result in Layers](<Evolutions of a Monolith that result in Layers>)
+  - [Evolutions of a Monolith that make Services](<Evolutions of a Monolith that make Services>)
+  - [Evolutions of a Monolith that rely on Plugins](<Evolutions of a Monolith that rely on Plugins>)
+  - [Evolutions of Shards that share data](<Evolutions of Shards that share data>)
+  - [Evolutions of Shards that share logic](<Evolutions of Shards that share logic>)
+  - [Evolutions of Layers that make more layers](<Evolutions of Layers that make more layers>)
+  - [Evolutions of Layers that help large projects](<Evolutions of Layers that help large projects>)
+  - [Evolutions of Layers to improve performance](<Evolutions of Layers to improve performance>)
+  - [Evolutions of Layers to gain flexibility](<Evolutions of Layers to gain flexibility>)
+  - [Evolutions of Services that add or remove services](<Evolutions of Services that add or remove services>)
+  - [Evolutions of Services that add layers](<Evolutions of Services that add layers>)
+  - [Evolutions of a Pipeline](<Evolutions of a Pipeline>)
+  - [Evolutions of a Middleware](<Evolutions of a Middleware>)
+  - [Evolutions of a Shared Repository](<Evolutions of a Shared Repository>)
+  - [Evolutions of a Proxy](<Evolutions of a Proxy>)
+  - [Evolutions of an Orchestrator](<Evolutions of an Orchestrator>)
+  - [Evolutions of a Combined Component](<Evolutions of a Combined Component>)
+- [Format of a metapattern](<Format of a metapattern>)
+- [Glossary](<Glossary>)
+- [History of changes](<History of changes>)
+- [Index of patterns](<Index of patterns>)
 
 
-| \<\< [Appendix I\. Index of patterns\.](<Appendix I. Index of patterns>) |  | [Introduction](<Introduction>) \>\> |
+| \<\< [Index of patterns](<Index of patterns>) |  | [Introduction](<Introduction>) \>\> |
 | --- | --- | --- |
 
 
