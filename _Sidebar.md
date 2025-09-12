@@ -7,7 +7,7 @@
 </details>
 
 <details>
-<summary><a href="Part 1. Foundations of software architecture">Part 1. Foundations of software architecture</a></summary>
+<summary><a href="Foundations of software architecture">Foundations of software architecture</a></summary>
 
 - [Modules and complexity](<Modules and complexity>)
 - [Forces, asynchronicity, and distribution](<Forces, asynchronicity, and distribution>)
@@ -22,7 +22,7 @@
 </details>
 
 <details>
-<summary><a href="Part 2. Basic metapatterns">Part 2. Basic metapatterns</a></summary>
+<summary><a href="Basic metapatterns">Basic metapatterns</a></summary>
 
 - [Monolith](<Monolith>)
 - [Shards](<Shards>)
@@ -33,7 +33,7 @@
 </details>
 
 <details>
-<summary><a href="Part 3. Extension metapatterns">Part 3. Extension metapatterns</a></summary>
+<summary><a href="Extension metapatterns">Extension metapatterns</a></summary>
 
 - [Middleware](<Middleware>)
 - [Shared Repository](<Shared Repository>)
@@ -44,7 +44,7 @@
 </details>
 
 <details>
-<summary><a href="Part 4. Fragmented metapatterns">Part 4. Fragmented metapatterns</a></summary>
+<summary><a href="Fragmented metapatterns">Fragmented metapatterns</a></summary>
 
 - [Layered Services](<Layered Services>)
 - [Polyglot Persistence](<Polyglot Persistence>)
@@ -55,7 +55,7 @@
 </details>
 
 <details>
-<summary><a href="Part 5. Implementation metapatterns">Part 5. Implementation metapatterns</a></summary>
+<summary><a href="Implementation metapatterns">Implementation metapatterns</a></summary>
 
 - [Plugins](<Plugins>)
 - [Hexagonal Architecture](<Hexagonal Architecture>)
@@ -65,7 +65,7 @@
 </details>
 
 <details>
-<summary><a href="Part 6. Analytics">Part 6. Analytics</a></summary>
+<summary><a href="Analytics">Analytics</a></summary>
 
 - [Comparison of architectural patterns](<Comparison of architectural patterns>)
   - [Sharing functionality or data among services](<Sharing functionality or data among services>)
@@ -83,13 +83,13 @@
 </details>
 
 <details>
-<summary><a href="Part 7. Appendices">Part 7. Appendices</a></summary>
+<summary><a href="Appendices">Appendices</a></summary>
 
-- [Appendix A. Acknowledgements.](<Appendix A. Acknowledgements>)
-- [Appendix B. Books referenced.](<Appendix B. Books referenced>)
-- [Appendix C. Copyright.](<Appendix C. Copyright>)
-- [Appendix D. Disclaimer.](<Appendix D. Disclaimer>)
-- [Appendix E. Evolutions.](<Appendix E. Evolutions>)
+- [Acknowledgements](<Acknowledgements>)
+- [Books referenced](<Books referenced>)
+- [Copyright](<Copyright>)
+- [Disclaimer](<Disclaimer>)
+- [Evolutions](<Evolutions>)
   - [Evolutions of a Monolith that lead to Shards](<Evolutions of a Monolith that lead to Shards>)
   - [Evolutions of a Monolith that result in Layers](<Evolutions of a Monolith that result in Layers>)
   - [Evolutions of a Monolith that make Services](<Evolutions of a Monolith that make Services>)
@@ -108,10 +108,10 @@
   - [Evolutions of a Proxy](<Evolutions of a Proxy>)
   - [Evolutions of an Orchestrator](<Evolutions of an Orchestrator>)
   - [Evolutions of a Combined Component](<Evolutions of a Combined Component>)
-- [Appendix F. Format of a metapattern.](<Appendix F. Format of a metapattern>)
-- [Appendix G. Glossary.](<Appendix G. Glossary>)
-- [Appendix H. History of changes.](<Appendix H. History of changes>)
-- [Appendix I. Index of patterns.](<Appendix I. Index of patterns>)
+- [Format of a metapattern](<Format of a metapattern>)
+- [Glossary](<Glossary>)
+- [History of changes](<History of changes>)
+- [Index of patterns](<Index of patterns>)
 
 
 </details>
