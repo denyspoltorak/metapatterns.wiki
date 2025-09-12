@@ -12,7 +12,7 @@ On the bright side, there is no communication overhead caused by response messag
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Pipeline%20Enricher.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Pipeline%20Enricher.png" alt="Pipeline Enricher" width=96%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Pipeline%20Enricher.png" alt="Pipeline Enricher" width=100%/>
 </a>
 </div>
 
@@ -28,7 +28,7 @@ Still another trouble with choreography comes from its weakness in error process
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Pipeline%20Error.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Pipeline%20Error.png" alt="Pipeline Error" width=96%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Pipeline%20Error.png" alt="Pipeline Error" width=100%/>
 </a>
 </div>
 
@@ -54,7 +54,7 @@ It is possible to avoid both adding a *Gateway* and having the cyclic dependency
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Pipeline%20Early%20Response.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Pipeline%20Early%20Response.png" alt="Pipeline Early Response" width=96%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Pipeline%20Early%20Response.png" alt="Pipeline Early Response" width=100%/>
 </a>
 </div>
 
@@ -68,7 +68,7 @@ If services communicate through commands, each service depends on all the direct
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Downstream%20Dependencies.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Downstream%20Dependencies.png" alt="Downstream Dependencies" width=99%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Downstream%20Dependencies.png" alt="Downstream Dependencies" width=100%/>
 </a>
 </div>
 
@@ -76,7 +76,7 @@ Upstream dependencies come from the [publish/subscribe](https://en.wikipedia.org
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Upstream%20Dependencies.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Upstream%20Dependencies.png" alt="Upstream Dependencies" width=99%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Upstream%20Dependencies.png" alt="Upstream Dependencies" width=100%/>
 </a>
 </div>
 
@@ -84,7 +84,7 @@ The final option is for the entire pipeline to use a uniform message format \([*
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Shared%20Message%20Format.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Shared%20Message%20Format.png" alt="Shared Message Format" width=99%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Shared%20Message%20Format.png" alt="Shared Message Format" width=100%/>
 </a>
 </div>
 
@@ -98,7 +98,7 @@ A peculiar feature of choreography is the ability to cut and cross\-link pipelin
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Cross-link%20Pipeline.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Cross-link%20Pipeline.png" alt="Cross-link Pipeline" width=99%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Cross-link%20Pipeline.png" alt="Cross-link Pipeline" width=100%/>
 </a>
 </div>
 
@@ -108,7 +108,7 @@ It is very common for a service to participate in multiple pipelines, especially
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Multi-choreography.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Multi-choreography.png" alt="Multi-choreography" width=99%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Multi-choreography.png" alt="Multi-choreography" width=100%/>
 </a>
 </div>
 

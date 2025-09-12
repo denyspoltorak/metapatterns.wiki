@@ -203,7 +203,7 @@ More details are [available](<Combined Component#persistent-event-log-shared-eve
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Stamp%20Coupling.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Stamp%20Coupling.png" alt="Stamp Coupling" width=96%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Stamp%20Coupling.png" alt="Stamp Coupling" width=100%/>
 </a>
 </div>
 

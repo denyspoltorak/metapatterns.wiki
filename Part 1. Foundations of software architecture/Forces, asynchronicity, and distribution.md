@@ -42,7 +42,7 @@ If the modules cannot communicate directly \(call each other and wait for the re
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Floppy-Async.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Floppy-Async.png" alt="Floppy-Async" width=99%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Floppy-Async.png" alt="Floppy-Async" width=100%/>
 </a>
 </div>
 
