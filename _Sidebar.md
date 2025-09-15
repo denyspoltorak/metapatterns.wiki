@@ -119,6 +119,7 @@
 
 ## Fast Navigation:
 
+* [Glossary](<Glossary>)
 * [Index of patterns](<Index of patterns>)
 * [Diagrams and notation](<About this book#diagrams>)
 * [The underlying theory](<Metapatterns>)
