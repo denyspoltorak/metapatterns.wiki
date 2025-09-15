@@ -28,8 +28,5 @@
 - [History of changes](<History of changes>)
 - [Index of patterns](<Index of patterns>)
 
-
 | \<\< [Choose your own architecture](<Choose your own architecture>) | ^ [Home](<Home>) ^ | [Acknowledgements](<Acknowledgements>) \>\> |
 | --- | --- | --- |
-
-

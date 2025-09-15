@@ -1,8 +1,8 @@
-<figure align="center">
+<div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Microkernel.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Microkernel.png" alt="Microkernel" width=100%/>
 </a>
-</figure>
+</div>
 
 *Communism\.* Share resources among consumers\.
 
@@ -38,7 +38,6 @@
 | Each application is sandboxed by the microkernel |  |
 | The system is platform\-independent |  |
 
-
 <ins>References:</ins> Microkernel pattern in \[[POSA1](<Books referenced#posa1>)\]\.
 
 While vanilla [*Plugins*](<Plugins>) and [*Hexagonal Architecture*](<Hexagonal Architecture>) keep the business logic in the monolithic *core* component, *Microkernel* treats the core as a thin [*Middleware*](<Middleware>) \(called *microkernel*\) that connects user\-facing applications \(*external services*\) to resource providers \(*internal services*\)\. The *resource* in question can be anything ranging from CPU time or RAM to business functions\. The external services communicate with the microkernel through its *API* while the internal services implement the microkernel's *service provider interfaces* \(*SPIs*\) \(usually there is a kind of internal service and an SPI per resource type\)\.
@@ -55,11 +54,11 @@ It is common to see system components communicate directly via shared memory or 
 
 The *applications* depend on the *API* of the *microkernel* while the *providers* depend on its *SPIs*\. On one hand, that isolates the applications and providers from each other, letting them develop independently\. On the other hand, the microkernel’s API and SPIs should be very stable to support older versions of the components which the microkernel integrates\.
 
-<figure align="center">
+<div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Microkernel.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Microkernel.png" alt="Microkernel" width=100%/>
 </a>
-</figure>
+</div>
 
 ### Applicability
 
@@ -77,11 +76,11 @@ The *applications* depend on the *API* of the *microkernel* while the *providers
 
 ### Relations
 
-<figure align="center">
+<div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Relations/Microkernel.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Relations/Microkernel.png" alt="Microkernel" width=100%/>
 </a>
-</figure>
+</div>
 
 *Microkernel*:
 
@@ -98,71 +97,71 @@ The *applications* depend on the *API* of the *microkernel* while the *providers
 
 ### Operating System
 
-<figure align="center">
+<div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/OS.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/OS.png" alt="OS" width=100%/>
 </a>
-</figure>
+</div>
 
 The original inspiration for *Microkernel*, namely *operating systems*, provides an almost perfect example of the pattern, even though their kernels are not that “micro\-” \(unless you are running [MINIX](https://en.wikipedia.org/wiki/Minix_3#Architecture) or [QNX](https://en.wikipedia.org/wiki/QNX#Technology)\)\. [Device *drivers*](<Services#inexact-device-drivers>) \(*internal services*\) encapsulate available hardware resources and make them accessible to user\-space *applications* \(*external services*\) via an OS *kernel*\. *Drivers* for a given kind of subsystem \(e\.g\. network adapter or disk drive\) are polymorphic towards the kernel and match the hardware installed\. 
 
 ### Software Framework
 
-<figure align="center">
+<div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Framework.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Framework.png" alt="Framework" width=100%/>
 </a>
-</figure>
+</div>
 
 The *microkernel* is a [*Facade*](<Orchestrator>) \[[GoF](<Books referenced#gof>)\] that integrates a set of libraries and exposes a user\-friendly high\-level interface\. [PAM](https://docs.oracle.com/cd/E23824_01/html/819-2145/pam-01.html) looks like a reasonably good example\.
 
 ### Virtualizer, Hypervisor, Container Orchestrator, Distributed Runtime
 
-<figure align="center">
+<div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Virtualizer.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Virtualizer.png" alt="Virtualizer" width=100%/>
 </a>
-</figure>
+</div>
 
 *Hypervisors* \(Xen\), PaaS and [FaaS](https://shivangsnewsletter.com/p/why-doesnt-cloudflare-use-containers), *container orchestrators* \(Kubernetes\) \[[DDS](<Books referenced#dds>)\], and distributed *actor frameworks* \(Akka, Erlang/Elixir/OTP\) use resources of the underlying computer\(s\) to run guest applications\. A hypervisor virtualizes the resources of a single computer while a distributed runtime manages those of multiple servers – in the last case there are several instances of the same kind of an *internal server* which abstracts a host system\.
 
 ### Interpreter, Script, Domain\-Specific Language \(DSL\)
 
-<figure align="center">
+<div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Interpreter.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Interpreter.png" alt="Interpreter" width=100%/>
 </a>
-</figure>
+</div>
 
 User\-provided *scripts* are run by an *Interpreter* \[[GoF](<Books referenced#gof>)\] which also allows them to access a set of installed libraries\. The *Interpreter* is a microkernel, and the syntax of the script or [*DSL*](https://en.wikipedia.org/wiki/Domain-specific_language) it interprets is the microkernel’s API\.
 
 ### Configurator, Configuration File
 
-<figure align="center">
+<div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Config%20file.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Config%20file.png" alt="Config file" width=100%/>
 </a>
-</figure>
+</div>
 
 *Configuration files* may be regarded as short\-lived *scripts* that configure the underlying modules at the start of the system\. The parser of the configuration file is a transient *microkernel*\.
 
 ### Saga Engine
 
-<figure align="center">
+<div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Saga%20engine.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Saga%20engine.png" alt="Saga engine" width=100%/>
 </a>
-</figure>
+</div>
 
 A [*Saga*](<Orchestrator#orchestrated-saga-saga-orchestrator-saga-execution-component-transaction-script-coordinator>) \[[MP](<Books referenced#mp>)\] orchestrates distributed transactions\. It may be written in a *DSL* which requires a compiler or interpreter, which is a *microkernel*, to execute\.
 
 ### AUTOSAR Classic Platform
 
-<figure align="center">
+<div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/AUTOSAR%20classic.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/AUTOSAR%20classic.png" alt="AUTOSAR classic" width=100%/>
 </a>
-</figure>
+</div>
 
 The [notorious](https://www.reddit.com/r/embedded/comments/leq366/comment/gmiq6d0/) [automotive standard](https://www.autosar.org/fileadmin/standards/R20-11/CP/AUTOSAR_EXP_VFB.pdf), though promoted as [*SOA*](<Service-Oriented Architecture (SOA)#misapplied-automotive-soa>), is structured as a distributed / virtualized *Microkernel*\. The application layer comprises a network of *software components* spread out over hundreds of chips which are, for some secret reason, called *electronic control units* \(*ECU*s\)\. The communication paths between the software components and much of the code are static \(auto\-generated at compilation time\)\. A software component may access hardware of its ECU via standard interfaces\.
 
@@ -174,5 +173,3 @@ The *microkernel* shows up as *Virtual Functional Bus* \(*VFB*\) which, as a *di
 
 | \<\< [Hexagonal Architecture](<Hexagonal Architecture>) | ^ [Implementation metapatterns](<Implementation metapatterns>) ^ | [Mesh](<Mesh>) \>\> |
 | --- | --- | --- |
-
-

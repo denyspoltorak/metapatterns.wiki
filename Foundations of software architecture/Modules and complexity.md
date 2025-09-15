@@ -10,12 +10,12 @@ In the code high\-level concepts are embodied as services, modules or directorie
 
 Concepts are important because it is their number \(or the number of the corresponding classes and methods\) that defines the *complexity* of a system – the cognitive load which developers of the system face\. If the programmers grasp the behavior of a component they work on in detail they tend to [become extremely productive](https://www.quora.com/What-are-some-habits-of-10x-programmers) and are often able to find [simple solutions for seemingly complex tasks](https://realmensch.org/2017/08/25/the-parable-of-the-two-programmers/)\. Otherwise the development is slow and requires extensive testing because the programmers are [unsure of how their changes affect the system’s behavior](https://news.ycombinator.com/item?id=18442941)\.
 
-<figure align="center">
+<div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-1.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-1.png" alt="Modules-1" width=52%/>
 </a>
-<figcaption>Figure 1: Complexity correlates with the number of entities.</figcaption>
-</figure>
+</div>
+Figure 1: Complexity correlates with the number of entities.
 
 ## Modules, encapsulation and bounded context
 
@@ -23,12 +23,12 @@ Let’s return to our example\. As you implement the phonebook you find out that
 
 Enter *modules*\. A module wraps several concepts, effectively hiding them from external users, and exposes a simplified view of its contents\. Introducing modules splits a complex system into several, usually less complex, parts\.
 
-<figure align="center">
+<div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-2.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-2.png" alt="Modules-2" width=66%/>
 </a>
-<figcaption>Figure 2: Dividing a system into modules, bounded contexts highlighted.</figcaption>
-</figure>
+</div>
+Figure 2: Dividing a system into modules, bounded contexts highlighted.
 
 This diagram has several important points to note:
 
@@ -50,12 +50,12 @@ Apart from dividing the problem into simpler subproblems, modules open the path 
 - *High\-level concepts*\. Some cases allow for merging several concepts of the original problem into higher\-level aggregates, further reducing the complexity:
 
 
-<figure align="center">
+<div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-3.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-3.png" alt="Modules-3" width=64%/>
 </a>
-<figcaption>Figure 3: Merged two API concepts in the green module.</figcaption>
-</figure>
+</div>
+Figure 3: Merged two API concepts in the green module.
 
 For example, the original definition of a phonebook contained *first name* and *last name*\. Once we separate the language support into a dedicated module, we may find out that various locales differ in the way they represent contacts: some \(USA\) use ‘first name \+ last name’ while others \(Japan\) need ‘last name \+ first name’\. If we want to abstract ourselves from that detail, we should use a new concept of *full name* which conjoins first and last names in a locale\-specific way\. Such a change actually simplifies some of the phonebook’s representation logic and code as it replaces two concepts with one\.
 
@@ -69,21 +69,21 @@ We need to learn a couple of new concepts in order to use modules efficiently:
 
 The rule of thumb is to aim for *low coupling and high cohesion*, meaning that each module should encapsulate a cluster of related \(intensely interacting\) concepts\. This is how we have split the system in figures 2 and 3\. Now let’s see what happens if we violate the rules:
 
-<figure align="center">
+<div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-4.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-4.png" alt="Modules-4" width=75%/>
 </a>
-<figcaption>Figure 4: The upper modules are tightly coupled.</figcaption>
-</figure>
+</div>
+Figure 4: The upper modules are tightly coupled.
 
 Splitting a cohesive module \(a cluster of concepts that interact with each other\) yields two strongly coupled modules\. That’s what we wanted, except that each of the new modules is nearly as complex as the original one\. Meaning, that we now face two hard tasks instead of one\. Also, the system’s performance may be poor because communication between modules is rarely optimal, and we’ve got too much of that\.
 
-<figure align="center">
+<div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-5.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-5.png" alt="Modules-5" width=64%/>
 </a>
-<figcaption>Figure 5: The lower module has low cohesion.</figcaption>
-</figure>
+</div>
+Figure 5: The lower module has low cohesion.
 
 What happens if we put several clusters of concepts in the same module? Nothing too evil happens with small modules – the module gets a higher complexity than each of its constituents, but lower than their sum\. In practice, multiple unrelated functions are often gathered in a ‘utils’ or ‘tools’ file or directory to alleviate *operational complexity*\.
 
@@ -107,32 +107,32 @@ When there are hundreds or thousands of modules deployed nobody knows the answer
 
 A module may encapsulate not only individual concepts, but even other modules\. That is not surprising as an OOP class is a kind of module – it also has public methods and private members\. Hiding a module inside another one removes it from the global scope, decreasing the operational complexity of the system – now it is not the system’s architect’s responsibility but the responsibility of the maintainer of the outer module who cares about the inner module\. On one hand, that builds a manageable hierarchy in both the organization and the code\. On the other hand, code reuse and many optimizations become nearly impossible as internal modules are hardly known organization\-wide:
 
-<figure align="center">
+<div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-6.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-6.png" alt="Modules-6" width=58%/>
 </a>
-<figcaption>Figure 6: Composition of modules prevents reuse.</figcaption>
-</figure>
+</div>
+Figure 6: Composition of modules prevents reuse.
 
 If the functionality of our internal module is needed by our clients, we have two bad options to choose from:
 
 ## Forwarding and duplication
 
-<figure align="center">
+<div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-7.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-7.png" alt="Modules-7" width=59%/>
 </a>
-<figcaption>Figure 7: Forwarding the API of an internal module.</figcaption>
-</figure>
+</div>
+Figure 7: Forwarding the API of an internal module.
 
 We can add the API of a module which we encapsulate to our public API and forward its calls to the internal module\. However, that increases the complexity and lowers the cohesion of our module – now each client of our module is also exposed to the details of the methods of the module we have encapsulated even if they are not interested in using it\.
 
-<figure align="center">
+<div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-8.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-8.png" alt="Modules-8" width=78%/>
 </a>
-<figcaption>Figure 8: Duplicating an internal module.</figcaption>
-</figure>
+</div>
+Figure 8: Duplicating an internal module.
 
 Another bad option is to let the clients that need a module which we encapsulate duplicate it and own the copies as their own submodules\. This relieves us of any shared responsibility, lets us modify and misuse our internals in any way we like, but violates [a couple](https://en.wikipedia.org/wiki/Rule_of_three_(computer_programming)) [of rules](https://en.wikipedia.org/wiki/Don%27t_repeat_yourself) of common sense\.
 
@@ -146,5 +146,3 @@ Having too many modules causes trouble for the system’s maintainers\. A module
 
 | \<\< [Foundations of software architecture](<Foundations of software architecture>) | ^ [Foundations of software architecture](<Foundations of software architecture>) ^ | [Forces, asynchronicity, and distribution](<Forces, asynchronicity, and distribution>) \>\> |
 | --- | --- | --- |
-
-

@@ -2,61 +2,61 @@ In my practice, a product’s architecture changes over its lifetime\. For a R&D
 
 ### Infancy \(proof of concept\) – Monolith
 
-<figure align="center">
+<div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-1.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-1.png" alt="Lifecycle-1" width=100%/>
 </a>
-</figure>
+</div>
 
 A project in an unknown domain starts humble and small, likely as a proof of concept\. You need to write quickly to check your ideas about how the domain works without investing much time – as you may oftentimes be wrong here or there, making you rethink and rewrite\.
 
 ### Childhood \(prototype\) – Layers
 
-<figure align="center">
+<div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-2.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-2.png" alt="Lifecycle-2" width=89%/>
 </a>
-</figure>
+</div>
 
 When you have the thing working, you may start reflecting on the rules and the code you wrote\. What belongs where, what can be subject to change, which tests will you need? At this point you clearly see the levels of abstractness: the high\-level *application* \(integration, orchestration\) logic, the lower\-level *domain* \(business\) rules, and the generic *infrastructure* \[[DDD](<Books referenced#ddd>)\]\. Now that you know better the whats and the hows, you divide the code \(either old or rewritten from scratch\) into [*Layers*](<Layers>) or [*Hexagonal Architecture*](<Hexagonal Architecture>) to make it both structured and flexible, still without heavy development overhead caused by interfaces between subdomains\.
 
 ### Youth \(development of features\) – fragmented architectures
 
-<figure align="center">
+<div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-3.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-3.png" alt="Lifecycle-3" width=100%/>
 </a>
-</figure>
+</div>
 
 As you acquire domain experience, you start discerning subdomains \(or *bounded contexts* \[[DDD](<Books referenced#ddd>)\]\) and isolating them to reduce the [complexity](<Modules and complexity>) of your code\. The layered structure turns into a system of subdomain\-dedicated components: [modules](<Services#synchronous-modules-modular-monolith-modulith>), [services](<Services#distributed-services-service-based-architecture-space-based-architecture-microservices>), [device drivers](<Services#inexact-device-drivers>) – whatever you used to name them throughout your career\. The actual architecture follows the structure of the domain, with [*Layered Services*](<Layered Services>), [*Orchestrated Services*](<Orchestrator>), and [*Top\-Down Hierarchy*](<Hierarchy#top-down-hierarchy-orchestrator-of-orchestrators-presentation-abstraction-control-pac-hierarchical-model-view-controller-hmvc>) among common examples\. The fragmentation of the system enables development by multiple teams with diverse technologies and styles, reduces ripple effect of changes, and helps testability\. However, use cases for the system as a whole become harder to understand and fix – if only because they traverse the parts of the code owned by multiple teams – which is not extremely bad given you have enough humanpower to do the work\.
 
 ### Adulthood \(production\) – ad\-hoc composition
 
-<figure align="center">
+<div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-4.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-4.png" alt="Lifecycle-4" width=100%/>
 </a>
-</figure>
+</div>
 
 As the product enters the market, its development tends to slow down with more attention given to corner cases and user experience\. Some \(often the most active\) people are going to get bored and leave the project, while your understanding of the domain changes again based on user experience and real\-life business needs \[[DDD](<Books referenced#ddd>)\]\. You may find that some of the components which you have designed as independent become strongly coupled, and you are lucky if they are small enough to be merged together – this is where the fragmentation from the previous stage pays off\. Other parts of the system may outgrow the comfort zone of programmers and need to be subdivided\. The architecture becomes asymmetrical and pragmatic\.
 
 ### Old age \(support\) – back to Layers
 
-<figure align="center">
+<div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-5.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-5.png" alt="Lifecycle-5" width=54%/>
 </a>
-</figure>
+</div>
 
 When active development ceases, you lose even more people and funding as you drift into the support phase\. You are unlikely to retain your best programmers – you’ll get novices or even an outsourced team instead\. They will struggle to retain the structure of the system – with its mass of hacks from the previous years – against progressively more weird requests from the business and customers whose natural desires have already been satisfied\. That will cause many more hacks to be added – and components coupled or merged for the hacks to land – bringing the architecture back to [*Layers*](<Layers>), though this time heavily oversized *layers*\.
 
 ### Death \(the ultimate release\) – Monolith
 
-<figure align="center">
+<div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-6.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-6.png" alt="Lifecycle-6" width=55%/>
 </a>
-</figure>
+</div>
 
 If the project is allowed to die, it may still have a chance of a final release which aims at improving performance and leaving a golden standard for the generations of users to come\. Heavy optimizations will likely require merging the layers to avoid all kinds of communication overhead, reverting the system back to [*Monolith*](<Monolith>)\.
 
@@ -72,5 +72,3 @@ In such cases it may be easier to rewrite the affected components from scratch r
 
 | \<\< [Ambiguous patterns](<Ambiguous patterns>) | ^ [Analytics](<Analytics>) ^ | [Real\-world inspirations for architectural patterns](<Real-world inspirations for architectural patterns>) \>\> |
 | --- | --- | --- |
-
-

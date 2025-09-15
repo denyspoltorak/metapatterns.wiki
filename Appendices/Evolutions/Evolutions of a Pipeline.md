@@ -8,11 +8,11 @@ There are a couple of *Pipeline*\-specific evolutions:
 
 ## Promote a service to Front Controller
 
-<figure align="center">
+<div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Pipeline%20promote%20Front%20Controller.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Pipeline%20promote%20Front%20Controller.png" alt="Pipeline promote Front Controller" width=100%/>
 </a>
-</figure>
+</div>
 
 <ins>Patterns</ins>: [Front Controller](<Polyglot Persistence#query-service-front-controller-data-warehouse-data-lake-aggregate-data-product-quantum-dpq-of-data-mesh>) \([Polyglot Persistence](<Polyglot Persistence>), [Orchestrator](<Orchestrator>)\), [Pipeline](<Pipeline>) \([Services](<Services>)\)\.
 
@@ -39,11 +39,11 @@ If request processing steps require heavy calculations or manual action, clients
 
 ## Add an Orchestrator
 
-<figure align="center">
+<div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Pipeline%20use%20Orchestrator.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Pipeline%20use%20Orchestrator.png" alt="Pipeline use Orchestrator" width=100%/>
 </a>
-</figure>
+</div>
 
 <ins>Patterns</ins>: [Orchestrator](<Orchestrator>), [Services](<Services>)\.
 
@@ -79,5 +79,3 @@ When a [*choreographed*](<Choreography>) system is extended with more and more u
 
 | \<\< [Evolutions of Services that add layers](<Evolutions of Services that add layers>) | ^ [Evolutions](<Evolutions>) ^ | [Evolutions of a Middleware](<Evolutions of a Middleware>) \>\> |
 | --- | --- | --- |
-
-

@@ -8,11 +8,11 @@
 
 ## Add or split a service
 
-<figure align="center">
+<div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services_%20Split.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services_%20Split.png" alt="Services: Split" width=100%/>
 </a>
-</figure>
+</div>
 
 <ins>Patterns</ins>: [Services](<Services>)\.
 
@@ -41,11 +41,11 @@ If one of your services has grown too large, you should look for a way to subdiv
 
 ## Merge services
 
-<figure align="center">
+<div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services_%20Merge.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services_%20Merge.png" alt="Services: Merge" width=100%/>
 </a>
-</figure>
+</div>
 
 <ins>Patterns</ins>: [Services](<Services>), [Monolith](<Monolith>) or [Layers](<Layers>)\.
 
@@ -77,5 +77,3 @@ Alternatively, as domain knowledge changes \[[DDD](<Books referenced#ddd>)\], yo
 
 | \<\< [Evolutions of Layers to gain flexibility](<Evolutions of Layers to gain flexibility>) | ^ [Evolutions](<Evolutions>) ^ | [Evolutions of Services that add layers](<Evolutions of Services that add layers>) \>\> |
 | --- | --- | --- |
-
-

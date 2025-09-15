@@ -12,8 +12,5 @@ This part defines some ideas which are used throughout the book\. Please feel fr
   - [Shared data](<Shared data>)
   - [Comparison of communication styles](<Comparison of communication styles>)
 
-
 | \<\< [Metapatterns](<Metapatterns>) | ^ [Home](<Home>) ^ | [Modules and complexity](<Modules and complexity>) \>\> |
 | --- | --- | --- |
-
-

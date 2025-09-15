@@ -536,5 +536,3 @@
 
 | \<\< [History of changes](<History of changes>) | ^ [Appendices](<Appendices>) ^ | [Home](<Home>) \>\> |
 | --- | --- | --- |
-
-

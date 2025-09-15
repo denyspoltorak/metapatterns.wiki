@@ -16,5 +16,3 @@ This book was made possible by many people who sacrificed their happy years, the
 
 | \<\< [Appendices](<Appendices>) | ^ [Appendices](<Appendices>) ^ | [Books referenced](<Books referenced>) \>\> |
 | --- | --- | --- |
-
-

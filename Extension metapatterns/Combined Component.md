@@ -24,7 +24,6 @@
 | Improved latency | May not be flexible enough for your needs |
 | Less DevOps effort | May become overcomplicated |
 
-
 <ins>References:</ins> Mostly \[[FSA](<Books referenced#fsa>)\], [Microsoft](https://learn.microsoft.com/en-us/azure/architecture/microservices/design/gateway) on *API Gateway*, \[[DEDS](<Books referenced#deds>)\] on *Shared Event Store*\.
 
 Two or three metapatterns may be blended together into a *Combined Component* which is usually a ready\-to\-use framework which tries to cover \(and subtly create\) as many project needs as possible to make sure it will never be dropped from the project\. On one hand, such a framework may provide a significant boost to the speed of development\. On the other – it is going to force you into its own area of applicability and keep you bound within it\.
@@ -58,21 +57,21 @@ Combined components vary in their structure and properties:
 
 ### Message Bus
 
-<figure align="center">
+<div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Message%20Bus.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Message%20Bus.png" alt="Message Bus" width=100%/>
 </a>
-</figure>
+</div>
 
 A *Message Bus* \[[EIP](<Books referenced#eip>)\] is a [*Middleware*](<Middleware>) which employs an [*Adapter*](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>) per [*service*](<Services>) allowing services that differ in protocols to intercommunicate\.
 
 ### API Gateway
 
-<figure align="center">
+<div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Multifunctional%20-%20API%20Gateway.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Multifunctional%20-%20API%20Gateway.png" alt="Multifunctional - API Gateway" width=100%/>
 </a>
-</figure>
+</div>
 
 *API Gateway* \[[MP](<Books referenced#mp>)\] is a component which processes client requests \(and encapsulates the client protocol\(s\)\) much like a [*Gateway*](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>) \(a kind of [*Proxy*](<Proxy>)\) but it also splits each client request into multiple requests to the underlying services like an [*API Composer*](<Orchestrator#api-composer-remote-facade-gateway-aggregation-composed-message-processor-scatter-gather-mapreduce>) or a [*Process Manager*](<Orchestrator#process-manager-orchestrator>) \([*Orchestrators*](<Orchestrator>)\)\.
 
@@ -82,11 +81,11 @@ Example: a thorough article from [Microsoft](https://learn.microsoft.com/en-us/a
 
 ### Event Mediator
 
-<figure align="center">
+<div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Multifunctional%20-%20Event%20Mediator.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Multifunctional%20-%20Event%20Mediator.png" alt="Multifunctional - Event Mediator" width=100%/>
 </a>
-</figure>
+</div>
 
 An *Event Mediator* \[[FSA](<Books referenced#fsa>)\] is an *orchestrating* [*Middleware*](<Middleware>)\. It not only receives requests from clients and turns each request into a multi\-step use case \(as does [*Orchestrator*](<Orchestrator>)\) but it also manages instances of the services and acts as the medium which calls them\. Moreover, it seems to be aware of all the kinds of messages in the system and which service each message must be forwarded to, resulting in an overwhelming complexity concentrated in a single component which does not even follow the separation of concerns principle\. \[[FSA](<Books referenced#fsa>)\] proposes countering that by using multiple *Event Mediators* [split over the following dimensions](<Orchestrator#variants-by-structure-can-be-combined>):
 
@@ -102,11 +101,11 @@ Example: Mediator Topology in the \[[FSA](<Books referenced#fsa>)\] chapter on E
 
 ### Persistent Event Log, Shared Event Store
 
-<figure align="center">
+<div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Multifunctional%20-%20Shared%20Event%20Store.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Multifunctional%20-%20Shared%20Event%20Store.png" alt="Multifunctional - Shared Event Store" width=100%/>
 </a>
-</figure>
+</div>
 
 When a [*Middleware*](<Middleware>) grants long\-term persistence, it becomes a [*Shared Repository*](<Shared Repository>)\. This may happen to an *Event Log* which implements interservice communication\.
 
@@ -118,21 +117,21 @@ Example: \[[DEDS](<Books referenced#deds>)\] shows this implemented with Apache 
 
 ### Front Controller
 
-<figure align="center">
+<div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Front%20Controller.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Front%20Controller.png" alt="Front Controller" width=100%/>
 </a>
-</figure>
+</div>
 
 *Front Controller* \[[SAHP](<Books referenced#sahp>) but [not](<Ambiguous patterns#front-controller>) [PEAA](<Books referenced#peaa>)\] is the name for the first \(client\-facing\) service of a [*pipeline*](<Pipeline>) in [*Choreographed Event\-Driven Architecture*](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>) when that service collects information about the status of each request it has processed and forwarded down the *pipeline\.* The status is received by listening for notifications from the downstream services and is readily available for the *Front Controller*’s clients, resembling the function of [*Query Service*](<Polyglot Persistence#query-service-front-controller-data-warehouse-data-lake-aggregate-data-product-quantum-dpq-of-data-mesh>) \([*Polyglot Persistence*](<Polyglot Persistence>)\) and [*Application Service*](<Orchestrator#integration-micro-service-application-service>) \([*Orchestrator*](<Orchestrator>)\)\.
 
 ### Enterprise Service Bus \(ESB\)
 
-<figure align="center">
+<div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Multifunctional%20-%20Enterprise%20Service%20Bus.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Multifunctional%20-%20Enterprise%20Service%20Bus.png" alt="Multifunctional - Enterprise Service Bus" width=100%/>
 </a>
-</figure>
+</div>
 
 An [*Enterprise Service Bus*](https://www.confluent.io/learn/enterprise-service-bus/) \(*ESB*\) \[[FSA](<Books referenced#fsa>)\] is a mixture of *Message Bus* \(with a stack of *Adapters* per service\) and *Event Mediator* \(built\-in *Orchestrator*\) which turns this kind of [*Middleware*](<Middleware>) into the core of the system\. The combination of a central role in organizations and its complexity was among the main reasons for the demise of [*Enterprise Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)>)\.
 
@@ -140,11 +139,11 @@ Example: Orchestration\-Driven Service\-Oriented Architecture in \[[FSA](<Books 
 
 ### Service Mesh
 
-<figure align="center">
+<div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Multifunctional%20-%20Service%20Mesh.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Multifunctional%20-%20Service%20Mesh.png" alt="Multifunctional - Service Mesh" width=100%/>
 </a>
-</figure>
+</div>
 
 A *Service Mesh* \[[FSA](<Books referenced#fsa>)\] is a [*Middleware*](<Middleware>) that employs one or more [*Sidecars*](<Proxy#on-the-system-side-sidecar>) \[[DDS](<Books referenced#dds>)\] per service as a place for *cross\-cutting concerns* \(logging, observability, encryption, protocol translation\)\. A service accesses its *Sidecar* without performance and stability penalties as they are running on the same machine\. The totality of deployed *Sidecars* makes a system\-wide virtual layer of shared libraries: though the *Sidecars* are physically separate, they are often identical and stateless, so that a service that accesses one *Sidecar* may be thought of as accessing all of them\.
 
@@ -152,11 +151,11 @@ A *Service* [*Mesh*](<Mesh>) is also responsible for dynamic scaling \(it create
 
 ### Middleware of Space\-Based Architecture
 
-<figure align="center">
+<div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Multifunctional%20-%20Space-Based%20Architecture.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Multifunctional%20-%20Space-Based%20Architecture.png" alt="Multifunctional - Space-Based Architecture" width=100%/>
 </a>
-</figure>
+</div>
 
 [*Space\-Based Architecture*](<Mesh#space-based-architecture>) \[[SAP](<Books referenced#sap>), [FSA](<Books referenced#fsa>)\] relies on the most complex *Middleware* known – it incorporates all four of the *extension metapatterns*:
 
@@ -175,11 +174,11 @@ The patterns that involve [*orchestration*](<Orchestration>) \(*API Gateway*, *E
 - Replace the *Combined Component* with several specialized ones
 
 
-<figure align="center">
+<div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Multifunctional_%20Split.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Multifunctional_%20Split.png" alt="Multifunctional: Split" width=100%/>
 </a>
-</figure>
+</div>
 
 ## Summary
 
@@ -187,5 +186,3 @@ A *Combined Component* is a ready\-to\-use framework that may speed up developme
 
 | \<\< [Orchestrator](<Orchestrator>) | ^ [Extension metapatterns](<Extension metapatterns>) ^ | [Fragmented metapatterns](<Fragmented metapatterns>) \>\> |
 | --- | --- | --- |
-
-

@@ -27,8 +27,5 @@ Other smaller topics that I was able to look into made the following chapters:
   - [Deconstructing patterns](<Deconstructing patterns>)
   - [Choose your own architecture](<Choose your own architecture>)
 
-
 | \<\< [Mesh](<Mesh>) | ^ [Home](<Home>) ^ | [Comparison of architectural patterns](<Comparison of architectural patterns>) \>\> |
 | --- | --- | --- |
-
-

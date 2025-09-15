@@ -5,11 +5,11 @@ The patterns that involve *orchestration* \([*API Gateway*](<Combined Component#
 
 ## Divide into specialized layers
 
-<figure align="center">
+<div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Multifunctional_%20Split.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Multifunctional_%20Split.png" alt="Multifunctional: Split" width=100%/>
 </a>
-</figure>
+</div>
 
 <ins>Patterns</ins>: [Layers](<Layers>)\.
 
@@ -34,5 +34,3 @@ If you feel that the *Combined Component* which your system relies on does not c
 
 | \<\< [Evolutions of an Orchestrator](<Evolutions of an Orchestrator>) | ^ [Evolutions](<Evolutions>) ^ | [Format of a metapattern](<Format of a metapattern>) \>\> |
 | --- | --- | --- |
-
-

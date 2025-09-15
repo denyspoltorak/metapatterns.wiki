@@ -22,8 +22,5 @@ Please consider sharing your experience as a co\-author of a future version of t
 - [About this book](<About this book>)
 - [Metapatterns](<Metapatterns>)
 
-
 | \<\< [Home](<Home>) | ^ [Home](<Home>) ^ | [About this book](<About this book>) \>\> |
 | --- | --- | --- |
-
-

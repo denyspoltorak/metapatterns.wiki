@@ -6,8 +6,5 @@ As the visible world boils down to protons and neutrons which stick together in 
 - [Deconstructing patterns](<Deconstructing patterns>)
 - [Choose your own architecture](<Choose your own architecture>)
 
-
 | \<\< [Real\-world inspirations for architectural patterns](<Real-world inspirations for architectural patterns>) | ^ [Analytics](<Analytics>) ^ | [Cohesers and decouplers](<Cohesers and decouplers>) \>\> |
 | --- | --- | --- |
-
-

@@ -1,8 +1,8 @@
-<figure align="center">
+<div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Plugins.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Plugins.png" alt="Plugins" width=100%/>
 </a>
-</figure>
+</div>
 
 *Overspecialize, and you breed in weakness\.* Customize the system through attachable modules\.
 
@@ -21,7 +21,6 @@
 | Platform\-specific optimizations are supported | Designing good plugin APIs is hard |
 | The custom pieces may be written in a different programming language or DSL |  |
 
-
 <ins>References:</ins> \[[SAP](<Books referenced#sap>)\] and \[[FSA](<Books referenced#fsa>)\] [mistakenly](<Ambiguous patterns#microkernel>) call this pattern *Microkernel* and dedicate chapters to it\.
 
 Most systems require some extent of customizability all the way from the basic codec selection by a video player to the screens full of tools and wizards unlocked once you upgrade your subscription plan\. This is achieved by keeping the *core* functionality separate from its extensions, which are developed by either your team or external enthusiasts to modify behavior of the system\. The cost of flexibility is paid in complexity of design – the need to predict which aspects should be customizable and which APIs are good for known \(and unknown\) uses by the extensions\. Heavy communication between the core and *plugins* negatively impacts performance\.
@@ -37,21 +36,21 @@ The only case for a plugin to improve performance of a system that I can think u
 - Customization of supplier services for varying needs of their client services in [*Domain\-Oriented Microservice Architecture*](<Service-Oriented Architecture (SOA)#domain-oriented-microservice-architecture-doma>)\.
 
 
-<figure align="center">
+<div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Plugins-injection.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Plugins-injection.png" alt="Plugins-injection" width=100%/>
 </a>
-</figure>
+</div>
 
 ### Dependencies
 
 Each *plugin* depends on the *core*’s *API* \(for *Addons*\) or *SPI* \(for *Plugins*\) for the functionality it extends\. That makes the APIs and SPIs nearly impossible to modify, only to extend, as there tend to be many plugins in the field, some of them out of active development, that rely on any given method of the already published interfaces\.
 
-<figure align="center">
+<div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Plugins.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Plugins.png" alt="Plugins" width=100%/>
 </a>
-</figure>
+</div>
 
 ### Applicability
 
@@ -69,11 +68,11 @@ Each *plugin* depends on the *core*’s *API* \(for *Addons*\) or *SPI* \(for *P
 
 ### Relations
 
-<figure align="center">
+<div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Relations/Plugins.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Relations/Plugins.png" alt="Plugins" width=68%/>
 </a>
-</figure>
+</div>
 
 *Plugins*:
 
@@ -155,5 +154,3 @@ Plugins may be:
 
 | \<\< [Implementation metapatterns](<Implementation metapatterns>) | ^ [Implementation metapatterns](<Implementation metapatterns>) ^ | [Hexagonal Architecture](<Hexagonal Architecture>) \>\> |
 | --- | --- | --- |
-
-
