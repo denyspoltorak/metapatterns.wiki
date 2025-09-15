@@ -1,8 +1,8 @@
-<div align="center">
+<figure align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Hierarchy.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Hierarchy.png" alt="Hierarchy" width=100%/>
 </a>
-</div>
+</figure>
 
 *Command and conquer\.* Build a tree of responsibilities\.
 
@@ -43,11 +43,11 @@ This architecture is not ubiquitous because few domains are truly hierarchical\.
 
 No kind of distributed hierarchy is latency\-friendly as many use cases involve several network hops\. The fewer layers of the hierarchy are involved in a task, the better its performance\.
 
-<div align="center">
+<figure align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Hierarchy%20-%20speed.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Hierarchy%20-%20speed.png" alt="Hierarchy - speed" width=100%/>
 </a>
-</div>
+</figure>
 
 Maintaining high throughput usually requires deploying multiple instances of the root component, which is not possible if it is stateful \(in [*control systems*](<Four kinds of software#control-real-time-hardware-input>)\) and the state cannot be split into [*Shards*](<Shards#persistent-slice-sharding-shards-partitions-cells-amazon-definition>)\. The following tricks may help unloading the root:
 
@@ -56,21 +56,21 @@ Maintaining high throughput usually requires deploying multiple instances of the
 - *Direct communication channels* \(previously described for [*Orchestrator*](<Orchestrator>)\): if low\-level nodes need to exchange data, their communication should not always go through the higher\-level nodes\. Instead, they may negotiate a direct link \(open a socket\) that bypasses the root of the hierarchy\.
 
 
-<div align="center">
+<figure align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Hierarchy%20-%20optimizations.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Hierarchy%20-%20optimizations.png" alt="Hierarchy - optimizations" width=100%/>
 </a>
-</div>
+</figure>
 
 ### Dependencies
 
 A parent node would usually define one \(for polymorphic children\) or more \(otherwise\) [*SPIs*](https://en.wikipedia.org/wiki/Service_provider_interface) for its child nodes to implement\. The interfaces reside on the parent side because low\-level nodes tend to be less stable \(new types of them are often added and old ones replaced\) therefore we don’t want our main business logic to depend on them\.
 
-<div align="center">
+<figure align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Hierarchy.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Hierarchy.png" alt="Hierarchy" width=100%/>
 </a>
-</div>
+</figure>
 
 ### Applicability
 
@@ -91,11 +91,11 @@ A parent node would usually define one \(for polymorphic children\) or more \(ot
 
 ### Relations
 
-<div align="center">
+<figure align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Relations/Hierarchy.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Relations/Hierarchy.png" alt="Hierarchy" width=100%/>
 </a>
-</div>
+</figure>
 
 *Hierarchy*:
 
@@ -122,11 +122,11 @@ Example: an intrusion alarm logic may need to discern between cat\-affected IR s
 
 ### Top\-Down Hierarchy, Orchestrator of Orchestrators, Presentation\-Abstraction\-Control \(PAC\), Hierarchical Model\-View\-Controller \(HMVC\)
 
-<div align="center">
+<figure align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Hierarchy%20-%20Top-down.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Hierarchy%20-%20Top-down.png" alt="Hierarchy - Top-down" width=100%/>
 </a>
-</div>
+</figure>
 
 In the most common case *Hierarchy* is applied to business logic to build a layered system which grows from a single generic high\-level root into a swarm of specialized low\-level pieces\. The most obvious applications are protocol parsers, decision trees, [IIoT](https://en.wikipedia.org/wiki/Industrial_internet_of_things) \(e\.g\. a fire alarm system of a building\), and [modern automotive](https://semiengineering.com/managing-todays-advanced-vehicle-networks-design-challenges/) networks\. A marketplace that allows for customized search and marketing algorithms within each category of its goods may also be powered by a hierarchy of category\-specific services\.
 
@@ -134,19 +134,19 @@ In the most common case *Hierarchy* is applied to business logic to build a laye
 
 [*Hierarchical Model\-View\-Controller*](https://herbertograca.com/2017/08/17/mvc-and-its-variants/#hierarchical-model-view-controller) \(*HMVC*\) is similar, but its views access models directly, like in [*MVC*](<Hexagonal Architecture#model-view-controller-mvc-action-domain-responder-adr-resource-method-representation-rmr-model-2-mvc2-game-development-engine>), and every model synchronizes with the global data\. This pattern [was used](https://web.archive.org/web/20060319064042/http://www.javaworld.com/javaworld/jw-09-2000/jw-0908-letters.html) in [rich clients](https://en.wikipedia.org/wiki/Rich_client)\.
 
-<div align="center">
+<figure align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/PAC.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/PAC.png" alt="PAC" width=100%/>
 </a>
-</div>
+</figure>
 
 ### Bottom\-Up Hierarchy, Bus of Buses, Network of Networks
 
-<div align="center">
+<figure align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Hierarchy%20-%20Bottom-up.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Hierarchy%20-%20Bottom-up.png" alt="Hierarchy - Bottom-up" width=100%/>
 </a>
-</div>
+</figure>
 
 Other cases require building a common base for intercommunication between several networks which vary in their protocols \(and maybe even their hardware\)\. The root of such a *Hierarchy* is a [*Middleware*](<Middleware>) generic and powerful enough to cover the needs of all the specialized networks which it interconnects\.
 
@@ -154,11 +154,11 @@ Example: [Automotive networks](https://www.mdpi.com/1424-8220/21/23/7917), integ
 
 ### In\-Depth Hierarchy, Cell\-Based \(Microservice\) Architecture \(WSO2 version\), Segmented Microservice Architecture, Services of Services, Clusters of Services
 
-<div align="center">
+<figure align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Cell-Based%20Architecture.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Cell-Based%20Architecture.png" alt="Cell-Based Architecture" width=100%/>
 </a>
-</div>
+</figure>
 
 When several [*services*](<Services>) in a system grow large, in some cases it is possible to divide each of them into *subservices*\. Each group of the resulting subservices \(known as a [*Cell*](<Services#cell-wso2-definition-service-of-services-domain-uber-definition-cluster>), [*Domain*](https://www.uber.com/blog/microservice-architecture/) or *Cluster* \[[DEDS](<Books referenced#deds>)\]\) usually implements a *bounded context* \[[DDD](<Books referenced#ddd>)\]\. It is hidden behind its own [*Cell Gateway*](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>) and may even use its own [*Middleware*](<Middleware>)\. Subservices of a *Cell* may [*share a database*](<Shared Repository>) and may be deployed as a single unit\. This keeps the system’s integration complexity \(the length of its APIs and the number of deployable units\) reasonable while still scaling development among many teams, each owning a service\. If each instance of a *Cell* owns a [*shard*](<Shards>) of its database, the system [becomes more stable](https://docs.aws.amazon.com/wellarchitected/latest/reducing-scope-of-impact-with-cell-based-architecture/what-is-a-cell-based-architecture.html) as there is no single point of failure \(except for the [*Load Balancer*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) called *Cell Router*\)\. Another benefit is that *Cells* can be deployed to regional data centers to improve locality for users of the system\. However, that will likely cause data synchronization traffic between the data centers\.
 
@@ -171,11 +171,11 @@ Uber [compacted](https://www.uber.com/blog/microservice-architecture/) 2200 [*Mi
 - The upper component of a *Top\-Down Hierarchy* can be split into [*Backends for Frontends*](<Backends for Frontends (BFF)>)\.
 
 
-<div align="center">
+<figure align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/Hierarchy%20-%201.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/Hierarchy%20-%201.png" alt="Hierarchy - 1" width=100%/>
 </a>
-</div>
+</figure>
 
 ## Summary
 

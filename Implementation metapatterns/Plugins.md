@@ -1,8 +1,8 @@
-<div align="center">
+<figure align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Plugins.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Plugins.png" alt="Plugins" width=100%/>
 </a>
-</div>
+</figure>
 
 *Overspecialize, and you breed in weakness\.* Customize the system through attachable modules\.
 
@@ -37,21 +37,21 @@ The only case for a plugin to improve performance of a system that I can think u
 - Customization of supplier services for varying needs of their client services in [*Domain\-Oriented Microservice Architecture*](<Service-Oriented Architecture (SOA)#domain-oriented-microservice-architecture-doma>)\.
 
 
-<div align="center">
+<figure align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Plugins-injection.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Plugins-injection.png" alt="Plugins-injection" width=100%/>
 </a>
-</div>
+</figure>
 
 ### Dependencies
 
 Each *plugin* depends on the *core*’s *API* \(for *Addons*\) or *SPI* \(for *Plugins*\) for the functionality it extends\. That makes the APIs and SPIs nearly impossible to modify, only to extend, as there tend to be many plugins in the field, some of them out of active development, that rely on any given method of the already published interfaces\.
 
-<div align="center">
+<figure align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Plugins.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Plugins.png" alt="Plugins" width=100%/>
 </a>
-</div>
+</figure>
 
 ### Applicability
 
@@ -69,11 +69,11 @@ Each *plugin* depends on the *core*’s *API* \(for *Addons*\) or *SPI* \(for *P
 
 ### Relations
 
-<div align="center">
+<figure align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Relations/Plugins.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Relations/Plugins.png" alt="Plugins" width=68%/>
 </a>
-</div>
+</figure>
 
 *Plugins*:
 

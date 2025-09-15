@@ -60,11 +60,11 @@ As we see, every \[[GoF](<Books referenced#gof>)\] pattern boils down to binding
 
 Finally, let’s close the book by iterating over the metapatterns and looking into their roots through the lens of unification and separation\.
 
-<div align="center">
+<figure align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Basic.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Basic.png" alt="Basic" width=100%/>
 </a>
-</div>
+</figure>
 
 Basic architectures:
 
@@ -82,11 +82,11 @@ Basic architectures:
   - *Decoupling* simplifies reassembling or expanding the system but increases its latency\.
 
 
-<div align="center">
+<figure align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Extension.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Extension.png" alt="Extension" width=100%/>
 </a>
-</div>
+</figure>
 
 Grouping related functionality:
 
@@ -106,11 +106,11 @@ Grouping related functionality:
   - *Cohesion* improves performance but reduces flexibility\.
 
 
-<div align="center">
+<figure align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Fragmented.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Fragmented.png" alt="Fragmented" width=100%/>
 </a>
-</div>
+</figure>
 
 Decoupled systems:
 
@@ -127,11 +127,11 @@ Decoupled systems:
   - *Decoupled* layers and subdomains allow for modification and expansion of local functionality at the cost of performance\.
 
 
-<div align="center">
+<figure align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Implementation.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Implementation.png" alt="Implementation" width=100%/>
 </a>
-</div>
+</figure>
 
 Component implementation:
 

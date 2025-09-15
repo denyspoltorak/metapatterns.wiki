@@ -8,11 +8,11 @@ If we want for each module or service to continue with a model that fits its nee
 
 ## Command \(OLTP\) systems
 
-<div align="center">
+<figure align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Indirection-Command.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Indirection-Command.png" alt="Indirection-Command" width=100%/>
 </a>
-</div>
+</figure>
 
 More often than not our system consists of services that command each other: via [RPC](https://en.wikipedia.org/wiki/Remote_procedure_call)s, requests or even notifications – no matter how, one component makes a call to action which other\(s\) should obey\.
 
@@ -25,11 +25,11 @@ In such a case we employ an [*Adapter*](<Proxy#adapter-anticorruption-layer-open
 
 ## Query \(OLAP\) systems
 
-<div align="center">
+<figure align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Indirection-Query.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Indirection-Query.png" alt="Indirection-Query" width=100%/>
 </a>
-</div>
+</figure>
 
 There is often another aspect of communication in a system, namely, information collection and analysis\. And it runs into a different set of issues which cannot be helped by mere interface translation\.
 

@@ -5,11 +5,11 @@ Not all the layered architectures are equally layered\. A [*Monolith*](<Monolith
 - Implementing an [*Orchestrator*](<Orchestrator>) on top of your system may improve programming experience and runtime performance for your clients\.
 
 
-<div align="center">
+<figure align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20to%20Layers.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20to%20Layers.png" alt="Layers to Layers" width=100%/>
 </a>
-</div>
+</figure>
 
 It is also common to:
 
@@ -18,11 +18,11 @@ It is also common to:
 
 ## Split the business logic into two layers
 
-<div align="center">
+<figure align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20Split%20in%20Two.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20Split%20in%20Two.png" alt="Layers Split in Two" width=100%/>
 </a>
-</div>
+</figure>
 
 <ins>Patterns</ins>: [Layers](<Layers>)\.
 

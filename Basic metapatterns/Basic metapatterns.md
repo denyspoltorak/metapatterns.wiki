@@ -2,11 +2,11 @@ Basic metapatterns are both common stand\-alone architectures and building block
 
 ### [Monolith](<Monolith>)
 
-<div align="center">
+<figure align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Monolith.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Monolith.png" alt="Monolith" width=100%/>
 </a>
-</div>
+</figure>
 
 *Monolith* is a single\-component system, the simplest possible architecture\. It is easy to write but hard to evolve and maintain\.
 
@@ -14,11 +14,11 @@ Basic metapatterns are both common stand\-alone architectures and building block
 
 ### [Shards](<Shards>)
 
-<div align="center">
+<figure align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Shards.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Shards.png" alt="Shards" width=100%/>
 </a>
-</div>
+</figure>
 
 *Shards* are multiple instances of a *Monolith*\. They are scalable but usually require an external component for coordination\.
 
@@ -26,11 +26,11 @@ Basic metapatterns are both common stand\-alone architectures and building block
 
 ### [Layers](<Layers>)
 
-<div align="center">
+<figure align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Layers.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Layers.png" alt="Layers" width=100%/>
 </a>
-</div>
+</figure>
 
 *Layers* contain one component per level of abstraction\. The layers may vary in technologies and forces and scale individually\.
 
@@ -38,11 +38,11 @@ Basic metapatterns are both common stand\-alone architectures and building block
 
 ### [Services](<Services>)
 
-<div align="center">
+<figure align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Services.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Services.png" alt="Services" width=93%/>
 </a>
-</div>
+</figure>
 
 *Services* divide a system into subdomains, often resulting in parts of comparable size assignable to dedicated teams\. However, a system of *Services* is hard to synchronize or debug\.
 
@@ -50,11 +50,11 @@ Basic metapatterns are both common stand\-alone architectures and building block
 
 ### [Pipeline](<Pipeline>)
 
-<div align="center">
+<figure align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Pipeline.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Pipeline.png" alt="Pipeline" width=100%/>
 </a>
-</div>
+</figure>
 
 A *Pipeline* is a kind of *Services* with unidirectional flow\. Each service implements a single step of data processing\. The system is flexible but may grow out of control\. 
 
