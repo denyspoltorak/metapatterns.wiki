@@ -10,13 +10,12 @@
 
 <span style="color:green">Lars Noodén \(editor\)</span>
 
-<div align="center">
+<figure align="center">
 <a href="../Pictures/image000.png">
 <img src="../Pictures/image000.png" alt="image000" width=22%/>
 </a>
-</div>
-
-<span style="color:green">Licensed under Creative Commons Attribution 4\.0 International</span>
+<figcaption>Licensed under Creative Commons Attribution 4.0 International</figcaption>
+</figure>
 
 ## You’ll find inside
 
