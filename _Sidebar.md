@@ -133,6 +133,7 @@
 * [Game Programming Patterns](https://gameprogrammingpatterns.com/contents.html)
 * [PLoP Archive](https://www.hillside.net/index.php/past-plop-conferences)
 
-<p align="center">
+<div align="center">
+<a href="https://creativecommons.org/licenses/by/4.0/">
 <img src="Pictures/image000.png" alt="CC BY" width=50%/>
-</p>
+</div>
