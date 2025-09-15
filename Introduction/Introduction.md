@@ -14,8 +14,8 @@
 <a href="../Pictures/image000.png">
 <img src="../Pictures/image000.png" alt="image000" width=22%/>
 </a>
+Licensed under Creative Commons Attribution 4\.0 International
 </div>
-Licensed under Creative Commons Attribution 4.0 International
 
 ## You’ll find inside
 
