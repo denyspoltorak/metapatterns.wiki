@@ -23,8 +23,5 @@ Duplicate and similar evolutions are omitted, and I did not write any evolutions
 - [Evolutions of an Orchestrator](<Evolutions of an Orchestrator>)
 - [Evolutions of a Combined Component](<Evolutions of a Combined Component>)
 
-
 | \<\< [Disclaimer](<Disclaimer>) | ^ [Appendices](<Appendices>) ^ | [Evolutions of a Monolith that lead to Shards](<Evolutions of a Monolith that lead to Shards>) \>\> |
 | --- | --- | --- |
-
-

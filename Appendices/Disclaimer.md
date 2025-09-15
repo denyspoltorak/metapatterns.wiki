@@ -2,5 +2,3 @@ THIS BOOK IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS “AS IS” AND 
 
 | \<\< [Copyright](<Copyright>) | ^ [Appendices](<Appendices>) ^ | [Evolutions](<Evolutions>) \>\> |
 | --- | --- | --- |
-
-

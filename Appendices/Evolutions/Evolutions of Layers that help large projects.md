@@ -7,11 +7,11 @@ The main drawback \(and benefit\) of [*Layers*](<Layers>) is that much or all of
 
 ## Divide the domain layer into Services
 
-<figure align="center">
+<div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20Split%20Domain%20to%20Services.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20Split%20Domain%20to%20Services.png" alt="Layers Split Domain to Services" width=100%/>
 </a>
-</figure>
+</div>
 
 <ins>Patterns</ins>: [Services](<Services>), [Shared Database](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) \([Shared Repository](<Shared Repository>)\), [Orchestrator](<Orchestrator>)\.
 
@@ -45,11 +45,11 @@ It is very common for a system’s domain to consist of weakly interacting *boun
 
 ## Build an Event\-Driven Architecture over a Shared Database
 
-<figure align="center">
+<div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20Split%20to%20Event-Driven%20Architecture.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20Split%20to%20Event-Driven%20Architecture.png" alt="Layers Split to Event-Driven Architecture" width=100%/>
 </a>
-</figure>
+</div>
 
 <ins>Patterns</ins>: [Event\-Driven Architecture](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>) \([Pipeline](<Pipeline>) \([Services](<Services>)\)\), [Shared Database](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) \([Shared Repository](<Shared Repository>)\)\.
 
@@ -86,11 +86,11 @@ If your system has a well\-defined workflow for processing every kind of input r
 
 ## Build a Top\-Down Hierarchy
 
-<figure align="center">
+<div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20to%20Hierarchy.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20to%20Hierarchy.png" alt="Layers to Hierarchy" width=100%/>
 </a>
-</figure>
+</div>
 
 <ins>Patterns</ins>: [Top\-Down Hierarchy](<Hierarchy#top-down-hierarchy-orchestrator-of-orchestrators-presentation-abstraction-control-pac-hierarchical-model-view-controller-hmvc>) \([Hierarchy](<Hierarchy>)\)\.
 
@@ -117,5 +117,3 @@ Splitting the lower layers into independent components with identical interfaces
 
 | \<\< [Evolutions of Layers that make more layers](<Evolutions of Layers that make more layers>) | ^ [Evolutions](<Evolutions>) ^ | [Evolutions of Layers to improve performance](<Evolutions of Layers to improve performance>) \>\> |
 | --- | --- | --- |
-
-

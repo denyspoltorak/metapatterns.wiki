@@ -24,5 +24,3 @@
 
 | \<\< [Glossary](<Glossary>) | ^ [Appendices](<Appendices>) ^ | [Index of patterns](<Index of patterns>) \>\> |
 | --- | --- | --- |
-
-

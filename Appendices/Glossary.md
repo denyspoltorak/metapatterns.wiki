@@ -186,5 +186,3 @@
 
 | \<\< [Format of a metapattern](<Format of a metapattern>) | ^ [Appendices](<Appendices>) ^ | [History of changes](<History of changes>) \>\> |
 | --- | --- | --- |
-
-

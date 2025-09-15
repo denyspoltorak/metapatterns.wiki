@@ -1,8 +1,8 @@
-<figure align="center">
+<div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Pipeline.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Pipeline.png" alt="Pipeline" width=100%/>
 </a>
-</figure>
+</div>
 
 *Never return\.* Push your data through a chain of processors\.
 
@@ -36,7 +36,6 @@ Examples:
 | The components can be reused | Error handling may be non\-trivial |
 | The components can be tested in isolation |  |
 
-
 <ins>References:</ins> *Pipes and Filters* are defined in \[[POSA1](<Books referenced#posa1>)\] and are the foundation for part 3 \(Derived Data\) of \[[DDIA](<Books referenced#ddia>)\]\. \[[DDS](<Books referenced#dds>)\] has an overview of all kinds of *Pipelines* in general while \[[FSA](<Books referenced#fsa>)\] has a chapter on *Event\-Driven Architecture*\. \[[DEDS](<Books referenced#deds>)\] is dedicated to *Event\-Driven Architecture*\. The \[[SAHP](<Books referenced#sahp>)\] chapter on *Data Mesh* was written by the pattern’s author\. \[[EIP](<Books referenced#eip>)\] is a whole book about distributed *Pipelines*\.
 
 *Pipeline* is a variation of [*Services*](<Services>) with no user sessions \[[DDS](<Books referenced#dds>)\], a unidirectional data flow, and often a single message type per communication channel \(which thus becomes a *data stream*\)\. As processed data does not return to the module that requested processing, there is no common concept of request ownership or high\-level \(integration, application\) business logic, which is instead defined by the graph of connections between the components\. On the one hand, as all the services involved are equal and know nothing about each other \(their interfaces are often limited to a single entry point\), it is very easy to reshape the overall algorithm\. On the other hand, the system lacks the abstractness dimension, thus any new use case builds a separate pipeline which may easily turn the architecture into a mess of thousands of intrinsically interrelated pieces when the number of scenarios grows\. Moreover, error handling requires dedicated pipelines that roll back changes to the system’s state which had been committed by earlier steps of a failed use case\.
@@ -56,11 +55,11 @@ There are three ways to build communication in a pipeline, each with different d
 - Services may share a *message schema*, in which case all of them depend on it, not on each other\. That allows for reshuffling the services\.
 
 
-<figure align="center">
+<div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Pipeline.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Pipeline.png" alt="Pipeline" width=100%/>
 </a>
-</figure>
+</div>
 
 See the [*Choreography* chapter](<Choreography>) for more detailed discussion\.
 
@@ -109,11 +108,11 @@ Such a variety of options enables the use of pipelines in a wide range of domain
 
 ### Pipes and Filters, Workflow System
 
-<figure align="center">
+<div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Pipes%20and%20Filters.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Pipes%20and%20Filters.png" alt="Pipes and Filters" width=100%/>
 </a>
-</figure>
+</div>
 
 *Pipes and Filters* \[[POSA1](<Books referenced#posa1>), [POSA4](<Books referenced#posa4>), [EIP](<Books referenced#eip>)\] usually name a linear local system which obtains data with its *source*, passes the data through a chain of *filters*, connected by *pipes*, and outputs it via a *sink*\. The entire *pipeline* may run as a single process to avoid the overhead of data serialization\. It may range from a Unix shell script which passes file contents through a series of utilities to a hardware pipeline for image processing in a video [camera](<Four kinds of software#camera>)\. The filters tend to be single\-purpose \(handle one type of payload\) and stateless\. In some cases a filter may use dedicated hardware \(for encryption or audio/video processing\)\. The entire pipeline often operates a single data format \([*Stamp Coupling*](<Shared Repository#inexact-stamp-coupling>) \[[SAHP](<Books referenced#sahp>)\]\)\.
 
@@ -125,11 +124,11 @@ Examples: Unix shell pipes, processing of video streams, many types of hardware\
 
 ### Choreographed \(Broker Topology\) Event\-Driven Architecture \(EDA\), Event Collaboration
 
-<figure align="center">
+<div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Event-Driven%20Architecture.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Event-Driven%20Architecture.png" alt="Event-Driven Architecture" width=100%/>
 </a>
-</figure>
+</div>
 
 *Event\-Driven Architecture* \(*EDA*\) means that the system is built of services which use events to communicate in a non\-blocking way\. The idea is similar to the [actor model](https://en.wikipedia.org/wiki/Actor_model) of telecom and embedded programming\. Thus, *EDA* itself does not define anything about the structure of the system \(except that it is not [*monolithic*](<Monolith>)\)\.
 
@@ -158,11 +157,11 @@ Examples: high performance web services\.
 
 ### Data Mesh
 
-<figure align="center">
+<div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Data%20Mesh.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Data%20Mesh.png" alt="Data Mesh" width=100%/>
 </a>
-</figure>
+</div>
 
 First and foremost, [*Data Mesh*](https://martinfowler.com/articles/data-mesh-principles.html) \[[LDDD](<Books referenced#lddd>), [SAHP](<Books referenced#sahp>)\] is not a [*Mesh*](<Mesh>), but rather a *Pipeline*\. This architecture applies [*CQRS*](https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs) on the system level: it separates the interfaces and channels through which the services change their state \(matching *commands* or [*OLTP*](https://en.wikipedia.org/wiki/Online_transaction_processing) of *CQRS*\) and the ones used to retrieve their data \(similar to *queries* or [*OLAP*](https://en.wikipedia.org/wiki/Online_analytical_processing)\)\. That results in two overlapping subsystems, *operational* and *analytical*, that share most of their nodes\.
 
@@ -179,11 +178,11 @@ There is a pragmatic option to allow an operational service to resort to the ana
 
 ### Function as a Service \(FaaS\), Nanoservices \(pipelined\)
 
-<figure align="center">
+<div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Nanoservices.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Nanoservices.png" alt="Nanoservices" width=100%/>
 </a>
-</figure>
+</div>
 
 A [*nanoservice*](<Services#single-function-faas-nanoservices>) is, literally, a [function as a service](https://en.wikipedia.org/wiki/Function_as_a_service) \(*FaaS*\) \[[DDS](<Books referenced#dds>)\] – a stateless \(thus perfectly scalable\) component with a single input\. They can run in proprietary cloud [*Middleware*](<Middleware>) over a [*Shared Database*](<Shared Repository>) and are [chained into pipelines](https://increment.com/software-architecture/the-rise-of-nanoservices/), one per use case\. The code complexity stays low, but as the project grows, the integration will quickly turn into a nightmare of hundreds or thousands of interconnected services\.
 
@@ -198,20 +197,20 @@ There are a couple of [pipeline\-specific evolutions](<Evolutions of a Pipeline>
 - The first service of the *Pipeline* can be promoted to a [*Front Controller*](<Combined Component#front-controller>) \[[SAHP](<Books referenced#sahp>)\] which tracks the status updates for every request it handles\.
 
 
-<figure align="center">
+<div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Pipeline%20promote%20Front%20Controller.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Pipeline%20promote%20Front%20Controller.png" alt="Pipeline promote Front Controller" width=100%/>
 </a>
-</figure>
+</div>
 
 - Adding an [*Orchestrator*](<Orchestrator>) turns a *Pipeline* into normal [*Services*](<Services>)\. As the high\-level business logic moves into the orchestration layer, the filters don’t need to interact directly, therefore the inter\-filter communication channels disappear and the system becomes identical to *Orchestrated Services*\.
 
 
-<figure align="center">
+<div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Pipeline%20use%20Orchestrator.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Pipeline%20use%20Orchestrator.png" alt="Pipeline use Orchestrator" width=100%/>
 </a>
-</figure>
+</div>
 
 ## Summary
 
@@ -219,5 +218,3 @@ A *Pipeline* represents a data processing algorithm as a sequence of steps\. It 
 
 | \<\< [Services](<Services>) | ^ [Basic metapatterns](<Basic metapatterns>) ^ | [Extension metapatterns](<Extension metapatterns>) \>\> |
 | --- | --- | --- |
-
-

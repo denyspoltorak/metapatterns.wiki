@@ -92,8 +92,5 @@
 - [History of changes](<History of changes>)
 - [Index of patterns](<Index of patterns>)
 
-
 | \<\< [Index of patterns](<Index of patterns>) |  | [Introduction](<Introduction>) \>\> |
 | --- | --- | --- |
-
-

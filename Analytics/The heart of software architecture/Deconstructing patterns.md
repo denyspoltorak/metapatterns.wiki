@@ -60,11 +60,11 @@ As we see, every \[[GoF](<Books referenced#gof>)\] pattern boils down to binding
 
 Finally, let’s close the book by iterating over the metapatterns and looking into their roots through the lens of unification and separation\.
 
-<figure align="center">
+<div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Basic.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Basic.png" alt="Basic" width=100%/>
 </a>
-</figure>
+</div>
 
 Basic architectures:
 
@@ -82,11 +82,11 @@ Basic architectures:
   - *Decoupling* simplifies reassembling or expanding the system but increases its latency\.
 
 
-<figure align="center">
+<div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Extension.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Extension.png" alt="Extension" width=100%/>
 </a>
-</figure>
+</div>
 
 Grouping related functionality:
 
@@ -106,11 +106,11 @@ Grouping related functionality:
   - *Cohesion* improves performance but reduces flexibility\.
 
 
-<figure align="center">
+<div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Fragmented.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Fragmented.png" alt="Fragmented" width=100%/>
 </a>
-</figure>
+</div>
 
 Decoupled systems:
 
@@ -127,11 +127,11 @@ Decoupled systems:
   - *Decoupled* layers and subdomains allow for modification and expansion of local functionality at the cost of performance\.
 
 
-<figure align="center">
+<div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Implementation.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Implementation.png" alt="Implementation" width=100%/>
 </a>
-</figure>
+</div>
 
 Component implementation:
 
@@ -149,5 +149,3 @@ Component implementation:
 
 | \<\< [Cohesers and decouplers](<Cohesers and decouplers>) | ^ [The heart of software architecture](<The heart of software architecture>) ^ | [Choose your own architecture](<Choose your own architecture>) \>\> |
 | --- | --- | --- |
-
-

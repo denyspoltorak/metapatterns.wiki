@@ -4,23 +4,23 @@ Architectural patterns manifest several ways of sharing functionality or data am
 
 The simplest way to use a shared functionality \(aspect\) is to call the module which implements it directly\. This is possible if the users and the provider of the aspect reside in the same process, as in a [*Monolith*](<Monolith>) or module\-based \(single application\) [*Layers*](<Layers>)\.
 
-Sharing data inside a process is similar, but usually requires some kind of protection, like an [RW lock](https://en.wikipedia.org/wiki/Readers%E2%80%93writer_lock), around it to serialize access from multiple threads\.
+Sharing data inside a process is similar, but usually requires some kind of protection, like an [RW lock](https://en.wikipedia.org/wiki/Readers–writer_lock), around it to serialize access from multiple threads\.
 
-<figure align="center">
+<div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Sharing-DirectCall.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Sharing-DirectCall.png" alt="Sharing-DirectCall" width=100%/>
 </a>
-</figure>
+</div>
 
 ## Make a dedicated service
 
 In a distributed system you can place the functionality or data to share into a separate service to be accessed over the network, yielding [*Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)>) for shared utilities or a [*Shared Repository*](<Shared Repository>) / [*Polyglot Persistence*](<Polyglot Persistence>) for shared data\.
 
-<figure align="center">
+<div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Sharing-DedicatedService.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Sharing-DedicatedService.png" alt="Sharing-DedicatedService" width=100%/>
 </a>
-</figure>
+</div>
 
 ## Delegate the aspect
 
@@ -28,11 +28,11 @@ A less obvious solution is [delegating](https://datatracker.ietf.org/doc/html/rf
 
 In a similar way a service may [behave as a function](<Programming and architectural paradigms#functional-decentralized-streaming-paradigm--choreography>): receive all the data it needs in an input message and send back all its work as an output – and let the database access remain the responsibility of its caller\.
 
-<figure align="center">
+<div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Sharing-Delegate.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Sharing-Delegate.png" alt="Sharing-Delegate" width=100%/>
 </a>
-</figure>
+</div>
 
 ## Replicate it
 
@@ -40,11 +40,11 @@ Finally, each user of a component can get its own replica\. This is done implici
 
 Another case of replication is importing the same code in multiple services, which happens in [single\-layer *Nanoservices*](<Services#inexact-nanoservices-api-layer>)\.
 
-<figure align="center">
+<div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Sharing-Duplicate.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Sharing-Duplicate.png" alt="Sharing-Duplicate" width=100%/>
 </a>
-</figure>
+</div>
 
 ## Summary
 
@@ -58,5 +58,3 @@ There are four basic ways to share functionality or data in a system:
 
 | \<\< [Comparison of architectural patterns](<Comparison of architectural patterns>) | ^ [Comparison of architectural patterns](<Comparison of architectural patterns>) ^ | [Pipelines in architectural patterns](<Pipelines in architectural patterns>) \>\> |
 | --- | --- | --- |
-
-

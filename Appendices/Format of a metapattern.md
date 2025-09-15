@@ -95,5 +95,3 @@ This covers a brief summary of possible changes to the architecture under review
 
 | \<\< [Evolutions of a Combined Component](<Evolutions of a Combined Component>) | ^ [Appendices](<Appendices>) ^ | [Glossary](<Glossary>) \>\> |
 | --- | --- | --- |
-
-

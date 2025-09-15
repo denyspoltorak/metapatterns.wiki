@@ -5,11 +5,11 @@ Not all the layered architectures are equally layered\. A [*Monolith*](<Monolith
 - Implementing an [*Orchestrator*](<Orchestrator>) on top of your system may improve programming experience and runtime performance for your clients\.
 
 
-<figure align="center">
+<div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20to%20Layers.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20to%20Layers.png" alt="Layers to Layers" width=100%/>
 </a>
-</figure>
+</div>
 
 It is also common to:
 
@@ -18,11 +18,11 @@ It is also common to:
 
 ## Split the business logic into two layers
 
-<figure align="center">
+<div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20Split%20in%20Two.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20Split%20in%20Two.png" alt="Layers Split in Two" width=100%/>
 </a>
-</figure>
+</div>
 
 <ins>Patterns</ins>: [Layers](<Layers>)\.
 
@@ -48,5 +48,3 @@ It is often possible to split a backend into integration \([orchestration](<Orch
 
 | \<\< [Evolutions of Shards that share logic](<Evolutions of Shards that share logic>) | ^ [Evolutions](<Evolutions>) ^ | [Evolutions of Layers that help large projects](<Evolutions of Layers that help large projects>) \>\> |
 | --- | --- | --- |
-
-

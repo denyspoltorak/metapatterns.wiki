@@ -8,11 +8,11 @@ One of the main drawbacks of the monolithic architecture is its lack of scalabil
 
 ## Implement a Mesh of self\-managed shards
 
-<figure align="center">
+<div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Mesh%20of%20Shards.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Mesh%20of%20Shards.png" alt="Monolith to Mesh of Shards" width=100%/>
 </a>
-</figure>
+</div>
 
 <ins>Patterns</ins>: [Sharding](<Shards#persistent-slice-sharding-shards-partitions-cells-amazon-definition>) \([Shards](<Shards>)\), [Mesh](<Mesh>)\.
 
@@ -38,11 +38,11 @@ It is possible to run several instances of an application \(*shards*\), with eac
 
 ## Split data to isolated shards and add a Sharding Proxy
 
-<figure align="center">
+<div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Isolated%20Shards%20with%20Load%20Balancer.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Isolated%20Shards%20with%20Load%20Balancer.png" alt="Monolith to Isolated Shards with Load Balancer" width=100%/>
 </a>
-</figure>
+</div>
 
 <ins>Patterns</ins>: [Sharding](<Shards#persistent-slice-sharding-shards-partitions-cells-amazon-definition>) \([Shards](<Shards>)\), [Sharding Proxy](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) \([Proxy](<Proxy>)\), [Layers](<Layers>)\.
 
@@ -66,11 +66,11 @@ If all the data a user operates on, directly or indirectly, is never accessed by
 
 ## Separate the data layer and add a Load Balancer
 
-<figure align="center">
+<div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Stateless%20Shards%20with%20Shared%20DB.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Stateless%20Shards%20with%20Shared%20DB.png" alt="Monolith to Stateless Shards with Shared DB" width=100%/>
 </a>
-</figure>
+</div>
 
 <ins>Patterns</ins>: [Pool](<Shards#stateless-pool-instances-replicated-stateless-services-work-queue>) \([Shards](<Shards>)\), [Shared Database](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) \([Shared Repository](<Shared Repository>)\), [Load Balancer](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) \([Proxy](<Proxy>)\), [Layers](<Layers>)\.
 
@@ -96,11 +96,11 @@ As data moves into a dedicated layer, the application becomes stateless and inst
 
 ## Dedicate an instance to each client
 
-<figure align="center">
+<div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Instance%20per%20Client.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Instance%20per%20Client.png" alt="Monolith to Instance per Client" width=100%/>
 </a>
-</figure>
+</div>
 
 <ins>Patterns</ins>: [Create on Demand](<Shards#temporary-state-create-on-demand>) \([Shards](<Shards>)\), [Shared Repository](<Shared Repository>), [Virtualizer](<Microkernel#virtualizer-hypervisor-container-orchestrator-distributed-runtime>) \([Microkernel](<Microkernel>)\), [Layers](<Layers>)\.
 
@@ -134,11 +134,11 @@ In most cases *sharding* does not change much inside the application, thus the c
 - Granular scaling can apply to [*Pipelines*](<Pipeline>), but in many cases that does not make much sense as pipeline components tend to be lightweight and stateless, making it easy to scale the pipeline as a whole\.
 
 
-<figure align="center">
+<div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Shards%20-%20Further%201.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Shards%20-%20Further%201.png" alt="Monolith to Shards - Further 1" width=100%/>
 </a>
-</figure>
+</div>
 
 There are specific evolutions of [*Shards*](<Shards>) that deal with their drawbacks:
 
@@ -146,13 +146,11 @@ There are specific evolutions of [*Shards*](<Shards>) that deal with their drawb
 - [*Orchestrator*](<Orchestrator>) is a mirror image of [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>), another option to implement use cases that deal with data of multiple shards without the need for the shards to intercommunicate\. Stateless *Orchestrators* scale perfectly but may corrupt the data if two of them write to an overlapping set of records\.
 
 
-<figure align="center">
+<div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Shards%20-%20Further%202.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Shards%20-%20Further%202.png" alt="Monolith to Shards - Further 2" width=100%/>
 </a>
-</figure>
+</div>
 
 | \<\< [Evolutions](<Evolutions>) | ^ [Evolutions](<Evolutions>) ^ | [Evolutions of a Monolith that result in Layers](<Evolutions of a Monolith that result in Layers>) \>\> |
 | --- | --- | --- |
-
-

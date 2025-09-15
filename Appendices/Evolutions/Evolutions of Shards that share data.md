@@ -8,11 +8,11 @@ One issue peculiar to [*Shards*](<Shards>) is that of coordinating the instances
 
 ## Move all the data to a Shared Repository
 
-<figure align="center">
+<div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards%20to%20Shared%20DB.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards%20to%20Shared%20DB.png" alt="Shards to Shared DB" width=100%/>
 </a>
-</figure>
+</div>
 
 <ins>Patterns</ins>: [Pool](<Shards#stateless-pool-instances-replicated-stateless-services-work-queue>) \([Shards](<Shards>)\), [Shared Database](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) \([Shared Repository](<Shared Repository>)\), [Load Balancer](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) \([Proxy](<Proxy>)\), [Layers](<Layers>)\.
 
@@ -46,11 +46,11 @@ In case a shard needs to access data owned by any other shard, the prerequisite 
 
 ## Use Space\-Based Architecture
 
-<figure align="center">
+<div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards%20to%20Space-Based%20Architecture.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards%20to%20Space-Based%20Architecture.png" alt="Shards to Space-Based Architecture" width=100%/>
 </a>
-</figure>
+</div>
 
 <ins>Patterns</ins>: [Space\-Based Architecture](<Mesh#space-based-architecture>) \([Mesh](<Mesh>), [Shared Repository](<Shared Repository>)\), [Shards](<Shards>), [Layers](<Layers>)\.
 
@@ -79,11 +79,11 @@ Though *Space\-Based Architecture* may provide multiple modes of action, includi
 
 ## Use a Shared Repository for a coupled subset of the data
 
-<figure align="center">
+<div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards%20add%20Shared%20DB.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards%20add%20Shared%20DB.png" alt="Shards add Shared DB" width=100%/>
 </a>
-</figure>
+</div>
 
 <ins>Patterns</ins>: [Shards](<Shards>), [Private and Shared Databases](<Polyglot Persistence#private-and-shared-databases>) \([Polyglot Persistence](<Polyglot Persistence>)\), [Shared Database](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) \([Shared Repository](<Shared Repository>)\), [Layers](<Layers>)\.
 
@@ -107,11 +107,11 @@ This approach resembles [*Shared Kernel*](https://ddd-practitioners.com/home/glo
 
 ## Split a service with the coupled data
 
-<figure align="center">
+<div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards%20split%20Shared%20Service.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards%20split%20Shared%20Service.png" alt="Shards split Shared Service" width=100%/>
 </a>
-</figure>
+</div>
 
 <ins>Patterns</ins>: [Services](<Services>), [Shards](<Shards>)\.
 
@@ -139,5 +139,3 @@ This approach resembles [*Shared Kernel*](https://ddd-practitioners.com/home/glo
 
 | \<\< [Evolutions of a Monolith that rely on Plugins](<Evolutions of a Monolith that rely on Plugins>) | ^ [Evolutions](<Evolutions>) ^ | [Evolutions of Shards that share logic](<Evolutions of Shards that share logic>) \>\> |
 | --- | --- | --- |
-
-

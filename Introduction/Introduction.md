@@ -10,12 +10,12 @@
 
 <span style="color:green">Lars Noodén \(editor\)</span>
 
-<figure align="center">
+<div align="center">
 <a href="../Pictures/image000.png">
 <img src="../Pictures/image000.png" alt="image000" width=22%/>
 </a>
-<figcaption>Licensed under Creative Commons Attribution 4.0 International</figcaption>
-</figure>
+</div>
+Licensed under Creative Commons Attribution 4.0 International
 
 ## You’ll find inside
 
@@ -43,8 +43,5 @@ Please consider sharing your experience as a co\-author of a future version of t
 - [About this book](<About this book>)
 - [Metapatterns](<Metapatterns>)
 
-
 | \<\< [Home](<Home>) | ^ [Home](<Home>) ^ | [About this book](<About this book>) \>\> |
 | --- | --- | --- |
-
-

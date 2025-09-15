@@ -8,11 +8,11 @@ We have briefly discussed three approaches to communication: orchestration, chor
 
 There is advice [from Microsoft](https://learn.microsoft.com/en-us/azure/architecture/patterns/choreography) and \[[DEDS](<Books referenced#deds>)\] which makes perfect sense: use choreography for communication between *bounded contexts* \(subdomains\) but revert to orchestration \(or maybe shared data\) inside each context\. Indeed, subdomains are likely to be loosely coupled while most user requests don’t traverse subdomain boundaries – which kindles hope that their interactions are few and not time\-critical\. If we follow the advice, we get [*Cell\-Based Architecture*](<Hierarchy#in-depth-hierarchy-cell-based-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services>) \([WSO2 definition](https://github.com/wso2/reference-architecture/blob/master/reference-architecture-cell-based.md)\), which collects the best of two worlds: orchestration and/or shared data for strongly coupled parts and choreography between them\.
 
-<figure align="center">
+<div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Cell-Based%20Architecture.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Cell-Based%20Architecture.png" alt="Cell-Based Architecture" width=100%/>
 </a>
-</figure>
+</div>
 
 By the way, you could have noticed a few odd cases:
 
@@ -25,5 +25,3 @@ That likely means that our distinction between the modes of communication is a b
 
 | \<\< [Shared data](<Shared data>) | ^ [Arranging communication](<Arranging communication>) ^ | [Basic metapatterns](<Basic metapatterns>) \>\> |
 | --- | --- | --- |
-
-

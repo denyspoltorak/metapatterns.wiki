@@ -142,5 +142,3 @@ Nothing in this Public License constitutes or may be interpreted as a limitation
 
 | \<\< [Books referenced](<Books referenced>) | ^ [Appendices](<Appendices>) ^ | [Disclaimer](<Disclaimer>) \>\> |
 | --- | --- | --- |
-
-
