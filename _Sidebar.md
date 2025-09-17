@@ -133,6 +133,7 @@
 * [Gang of Four Design Patterns](https://refactoring.guru/design-patterns)
 * [Game Programming Patterns](https://gameprogrammingpatterns.com/contents.html)
 * [PLoP Archive](https://www.hillside.net/index.php/past-plop-conferences)
+* [Metapatterns website](https://metapatterns.io/)
 
 <div align="center">
 <a href="https://creativecommons.org/licenses/by/4.0/">
