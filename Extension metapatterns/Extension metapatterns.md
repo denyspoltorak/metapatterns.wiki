@@ -4,7 +4,7 @@ These patterns extend *Services*, *Shards*, or even a *Monolith* with a layer th
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Middleware.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Middleware.png" alt="Middleware" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Middleware.png" alt="Middleware" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -16,7 +16,7 @@ These patterns extend *Services*, *Shards*, or even a *Monolith* with a layer th
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Shared%20Repository.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Shared%20Repository.png" alt="Shared Repository" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Shared%20Repository.png" alt="Shared Repository" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -28,7 +28,7 @@ A *Shared Repository* stores the system’s data, maintains its integrity throug
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Proxy.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Proxy.png" alt="Proxy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Proxy.png" alt="Proxy" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -40,7 +40,7 @@ A *Proxy* mediates between a system and its clients, transparently taking care o
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Orchestrator.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Orchestrator.png" alt="Orchestrator" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Orchestrator.png" alt="Orchestrator" loading="lazy" width=100%/>
 </a>
 </div>
 

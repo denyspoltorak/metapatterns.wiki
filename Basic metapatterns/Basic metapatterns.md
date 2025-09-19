@@ -4,7 +4,7 @@ Basic metapatterns are both common stand\-alone architectures and building block
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Monolith.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Monolith.png" alt="Monolith" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Monolith.png" alt="Monolith" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -16,7 +16,7 @@ Basic metapatterns are both common stand\-alone architectures and building block
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Shards.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Shards.png" alt="Shards" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Shards.png" alt="Shards" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -28,7 +28,7 @@ Basic metapatterns are both common stand\-alone architectures and building block
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Layers.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Layers.png" alt="Layers" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Layers.png" alt="Layers" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -40,7 +40,7 @@ Basic metapatterns are both common stand\-alone architectures and building block
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Services.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Services.png" alt="Services" width=93%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Services.png" alt="Services" loading="lazy" width=93%/>
 </a>
 </div>
 
@@ -52,7 +52,7 @@ Basic metapatterns are both common stand\-alone architectures and building block
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Pipeline.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Pipeline.png" alt="Pipeline" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Pipeline.png" alt="Pipeline" loading="lazy" width=100%/>
 </a>
 </div>
 

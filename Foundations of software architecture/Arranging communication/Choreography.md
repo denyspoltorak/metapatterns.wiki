@@ -2,7 +2,7 @@ Another integration option is to build a [*Pipeline*](<Pipeline>) to pass every 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Services%20to%20Pipeline.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Services%20to%20Pipeline.png" alt="Services to Pipeline" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Services%20to%20Pipeline.png" alt="Services to Pipeline" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -12,7 +12,7 @@ On the bright side, there is no communication overhead caused by response messag
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Pipeline%20Enricher.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Pipeline%20Enricher.png" alt="Pipeline Enricher" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Pipeline%20Enricher.png" alt="Pipeline Enricher" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -20,7 +20,7 @@ Latency may also be suboptimal as parallelizing execution of a request is easier
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Pipeline%20Not%20Parallel.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Pipeline%20Not%20Parallel.png" alt="Pipeline Not Parallel" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Pipeline%20Not%20Parallel.png" alt="Pipeline Not Parallel" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -28,7 +28,7 @@ Still another trouble with choreography comes from its weakness in error process
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Pipeline%20Error.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Pipeline%20Error.png" alt="Pipeline Error" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Pipeline%20Error.png" alt="Pipeline Error" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -38,7 +38,7 @@ The ordinary mode of action for a pipeline – sending the final results of proc
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Pipeline%20Gateway.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Pipeline%20Gateway.png" alt="Pipeline Gateway" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Pipeline%20Gateway.png" alt="Pipeline Gateway" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -46,7 +46,7 @@ The gateway, if used, may parallelize processing of [scatter or gather](https://
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Gateway%20to%20API%20Gateway.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Gateway%20to%20API%20Gateway.png" alt="Gateway to API Gateway" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Gateway%20to%20API%20Gateway.png" alt="Gateway to API Gateway" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -54,7 +54,7 @@ It is possible to avoid both adding a *Gateway* and having the cyclic dependency
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Pipeline%20Early%20Response.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Pipeline%20Early%20Response.png" alt="Pipeline Early Response" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Pipeline%20Early%20Response.png" alt="Pipeline Early Response" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -68,7 +68,7 @@ If services communicate through commands, each service depends on all the direct
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Downstream%20Dependencies.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Downstream%20Dependencies.png" alt="Downstream Dependencies" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Downstream%20Dependencies.png" alt="Downstream Dependencies" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -76,7 +76,7 @@ Upstream dependencies come from the [publish/subscribe](https://en.wikipedia.org
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Upstream%20Dependencies.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Upstream%20Dependencies.png" alt="Upstream Dependencies" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Upstream%20Dependencies.png" alt="Upstream Dependencies" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -84,13 +84,13 @@ The final option is for the entire pipeline to use a uniform message format \([*
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Shared%20Message%20Format.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Shared%20Message%20Format.png" alt="Shared Message Format" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Shared%20Message%20Format.png" alt="Shared Message Format" loading="lazy" width=100%/>
 </a>
 </div>
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Add%20Remove%20with%20Shared%20Message.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Add%20Remove%20with%20Shared%20Message.png" alt="Add Remove with Shared Message" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Add%20Remove%20with%20Shared%20Message.png" alt="Add Remove with Shared Message" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -98,7 +98,7 @@ A peculiar feature of choreography is the ability to cut and cross\-link pipelin
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Cross-link%20Pipeline.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Cross-link%20Pipeline.png" alt="Cross-link Pipeline" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Cross-link%20Pipeline.png" alt="Cross-link Pipeline" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -108,7 +108,7 @@ It is very common for a service to participate in multiple pipelines, especially
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Multi-choreography.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Multi-choreography.png" alt="Multi-choreography" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Multi-choreography.png" alt="Multi-choreography" loading="lazy" width=100%/>
 </a>
 </div>
 

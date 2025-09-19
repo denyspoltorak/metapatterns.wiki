@@ -1,6 +1,6 @@
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Orchestrator.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Orchestrator.png" alt="Orchestrator" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Orchestrator.png" alt="Orchestrator" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -65,7 +65,7 @@ An *Orchestrator* fulfills two closely related roles:
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Misc/Orchestrator.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Misc/Orchestrator.png" alt="Orchestrator" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Misc/Orchestrator.png" alt="Orchestrator" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -83,7 +83,7 @@ When compared to [*choreography*](<Choreography>), [*orchestration*](<Orchestrat
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Orchestrator.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Orchestrator.png" alt="Orchestrator" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Orchestrator.png" alt="Orchestrator" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -95,7 +95,7 @@ An *Orchestrator* may depend on the *APIs* of the services it orchestrates or de
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Orchestrator.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Orchestrator.png" alt="Orchestrator" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Orchestrator.png" alt="Orchestrator" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -127,7 +127,7 @@ Likewise, [control systems](<Four kinds of software#control-real-time-hardware-i
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Relations/Orchestrator.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Relations/Orchestrator.png" alt="Orchestrator" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Relations/Orchestrator.png" alt="Orchestrator" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -147,7 +147,7 @@ It seems that an *Orchestrator*, just like a [*layer*](<Layers>), which it is, [
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Orchestrator%20-%20Closed.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Orchestrator%20-%20Closed.png" alt="Orchestrator - Closed" width=90%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Orchestrator%20-%20Closed.png" alt="Orchestrator - Closed" loading="lazy" width=90%/>
 </a>
 </div>
 
@@ -157,7 +157,7 @@ A *strict* or *closed Orchestrator* isolates the orchestrated services from thei
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Orchestrator%20-%20Open.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Orchestrator%20-%20Open.png" alt="Orchestrator - Open" width=92%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Orchestrator%20-%20Open.png" alt="Orchestrator - Open" loading="lazy" width=92%/>
 </a>
 </div>
 
@@ -177,7 +177,7 @@ The orchestration \(application \[[DDD](<Books referenced#ddd>)\] / [integration
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Orchestrator%20-%20Monolythic.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Orchestrator%20-%20Monolythic.png" alt="Orchestrator - Monolythic" width=42%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Orchestrator%20-%20Monolythic.png" alt="Orchestrator - Monolythic" loading="lazy" width=42%/>
 </a>
 </div>
 
@@ -187,7 +187,7 @@ A single *Orchestrator* is deployed\. This option fits ordinary medium\-sized pr
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Orchestrator%20-%20Scaled.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Orchestrator%20-%20Scaled.png" alt="Orchestrator - Scaled" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Orchestrator%20-%20Scaled.png" alt="Orchestrator - Scaled" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -201,7 +201,7 @@ High load systems also require multiple instances of *Orchestrators* because a s
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Orchestrator%20-%20Layered.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Orchestrator%20-%20Layered.png" alt="Orchestrator - Layered" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Orchestrator%20-%20Layered.png" alt="Orchestrator - Layered" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -215,7 +215,7 @@ A similar example is using an [*API Composer*](#api-composer-remote-facade-gatew
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Orchestrator%20-%20BFF.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Orchestrator%20-%20BFF.png" alt="Orchestrator - BFF" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Orchestrator%20-%20BFF.png" alt="Orchestrator - BFF" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -227,7 +227,7 @@ This pattern is known as [*Backends for Frontends*](<Backends for Frontends (BFF
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Orchestrator%20-%20Hierarchy.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Orchestrator%20-%20Hierarchy.png" alt="Orchestrator - Hierarchy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Orchestrator%20-%20Hierarchy.png" alt="Orchestrator - Hierarchy" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -237,7 +237,7 @@ In large systems a single *Orchestrator* is very likely to become overgrown and 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Orchestrator%20-%20SOA.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Orchestrator%20-%20SOA.png" alt="Orchestrator - SOA" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Orchestrator%20-%20SOA.png" alt="Orchestrator - SOA" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -251,7 +251,7 @@ In large systems a single *Orchestrator* is very likely to become overgrown and 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/API%20Composer.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/API%20Composer.png" alt="API Composer" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/API%20Composer.png" alt="API Composer" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -269,7 +269,7 @@ Example: Microsoft has an [article](https://learn.microsoft.com/en-us/azure/arch
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Process%20Manager.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Process%20Manager.png" alt="Process Manager" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Process%20Manager.png" alt="Process Manager" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -285,7 +285,7 @@ Example: \[[FSA](<Books referenced#fsa>)\] provides several examples\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Saga.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Saga.png" alt="Saga" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Saga.png" alt="Saga" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -307,7 +307,7 @@ Example: \[[SAHP](<Books referenced#sahp>)\] investigates many kinds of *Sagas* 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Integration%20Service.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Integration%20Service.png" alt="Integration Service" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Integration%20Service.png" alt="Integration Service" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -323,7 +323,7 @@ Several composite patterns involve an *Orchestrator* and are dominated by its be
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/API%20Gateway.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/API%20Gateway.png" alt="API Gateway" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/API%20Gateway.png" alt="API Gateway" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -335,7 +335,7 @@ Example: a thorough article from [Microsoft](https://learn.microsoft.com/en-us/a
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Event%20Mediator.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Event%20Mediator.png" alt="Event Mediator" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Event%20Mediator.png" alt="Event Mediator" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -347,7 +347,7 @@ Example: Mediator Topology in the chapter of \[[FSA](https://docs.google.com/doc
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Enterprise%20Service%20Bus.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Enterprise%20Service%20Bus.png" alt="Enterprise Service Bus" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Enterprise%20Service%20Bus.png" alt="Enterprise Service Bus" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -370,7 +370,7 @@ There is [one way to counter the first point and more than one to solve the seco
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Orchestrator%20to%20Layered%20Services.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Orchestrator%20to%20Layered%20Services.png" alt="Orchestrator to Layered Services" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Orchestrator%20to%20Layered%20Services.png" alt="Orchestrator to Layered Services" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -379,7 +379,7 @@ There is [one way to counter the first point and more than one to solve the seco
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Orchestrator%20to%20Backends%20for%20Frontends.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Orchestrator%20to%20Backends%20for%20Frontends.png" alt="Orchestrator to Backends for Frontends" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Orchestrator%20to%20Backends%20for%20Frontends.png" alt="Orchestrator to Backends for Frontends" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -388,7 +388,7 @@ There is [one way to counter the first point and more than one to solve the seco
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Orchestrator%20add%20Orchestrator.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Orchestrator%20add%20Orchestrator.png" alt="Orchestrator add Orchestrator" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Orchestrator%20add%20Orchestrator.png" alt="Orchestrator add Orchestrator" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -397,7 +397,7 @@ There is [one way to counter the first point and more than one to solve the seco
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Orchestrator%20to%20Hierarchy.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Orchestrator%20to%20Hierarchy.png" alt="Orchestrator to Hierarchy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Orchestrator%20to%20Hierarchy.png" alt="Orchestrator to Hierarchy" loading="lazy" width=100%/>
 </a>
 </div>
 

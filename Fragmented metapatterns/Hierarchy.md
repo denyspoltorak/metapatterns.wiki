@@ -1,6 +1,6 @@
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Hierarchy.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Hierarchy.png" alt="Hierarchy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Hierarchy.png" alt="Hierarchy" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -44,7 +44,7 @@ No kind of distributed hierarchy is latency\-friendly as many use cases involve 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Hierarchy%20-%20speed.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Hierarchy%20-%20speed.png" alt="Hierarchy - speed" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Hierarchy%20-%20speed.png" alt="Hierarchy - speed" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -57,7 +57,7 @@ Maintaining high throughput usually requires deploying multiple instances of the
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Hierarchy%20-%20optimizations.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Hierarchy%20-%20optimizations.png" alt="Hierarchy - optimizations" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Hierarchy%20-%20optimizations.png" alt="Hierarchy - optimizations" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -67,7 +67,7 @@ A parent node would usually define one \(for polymorphic children\) or more \(ot
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Hierarchy.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Hierarchy.png" alt="Hierarchy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Hierarchy.png" alt="Hierarchy" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -92,7 +92,7 @@ A parent node would usually define one \(for polymorphic children\) or more \(ot
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Relations/Hierarchy.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Relations/Hierarchy.png" alt="Hierarchy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Relations/Hierarchy.png" alt="Hierarchy" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -123,7 +123,7 @@ Example: an intrusion alarm logic may need to discern between cat\-affected IR s
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Hierarchy%20-%20Top-down.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Hierarchy%20-%20Top-down.png" alt="Hierarchy - Top-down" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Hierarchy%20-%20Top-down.png" alt="Hierarchy - Top-down" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -135,7 +135,7 @@ In the most common case *Hierarchy* is applied to business logic to build a laye
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/PAC.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/PAC.png" alt="PAC" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/PAC.png" alt="PAC" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -143,7 +143,7 @@ In the most common case *Hierarchy* is applied to business logic to build a laye
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Hierarchy%20-%20Bottom-up.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Hierarchy%20-%20Bottom-up.png" alt="Hierarchy - Bottom-up" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Hierarchy%20-%20Bottom-up.png" alt="Hierarchy - Bottom-up" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -155,7 +155,7 @@ Example: [Automotive networks](https://www.mdpi.com/1424-8220/21/23/7917), integ
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Cell-Based%20Architecture.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Cell-Based%20Architecture.png" alt="Cell-Based Architecture" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Cell-Based%20Architecture.png" alt="Cell-Based Architecture" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -172,7 +172,7 @@ Uber [compacted](https://www.uber.com/blog/microservice-architecture/) 2200 [*Mi
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/Hierarchy%20-%201.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/Hierarchy%20-%201.png" alt="Hierarchy - 1" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/Hierarchy%20-%201.png" alt="Hierarchy - 1" loading="lazy" width=100%/>
 </a>
 </div>
 

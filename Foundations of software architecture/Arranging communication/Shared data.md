@@ -2,7 +2,7 @@ The final approach is integration through shared data \([*Shared Repository*](<S
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Services%20to%20Shared%20Data.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Services%20to%20Shared%20Data.png" alt="Services to Shared Data" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Services%20to%20Shared%20Data.png" alt="Services to Shared Data" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -16,7 +16,7 @@ The most common case of shared data is storage \(usually a database, sometimes a
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Purchase%20and%20Return.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Purchase%20and%20Return.png" alt="Purchase and Return" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Purchase%20and%20Return.png" alt="Purchase and Return" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -24,13 +24,13 @@ With this model the services don’t depend on each other – instead, they depe
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Shared%20Data%20-%20Dependencies.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Shared%20Data%20-%20Dependencies.png" alt="Shared Data - Dependencies" width=92%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Shared%20Data%20-%20Dependencies.png" alt="Shared Data - Dependencies" loading="lazy" width=92%/>
 </a>
 </div>
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Shared%20Data%20add%20a%20Service.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Shared%20Data%20add%20a%20Service.png" alt="Shared Data add a Service" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Shared%20Data%20add%20a%20Service.png" alt="Shared Data add a Service" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -38,7 +38,7 @@ Services usually need to coordinate their actions\. Commonly, services with a sh
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Notification%20to%20Notification.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Notification%20to%20Notification.png" alt="Notification to Notification" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Notification%20to%20Notification.png" alt="Notification to Notification" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -46,7 +46,7 @@ Another case is found with data processing pipelines where an element may period
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Shared%20files.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Shared%20files.png" alt="Shared files" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Shared%20files.png" alt="Shared files" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -54,7 +54,7 @@ Finally, there is the rarely used option of an external [*Scheduler*](<Proxy#loa
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Blackboard.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Blackboard.png" alt="Blackboard" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Blackboard.png" alt="Blackboard" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -64,7 +64,7 @@ The other, not as obvious, use case for shared data is messaging, which is imple
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Queues.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Queues.png" alt="Queues" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Queues.png" alt="Queues" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -78,7 +78,7 @@ Finally, some \(usually distributed\) datastores implement data change notificat
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Notification%20inside%20the%20DB.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Notification%20inside%20the%20DB.png" alt="Notification inside the DB" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Notification%20inside%20the%20DB.png" alt="Notification inside the DB" loading="lazy" width=100%/>
 </a>
 </div>
 

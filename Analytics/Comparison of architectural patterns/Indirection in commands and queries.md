@@ -10,7 +10,7 @@ If we want for each module or service to continue with a model that fits its nee
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Indirection-Command.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Indirection-Command.png" alt="Indirection-Command" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Indirection-Command.png" alt="Indirection-Command" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -27,7 +27,7 @@ In such a case we employ an [*Adapter*](<Proxy#adapter-anticorruption-layer-open
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Indirection-Query.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Indirection-Query.png" alt="Indirection-Query" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Indirection-Query.png" alt="Indirection-Query" loading="lazy" width=100%/>
 </a>
 </div>
 

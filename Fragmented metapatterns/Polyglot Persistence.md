@@ -1,6 +1,6 @@
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Polyglot%20Persistence.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Polyglot%20Persistence.png" alt="Polyglot Persistence" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Polyglot%20Persistence.png" alt="Polyglot Persistence" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -66,7 +66,7 @@ In general, each service depends on all of the databases which it uses\. There m
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/PolyglotPersistence.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/PolyglotPersistence.png" alt="PolyglotPersistence" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/PolyglotPersistence.png" alt="PolyglotPersistence" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -90,7 +90,7 @@ In general, each service depends on all of the databases which it uses\. There m
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Relations/Polyglot%20Persistence.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Relations/Polyglot%20Persistence.png" alt="Polyglot Persistence" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Relations/Polyglot%20Persistence.png" alt="Polyglot Persistence" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -109,7 +109,7 @@ Many cases of *Polyglot Persistence* use multiple datastores just because there 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/PP%20-%20Specialized.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/PP%20-%20Specialized.png" alt="PP - Specialized" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/PP%20-%20Specialized.png" alt="PP - Specialized" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -119,7 +119,7 @@ Databases [vary in their optimal use cases](https://www.jamesserra.com/archive/2
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/PP%20-%20Private%20and%20Shared.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/PP%20-%20Private%20and%20Shared.png" alt="PP - Private and Shared" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/PP%20-%20Private%20and%20Shared.png" alt="PP - Private and Shared" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -129,7 +129,7 @@ If several services or shards become coupled through a subset of the system’s 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/PP%20-%20File%20Storage.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/PP%20-%20File%20Storage.png" alt="PP - File Storage" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/PP%20-%20File%20Storage.png" alt="PP - File Storage" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -149,7 +149,7 @@ The updates to the derived databases may come from:
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/PP%20-%20Derived%20Storage.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/PP%20-%20Derived%20Storage.png" alt="PP - Derived Storage" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/PP%20-%20Derived%20Storage.png" alt="PP - Derived Storage" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -157,7 +157,7 @@ The updates to the derived databases may come from:
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Read-only%20Replica.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Read-only%20Replica.png" alt="Read-only Replica" width=71%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Read-only%20Replica.png" alt="Read-only Replica" loading="lazy" width=71%/>
 </a>
 </div>
 
@@ -167,7 +167,7 @@ Multiple instances of the database are deployed and one of them is the *leader* 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Reporting%20DB%20and%20CQRS%20View.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Reporting%20DB%20and%20CQRS%20View.png" alt="Reporting DB and CQRS View" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Reporting%20DB%20and%20CQRS%20View.png" alt="Reporting DB and CQRS View" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -179,7 +179,7 @@ A [*Reporting Database*](https://martinfowler.com/bliki/ReportingDatabase.html) 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Memory%20Image.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Memory%20Image.png" alt="Memory Image" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Memory%20Image.png" alt="Memory Image" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -189,7 +189,7 @@ A [*Reporting Database*](https://martinfowler.com/bliki/ReportingDatabase.html) 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Query%20Service.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Query%20Service.png" alt="Query Service" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Query%20Service.png" alt="Query Service" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -203,7 +203,7 @@ A [*Front Controller*](<Combined Component#front-controller>) \[[SAHP](<Books re
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Search%20Index.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Search%20Index.png" alt="Search Index" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Search%20Index.png" alt="Search Index" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -213,7 +213,7 @@ Some domains require a kind of search which is not naturally supported by ordina
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Historical%20Data.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Historical%20Data.png" alt="Historical Data" width=92%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Historical%20Data.png" alt="Historical Data" loading="lazy" width=92%/>
 </a>
 </div>
 
@@ -223,7 +223,7 @@ It is common to store the history of sales in a database\. However, once a month
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Cache-Aside.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Cache-Aside.png" alt="Cache-Aside" width=80%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Cache-Aside.png" alt="Cache-Aside" loading="lazy" width=80%/>
 </a>
 </div>
 
@@ -240,7 +240,7 @@ Keeping the cache consistent with the main database is the hard part\. There are
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/Polyglor%20Persistence%20-%201.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/Polyglor%20Persistence%20-%201.png" alt="Polyglor Persistence - 1" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/Polyglor%20Persistence%20-%201.png" alt="Polyglor Persistence - 1" loading="lazy" width=100%/>
 </a>
 </div>
 

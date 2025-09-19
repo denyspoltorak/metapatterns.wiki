@@ -16,7 +16,7 @@ Those dimensions make four corner cases that vary in architectural styles:
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/4Kinds/4%20Kinds.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/4Kinds/4%20Kinds.png" alt="4 Kinds" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/4Kinds/4%20Kinds.png" alt="4 Kinds" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -24,7 +24,7 @@ Those dimensions make four corner cases that vary in architectural styles:
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/4Kinds/Control%20-%20main.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/4Kinds/Control%20-%20main.png" alt="Control - main" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/4Kinds/Control%20-%20main.png" alt="Control - main" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -70,7 +70,7 @@ At the architectural level, control systems are [event\-driven](https://en.wikip
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/4Kinds/Control%20-%20variants.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/4Kinds/Control%20-%20variants.png" alt="Control - variants" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/4Kinds/Control%20-%20variants.png" alt="Control - variants" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -97,7 +97,7 @@ Messages may be dispatched through multilevel index arrays or *Visitors* \[[GoF]
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/4Kinds/Interactive%20-%20main.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/4Kinds/Interactive%20-%20main.png" alt="Interactive - main" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/4Kinds/Interactive%20-%20main.png" alt="Interactive - main" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -119,7 +119,7 @@ Interactive systems vary in a couple of ways:
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/4Kinds/Interactive%20-%20variants%201.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/4Kinds/Interactive%20-%20variants%201.png" alt="Interactive - variants 1" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/4Kinds/Interactive%20-%20variants%201.png" alt="Interactive - variants 1" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -128,7 +128,7 @@ Interactive systems vary in a couple of ways:
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/4Kinds/Interactive%20-%20variants%202.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/4Kinds/Interactive%20-%20variants%202.png" alt="Interactive - variants 2" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/4Kinds/Interactive%20-%20variants%202.png" alt="Interactive - variants 2" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -156,7 +156,7 @@ The presentation would usually subscribe to updates from the business logic\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/4Kinds/Streaming%20-%20main.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/4Kinds/Streaming%20-%20main.png" alt="Streaming - main" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/4Kinds/Streaming%20-%20main.png" alt="Streaming - main" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -196,7 +196,7 @@ Every filter is likely to run in its own thread and be unaware of other filters 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/4Kinds/Computational%20-%20main.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/4Kinds/Computational%20-%20main.png" alt="Computational - main" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/4Kinds/Computational%20-%20main.png" alt="Computational - main" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -237,7 +237,7 @@ Most real\-life software is too complex to fit the classification outlined above
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/4Kinds/Camera.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/4Kinds/Camera.png" alt="Camera" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/4Kinds/Camera.png" alt="Camera" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -252,7 +252,7 @@ A digital camera incorporates subsystems of different kinds:
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/4Kinds/3D%20action.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/4Kinds/3D%20action.png" alt="3D action" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/4Kinds/3D%20action.png" alt="3D action" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -262,7 +262,7 @@ Games with 3D graphics often bypass the host OS’ [desktop environment](https:/
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/4Kinds/Database.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/4Kinds/Database.png" alt="Database" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/4Kinds/Database.png" alt="Database" loading="lazy" width=100%/>
 </a>
 </div>
 

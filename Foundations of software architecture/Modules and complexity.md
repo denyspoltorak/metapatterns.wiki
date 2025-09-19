@@ -12,7 +12,7 @@ Concepts are important because it is their number \(or the number of the corresp
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-1.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-1.png" alt="Modules-1" width=52%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-1.png" alt="Modules-1" loading="lazy" width=52%/>
 </a>
 
 Figure 1: Complexity correlates with the number of entities\.
@@ -27,7 +27,7 @@ Enter *modules*\. A module wraps several concepts, effectively hiding them from 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-2.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-2.png" alt="Modules-2" width=66%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-2.png" alt="Modules-2" loading="lazy" width=66%/>
 </a>
 
 Figure 2: Dividing a system into modules, bounded contexts highlighted\.
@@ -56,7 +56,7 @@ Apart from dividing the problem into simpler subproblems, modules open the path 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-3.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-3.png" alt="Modules-3" width=64%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-3.png" alt="Modules-3" loading="lazy" width=64%/>
 </a>
 
 Figure 3: Merged two API concepts in the green module\.
@@ -77,7 +77,7 @@ The rule of thumb is to aim for *low coupling and high cohesion*, meaning that e
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-4.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-4.png" alt="Modules-4" width=75%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-4.png" alt="Modules-4" loading="lazy" width=75%/>
 </a>
 
 Figure 4: The upper modules are tightly coupled\.
@@ -88,7 +88,7 @@ Splitting a cohesive module \(a cluster of concepts that interact with each othe
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-5.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-5.png" alt="Modules-5" width=64%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-5.png" alt="Modules-5" loading="lazy" width=64%/>
 </a>
 
 Figure 5: The lower module has low cohesion\.
@@ -119,7 +119,7 @@ A module may encapsulate not only individual concepts, but even other modules\. 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-6.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-6.png" alt="Modules-6" width=58%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-6.png" alt="Modules-6" loading="lazy" width=58%/>
 </a>
 
 Figure 6: Composition of modules prevents reuse\.
@@ -132,7 +132,7 @@ If the functionality of our internal module is needed by our clients, we have tw
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-7.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-7.png" alt="Modules-7" width=59%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-7.png" alt="Modules-7" loading="lazy" width=59%/>
 </a>
 
 Figure 7: Forwarding the API of an internal module\.
@@ -143,7 +143,7 @@ We can add the API of a module which we encapsulate to our public API and forwar
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-8.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-8.png" alt="Modules-8" width=78%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-8.png" alt="Modules-8" loading="lazy" width=78%/>
 </a>
 
 Figure 8: Duplicating an internal module\.
