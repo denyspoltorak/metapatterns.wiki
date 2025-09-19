@@ -1,6 +1,6 @@
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Hexagonal%20Architecture.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Hexagonal%20Architecture.png" alt="Hexagonal Architecture" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Hexagonal%20Architecture.png" alt="Hexagonal Architecture" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -53,7 +53,7 @@ In rare cases the system may benefit from direct communication between the adapt
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Hexagonal%20Architecture.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Hexagonal%20Architecture.png" alt="Hexagonal Architecture" width=90%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Hexagonal%20Architecture.png" alt="Hexagonal Architecture" loading="lazy" width=90%/>
 </a>
 </div>
 
@@ -63,7 +63,7 @@ Each [adapter](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-mes
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Hexagonal%20Architecture.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Hexagonal%20Architecture.png" alt="Hexagonal Architecture" width=84%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Hexagonal%20Architecture.png" alt="Hexagonal Architecture" loading="lazy" width=84%/>
 </a>
 </div>
 
@@ -91,7 +91,7 @@ Each [adapter](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-mes
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Relations/Hexagonal%20Architecture.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Relations/Hexagonal%20Architecture.png" alt="Hexagonal Architecture" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Relations/Hexagonal%20Architecture.png" alt="Hexagonal Architecture" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -112,7 +112,7 @@ One possible variation in a distributed or asynchronous *Hexagonal Architecture*
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Hexagonal%20-%20Adapters%20with%20Components.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Hexagonal%20-%20Adapters%20with%20Components.png" alt="Hexagonal - Adapters with Components" width=93%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Hexagonal%20-%20Adapters%20with%20Components.png" alt="Hexagonal - Adapters with Components" loading="lazy" width=93%/>
 </a>
 </div>
 
@@ -124,7 +124,7 @@ This resembles [*Sidecar*](https://docs.google.com/document/d/1hzBn-RzzNDcArAWcv
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Hexagonal%20-%20Adapters%20with%20the%20Core.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Hexagonal%20-%20Adapters%20with%20the%20Core.png" alt="Hexagonal - Adapters with the Core" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Hexagonal%20-%20Adapters%20with%20the%20Core.png" alt="Hexagonal - Adapters with the Core" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -140,7 +140,7 @@ This approach resembles [*Ambassador*](https://docs.google.com/document/d/1hzBn-
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Monolithic%20Hexagonal.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Monolithic%20Hexagonal.png" alt="Monolithic Hexagonal" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Monolithic%20Hexagonal.png" alt="Monolithic Hexagonal" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -150,7 +150,7 @@ Just like [*MVC*](#model-view-controller-mvc-action-domain-responder-adr-resourc
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Layered%20Hexagonal.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Layered%20Hexagonal.png" alt="Layered Hexagonal" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Layered%20Hexagonal.png" alt="Layered Hexagonal" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -177,7 +177,7 @@ All of them aim at making the business logic presentation\-agnostic \(thus cross
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/MVP.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/MVP.png" alt="MVP" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/MVP.png" alt="MVP" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -200,7 +200,7 @@ All those patterns exploit modern OS or GUI frameworks’ widgets which handle a
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/MVP%20-%20subtypes.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/MVP%20-%20subtypes.png" alt="MVP - subtypes" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/MVP%20-%20subtypes.png" alt="MVP - subtypes" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -208,7 +208,7 @@ All those patterns exploit modern OS or GUI frameworks’ widgets which handle a
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/MVC.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/MVC.png" alt="MVC" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/MVC.png" alt="MVC" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -237,7 +237,7 @@ Another difference is that while *MVC* provides for changing target platforms by
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/MVC%20-%20subtypes.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/MVC%20-%20subtypes.png" alt="MVC - subtypes" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/MVC%20-%20subtypes.png" alt="MVC - subtypes" loading="lazy" width=100%/>
 </a>
 </div>
 

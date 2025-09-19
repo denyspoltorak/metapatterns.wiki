@@ -1,6 +1,6 @@
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Service-Oriented%20Architecture.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Service-Oriented%20Architecture.png" alt="Service-Oriented Architecture" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Service-Oriented%20Architecture.png" alt="Service-Oriented Architecture" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -47,7 +47,7 @@ Each service of each layer depends on everything it uses\. As a result, developm
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Service-Oriented%20Architecture.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Service-Oriented%20Architecture.png" alt="Service-Oriented Architecture" width=88%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Service-Oriented%20Architecture.png" alt="Service-Oriented Architecture" loading="lazy" width=88%/>
 </a>
 </div>
 
@@ -83,7 +83,7 @@ This architecture was hyped at the time when enterprises were expanding by acqui
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Distributed%20Monolith.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Distributed%20Monolith.png" alt="Distributed Monolith" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Distributed%20Monolith.png" alt="Distributed Monolith" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -93,7 +93,7 @@ If a [*Monolith*](<Monolith>) gets too complex and resource\-hungry, the most si
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Enterprise%20SOA.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Enterprise%20SOA.png" alt="Enterprise SOA" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Enterprise%20SOA.png" alt="Enterprise SOA" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -110,7 +110,7 @@ The layers of *SOA* are:
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/DOMA.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/DOMA.png" alt="DOMA" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/DOMA.png" alt="DOMA" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -127,7 +127,7 @@ Uber’s *DOMA* also [makes heavy use](https://www.uber.com/blog/microservice-ar
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/SOA%20-%20AUTOSAR.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/SOA%20-%20AUTOSAR.png" alt="SOA - AUTOSAR" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/SOA%20-%20AUTOSAR.png" alt="SOA - AUTOSAR" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -146,7 +146,7 @@ It seems that some proponents of [*Nanoservices*](<Services#single-function-faas
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/SOA%20-%201.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/SOA%20-%201.png" alt="SOA - 1" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/SOA%20-%201.png" alt="SOA - 1" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -155,7 +155,7 @@ It seems that some proponents of [*Nanoservices*](<Services#single-function-faas
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/SOA%20-%202.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/SOA%20-%202.png" alt="SOA - 2" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/SOA%20-%202.png" alt="SOA - 2" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -171,7 +171,7 @@ Afterwards you may deal with the remaining orchestration\. The idea is to move t
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/SOA%20-%203.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/SOA%20-%203.png" alt="SOA - 3" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/SOA%20-%203.png" alt="SOA - 3" loading="lazy" width=100%/>
 </a>
 </div>
 

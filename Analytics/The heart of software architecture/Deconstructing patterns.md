@@ -62,7 +62,7 @@ Finally, let’s close the book by iterating over the metapatterns and looking i
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Basic.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Basic.png" alt="Basic" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Basic.png" alt="Basic" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -84,7 +84,7 @@ Basic architectures:
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Extension.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Extension.png" alt="Extension" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Extension.png" alt="Extension" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -108,7 +108,7 @@ Grouping related functionality:
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Fragmented.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Fragmented.png" alt="Fragmented" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Fragmented.png" alt="Fragmented" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -129,7 +129,7 @@ Decoupled systems:
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Implementation.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Implementation.png" alt="Implementation" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Implementation.png" alt="Implementation" loading="lazy" width=100%/>
 </a>
 </div>
 

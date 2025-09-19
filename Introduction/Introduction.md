@@ -12,7 +12,7 @@
 
 <div align="center">
 <a href="../Pictures/image000.png">
-<img src="../Pictures/image000.png" alt="image000" width=22%/>
+<img src="../Pictures/image000.png" alt="image000" loading="lazy" width=22%/>
 </a>
 
 Licensed under Creative Commons Attribution 4\.0 International

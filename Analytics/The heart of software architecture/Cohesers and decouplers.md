@@ -6,7 +6,7 @@ Let’s explore how a force influences the structure of a project\. Consider the
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Pain.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Pain.png" alt="Pain" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Pain.png" alt="Pain" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -26,7 +26,7 @@ Such a behavior is common for forces and, by the way, it is also the case with e
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Hierarchy.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Hierarchy.png" alt="Hierarchy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Hierarchy.png" alt="Hierarchy" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -65,7 +65,7 @@ And there are forces that try to keep your code fragmented:
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Lifecycle.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Lifecycle.png" alt="Lifecycle" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Lifecycle.png" alt="Lifecycle" loading="lazy" width=100%/>
 </a>
 </div>
 

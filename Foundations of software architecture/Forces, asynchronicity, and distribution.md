@@ -30,7 +30,7 @@ Remember how old Windows used to freeze on formatting a floppy or when it encoun
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Floppy-Sync.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Floppy-Sync.png" alt="Floppy-Sync" width=80%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Floppy-Sync.png" alt="Floppy-Sync" loading="lazy" width=80%/>
 </a>
 </div>
 
@@ -42,7 +42,7 @@ If the modules cannot communicate directly \(call each other and wait for the re
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Floppy-Async.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Floppy-Async.png" alt="Floppy-Async" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Floppy-Async.png" alt="Floppy-Async" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -61,7 +61,7 @@ This common division makes quite a lot of sense:
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/3-Tier.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/3-Tier.png" alt="3-Tier" width=72%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/3-Tier.png" alt="3-Tier" loading="lazy" width=72%/>
 </a>
 </div>
 
@@ -86,7 +86,7 @@ Here reliability conflicts with accuracy: a human operator makes an accurate est
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Field%20Gateway.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Field%20Gateway.png" alt="Field Gateway" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Field%20Gateway.png" alt="Field Gateway" loading="lazy" width=100%/>
 </a>
 </div>
 
