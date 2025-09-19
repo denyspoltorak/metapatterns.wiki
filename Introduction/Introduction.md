@@ -4,7 +4,6 @@
 - Technology\-agnostic knowledge distilled from a multitude of [sources](<Books referenced>)\.
 - [Deconstruction](https://tvtropes.org/pmwiki/pmwiki.php/Main/GenreDeconstruction) of software architecture into its basic principles\.
 
-
 ## Opentowork
 
 I am looking for a good job\. Embedded or high load C / C\+\+\. B2B from Ukraine\. I can gather a team\.
