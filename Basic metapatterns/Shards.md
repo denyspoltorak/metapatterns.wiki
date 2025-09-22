@@ -99,7 +99,7 @@ The first and very common advance towards scaling a component is running multipl
 
 | *Benefits* | *Drawbacks* |
 | --- | --- |
-| <span style="color:green">Limited scalability</span> | <span style="color:red">More complex data access</span> |
+| Limited scalability | More complex data access |
 
 ### Multiple processes
 
@@ -107,8 +107,8 @@ The next stage is running several \(usually single\-threaded\) instances of the 
 
 | *Benefits* | *Drawbacks* |
 | --- | --- |
-| Limited scalability | <span style="color:red">Non\-trivial</span> shared data access |
-| <span style="color:green">Software fault isolation</span> | <span style="color:red">Troublesome multi\-instance debugging</span> |
+| Limited scalability | Non\-trivial shared data access |
+| Software fault isolation | Troublesome multi\-instance debugging |
 
 ### Distributed instances
 
@@ -116,9 +116,9 @@ Finally, instances of the subsystem may be distributed over a network to achieve
 
 | *Benefits* | *Drawbacks* |
 | --- | --- |
-| <span style="color:green">Full</span> scalability | <span style="color:red">No</span> shared data access |
-| <span style="color:green">Full</span> fault isolation | <span style="color:red">Hard</span> multi\-instance debugging |
-|  | <span style="color:red">No good way to synchronize state of the instances</span> |
+| Full scalability | No shared data access |
+| Full fault isolation | Hard multi\-instance debugging |
+|  | No good way to synchronize state of the instances |
 
 ## Variants by state
 
