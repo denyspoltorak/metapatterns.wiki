@@ -1,14 +1,14 @@
-**<span style="color:green">Architectural Metapatterns</span>**
+**Architectural Metapatterns**
 
-*<span style="color:green">The Pattern Language</span>* 
+*The Pattern Language* 
 
-*<span style="color:green">of Software Architecture</span>*
+*of Software Architecture*
 
-*<span style="color:green">v 1\.1\.1 \(09\-2025\)</span>*
+*v 1\.1\.1 \(09\-2025\)*
 
-<span style="color:green">Denys Poltorak \(author\)</span>
+Denys Poltorak \(author\)
 
-<span style="color:green">Lars Noodén \(editor\)</span>
+Lars Noodén \(editor\)
 
 <div align="center">
 <a href="../Pictures/image000.png">
