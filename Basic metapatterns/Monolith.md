@@ -247,7 +247,7 @@ Each phase lasts until every object in the system completes its tasks scheduled 
 
 ## Evolutions
 
-Every architecture has drawbacks and tends to evolve in a variety of ways to address them\. Below is a brief summary of common evolutions of *Monolith* with more information available in [Appendix E](<Evolutions>)\.
+Every architecture has drawbacks and tends to evolve in a variety of ways to address them\. Below is a brief summary of common evolutions of *Monolith* with more information available in [Appendix E](<Evolutions of architectures>)\.
 
 ### [Evolutions to Shards](<Evolutions of a Monolith that lead to Shards>)
 

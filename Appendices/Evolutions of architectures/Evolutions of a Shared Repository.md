@@ -140,5 +140,5 @@ It is very likely that you can either use [*specialized databases*](<Polyglot Pe
 - You’ll likely need to work around *replication lag* \[[MP](<Books referenced#mp>)\]\.
 
 
-| \<\< [Evolutions of a Middleware](<Evolutions of a Middleware>) | ^ [Evolutions](<Evolutions>) ^ | [Evolutions of a Proxy](<Evolutions of a Proxy>) \>\> |
+| \<\< [Evolutions of a Middleware](<Evolutions of a Middleware>) | ^ [Evolutions of architectures](<Evolutions of architectures>) ^ | [Evolutions of a Proxy](<Evolutions of a Proxy>) \>\> |
 | --- | --- | --- |

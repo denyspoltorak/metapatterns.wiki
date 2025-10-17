@@ -423,7 +423,7 @@ The whole system of kernel, drivers, and user applications comprises the [*Micro
 
 ## Evolutions
 
-*Services* are subject to a wide array of evolutions, just like the other basic metapatterns\. These are summarized below and detailed in [Appendix E](<Evolutions>)\.
+*Services* are subject to a wide array of evolutions, just like the other basic metapatterns\. These are summarized below and detailed in [Appendix E](<Evolutions of architectures>)\.
 
 ### [Evolutions that add or remove services](<Evolutions of Services that add or remove services>)
 

@@ -137,5 +137,5 @@ This approach resembles [*Shared Kernel*](https://ddd-practitioners.com/home/glo
 - There is a moderate performance penalty for using the extra service\.
 
 
-| \<\< [Evolutions of a Monolith that rely on Plugins](<Evolutions of a Monolith that rely on Plugins>) | ^ [Evolutions](<Evolutions>) ^ | [Evolutions of Shards that share logic](<Evolutions of Shards that share logic>) \>\> |
+| \<\< [Evolutions of a Monolith that rely on Plugins](<Evolutions of a Monolith that rely on Plugins>) | ^ [Evolutions of architectures](<Evolutions of architectures>) ^ | [Evolutions of Shards that share logic](<Evolutions of Shards that share logic>) \>\> |
 | --- | --- | --- |

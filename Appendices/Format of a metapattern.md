@@ -1,4 +1,4 @@
-The descriptions of most metapatterns follow the same format:
+The descriptions of most [metapatterns](<Metapatterns>) follow the same format:
 
 ### Diagram
 
@@ -82,7 +82,7 @@ I tried to show the difference between synonymous names for every variant or exa
 
 This covers a brief summary of possible changes to the architecture under review\. Each change leads to a new architecture which usually matches another metapattern\.
 
-[Appendix E](<Evolutions>) discusses many evolutions in greater detail:
+[Appendix E](<Evolutions of architectures>) discusses many evolutions in greater detail:
 
 - A diagram that shows the original and resulting structure\.
 - The list of patterns, present in the resulting architecture\. More general forms of each pattern are given in parentheses, i\.e\. Pattern \(Metapattern \(Parent Metapattern\)\)\.

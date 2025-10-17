@@ -62,5 +62,5 @@ If you have internal and external clients, or admins and users, you may want to 
 - More work for admins as the *Proxies* are duplicated\.
 
 
-| \<\< [Evolutions of a Shared Repository](<Evolutions of a Shared Repository>) | ^ [Evolutions](<Evolutions>) ^ | [Evolutions of an Orchestrator](<Evolutions of an Orchestrator>) \>\> |
+| \<\< [Evolutions of a Shared Repository](<Evolutions of a Shared Repository>) | ^ [Evolutions of architectures](<Evolutions of architectures>) ^ | [Evolutions of an Orchestrator](<Evolutions of an Orchestrator>) \>\> |
 | --- | --- | --- |

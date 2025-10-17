@@ -100,5 +100,5 @@ When a high\-level scenario uses multiple shards \([*Scatter\-Gather* and *MapRe
 - *Divide* the *Orchestrator* [into *Backends for Frontends*](<Evolutions of Layers to gain flexibility#divide-the-orchestration-layer-into-backends-for-frontends>) or a [*SOA*\-style layer](<Orchestrator#a-service-per-use-case-soa-style>) if you have multiple kinds of clients or workflows, correspondingly\.
 
 
-| \<\< [Evolutions of Shards that share data](<Evolutions of Shards that share data>) | ^ [Evolutions](<Evolutions>) ^ | [Evolutions of Layers that make more layers](<Evolutions of Layers that make more layers>) \>\> |
+| \<\< [Evolutions of Shards that share data](<Evolutions of Shards that share data>) | ^ [Evolutions of architectures](<Evolutions of architectures>) ^ | [Evolutions of Layers that make more layers](<Evolutions of Layers that make more layers>) \>\> |
 | --- | --- | --- |

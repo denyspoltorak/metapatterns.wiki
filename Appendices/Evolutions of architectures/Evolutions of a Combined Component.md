@@ -32,5 +32,5 @@ If you feel that the *Combined Component* which your system relies on does not c
 - Performance may become worse because there will be more components on the requests’ path and also because the industry\-grade framework that you used could have been highly optimized\.
 
 
-| \<\< [Evolutions of an Orchestrator](<Evolutions of an Orchestrator>) | ^ [Evolutions](<Evolutions>) ^ | [Format of a metapattern](<Format of a metapattern>) \>\> |
+| \<\< [Evolutions of an Orchestrator](<Evolutions of an Orchestrator>) | ^ [Evolutions of architectures](<Evolutions of architectures>) ^ | [Format of a metapattern](<Format of a metapattern>) \>\> |
 | --- | --- | --- |

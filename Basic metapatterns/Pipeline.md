@@ -192,7 +192,7 @@ A [*nanoservice*](<Services#single-function-faas-nanoservices>) is, literally, a
 
 *Pipeline* [inherits its set of evolutions from *Services*](<Services#evolutions>)\. Filters can be added, split in two, merged, or replaced\. Many systems employ a [*Middleware*](<Middleware>) \(a pub/sub or pipeline framework\), a [*Shared Repository*](<Shared Repository>) \(which may be a database or a file system\), or [*Proxies*](<Proxy>)\.
 
-There are a couple of [pipeline\-specific evolutions](<Evolutions of a Pipeline>), with more details provided in [Appendix E](<Evolutions>):
+There are a couple of [pipeline\-specific evolutions](<Evolutions of a Pipeline>), with more details provided in [Appendix E](<Evolutions of architectures>):
 
 - The first service of the *Pipeline* can be promoted to a [*Front Controller*](<Combined Component#front-controller>) \[[SAHP](<Books referenced#sahp>)\] which tracks the status updates for every request it handles\.
 

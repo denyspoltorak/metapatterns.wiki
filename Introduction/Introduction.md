@@ -4,7 +4,7 @@
 
 *of Software Architecture*
 
-*v 1\.1\.1 \(09\-2025\)*
+*v 1\.1\.1 \(10\-2025\)*
 
 Denys Poltorak \(author\)
 

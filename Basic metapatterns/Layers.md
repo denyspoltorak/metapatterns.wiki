@@ -296,7 +296,7 @@ An example of such a system can be found in an old mobile phone or a digital cam
 
 ## Evolutions
 
-Layers are not without drawbacks which may force your system to evolve\. A summary of such evolutions is given below while more details can be found in [Appendix E](<Evolutions>)\.
+Layers are not without drawbacks which may force your system to evolve\. A summary of such evolutions is given below while more details can be found in [Appendix E](<Evolutions of architectures>)\.
 
 ### [Evolutions that make more layers](<Evolutions of Layers that make more layers>)
 
