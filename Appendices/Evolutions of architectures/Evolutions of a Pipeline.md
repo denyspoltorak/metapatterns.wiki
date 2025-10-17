@@ -77,5 +77,5 @@ When a [*choreographed*](<Choreography>) system is extended with more and more u
 - The *Orchestrator* can be [scaled](<Orchestrator#scaled>) and can have its own database\.
 
 
-| \<\< [Evolutions of Services that add layers](<Evolutions of Services that add layers>) | ^ [Evolutions](<Evolutions>) ^ | [Evolutions of a Middleware](<Evolutions of a Middleware>) \>\> |
+| \<\< [Evolutions of Services that add layers](<Evolutions of Services that add layers>) | ^ [Evolutions of architectures](<Evolutions of architectures>) ^ | [Evolutions of a Middleware](<Evolutions of a Middleware>) \>\> |
 | --- | --- | --- |

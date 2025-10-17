@@ -18,7 +18,7 @@ The next [four parts](<Basic metapatterns>) iterate over *metapatterns* \(cluste
 
 The [sixth part](<Analytics>) of the book is analytics – the fruits of the pattern classification from the earlier parts\.
 
-Finally, there are appendices\. [Appendix B](<Books referenced>) is the list of the books referenced, [Appendix E](<Evolutions>) contains detailed evolutions of patterns and [Appendix I](<Index of patterns>) is the index of the patterns found in the book\.
+Finally, there are appendices\. [Appendix B](<Books referenced>) is the list of the books referenced, [Appendix E](<Evolutions of architectures>) contains detailed evolutions of patterns and [Appendix I](<Index of patterns>) is the index of the patterns found in the book\.
 
 ## Diagrams
 
