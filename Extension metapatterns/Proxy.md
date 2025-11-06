@@ -6,7 +6,7 @@
 
 *Should I build the wall?* A layer of indirection between your system and its clients\.
 
-<ins>Known as:</ins> Proxy \[[GoF](<Books referenced#gof>)\]\.
+<ins>Known as:</ins> [Proxy](https://refactoring.guru/design-patterns/proxy) \[[GoF](<Books referenced#gof>)\]\.
 
 <ins>Aspects:</ins>
 
@@ -35,7 +35,7 @@ By function:
 - Response Cache / [Read\-Through Cache](https://www.enjoyalgorithms.com/blog/read-through-caching-strategy) / [Write\-Through Cache](https://www.enjoyalgorithms.com/blog/write-through-caching-strategy) / [Write\-Behind Cache](https://www.enjoyalgorithms.com/blog/write-behind-caching-pattern) / Cache \[[DDS](<Books referenced#dds>)\] / Caching Layer \[[DDS](<Books referenced#dds>)\] / Distributed Cache / Replicated Cache,
 - [Load Balancer](https://en.wikipedia.org/wiki/Load_balancing_(computing)) \[[DDS](<Books referenced#dds>)\] / Sharding Proxy \[[DDS](<Books referenced#dds>)\] / [Cell Router](https://docs.aws.amazon.com/wellarchitected/latest/reducing-scope-of-impact-with-cell-based-architecture/cell-routing.html) / Messaging Grid \[[FSA](<Books referenced#fsa>)\] / Scheduler, 
 - Dispatcher \[[POSA1](<Books referenced#posa1>)\] / [Reverse Proxy](https://traefik.io/blog/reverse-proxy-vs-ingress-controller-vs-api-gateway/) / [Ingress Controller](https://traefik.io/blog/reverse-proxy-vs-ingress-controller-vs-api-gateway/) / [Edge Service](https://medium.com/knerd/api-infrastructure-at-knewton-whats-in-an-edge-service-51a3777aeb41) / [Microgateway](https://github.com/wso2/reference-architecture/blob/master/event-driven-api-architecture.md), 
-- Adapter \[[GoF](<Books referenced#gof>), [DDS](<Books referenced#dds>)\] / Anticorruption Layer \[[DDD](<Books referenced#ddd>)\] / Open Host Service \[[DDD](<Books referenced#ddd>)\] / Gateway \[[PEAA](<Books referenced#peaa>)\] / Message Translator \[[EIP](<Books referenced#eip>), [POSA4](<Books referenced#posa4>)\] / [API Service](https://backendless.com/what-is-api-as-a-service/) / [Cell Gateway](https://github.com/wso2/reference-architecture/blob/master/reference-architecture-cell-based.md) / \(inexact\) Backend for Frontend / [Hardware Abstraction Layer](https://en.wikipedia.org/wiki/Hardware_abstraction) \(HAL\) / [Operating System Abstraction Layer](https://en.wikipedia.org/wiki/Operating_system_abstraction_layer) \(OSAL\) / Platform Abstraction Layer \(PAL\) / [Database Abstraction Layer](https://en.wikipedia.org/wiki/Database_abstraction_layer) \(DBAL or DAL\) / Database Access Layer \[[POSA4](<Books referenced#posa4>)\] / Data Mapper \[[PEAA](<Books referenced#peaa>)\] / [Repository](https://martinfowler.com/eaaCatalog/repository.html) \[[PEAA](<Books referenced#peaa>), [DDD](<Books referenced#ddd>)\]\.
+- [Adapter](https://refactoring.guru/design-patterns/adapter) \[[GoF](<Books referenced#gof>), [DDS](<Books referenced#dds>)\] / Anticorruption Layer \[[DDD](<Books referenced#ddd>)\] / Open Host Service \[[DDD](<Books referenced#ddd>)\] / Gateway \[[PEAA](<Books referenced#peaa>)\] / Message Translator \[[EIP](<Books referenced#eip>), [POSA4](<Books referenced#posa4>)\] / [API Service](https://backendless.com/what-is-api-as-a-service/) / [Cell Gateway](https://github.com/wso2/reference-architecture/blob/master/reference-architecture-cell-based.md) / \(inexact\) Backend for Frontend / [Hardware Abstraction Layer](https://en.wikipedia.org/wiki/Hardware_abstraction) \(HAL\) / [Operating System Abstraction Layer](https://en.wikipedia.org/wiki/Operating_system_abstraction_layer) \(OSAL\) / Platform Abstraction Layer \(PAL\) / [Database Abstraction Layer](https://en.wikipedia.org/wiki/Database_abstraction_layer) \(DBAL or DAL\) / Database Access Layer \[[POSA4](<Books referenced#posa4>)\] / Data Mapper \[[PEAA](<Books referenced#peaa>)\] / [Repository](https://martinfowler.com/eaaCatalog/repository.html) \[[PEAA](<Books referenced#peaa>), [DDD](<Books referenced#ddd>)\]\.
 - \(with [*Orchestrator*](<Orchestrator>)\) API Gateway \[[MP](<Books referenced#mp>)\]\. 
 
 
@@ -278,7 +278,7 @@ You could have noticed that *Dispatcher* or *Reverse Proxy* is quite similar to 
 </a>
 </div>
 
-An *Adapter* \[[GoF](<Books referenced#gof>), [DDS](<Books referenced#dds>)\] is a mostly stateless *Proxy* that translates between an internal and public protocol and API formats\. It may often be co\-located with a *Reverse Proxy*\. When it adapts messages, it is called a *Message Translator* \[[EIP](<Books referenced#eip>), [POSA4](<Books referenced#posa4>)\]\.
+An [*Adapter*](https://refactoring.guru/design-patterns/adapter) \[[GoF](<Books referenced#gof>), [DDS](<Books referenced#dds>)\] is a mostly stateless *Proxy* that translates between an internal and public protocol and API formats\. It may often be co\-located with a *Reverse Proxy*\. When it adapts messages, it is called a *Message Translator* \[[EIP](<Books referenced#eip>), [POSA4](<Books referenced#posa4>)\]\.
 
 As an *Adapter* adapts in two directions, it is often found between two components \(in [*Hexagonal Architecture*](<Hexagonal Architecture>)\) or between a component and [*Middleware*](<Middleware>) \(in [*Enterprise Service Bus*](<Combined Component#enterprise-service-bus-esb>) and [*Service Mesh*](<Combined Component#service-mesh>)\)\.
 

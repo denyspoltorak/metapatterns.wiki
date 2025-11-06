@@ -6,7 +6,7 @@
 
 *Overspecialize, and you breed in weakness\.* Customize the system through attachable modules\.
 
-<ins>Known as:</ins> Plug\-In Architecture \[[FSA](<Books referenced#fsa>)\], \(misapplied\) Microkernel \(Architecture\) \[[POSA1](<Books referenced#posa1>), [POSA4](<Books referenced#posa4>), [SAP](<Books referenced#sap>), [FSA](<Books referenced#fsa>)\], Plugin \[[PEAA](<Books referenced#peaa>)\], Addons, Strategy \[[GoF](<Books referenced#gof>), [POSA4](<Books referenced#posa4>)\], Reflection \[[POSA1](<Books referenced#posa1>), [POSA4](<Books referenced#posa4>)\], Aspects, Hooks\.
+<ins>Known as:</ins> Plug\-In Architecture \[[FSA](<Books referenced#fsa>)\], \(misapplied\) Microkernel \(Architecture\) \[[POSA1](<Books referenced#posa1>), [POSA4](<Books referenced#posa4>), [SAP](<Books referenced#sap>), [FSA](<Books referenced#fsa>)\], Plugin \[[PEAA](<Books referenced#peaa>)\], Addons, [Strategy](https://refactoring.guru/design-patterns/strategy) \[[GoF](<Books referenced#gof>), [POSA4](<Books referenced#posa4>)\], Reflection \[[POSA1](<Books referenced#posa1>), [POSA4](<Books referenced#posa4>)\], Aspects, Hooks\.
 
 <ins>Variants:</ins> [*Hexagonal Architecture*](<Hexagonal Architecture>) and [*Microkernel*](<Microkernel>) got dedicated chapters\. Plugins have many variations\.
 
@@ -82,7 +82,7 @@ Each *plugin* depends on the *core*’s *API* \(for *Addons*\) or *SPI* \(for *P
 
 ## Variants
 
-*Plugins* are highly variable and omnipresent if we take *Strategy* \[[GoF](<Books referenced#gof>)\] for a kind of plugin:
+*Plugins* are highly variable and omnipresent if we take [*Strategy*](https://refactoring.guru/design-patterns/strategy) \[[GoF](<Books referenced#gof>)\] for a kind of plugin:
 
 ### By the direction of control
 
@@ -125,7 +125,7 @@ Plugins may be *built in* or selected dynamically:
 
 Plugins come in different sizes:
 
-- Small functions or classes are built into the core\. They seem to implement the *Strategy* \[[GoF](<Books referenced#gof>)\] / *Plugins* \[[PEAA](<Books referenced#peaa>)\] design patterns\.
+- Small functions or classes are built into the core\. They seem to implement the [*Strategy*](https://refactoring.guru/design-patterns/strategy) \[[GoF](<Books referenced#gof>)\] / *Plugins* \[[PEAA](<Books referenced#peaa>)\] design patterns\.
 - [*Aspects*](https://en.wikipedia.org/wiki/Aspect_(computer_programming)), such as logging and memory management, pervade a system and are accessed from many places in its code\. *Reflection* \[[POSA1](<Books referenced#posa1>), [POSA4](<Books referenced#posa4>)\] probably belongs there\.
 - Modules are plugged in as separate system components\. This kind of *Plugins* matches the topic of this book and is further developed by [*Hexagonal Architecture*](<Hexagonal Architecture>) and [*Microkernel*](<Microkernel>)\.
 
