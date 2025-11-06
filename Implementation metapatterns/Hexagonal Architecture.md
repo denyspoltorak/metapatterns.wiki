@@ -118,7 +118,7 @@ One possible variation in a distributed or asynchronous *Hexagonal Architecture*
 
 If your team owns the component adapted, the *adapter* may be placed next to it\. That usually makes sense because a single domain message \(in the terms of your business logic\) tends to unroll into a series of calls to an external component\. The fewer messages you send, the faster your system is\.
 
-This resembles [*Sidecar*](https://docs.google.com/document/d/1hzBn-RzzNDcArAWcvXaXgw2nl6O_ryDKE51Xve18zOs/edit?pli=1&tab=t.0#heading=h.d9s7thhgp6q9) \[[DDS](<Books referenced#dds>)\] and [*Open Host Service*](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>) \[[DDD](<Books referenced#ddd>)\]\.
+This resembles [*Sidecar*](<Proxy#on-the-system-side-sidecar>) \[[DDS](<Books referenced#dds>)\] and [*Open Host Service*](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>) \[[DDD](<Books referenced#ddd>)\]\.
 
 ### Adapters on the core side
 
@@ -130,7 +130,7 @@ This resembles [*Sidecar*](https://docs.google.com/document/d/1hzBn-RzzNDcArAWcv
 
 Sometimes you need to adapt an external service which you don’t control\. In that case the only real option is to place its *adapter* together with your *core* logic\. In theory, the adapter can be deployed as a separate component, maybe in a [*Sidecar*](<Proxy#on-the-system-side-sidecar>) \[[DDS](<Books referenced#dds>)\], but that may slow down communication\.
 
-This approach resembles [*Ambassador*](https://docs.google.com/document/d/1hzBn-RzzNDcArAWcvXaXgw2nl6O_ryDKE51Xve18zOs/edit?pli=1&tab=t.0#heading=h.ko68gfp4bjq0) \[[DDS](<Books referenced#dds>)\] and [*Anticorruption Layer*](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>) \[[DDD](<Books referenced#ddd>)\]\.
+This approach resembles [*Ambassador*](<Proxy#on-the-client-side-ambassador>) \[[DDS](<Books referenced#dds>)\] and [*Anticorruption Layer*](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>) \[[DDD](<Books referenced#ddd>)\]\.
 
 ## Examples – Hexagonal Architecture
 

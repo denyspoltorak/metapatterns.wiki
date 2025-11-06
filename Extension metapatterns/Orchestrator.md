@@ -10,8 +10,8 @@
 
 <ins>Aspects:</ins>
 
-- Mediator \[[GoF](<Books referenced#gof>), [SAHP](<Books referenced#sahp>)\],
-- Facade \[[GoF](<Books referenced#gof>)\]\.
+- [Mediator](https://refactoring.guru/design-patterns/mediator) \[[GoF](<Books referenced#gof>), [SAHP](<Books referenced#sahp>)\],
+- [Facade](https://refactoring.guru/design-patterns/facade) \[[GoF](<Books referenced#gof>)\]\.
 
 
 <ins>Variants:</ins> 
@@ -59,8 +59,8 @@ An *Orchestrator* takes care of global use cases \(those involving multiple serv
 
 An *Orchestrator* fulfills two closely related roles:
 
-- As a *Mediator* \[[GoF](<Books referenced#gof>), [SAHP](<Books referenced#sahp>)\] it keeps the states of the underlying components \(services\) consistent by propagating changes that originate in one component to the rest of the system\. This role is prominent in [*control* software](<Four kinds of software#control-real-time-hardware-input>), pervading automotive, aerospace, and IoT industries\. The *Mediator* role also emerges as [*Saga*](#orchestrated-saga-saga-orchestrator-saga-execution-component-transaction-script-coordinator) \[[MP](<Books referenced#mp>)\]\.
-- As a *Facade* \[[GoF](<Books referenced#gof>)\] it builds high\-level scenarios out of smaller steps provided by the services or modules it controls\. This role is obvious for [*processing* systems](<Four kinds of software#computational-single-run-user-input>) where clients communicate with the *Facade*, but it is also featured in *control* software, because sometimes a simple event may trigger a complex multi\-component scenario managed by the system’s *Orchestrator*\.
+- As a [*Mediator*](https://refactoring.guru/design-patterns/mediator) \[[GoF](<Books referenced#gof>), [SAHP](<Books referenced#sahp>)\] it keeps the states of the underlying components \(services\) consistent by propagating changes that originate in one component to the rest of the system\. This role is prominent in [*control* software](<Four kinds of software#control-real-time-hardware-input>), pervading automotive, aerospace, and IoT industries\. The *Mediator* role also emerges as [*Saga*](#orchestrated-saga-saga-orchestrator-saga-execution-component-transaction-script-coordinator) \[[MP](<Books referenced#mp>)\]\.
+- As a [*Facade*](https://refactoring.guru/design-patterns/facade) \[[GoF](<Books referenced#gof>)\] it builds high\-level scenarios out of smaller steps provided by the services or modules it controls\. This role is obvious for [*processing* systems](<Four kinds of software#computational-single-run-user-input>) where clients communicate with the *Facade*, but it is also featured in *control* software, because sometimes a simple event may trigger a complex multi\-component scenario managed by the system’s *Orchestrator*\.
 
 
 <div align="center">
@@ -91,7 +91,7 @@ I don’t see how orchestration can affect throughput as in most cases the *Orch
 
 ### Dependencies
 
-An *Orchestrator* may depend on the *APIs* of the services it orchestrates or define *SPIs* for them to implement, with the first mode being natural for its *Facade* \[[GoF](<Books referenced#gof>)\] aspect and the second one for the *Mediator* \[[GoF](<Books referenced#gof>)\]:
+An *Orchestrator* may depend on the *APIs* of the services it orchestrates or define *SPIs* for them to implement, with the first mode being natural for its [*Facade*](https://refactoring.guru/design-patterns/facade) \[[GoF](<Books referenced#gof>)\] aspect and the second one for the [*Mediator*](https://refactoring.guru/design-patterns/mediator) \[[GoF](<Books referenced#gof>)\]:
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Orchestrator.png">
@@ -255,7 +255,7 @@ In large systems a single *Orchestrator* is very likely to become overgrown and 
 </a>
 </div>
 
-*API Composer* \[[MP](<Books referenced#mp>)\] is a kind of *Facade* \[[GoF](<Books referenced#gof>)\] which decreases the system’s latency by translating a high\-level incoming message into a set of lower\-level internal messages, sending them to the corresponding [services](<Services>) in parallel, waiting for results and collecting the latter into a response to the original message\. Such a logic may often be defined declaratively in a third\-party tool without writing any low\-level code\. *Remote Facade* \[[PEAA](<Books referenced#peaa>)\] is a similar pattern which makes synchronous calls to the underlying components – it exists to implement a coarse\-grained protocol with the system’s clients, so that a client may achieve whatever it needs through a single request\. [*Gateway Aggregation*](https://learn.microsoft.com/en-us/azure/architecture/patterns/gateway-aggregation) is a generalization of these patterns\.
+*API Composer* \[[MP](<Books referenced#mp>)\] is a kind of [*Facade*](https://refactoring.guru/design-patterns/facade) \[[GoF](<Books referenced#gof>)\] which decreases the system’s latency by translating a high\-level incoming message into a set of lower\-level internal messages, sending them to the corresponding [services](<Services>) in parallel, waiting for results and collecting the latter into a response to the original message\. Such a logic may often be defined declaratively in a third\-party tool without writing any low\-level code\. *Remote Facade* \[[PEAA](<Books referenced#peaa>)\] is a similar pattern which makes synchronous calls to the underlying components – it exists to implement a coarse\-grained protocol with the system’s clients, so that a client may achieve whatever it needs through a single request\. [*Gateway Aggregation*](https://learn.microsoft.com/en-us/azure/architecture/patterns/gateway-aggregation) is a generalization of these patterns\.
 
 *Composed Message Processor* \[[EIP](<Books referenced#eip>)\] disassembles *API Composer* into smaller components: it uses a *Splitter* \[[EIP](<Books referenced#eip>)\] to subdivide the request into smaller parts, a *Router* \[[EIP](<Books referenced#eip>)\] to send each part to its recipient, and an *Aggregator* \[[EIP](<Books referenced#eip>)\] to collect the responses into a single message\. Unlike *API Composer*, it can also address [*Shards*](<Shards#persistent-slice-sharding-shards-partitions-cells-amazon-definition>) or [*Replicas*](<Shards#persistent-copy-replica>)\. A [*Scatter\-Gather*](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/scatter-gather.html) \[[EIP](<Books referenced#eip>), [DDS](<Books referenced#dds>)\] broadcasts a copy of the incoming message to each recipient, thus it lacks a *Splitter* \(though \[[DDS](<Books referenced#dds>)\] seems to ignore this difference\)\. [*MapReduce*](https://en.wikipedia.org/wiki/MapReduce) \[[DDS](<Books referenced#dds>)\] is similar to *Scatter\-Gather* except that it summarizes the results received in order to yield a single value instead of concatenating them\.
 
@@ -341,7 +341,7 @@ Example: a thorough article from [Microsoft](https://learn.microsoft.com/en-us/a
 
 *Event Mediator* \[[FSA](<Books referenced#fsa>)\] is an *orchestrating* [*Middleware*](<Middleware>)\. It not only receives requests from clients and turns each request into a multistep use case \(as a *Process Manager*\) but it also manages the deployed instances of services and acts as a medium which transports requests to the services and receives confirmations from them\. Moreover, unlike an ordinary *Middleware*, it seems to be aware of all of the kinds of messages in the system and which service each message must be forwarded to, resulting in overwhelming complexity concentrated in a single component which does not even follow the principle of separation of concerns\. \[[FSA](<Books referenced#fsa>)\] recommends building a hierarchy of *Event Mediators* from several vendors, further complicating the architecture\.
 
-Example: Mediator Topology in the chapter of \[[FSA](https://docs.google.com/document/d/1hzBn-RzzNDcArAWcvXaXgw2nl6O_ryDKE51Xve18zOs/edit?pli=1&tab=t.0#bookmark=kix.d09ykbr4tzvn)\] on Event\-Driven Architecture\.
+Example: Mediator Topology in the chapter of \[[FSA](<Books referenced#fsa>)\] on Event\-Driven Architecture\.
 
 ### Enterprise Service Bus \(ESB\)
 
