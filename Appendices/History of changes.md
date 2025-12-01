@@ -22,5 +22,7 @@
 
 1\.1\.1 \(10\-2025\) – Renamed [Appendix E](<Evolutions of architectures>) and its subchapters\. Made other minor SEO improvements and bugfixes\.
 
+1\.1\.2 \(12\-2025\) – Added *Lambdalith*\. Added *Cell* to *Combined Component*\.
+
 | \<\< [Glossary](<Glossary>) | ^ [Appendices](<Appendices>) ^ | [Index of patterns](<Index of patterns>) \>\> |
 | --- | --- | --- |

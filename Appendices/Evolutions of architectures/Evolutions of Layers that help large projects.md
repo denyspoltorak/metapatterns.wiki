@@ -13,13 +13,13 @@ The main drawback \(and benefit\) of [*Layers*](<Layers>) is that much or all of
 </a>
 </div>
 
-<ins>Patterns</ins>: [Services](<Services>), [Shared Database](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) \([Shared Repository](<Shared Repository>)\), [Orchestrator](<Orchestrator>)\.
+<ins>Patterns</ins>: [Cell](<Combined Component#inexact-cell-wso2-definition>), [Services](<Services>), [Shared Database](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) \([Shared Repository](<Shared Repository>)\), [Orchestrator](<Orchestrator>)\.
 
 <ins>Goal</ins>: make the code simpler and let several teams work on the project efficiently\.
 
 <ins>Prerequisite</ins>: the low\-level business logic comprises loosely coupled subdomains\.
 
-It is very common for a system’s domain to consist of weakly interacting *bounded contexts* \[[DDD](<Books referenced#ddd>)\]\. They are integrated through high\-level use cases and/or [relations in data](<Shared data>)\. For such a system it is relatively easy to divide the domain logic into *Services* while leaving the integration and data layers shared\.
+It is very common for a system’s domain to consist of weakly interacting *bounded contexts* \[[DDD](<Books referenced#ddd>)\]\. They are integrated through high\-level use cases and/or [relations in data](<Shared data>)\. For such a system it is relatively easy to divide the domain logic into *Services* while leaving the integration and data layers shared, yielding a *Cell*\.
 
 <ins>Pros</ins>: 
 

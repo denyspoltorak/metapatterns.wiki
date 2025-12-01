@@ -58,7 +58,7 @@ It is possible to avoid both adding a *Gateway* and having the cyclic dependency
 </a>
 </div>
 
-*Early response* allows for choreography to shine in its purest form: with extensibility, high performance, but also high latency\. A similar approach may be used in [*Service\-Based Architecture*](<Services#service-based-architecture>) \[[FSA](<Books referenced#fsa>)\] \(aka *Macroservices*\) [for communication between the services](https://learn.microsoft.com/en-us/azure/architecture/patterns/choreography) \(*bounded contexts*\) if they only need to notify each other of events without waiting for responses\.
+*Early response* allows for choreography to shine in its purest form: with extensibility, high performance, but also high latency\. A similar approach may be used in [*Service\-Based Architecture*](<Services#service-based-architecture-sba>) \[[FSA](<Books referenced#fsa>)\] \(aka *Macroservices*\) [for communication between the services](https://learn.microsoft.com/en-us/azure/architecture/patterns/choreography) \(*bounded contexts*\) if they only need to notify each other of events without waiting for responses\.
 
 ## Dependencies
 

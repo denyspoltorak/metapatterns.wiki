@@ -21,7 +21,7 @@ By state:
 
 - Persistent slice: [Sharding](https://learn.microsoft.com/en-us/azure/architecture/patterns/sharding) / Shards \[[DDS](<Books referenced#dds>)\] / Partitions \[[DDIA](<Books referenced#ddia>)\] / Cells \([Amazon definition](https://docs.aws.amazon.com/wellarchitected/latest/reducing-scope-of-impact-with-cell-based-architecture/what-is-a-cell-based-architecture.html)\),
 - Persistent copy: Replica \[[DDS](<Books referenced#dds>)\],
-- Stateless: Pool \[[POSA3](<Books referenced#posa3>)\] / Instances / Replicated Stateless Services \[[DDS](<Books referenced#dds>)\] / Work Queue \[[DDS](<Books referenced#dds>)\],
+- Stateless: Pool \[[POSA3](<Books referenced#posa3>)\] / Instances / Replicated Stateless Services \[[DDS](<Books referenced#dds>)\] / Work Queue \[[DDS](<Books referenced#dds>)\] / [Lambdalith](https://theburningmonk.com/2025/03/the-pros-and-cons-of-lambdalith/),
 - Temporary state: Create on Demand\.
 
 
@@ -95,7 +95,7 @@ There are intermediate steps between a single\-threaded component and distribute
 
 ### Multithreading
 
-The first and very common advance towards scaling a component is running multiple execution threads\. That attempts to utilize all the available CPU cores or memory bandwidth but [requires](http://ithare.com/multi-threading-at-business-logic-level-is-considered-harmful/) protecting the data from simultaneous access by several threads, which in turn may cause deadlocks\. 
+The first and very common advance towards scaling a component is running multiple execution threads\. That attempts to utilize all the available CPU cores or memory bandwidth but [requires](http://ithare.com/multi-threading-at-business-logic-level-is-considered-harmful/) protecting the data from simultaneous access by several threads, which in turn may cause deadlocks\.
 
 | *Benefits* | *Drawbacks* |
 | --- | --- |
@@ -171,7 +171,7 @@ And if your traffic is read\-heavy, you may turn to [*Polyglot Persistence*](<Po
 
 Finally, you can mix sharding and replication to make sure that the data of each shard is replicated, either in whole among identical components \[[DDS](<Books referenced#dds>)\] or piecemeal all over the system \[[DDIA](<Books referenced#ddia>)\]\. That achieves fault tolerance for volumes of data too large to store unsharded\.
 
-### Stateless: Pool, Instances, Replicated Stateless Services, Work Queue
+### Stateless: Pool, Instances, Replicated Stateless Services, Work Queue, Lambdas
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Shards%20-%20Pool.png">
@@ -183,7 +183,7 @@ A predefined number \(*pool* \[[POSA3](<Books referenced#posa3>)\]\) of instance
 
 This approach allows for rapid allocation of a worker to any incoming task, but it uses a lot of resources even when there are no requests to serve and the system may still be overwhelmed at peak load\. Moreover, a [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) is usually involved for the sake of persistent storage, limiting the pattern’s scalability\.
 
-Many cloud services implement dynamic pools, the number of instances growing and shrinking according to the overall load: if all the current instances are busy serving user requests, new instances are created and added to the pool\. If some of the instances are idle for a while, they are destroyed\. Dynamic pooling is often implemented through [*Mesh*](<Mesh>), as in [*Microservices*](<Mesh#service-mesh>) or [*Space\-Based Architecture*](<Mesh#space-based-architecture>)\.
+Many cloud services implement dynamic pools, the number of instances \([*lambdas*](https://jesseduffield.com/Notes-On-Lambda/)\) growing and shrinking according to the overall load: if all the current instances are busy serving user requests, new instances are created and added to the pool\. If some of the instances are idle for a while, they are destroyed\. Dynamic pooling is often implemented through [*Mesh*](<Mesh>), as in [*Microservices*](<Mesh#service-mesh>) or [*Space\-Based Architecture*](<Mesh#space-based-architecture>)\.
 
 ### Temporary state: Create on Demand
 

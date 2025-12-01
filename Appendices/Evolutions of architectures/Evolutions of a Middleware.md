@@ -14,7 +14,7 @@ A [*Middleware*](<Middleware>) is unlikely to be removed \(though it may be repl
 
 <ins>Patterns</ins>: [Middleware](<Middleware>)\.
 
-<ins>Goal</ins>: support specialized communication between [scaled](<Shards#stateless-pool-instances-replicated-stateless-services-work-queue>) services\.
+<ins>Goal</ins>: support specialized communication between [scaled](<Shards#stateless-pool-instances-replicated-stateless-services-work-queue-lambdas>) services\.
 
 <ins>Prerequisite</ins>: the system relies on a *Middleware* for scaling\.
 

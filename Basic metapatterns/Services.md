@@ -15,7 +15,7 @@ By isolation:
 - Synchronous modules: [Modular Monolith](https://medium.com/design-microservices-architecture-with-patterns/microservices-killer-modular-monolithic-architecture-ac83814f6862) \[[FSA](<Books referenced#fsa>)\] \(Modulith\),
 - Asynchronous modules: [Modular Monolith](https://medium.com/design-microservices-architecture-with-patterns/microservices-killer-modular-monolithic-architecture-ac83814f6862) \(Modulith\) / [Embedded Actors](https://medium.com/itnext/introduction-to-software-architecture-with-actors-part-1-89de6000e0d3),
 - Multiple processes,
-- Distributed runtime: [Function as a Service](https://www.bmc.com/blogs/serverless-faas/) \(FaaS\) \(including [Nanoservices](https://medium.com/@ido.vapner/unlocking-the-power-of-nano-services-a-new-era-in-microservices-architecture-22647ea36f22)\) / [Backend Actors](https://volodymyrpavlyshyn.medium.com/actors-actor-systems-as-massively-distributed-scalability-architecture-5e40f5ea9e86),
+- Distributed runtime: [Backend Actors](https://volodymyrpavlyshyn.medium.com/actors-actor-systems-as-massively-distributed-scalability-architecture-5e40f5ea9e86),
 - Distributed services: Service\-Based Architecture \[[FSA](<Books referenced#fsa>)\] / Space\-Based Architecture \[[FSA](<Books referenced#fsa>)\] / Microservices\.
 
 
@@ -38,15 +38,15 @@ By size:
 By internal structure:
 
 - Monolithic service,
-- Layered service,
-- Hexagonal service,
 - Scaled service,
-- Cell \([WSO2 definition](https://github.com/wso2/reference-architecture/blob/master/reference-architecture-cell-based.md)\) \(service of services\) / Domain \([Uber definition](https://www.uber.com/blog/microservice-architecture/)\) / Cluster \[[DEDS](<Books referenced#deds>)\]\.
+- Layered service,
+- Cell \([WSO2 definition](https://github.com/wso2/reference-architecture/blob/master/reference-architecture-cell-based.md)\) \(service of services\) / Domain \([Uber definition](https://www.uber.com/blog/microservice-architecture/)\) / Cluster \[[DEDS](<Books referenced#deds>)\],
+- Hexagonal service\.
 
 
 Examples:
 
-- Service\-Based Architecture \[[FSA](<Books referenced#fsa>) but [not](<Ambiguous patterns#service-based-architecture>) [DEDS](<Books referenced#deds>)\],
+- Service\-Based Architecture \(SBA\) \[[FSA](<Books referenced#fsa>) but [not](<Ambiguous patterns#service-based-architecture>) [DEDS](<Books referenced#deds>)\],
 - Microservices \[[MP](<Books referenced#mp>), [FSA](<Books referenced#fsa>)\],
 - [Actors](https://volodymyrpavlyshyn.medium.com/actors-actor-systems-as-massively-distributed-scalability-architecture-5e40f5ea9e86),
 - \(inexact\) Nanoservices \(API layer\),
@@ -87,7 +87,7 @@ Worse is when an event starts a chain reaction throughout the system, likely loo
 
 In the slowest scenario a service needs to synchronize its state with multiple other services, usually via *locks* and *distributed transactions*\.
 
-Multiple [instances](<Shards#stateless-pool-instances-replicated-stateless-services-work-queue>) of an individual service may be deployed to improve throughput of the system\. However, such a case will likely need a [*Middleware*](<Middleware>) or [*Load Balancer*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) to distribute interservice requests among the instances and a [*Shared Repository*](<Shared Repository>) to store and synchronize any non\-shardable \(accessed by several instances\) state\.
+Multiple [instances](<Shards#stateless-pool-instances-replicated-stateless-services-work-queue-lambdas>) of an individual service may be deployed to improve throughput of the system\. However, such a case will likely need a [*Middleware*](<Middleware>) or [*Load Balancer*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) to distribute interservice requests among the instances and a [*Shared Repository*](<Shared Repository>) to store and synchronize any non\-shardable \(accessed by several instances\) state\.
 
 ### Dependencies
 
@@ -193,7 +193,7 @@ There is also the option of running system components as separate binaries which
 | Software fault isolation | Data inconsistencies after partial crashes |
 | Limited granular scalability |  |
 
-### Distributed runtime: Function as a Service \(FaaS\) \(including Nanoservices\), Backend Actors
+### Distributed runtime: Backend Actors
 
 Modern distributed [runtimes](https://en.wikipedia.org/wiki/Runtime_system) create a virtual namespace that may be deployed on a single machine or over a network\. They may redistribute running components over servers in a way to minimize network communication and may offer distributed debugging\. With [*Actors*](https://en.wikipedia.org/wiki/Actor_model), if one of them crashes, that generates a message to another actor which may decide on how to handle the error\. The convenience of using a runtime has the dark side of vendor lock\-in\.
 
@@ -260,7 +260,7 @@ Last but not least, the simplest classification of subdomain\-separated componen
 
 ### Whole subdomain: \(Sub\-\)Domain Services
 
-Each *Domain Service* \[[FSA](<Books referenced#fsa>)\] of [*Service\-Based Architecture*](#service-based-architecture) \[[FSA](<Books referenced#fsa>)\] implements a whole subdomain\. It is the product of the full\-time work of a dedicated team\. A project is unlikely to have more than 10 of such services \(in part because the number of top\-level subdomains in any domain is usually limited\)\.
+Each *Domain Service* \[[FSA](<Books referenced#fsa>)\] of [*Service\-Based Architecture*](#service-based-architecture-sba) \[[FSA](<Books referenced#fsa>)\] implements a whole subdomain\. It is the product of the full\-time work of a dedicated team\. A project is unlikely to have more than 10 of such services \(in part because the number of top\-level subdomains in any domain is usually limited\)\.
 
 ### Part of a subdomain: Microservices
 
@@ -294,6 +294,16 @@ A service is not necessarily monolithic inside\. Because a service is encapsulat
 
 A *monolithic service* is a service with no definite internal structure, probably small enough to allow for complete rewrite instead of refactoring – the ideal of proponents of [*Microservices*](#microservices)\. It is simple & stupid to implement but relies on external sources of persistent data\. For example, *device drivers* and [*Actors*](#actors) usually get their \(persisted\) configuration during initialization\. A monolithic backend service may receive all the data it needs in incoming requests, via a query to another service, or by reading it from a [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>)\.
 
+### Scaled service
+
+<div align="center">
+<a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Service%20-%20Scaled.png">
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Service%20-%20Scaled.png" alt="Service - Scaled" loading="lazy" width=100%/>
+</a>
+</div>
+
+With *scaled services* there are multiple [*instances*](<Shards#stateless-pool-instances-replicated-stateless-services-work-queue-lambdas>) of a service\. In most cases they [*share a database*](<Shared Repository>) \(though sometimes the database may be [*sharded*](<Shards#persistent-slice-sharding-shards-partitions-cells-amazon-definition>) or [*replicated*](<Shards#persistent-copy-replica>) together with the service that uses it\) and get their requests through a [*Load Balancer* or *Sharding Proxy*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>)\.
+
 ### Layered service
 
 <div align="center">
@@ -308,6 +318,22 @@ Layering provides all of the benefits from the [*Layers*](<Layers>) pattern, inc
 
 Another benefit comes from the existence of the upper integration layer which may [orchestrate interactions with other services](<Orchestration#mutual-orchestration>), isolating the lower layers from external dependencies\.
 
+### Cell \(WSO2 definition\) \(service of services\), Domain \(Uber definition\), Cluster
+
+<div align="center">
+<a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Service%20-%20Cell.png">
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Service%20-%20Cell.png" alt="Service - Cell" loading="lazy" width=100%/>
+</a>
+</div>
+
+When a service is split into a set of subservices, it makes a [*Cell*](https://github.com/wso2/reference-architecture/blob/master/reference-architecture-cell-based.md) \(WSO2 name\), [*Domain*](https://www.uber.com/blog/microservice-architecture/) \(Uber name\), or *Cluster* \[[DEDS](<Books referenced#deds>)\]\. All the incoming communication passes through a [*Cell Gateway*](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>) which encapsulates the *Cell* from its environment\. Outgoing communication may involve the *Cell Gateway* or dedicated [*Adapters*](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>) \(*Anticorruption Layer* \[[DDD](<Books referenced#ddd>)\]\) A *Cell* may deploy its own [*Middleware*](<Middleware>) and/or [*share a database*](<Shared Repository>) among its components\. 
+
+[*Cell\-Based Architecture*](<Hierarchy#in-depth-hierarchy-cell-based-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services>) \([according to WSO2](https://github.com/wso2/reference-architecture/blob/master/reference-architecture-cell-based.md), as opposed to [Amazon's alias](https://docs.aws.amazon.com/wellarchitected/latest/reducing-scope-of-impact-with-cell-based-architecture/what-is-a-cell-based-architecture.html) for [*Shards*](<Shards>)\) appears when there is a need to recursively split a service, either because it grew too large or because it makes sense to use several incompatible technologies for its parts\. It may also be applied to group services if there are too many of them in the system\.
+
+[*Domain\-Oriented Microservice Architecture*](<Service-Oriented Architecture (SOA)#domain-oriented-microservice-architecture-doma>) \(DOMA\) is a [*SOA*](<Service-Oriented Architecture (SOA)>)\-style layered system of *Cells*\.
+
+The origin of *Cells* [is discussed](<Combined Component#inexact-cell-wso2-definition>) in the [*Combined Component*](<Combined Component>) chapter\.
+
 ### Hexagonal service
 
 <div align="center">
@@ -320,37 +346,13 @@ A *hexagonal service* has its external dependencies isolated behind vendor\-agno
 
 This is a real\-world application of [*Hexagonal Architecture*](<Hexagonal Architecture>) which both ensures that the business logic does not depend on specific technologies and protects from vendor lock\-in\. It is highly recommended for long\-lived projects\.
 
-### Scaled service
-
-<div align="center">
-<a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Service%20-%20Scaled.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Service%20-%20Scaled.png" alt="Service - Scaled" loading="lazy" width=100%/>
-</a>
-</div>
-
-With *scaled services* there are multiple [*instances*](<Shards#stateless-pool-instances-replicated-stateless-services-work-queue>) of a service\. In most cases they [*share a database*](<Shared Repository>) \(though sometimes the database may be [*sharded*](<Shards#persistent-slice-sharding-shards-partitions-cells-amazon-definition>) or [*replicated*](<Shards#persistent-copy-replica>) together with the service that uses it\) and get their requests through a [*Load Balancer* or *Sharding Proxy*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>)\.
-
-### Cell \(WSO2 definition\) \(service of services\), Domain \(Uber definition\), Cluster
-
-<div align="center">
-<a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Service%20-%20Cell.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Service%20-%20Cell.png" alt="Service - Cell" loading="lazy" width=100%/>
-</a>
-</div>
-
-When a service is split into a set of subservices, it makes a [*Cell*](https://github.com/wso2/reference-architecture/blob/master/reference-architecture-cell-based.md) \(WSO2 name\), [*Domain*](https://www.uber.com/blog/microservice-architecture/) \(Uber name\), or *Cluster* \[[DEDS](<Books referenced#deds>)\]\. All the incoming communication passes through a [*Cell Gateway*](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>) which encapsulates the *Cell* from its environment\. Outgoing communication may involve the *Cell Gateway* or dedicated [*Adapters*](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>) \(*Anticorruption Layer* \[[DDD](<Books referenced#ddd>)\]\) A *Cell* may deploy its own [*Middleware*](<Middleware>) and/or [*share a database*](<Shared Repository>) among its components\.
-
-[*Cell\-Based Architecture*](<Hierarchy#in-depth-hierarchy-cell-based-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services>) \([according to WSO2](https://github.com/wso2/reference-architecture/blob/master/reference-architecture-cell-based.md), as opposed to [Amazon's alias](https://docs.aws.amazon.com/wellarchitected/latest/reducing-scope-of-impact-with-cell-based-architecture/what-is-a-cell-based-architecture.html) for [*Shards*](<Shards>)\) appears when there is a need to recursively split a service, either because it grew too large or because it makes sense to use several incompatible technologies for its parts\. It may also be applied to group services if there are too many of them in the system\.
-
-[*Domain\-Oriented Microservice Architecture*](<Service-Oriented Architecture (SOA)#domain-oriented-microservice-architecture-doma>) \(DOMA\) is a [*SOA*](<Service-Oriented Architecture (SOA)>)\-style layered system of *Cells*\.
-
 ## Examples
 
 *Services* are pervasive among advanced architectures which either build around a layer of services that contains the bulk of the business logic \([*Proxy*](<Proxy>), [*Orchestrator*](<Orchestrator>), [*Middleware*](<Middleware>) and [*Shared Repository*](<Shared Repository>)\) or use small services as an extension of the main monolithic component \([*PlugIns*](<Plugins>) and [*Hexagonal Architecture*](<Hexagonal Architecture>)\)\. [*Polyglot Persistence*](<Polyglot Persistence>), [*Backends for Frontends*](<Backends for Frontends (BFF)>) and [*Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)>) go all out partitioning the system into interconnected layers of services\. [*Hierarchy*](<Hierarchy>) and [*Mesh*](<Mesh>) require the services to implement or use a polymorphic interface to simplify the components that manage them\.
 
 Examples of *Services* include:
 
-### Service\-Based Architecture
+### Service\-Based Architecture \(SBA\)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Service-Based%20Architecture.png">
@@ -358,7 +360,9 @@ Examples of *Services* include:
 </a>
 </div>
 
-This is the simplest use of *Services* where each subdomain gets a dedicated component\. A *Service\-Based Architecture* \[[FSA](<Books referenced#fsa>)\] tends to consist of a few coarse\-grained services, some of which may [*share a database*](<Shared Repository>) and have little direct communication\. An [*API Gateway*](<Combined Component#api-gateway>) is often present as well\.
+This is the simplest use of *Services* where each subdomain gets a dedicated component\. A *Service\-Based Architecture* \(*SBA*\) \[[FSA](<Books referenced#fsa>)\] tends to consist of a few coarse\-grained services, some of which may [*share a database*](<Shared Repository>) and have little direct communication\. An [*API Gateway*](<Combined Component#api-gateway>) is often present as well\.
+
+*SBA* is similar to a system\-wide [*Cell*](<Combined Component#inexact-cell-wso2-definition>)\.
 
 ### Microservices
 
@@ -374,7 +378,7 @@ This is the simplest use of *Services* where each subdomain gets a dedicated com
 
 This architecture usually relies on a [*Service Mesh*](<Combined Component#service-mesh>) for [*Middleware*](<Middleware>) where common functionality, like logging, is implemented in co\-located [*Sidecars*](<Proxy#on-the-system-side-sidecar>) \[[DDS](<Books referenced#dds>)\]\. A layer of [*Orchestrators*](<Orchestrator>) \(called *Integration Microservices*\) [may be present](https://github.com/wso2/reference-architecture/blob/master/api-driven-microservice-architecture.md), resulting in [*Cell\-Based Architecture*](<Hierarchy#in-depth-hierarchy-cell-based-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services>) or [*Backends for Frontends*](<Backends for Frontends (BFF)>)\.
 
-*Dynamically scaled* [*Pools*](<Shards#stateless-pool-instances-replicated-stateless-services-work-queue>) of service instances are common thanks to the elasticity of hosting in a cloud\. Extreme elasticity requires [*Space\-Based Architecture*](<Combined Component#middleware-of-space-based-architecture>), which puts a [distributed in\-memory database](<Shared Repository#data-grid-of-space-based-architecture-sba-replicated-cache-distributed-cache>) node in each *Sidecar*\.
+*Dynamically scaled* [*Pools*](<Shards#stateless-pool-instances-replicated-stateless-services-work-queue-lambdas>) of service instances are common thanks to the elasticity of hosting in a cloud\. Extreme elasticity requires [*Space\-Based Architecture*](<Combined Component#middleware-of-space-based-architecture>), which puts a [distributed in\-memory database](<Shared Repository#data-grid-of-space-based-architecture-sba-replicated-cache-distributed-cache>) node in each *Sidecar*\.
 
 > Some authors [distinguish](https://medium.com/@ali.gelenler/architectural-styles-vs-architectural-patterns-7fab51713470) between *architectural patterns* and *architecture styles* \(*architectures*\) \[[FSA](<Books referenced#fsa>), [MP](<Books referenced#mp>)\]\. The difference is similar to that between libraries and frameworks: you use a library or pattern \(e\.g\. division of a component into [*Layers*](<Layers>) or [*Services*](#)\) when you think that it will help your needs, but you build your entire system according to the rules of a framework or style \(such as *Microservices* or [*Enterprise SOA*](<Service-Oriented Architecture (SOA)#enterprise-soa>)\)\. This book does not accent that difference – instead, it boils down styles to combinations of patterns\.
 
@@ -402,7 +406,7 @@ If we apply a bit of generalization, we can deduce that any server or backend se
 </a>
 </div>
 
-Though *Nanoservices* are defined by their size \(a single function\), not system topology, I want to mention a specific application from Diego Zanon’s book *Building Serverless Web Applications*\. That example is interesting because it comprises a single layer of isolated functions \(each providing a single API method\) which may share functionality by including code from a common repository\. As nanoservices of this kind never interact, the common drawbacks of *Services* \(poor debugging and high latency\) don’t apply to them\.
+Though *Nanoservices* are defined by their size \(a single function\), not system topology, I want to mention a specific application from Diego Zanon’s book *Building Serverless Web Applications*\. That example is interesting because it comprises a single layer of isolated functions \(each providing a single API method\) which may share functionality by including code from a common repository\. As nanoservices of this kind never interact directly \([they rely](<Shared data>) on a [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) instead\) the common drawbacks of *Services* \(poor debugging and high latency\) don’t apply to them\.
 
 ### \(inexact\) Device Drivers
 
@@ -512,7 +516,7 @@ Each service starts as either a [*Monolith*](<Monolith>) or as [*Layers*](<Layer
 
 - [*Layers*](<Layers>) help to reuse third\-party components \(e\.g\. a database\), organize the code, support conflicting forces and the upper layer of the service may [orchestrate other services](<Orchestration#mutual-orchestration>)\.
 - A [*Cell*](#cell-wso2-definition-service-of-services-domain-uber-definition-cluster) is a service which is subdivided into several services that share an [*API Gateway*](<Combined Component#api-gateway>) and may [share a database](<Shared Repository>) and/or a [*Middleware*](<Middleware>)\. All of the components of a *Cell* are usually deployed together\. That helps when dealing with overgrown services without increasing the operational complexity of the system – but only if the *Cell*’s components are loosely coupled\.
-- A service may use a [*Load Balancer*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) or a load balancing [*Middleware*](<Middleware>) to scale\. Its [*instances*](<Shards#stateless-pool-instances-replicated-stateless-services-work-queue>) usually rely on a [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) for persistence\.
+- A service may use a [*Load Balancer*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) or a load balancing [*Middleware*](<Middleware>) to scale\. Its [*instances*](<Shards#stateless-pool-instances-replicated-stateless-services-work-queue-lambdas>) usually rely on a [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) for persistence\.
 - [*Polyglot Persistence*](<Polyglot Persistence>) or [*CQRS*](<Layered Services#command-query-responsibility-segregation-cqrs>) may be used inside a service to improve the performance of its data layer\.
 - [*CQRS Views*](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>) \[[MP](<Books referenced#mp>)\] or a [*Query Service*](<Polyglot Persistence#query-service-front-controller-data-warehouse-data-lake-aggregate-data-product-quantum-dpq-of-data-mesh>) \[[MP](<Books referenced#mp>)\] help reconstruct the state of other services from *event sourcing*\.
 - [*Hexagonal Architecture*](<Hexagonal Architecture>) isolates the business logic of the service from external dependencies\.

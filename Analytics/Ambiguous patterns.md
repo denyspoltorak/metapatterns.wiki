@@ -71,7 +71,7 @@ I believe that both definitions are technically correct, if the difference in th
 
 \[[DEDS](<Books referenced#deds>)\] calls anything service\-based a *service\-based architecture*\.
 
-\[[FSA](<Books referenced#fsa>)\] differentiates [*Microservices*](<Services#microservices>) and [*Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)>), leaving whatever remains \(large [subdomain\-scale services](<Services#whole-subdomain-sub-domain-services>)\) under the name of [*Service\-Based Architecture*](<Services#service-based-architecture>)\.
+\[[FSA](<Books referenced#fsa>)\] differentiates [*Microservices*](<Services#microservices>) and [*Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)>), leaving whatever remains \(large [subdomain\-scale services](<Services#whole-subdomain-sub-domain-services>)\) under the name of [*Service\-Based Architecture*](<Services#service-based-architecture-sba>)\.
 
 Both definitions are technically correct\. One is wider than the other\.
 
@@ -83,7 +83,7 @@ Both definitions are technically correct\. One is wider than the other\.
 </a>
 </div>
 
-\[[PEAA](<Books referenced#peaa>)\] defines [*Front Controller*](https://learn.microsoft.com/en-us/previous-versions/msp-n-p/ff648617(v=pandp.10)?redirectedfrom=MSDN) as an [*MVC*](<Hexagonal Architecture#model-view-controller-mvc-action-domain-responder-adr-resource-method-representation-rmr-model-2-mvc2-game-development-engine>) derivative for backend programming\. In this pattern multiple web pages share a request processing component which turns the incoming requests into commands and forwards them to appropriate page classes\.
+\[[PEAA](<Books referenced#peaa>) and [POSA4](<Books referenced#posa4>)\] define [*Front Controller*](https://learn.microsoft.com/en-us/previous-versions/msp-n-p/ff648617(v=pandp.10)?redirectedfrom=MSDN) as an [*MVC*](<Hexagonal Architecture#model-view-controller-mvc-action-domain-responder-adr-resource-method-representation-rmr-model-2-mvc2-game-development-engine>) derivative for backend programming\. In this pattern multiple web pages share a request processing component which turns the incoming requests into commands and forwards them to appropriate page classes\.
 
 The definition from \[[SAHP](<Books referenced#sahp>)\] is much more interesting – it describes an [*Choreographed Event\-Driven Architecture*](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>) with a [*Query Service*](<Polyglot Persistence#query-service-front-controller-data-warehouse-data-lake-aggregate-data-product-quantum-dpq-of-data-mesh>) embedded in the first \(client\-facing\) service\. The [*Front Controller*](<Combined Component#front-controller>) subscribes to notifications from downstream services to know the status of every request it has passed to the [*pipeline*](<Pipeline>)\.
 

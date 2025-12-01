@@ -1,6 +1,6 @@
 The most common modifications to a [system of *Services*](<Services>) involve supplementary system\-wide *layers* which compensate for the inability of the *Services* to share anything among themselves:
 
-- A [*Middleware*](<Middleware>) knows of all the deployed service [instances](<Shards#stateless-pool-instances-replicated-stateless-services-work-queue>)\. It mediates communication between them and may manage their scaling and failure recovery\.
+- A [*Middleware*](<Middleware>) knows of all the deployed service [instances](<Shards#stateless-pool-instances-replicated-stateless-services-work-queue-lambdas>)\. It mediates communication between them and may manage their scaling and failure recovery\.
 - [*Sidecars*](<Proxy#on-the-system-side-sidecar>) \[[DDS](<Books referenced#dds>)\] of a [*Service Mesh*](<Mesh#service-mesh>) make a virtual layer of [shared libraries](<Sharing functionality or data among services>) for the [*Microservices*](<Services#microservices>) it hosts\.
 - A [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) simplifies the initial phases of development and provides data consistency and [interservice communication](<Shared data>)\.
 - [*Proxies*](<Proxy>) stand between the system and its clients and take care of shared aspects that otherwise would need to be implemented by every service\.
@@ -62,7 +62,7 @@ Distributed systems may fail in a zillion ways\. You want to ruminate neither on
 
 <ins>Goal</ins>: support dynamic scaling and interservice communication out of the box; share libraries among the services\.
 
-<ins>Prerequisite</ins>: service instances are mostly [stateless](<Shards#stateless-pool-instances-replicated-stateless-services-work-queue>)\.
+<ins>Prerequisite</ins>: service instances are mostly [stateless](<Shards#stateless-pool-instances-replicated-stateless-services-work-queue-lambdas>)\.
 
 The [*Microservices*](<Services#microservices>) architecture boasts dynamic scaling under load thanks to its *Mesh*\-based *Middleware*\. It also allows for the services to share libraries in *Sidecars* \[[DDS](<Books referenced#dds>)\] – additional containers co\-located with each service instance – to avoid duplication of generic code among the services\.
 
