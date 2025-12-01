@@ -4,7 +4,7 @@
 
 [Actors](<Mesh#actors>) \(as Mesh\)
 
-[Actors](<Services#distributed-runtime-function-as-a-service-faas-including-nanoservices-backend-actors>) \(backend\)
+[Actors](<Services#distributed-runtime-backend-actors>) \(backend\)
 
 [Actors](<Services#asynchronous-modules-modular-monolith-modulith-embedded-actors>) \(embedded systems\)
 
@@ -150,7 +150,7 @@
 
 [Distributed Monolith](<Service-Oriented Architecture (SOA)#distributed-monolith>)
 
-[Distributed Runtime](<Services#distributed-runtime-function-as-a-service-faas-including-nanoservices-backend-actors>) \(client point of view\)
+[Distributed Runtime](<Services#distributed-runtime-backend-actors>) \(client point of view\)
 
 [Distributed Runtime](<Microkernel#virtualizer-hypervisor-container-orchestrator-distributed-runtime>) \(internals\)
 
@@ -196,7 +196,7 @@
 
 [External Search Index](<Polyglot Persistence#external-search-index>)
 
-[FaaS](<Services#distributed-runtime-function-as-a-service-faas-including-nanoservices-backend-actors>)
+[FaaS](<Services#single-function-faas-nanoservices>) \(nanoservices\)
 
 [FaaS](<Pipeline#function-as-a-service-faas-nanoservices-pipelined>) \(pipelined\)
 
@@ -210,7 +210,7 @@
 
 [Full Proxy](<Proxy#full-proxy>)
 
-[Function as a Service](<Services#distributed-runtime-function-as-a-service-faas-including-nanoservices-backend-actors>)
+[Function as a Service](<Services#distributed-runtime-backend-actors>)
 
 [Game Development Engine](<Hexagonal Architecture#model-view-controller-mvc-action-domain-responder-adr-resource-method-representation-rmr-model-2-mvc2-game-development-engine>)
 
@@ -253,6 +253,12 @@
 [Integration Microservice](<Orchestrator#integration-micro-service-application-service>)
 
 [Interpreter](<Microkernel#interpreter-script-domain-specific-language-dsl>)
+
+[Lambda Monolith](<Monolith#inexact-lambda-monolith-monolambda-lambdalith>)
+
+[Lambdalith](<Monolith#inexact-lambda-monolith-monolambda-lambdalith>)
+
+[Lambdas](<Shards#stateless-pool-instances-replicated-stateless-services-work-queue-lambdas>)
 
 [Layered Architecture](<Layers>)
 
@@ -320,6 +326,8 @@
 
 [Modulith](<Services#asynchronous-modules-modular-monolith-modulith-embedded-actors>)
 
+[Monolambda](<Monolith#inexact-lambda-monolith-monolambda-lambdalith>) \(lambda Monolith\)
+
 [Monolith](<Monolith>)
 
 [Monolithic Service](<Services#monolithic-service>)
@@ -330,7 +338,7 @@
 
 [Nanoservices](<Services#inexact-nanoservices-api-layer>) \(API layer\)
 
-[Nanoservices](<Services#distributed-runtime-function-as-a-service-faas-including-nanoservices-backend-actors>) \(as runtime\)
+[Nanoservices](<Services#distributed-runtime-backend-actors>) \(as runtime\)
 
 [Nanoservices](<Pipeline#function-as-a-service-faas-nanoservices-pipelined>) \(pipelined\)
 
@@ -386,7 +394,7 @@
 
 [Ports and Adapters](<Hexagonal Architecture#hexagonal-architecture-ports-and-adapters>)
 
-[Pool](<Shards#stateless-pool-instances-replicated-stateless-services-work-queue>) \(stateless instances\)
+[Pool](<Shards#stateless-pool-instances-replicated-stateless-services-work-queue-lambdas>) \(stateless instances\)
 
 [Presentation\-Abstraction\-Control](<Hierarchy#top-down-hierarchy-orchestrator-of-orchestrators-presentation-abstraction-control-pac-hierarchical-model-view-controller-hmvc>) \(PAC\)
 
@@ -422,7 +430,7 @@
 
 [Replicated Cache](<Proxy#response-cache-read-through-cache-write-through-cache-write-behind-cache-cache-caching-layer-distributed-cache-replicated-cache>)
 
-[Replicated Stateless Services](<Shards#stateless-pool-instances-replicated-stateless-services-work-queue>) \(instances\)
+[Replicated Stateless Services](<Shards#stateless-pool-instances-replicated-stateless-services-work-queue-lambdas>) \(instances\)
 
 [Reporting Database](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>)
 
@@ -454,7 +462,7 @@
 
 [Separated Presentation](<Hexagonal Architecture#examples--separated-presentation>)
 
-[Service\-Based Architecture](<Services#service-based-architecture>) \(architecture\)
+[Service\-Based Architecture](<Services#service-based-architecture-sba>) \(architecture\)
 
 [Service\-Based Architecture](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) \(shared database\)
 
@@ -522,7 +530,7 @@
 
 [Virtualizer](<Microkernel#virtualizer-hypervisor-container-orchestrator-distributed-runtime>)
 
-[Work Queue](<Shards#stateless-pool-instances-replicated-stateless-services-work-queue>)
+[Work Queue](<Shards#stateless-pool-instances-replicated-stateless-services-work-queue-lambdas>)
 
 [Workflow System](<Pipeline#pipes-and-filters-workflow-system>)
 

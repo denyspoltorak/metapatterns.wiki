@@ -74,7 +74,7 @@ A datastore is non\-trivial to implement\. While ordinary files are good for sma
 
 <ins>Further steps</ins>:
 
-- Deploy multiple [*instances*](<Shards#stateless-pool-instances-replicated-stateless-services-work-queue>) of your application behind a [*Load Balancer*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>)\.
+- Deploy multiple [*instances*](<Shards#stateless-pool-instances-replicated-stateless-services-work-queue-lambdas>) of your application behind a [*Load Balancer*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>)\.
 - Continue the transition to [*Layers*](<Layers>) by separating the high\-level and low\-level business logic\.
 - [*Polyglot Persistence*](<Polyglot Persistence>) improves performance of the data layer\.
 - [*CQRS*](<Layered Services#command-query-responsibility-segregation-cqrs>) passes read and write requests through dedicated services\. 

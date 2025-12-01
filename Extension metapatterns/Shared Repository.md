@@ -39,7 +39,7 @@
 
 <ins>References:</ins> \[[DDIA](<Books referenced#ddia>)\] is all about databases; \[[FSA](<Books referenced#fsa>)\] has chapters on *Service\-Based Architecture* and *Space\-Based Architecture*; \[[DEDS](<Books referenced#deds>)\] deals with *Shared Event Store\.*
 
-A *Shared Repository* builds communication in the system around its data, which is natural for [data\-centric domains](<Shared data>) and multiple [instances of a stateless service](<Shards#stateless-pool-instances-replicated-stateless-services-work-queue>) and may often simplify development of a system of [*Services*](<Services>) that need to exchange data\. It covers the following concerns:
+A *Shared Repository* builds communication in the system around its data, which is natural for [data\-centric domains](<Shared data>) and multiple [instances of a stateless service](<Shards#stateless-pool-instances-replicated-stateless-services-work-queue-lambdas>) and may often simplify development of a system of [*Services*](<Services>) that need to exchange data\. It covers the following concerns:
 
 - Storage of the entire domain data\.
 - Keeping the data self\-consistent by providing atomic transactions for use by the application code\.
@@ -81,7 +81,7 @@ Still, the DAL does not remove shared dependencies and only adds some flexibilit
 *Shared Repository* is <ins>good</ins> for:
 
 - *Data\-centric domains\.* If most of your domain’s data is used in every subdomain, keeping any part of it private to a single service will be a pain in the system design\. Examples include a [ticket reservation system](<Shared data>) and even the minesweeper game\.
-- *A scalable service\.* When you run several [instances](<Shards#stateless-pool-instances-replicated-stateless-services-work-queue>) of a service, like in [*Microservices*](<Services#microservices>), the instances are likely to be identical and stateless, with the service’s data pushed out to a database shared among the instances\.
+- *A scalable service\.* When you run several [instances](<Shards#stateless-pool-instances-replicated-stateless-services-work-queue-lambdas>) of a service, like in [*Microservices*](<Services#microservices>), the instances are likely to be identical and stateless, with the service’s data pushed out to a database shared among the instances\.
 - *Huge datasets*\. Sometimes you may need to deal with a lot of data\. It is unwise \(meaning expensive\) to stream and replicate it between your services just for the sake of ensuring their isolation\. Share it instead\. If the data does not fit in an ordinary database, some kind of [*Space\-Based Architecture*](<Mesh#space-based-architecture>) \(which [was invented to this end](https://en.wikipedia.org/wiki/Space-based_architecture#History)\) may become your friend\.
 - *Quick simple projects\.* Don’t over\-engineer if the project won’t live long enough to benefit from its flexibility\. You may also save a buck or two on the storage\.
 
@@ -123,7 +123,7 @@ A *Shared Repository* may provide a generic interface \(e\.g\. SQL\) or a custom
 </a>
 </div>
 
-*Shared Database* \[[EIP](<Books referenced#eip>)\], [*Integration Database*](https://martinfowler.com/bliki/IntegrationDatabase.html)*,* or *Data Domain* \[[SAHP](<Books referenced#sahp>)\] is a single database available to several [services](<Services>)\. The services may subscribe to data change triggers in the database itself or notify each other directly about domain events\. The latter is often the case with [*Service\-Based Architecture*](<Services#service-based-architecture>) \[[FSA](<Books referenced#fsa>)\] which consists of large services dedicated to subdomains\.
+*Shared Database* \[[EIP](<Books referenced#eip>)\], [*Integration Database*](https://martinfowler.com/bliki/IntegrationDatabase.html)*,* or *Data Domain* \[[SAHP](<Books referenced#sahp>)\] is a single database available to several [services](<Services>)\. The services may subscribe to data change triggers in the database itself or notify each other directly about domain events\. The latter is often the case with [*Service\-Based Architecture*](<Services#service-based-architecture-sba>) \[[FSA](<Books referenced#fsa>)\] which consists of large services dedicated to subdomains\.
 
 ### Blackboard
 
@@ -149,7 +149,7 @@ The [*Space\-Based Architecture*](https://en.wikipedia.org/wiki/Space-based_arch
 
 The main components of the architecture are:
 
-- *Processing Units* – the [*Services*](<Services>) with the business logic\. There may be one class of *Processing Units*, making *SBA* look like [*Pool*](<Shards#stateless-pool-instances-replicated-stateless-services-work-queue>) \([*Shards*](<Shards>)\), or multiple classes, in which case the architecture becomes similar to [*Microservices*](<Services#microservices>) with a *Shared Database*\.
+- *Processing Units* – the [*Services*](<Services>) with the business logic\. There may be one class of *Processing Units*, making *SBA* look like [*Pool*](<Shards#stateless-pool-instances-replicated-stateless-services-work-queue-lambdas>) \([*Shards*](<Shards>)\), or multiple classes, in which case the architecture becomes similar to [*Microservices*](<Services#microservices>) with a *Shared Database*\.
 - *Data Grid* \(*Replicated Cache* \[[SAHP](<Books referenced#sahp>)\]\) – a [*Mesh*](<Mesh>)\-based in\-memory database\. Each node of the *Data Grid* is co\-located with a single instance of a *Processing Unit*, providing the latter with very fast access to the data\. Changes to the data are replicated across the grid by its virtual *Data Replication Engine* which is usually implemented by every node of the grid\.
 - *Persistent Database* – an external database which the *Data Grid* replicates \(caches\)\. Its schema is encapsulated in the *Readers* and *Writers*\.
 - *Data Readers* – components that read any data unavailable in the *Data Grid* from the *Persistent Database*\. Most cases see *Readers* employed upon starting the system to upload the entire contents of the database into the memory of the nodes\.
@@ -252,7 +252,7 @@ Once a database appears, it is unlikely to go away\. I see the [following evolut
 
 ## Summary
 
-A *Shared Repository* encapsulates a system’s data, allowing for [data\-centric](<Shared data>) development and kickstarting [*Service\-Based*](<Services#service-based-architecture>) architectures through simplifying interservice interactions\. Its downsides are a frozen data schema and limited performance\.
+A *Shared Repository* encapsulates a system’s data, allowing for [data\-centric](<Shared data>) development and kickstarting [*Service\-Based*](<Services#service-based-architecture-sba>) architectures through simplifying interservice interactions\. Its downsides are a frozen data schema and limited performance\.
 
 | \<\< [Middleware](<Middleware>) | ^ [Extension metapatterns](<Extension metapatterns>) ^ | [Proxy](<Proxy>) \>\> |
 | --- | --- | --- |

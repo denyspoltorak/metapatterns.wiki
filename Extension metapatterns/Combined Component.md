@@ -11,7 +11,8 @@
 - Front Controller \[[SAHP](<Books referenced#sahp>) but [not](<Ambiguous patterns#front-controller>) [PEAA](<Books referenced#peaa>)\],
 - [Enterprise Service Bus](https://www.confluent.io/learn/enterprise-service-bus/) \[[FSA](<Books referenced#fsa>)\],
 - Service Mesh \[[FSA](<Books referenced#fsa>)\],
-- Middleware of Space\-Based Architecture \[[SAP](<Books referenced#sap>), [FSA](<Books referenced#fsa>)\]\.
+- Middleware of Space\-Based Architecture \[[SAP](<Books referenced#sap>), [FSA](<Books referenced#fsa>)\],
+- \(inexact\) Cell \([WSO2 definition](https://github.com/wso2/reference-architecture/blob/master/reference-architecture-cell-based.md)\)\.
 
 
 <ins>Structure:</ins> Two or more \(usually\) extension patterns combined into a single component\.
@@ -166,6 +167,24 @@ A *Service* [*Mesh*](<Mesh>) is also responsible for dynamic scaling \(it create
 
 
 The four layers of the *Space\-Based Architecture*’s *Middleware* are reasonably independent\. Together they make a system that is both more scalable and more complex than *Microservices*\.
+
+### \(inexact\) Cell \(WSO2 definition\)
+
+<div align="center">
+<a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Cell.png">
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Cell.png" alt="Cell" loading="lazy" width=93%/>
+</a>
+</div>
+
+*Cell* \([WSO2 name](<Services#cell-wso2-definition-service-of-services-domain-uber-definition-cluster>)\) is a recurring but [loosely defined](<Services#cell-wso2-definition-service-of-services-domain-uber-definition-cluster>) architecture which often emerges during a system’s or component’s transition from [*Layers*](<Layers>) to [*Services*](<Services>)\. In most cases the [domain \(business rules\) layer](<Layers#domain-driven-design-ddd-layers>) is the easiest one to [divide into subdomains](<Evolutions of Layers that help large projects#divide-the-domain-layer-into-services>), resulting in a set of decoupled domain\-level modules in between the original API \(and often [*integration*](<Orchestrator>)\) layer and the \(now [*shared*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>)\) *database*\.
+
+The cohesive layers of a *Cell* don’t make a true *Combined Component* as they are isolated remnants of the late *Layered Architecture*\. They tend to dissolve one by one as the system evolves:
+
+<div align="center">
+<a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Cell%20-%20variants.png">
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Cell%20-%20variants.png" alt="Cell - variants" loading="lazy" width=100%/>
+</a>
+</div>
 
 ## Evolutions
 
