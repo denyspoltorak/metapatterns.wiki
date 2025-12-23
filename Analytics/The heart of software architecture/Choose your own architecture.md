@@ -56,7 +56,7 @@ Once you go distributed, you will likely employ a [*Middleware*](<Middleware>) t
 
 Moreover, there are non\-functional requirements, such as performance and fault tolerance\.
 
-High throughput is achieved by [*sharding*](<Shards#persistent-slice-sharding-shards-partitions-cells-amazon-definition>) or [*replicating*](<Shards#persistent-copy-replica>) your business logic or even your data\. Sharding also helps process huge datasets while replication improves fault tolerance\. [*Space\-Based Architecture*](<Combined Component#middleware-of-space-based-architecture>) replicates the entire dataset in memory for faster access\.
+High throughput is achieved by [*sharding*](<Shards#persistent-slice-sharding-shards-partitions-multitenancy-cells-amazon-definition>) or [*replicating*](<Shards#persistent-copy-replica>) your business logic or even your data\. Sharding also helps process huge datasets while replication improves fault tolerance\. [*Space\-Based Architecture*](<Combined Component#middleware-of-space-based-architecture>) replicates the entire dataset in memory for faster access\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Performance-1.png">
@@ -115,7 +115,7 @@ If you mediate between resource or service providers and consumers, you build a 
 </a>
 </div>
 
-When your teams develop services and you want them to be [less interdependent](<Indirection in commands and queries>), you insert an [*Anticorruption Layer*](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>), [*Open Host Service*](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>), or [*CQRS View*](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>) between them\.
+When your teams develop services and you want them to be [less interdependent](<Indirection in commands and queries>), you insert an [*Anticorruption Layer*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository>), [*Open Host Service*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository>), or [*CQRS View*](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>) between them\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Flexibility-2.png">

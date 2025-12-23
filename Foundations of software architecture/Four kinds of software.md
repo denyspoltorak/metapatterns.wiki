@@ -183,7 +183,7 @@ As stream\-processing [*Pipelines*](<Pipeline>) can exploit multiple CPU cores a
 - [*Pipes and Filters*](<Pipeline#pipes-and-filters-workflow-system>) \[[POSA1](<Books referenced#posa1>), [POSA4](<Books referenced#posa4>)\] is *the* stream processing pattern that describes pipelines: the system is built of *filters* \(individual data processing steps\) connected through *pipes* \(data channels\)\.
 
 
-- [*Choreographed Event\-Driven Architecture*](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>) \(EDA\) \[[SAP](<Books referenced#sap>), [FSA](<Books referenced#fsa>), [DDS](<Books referenced#dds>)\] and [*Data Mesh*](<Pipeline#data-mesh>) \[[LDDD](<Books referenced#lddd>), [SAHP](<Books referenced#sahp>)\] are tree\-like pipelines that process streams of domain events or data, correspondingly\.
+- [*Choreographed Event\-Driven Architecture*](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>) \(EDA\) \[[SAP](<Books referenced#sap>), [FSA](<Books referenced#fsa>), [DDS](<Books referenced#dds>)\] and [*Data Mesh*](<Pipeline#data-mesh>) \[[LDDD](<Books referenced#lddd>), [SAHP](<Books referenced#sahp>)\] are tree\-like pipelines that process streams of domain events or data, respectively\.
 
 
 \[[EIP](<Books referenced#eip>)\] is full of patterns for the distributed processing of event streams\.
@@ -223,7 +223,7 @@ Long\-running programs with user input are probably the most common, ancient, an
 
 ### Implementation
 
-You likely have some kind of *parser* \(complex for SQL or very simple for command\-line parameters\) that transforms user input into a [syntax tree](https://en.wikipedia.org/wiki/Abstract_syntax_tree) or a set of flags, correspondingly\. Then there is a kind of *main loop* which iteratively executes actions, pre\-defined or encoded in the parsed tree, until an *exit condition* is met or the entire input has been processed\.
+You likely have some kind of *parser* \(complex for SQL or very simple for command\-line parameters\) that transforms user input into a [syntax tree](https://en.wikipedia.org/wiki/Abstract_syntax_tree) or a set of flags, respectively\. Then there is a kind of *main loop* which iteratively executes actions, pre\-defined or encoded in the parsed tree, until an *exit condition* is met or the entire input has been processed\.
 
 Any calls to external components \(OS or libraries\) are likely to be blocking as the computation does not need to react quickly to any additional input – actually, it does not read any input or change its behavior for the entire duration of its run\.
 
@@ -268,7 +268,7 @@ Games with 3D graphics often bypass the host OS’ [desktop environment](https:/
 
 SQL databases support several kinds of user commands:
 
-- [*Data definition*](https://en.wikipedia.org/wiki/Data_definition_language) and [*data control*](https://en.wikipedia.org/wiki/Data_control_language) *languages* \(*DDL* / *DCL*\) manage the database’s metadata: table definitions and user permissions, correspondingly\.
+- [*Data definition*](https://en.wikipedia.org/wiki/Data_definition_language) and [*data control*](https://en.wikipedia.org/wiki/Data_control_language) *languages* \(*DDL* / *DCL*\) manage the database’s metadata: table definitions and user permissions, respectively\.
 - [*Data manipulation*](https://en.wikipedia.org/wiki/Data_manipulation_language) and [*data query*](https://en.wikipedia.org/wiki/Data_query_language) *languages* \(*DML* / *DQL*\) write to and read from the tables\.
 - [*Procedural language*](https://neon.tech/postgresql/postgresql-plpgsql/introduction-to-postgresql-stored-procedures) \(*PL*\) programs user\-defined functions \(*stored procedures*\)\.
 

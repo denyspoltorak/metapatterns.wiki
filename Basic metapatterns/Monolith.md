@@ -8,7 +8,7 @@ Let’s take a look at the simplest possible [metapattern](<Metapatterns>) – *
 
 *Keep it simple, stupid\!* If you don’t need a modular design, why bother?
 
-<ins>Known as:</ins> Monolith\.
+<ins>Known as:</ins> Monolith, Monolithic Architecture\.
 
 <ins>Variants:</ins> 
 
@@ -18,6 +18,7 @@ By internal structure:
 - \(inexact\) Lambda Monolith / [Monolambda](https://jesseduffield.com/Notes-On-Lambda/) / [Lambdalith](https://theburningmonk.com/2025/03/the-pros-and-cons-of-lambdalith/),
 - \(misapplied\) Layered Monolith \[[FSA](<Books referenced#fsa>)\],
 - \(misapplied\) Modular Monolith \[[FSA](<Books referenced#fsa>)\] \(Modulith\),
+- \(misapplied\) Distributed Monolith \[[MP](<Books referenced#mp>)\],
 - \(inexact\) Plugins \[[FSA](<Books referenced#fsa>)\] and Hexagonal Architecture\.
 
 
@@ -57,7 +58,7 @@ Overall, tiny *Monoliths* provide the best latency and throughput per CPU core\.
 
 ### Dependencies
 
-Even though a *Monolith* is a single module, meaning that there are no dependencies among its parts \(in fact, everything depends on everything\), it still may depend on some external components or services which it uses\. Those dependencies tend to cause [*vendor lock\-in*](https://en.wikipedia.org/wiki/Vendor_lock-in) or make the software OS\- or hardware\-dependent\. [*Hexagonal Architecture*](<Hexagonal Architecture>) \(including [*MVP*](<Hexagonal Architecture#model-view-presenter-mvp-model-view-adapter-mva-model-view-viewmodel-mvvm-model-1-mvc1-document-view>) and [*MVC*](<Hexagonal Architecture#model-view-controller-mvc-action-domain-responder-adr-resource-method-representation-rmr-model-2-mvc2-game-development-engine>)\) decouples a monolithic implementation from its dependencies by isolating the latter behind [*Adapters*](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>)\.
+Even though a *Monolith* is a single module, meaning that there are no dependencies among its parts \(in fact, everything depends on everything\), it still may depend on some external components or services which it uses\. Those dependencies tend to cause [*vendor lock\-in*](https://en.wikipedia.org/wiki/Vendor_lock-in) or make the software OS\- or hardware\-dependent\. [*Hexagonal Architecture*](<Hexagonal Architecture>) \(including [*MVP*](<Hexagonal Architecture#model-view-presenter-mvp-model-view-adapter-mva-model-view-viewmodel-mvvm-model-1-mvc1-document-view>) and [*MVC*](<Hexagonal Architecture#model-view-controller-mvc-action-domain-responder-adr-resource-method-representation-rmr-model-2-mvc2-game-development-engine>)\) decouples a monolithic implementation from its dependencies by isolating the latter behind [*Adapters*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository>)\.
 
 ### Applicability
 
@@ -92,7 +93,7 @@ Even though a *Monolith* is a single module, meaning that there are no dependenc
 *Monolith*:
 
 - Can be extended with a [*Proxy*](<Proxy>), or turned into a [*Hexagonal Architecture*](<Hexagonal Architecture>) or [*Plugins*](<Plugins>)\.
-- Yields [*Layers*](<Layers>), [*Services*](<Services>), or [*Shards*](<Shards>) if divided along the *abstractness*, *subdomain*, or *sharding* dimensions, correspondingly\. All the known architectures are combinations of those three metapatterns\.
+- Yields [*Layers*](<Layers>), [*Services*](<Services>), or [*Shards*](<Shards>) if divided along the *abstractness*, *subdomain*, or *sharding* dimensions, respectively\. All the known architectures are combinations of those three metapatterns\.
 - Is the bird’s\-eye view of any architecture\.
 
 
@@ -149,6 +150,16 @@ When they say [*Layered Monolith*](<Layers#synchronous-layers-layered-monolith>)
 </div>
 
 A [*Modular Monolith*](<Services#asynchronous-modules-modular-monolith-modulith-embedded-actors>) \(*Modulith*\) \[[FSA](<Books referenced#fsa>)\] is a single\-process application subdivided into modules that correspond to subdomains\. If the modules communicate via in\-process messaging, the architecture is nearly identical to coarse\-grained [*Actors*](<Services#actors>), thus it is a *Monolith* only in name\. *Modulith* [is a kind of](https://en.wikipedia.org/wiki/Duck_typing) [*Services*](<Services>) – it supports development by multiple teams and the asynchronous variant is hard to debug\. The relation to *Monolith* is mostly limited to the inability to scale individual parts of the system\.
+
+### \(misapplied\) Distributed Monolith
+
+<div align="center">
+<a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Distributed%20Monolith.png">
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Distributed%20Monolith.png" alt="Distributed Monolith" loading="lazy" width=100%/>
+</a>
+</div>
+
+A [*Distributed Monolith*](<Service-Oriented Architecture (SOA)#distributed-monolith>) \[[MP](<Books referenced#mp>)\] is a highly distributed system \(usually [*Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)>) or [*Services*](<Services>)\) where all the components still need to be deployed together because of their interdependencies\. It is said to have the drawbacks of both *Monolith* \(low fault tolerance and coupled release cycles\) and *Services* \(poor debuggability, high latency, and operational complexity\)\.
 
 ### \(inexact\) Plugins and Hexagonal Architecture
 
@@ -220,7 +231,7 @@ This approach is good for real\-time systems where thread synchronization is lar
 
 Every incoming request is allocated a call stack which stores the processing state \(local variables and methods called\) of the request\. When it needs to access an external component, the [runtime system](https://en.wikipedia.org/wiki/Runtime_system) saves the request’s stack, does a non\-blocking call, and the execution thread returns to its original stack to wait for any new event to handle while the request processing stack remains frozen until the action it has initiated completes asynchronously\. Then the runtime switches the execution thread back to the stored request’s stack and continues processing the request until it completes and its stack is deleted\.
 
-This makes programming and debugging feel as easy as they are with [*Reactor*](#single-threaded-reactor-one-thread-one-task) \(imperative style\) while retaining the low resource consumption and high performance of [*Proactor*](#proactor-one-thread-many-tasks) \(reactive paradigm\)\. Coroutines and fibers are used in highly efficient [game engines](https://www.gdcvault.com/play/1022186/Parallelizing-the-Naughty-Dog-Engine) and [databases](https://docs.seastar.io/master/tutorial.html#coroutines)\. Though *Half\-Sync/Half\-Async* has two layers \(is not truly monolithic\), I believe it belongs next to *Reactor* and *Proactor* which make up its upper and lower halves, correspondingly\.
+This makes programming and debugging feel as easy as they are with [*Reactor*](#single-threaded-reactor-one-thread-one-task) \(imperative style\) while retaining the low resource consumption and high performance of [*Proactor*](#proactor-one-thread-many-tasks) \(reactive paradigm\)\. Coroutines and fibers are used in highly efficient [game engines](https://www.gdcvault.com/play/1022186/Parallelizing-the-Naughty-Dog-Engine) and [databases](https://docs.seastar.io/master/tutorial.html#coroutines)\. Though *Half\-Sync/Half\-Async* has two layers \(is not truly monolithic\), I believe it belongs next to *Reactor* and *Proactor* which make up its upper and lower halves, respectively\.
 
 ### The state of the art
 
@@ -264,7 +275,7 @@ Every architecture has drawbacks and tends to evolve in a variety of ways to add
 
 One of the main drawbacks of monolithic architecture is its lack of scalability – a single running instance of your system may not be enough to serve all the clients no matter how many resources you add in\. If that is the case, you should consider [*Shards*](<Shards>) – *multiple instances* of a *Monolith*\. There are following options:
 
-- Self\-managed [*Shards*](<Shards#persistent-slice-sharding-shards-partitions-cells-amazon-definition>) – each instance owns a part of the system’s data and may communicate with all the other instances \(forming a [*Mesh*](<Mesh>)\)\.
+- Self\-managed [*Shards*](<Shards#persistent-slice-sharding-shards-partitions-multitenancy-cells-amazon-definition>) – each instance owns a part of the system’s data and may communicate with all the other instances \(forming a [*Mesh*](<Mesh>)\)\.
 
 
 <div align="center">
@@ -282,7 +293,7 @@ One of the main drawbacks of monolithic architecture is its lack of scalability 
 </a>
 </div>
 
-- A [*Pool*](<Shards#stateless-pool-instances-replicated-stateless-services-work-queue-lambdas>) of stateless instances with a [*Load Balancer*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) and a [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) – any instance can process any request, but the database limits the throughput\.
+- A [*Pool*](<Shards#stateless-pool-instances-replicated-stateless-services-work-queue-lambdas>) of stateless instances with a [*Load Balancer*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) and a [*Shared Repository*](<Shared Repository>) – any instance can process any request, but the shared database or file system limits the throughput\.
 
 
 <div align="center">
@@ -291,7 +302,7 @@ One of the main drawbacks of monolithic architecture is its lack of scalability 
 </a>
 </div>
 
-- A [*Stateful Instance*](<Shards#temporary-state-create-on-demand>) per client with an external persistent storage – each instance owns the data related to its client and runs in a virtual environment \(i\.e\. web browser or an [*Actor Framework*](<Microkernel#virtualizer-hypervisor-container-orchestrator-distributed-runtime>)\)\.
+- A [*Stateful Instance*](<Shards#temporary-state-create-on-demand-actors>) per client with an external persistent storage – each instance owns the data related to its client and runs in a virtual environment \(i\.e\. web browser or an [*Actor Framework*](<Microkernel#virtualizer-hypervisor-container-orchestrator-distributed-runtime>)\)\.
 
 
 <div align="center">

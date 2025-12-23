@@ -93,7 +93,7 @@ The three programming paradigms tend to collaborate:
 
 - An ordinary class is object\-oriented on the outside but procedural inside: each of its methods can access any of its private data members\. Moreover, code inside methods may chain function calls, locally applying the functional paradigm\.
 - [*Cell\-Based Architecture*](<Hierarchy#in-depth-hierarchy-cell-based-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services>) tends to use *choreography* \(pub/sub\) between *Cells* \[[DEDS](<Books referenced#deds>)\] and *orchestration* or communication via a *shared database* inside them\.
-- A system of [*Services*](<Services>) \(or [*Space\-Based Architecture*](<Combined Component#middleware-of-space-based-architecture>)\) may be integrated through both [*Orchestrator*](<Orchestrator>) and [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) \(or *processing grid* and [*data grid*](<Shared Repository#data-grid-of-space-based-architecture-sba-replicated-cache-distributed-cache>), correspondingly\)\.
+- A system of [*Services*](<Services>) \(or [*Space\-Based Architecture*](<Combined Component#middleware-of-space-based-architecture>)\) may be integrated through both [*Orchestrator*](<Orchestrator>) and [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) \(or *processing grid* and [*data grid*](<Shared Repository#data-grid-of-space-based-architecture-sba-replicated-cache-distributed-cache>), respectively\)\.
 
 
 ## Reality is more complex

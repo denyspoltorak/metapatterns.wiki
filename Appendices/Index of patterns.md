@@ -1,3 +1,5 @@
+[Abstraction Layer](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository>)
+
 [Action\-Domain\-Responder](<Hexagonal Architecture#model-view-controller-mvc-action-domain-responder-adr-resource-method-representation-rmr-model-2-mvc2-game-development-engine>) \(ADR\)
 
 [Actors](<Services#actors>) \(architecture\)
@@ -6,19 +8,23 @@
 
 [Actors](<Services#distributed-runtime-backend-actors>) \(backend\)
 
+[Actors](<Shards#temporary-state-create-on-demand-actors>) \(create on demand\)
+
 [Actors](<Services#asynchronous-modules-modular-monolith-modulith-embedded-actors>) \(embedded systems\)
 
 [Actors](<Services#class-like-actors>) \(scope\)
 
-[Adapter](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>)
+[Adapter](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository>)
 
-[Addons](<Plugins#by-the-direction-of-control>)
+[Add\-ins](<Plugins>)
+
+[Addons](<Plugins#by-integration>)
 
 [Aggregate Data Product Quantum](<Polyglot Persistence#query-service-front-controller-data-warehouse-data-lake-aggregate-data-product-quantum-dpq-of-data-mesh>) \(Data Mesh\)
 
 [Ambassador](<Proxy#on-the-client-side-ambassador>)
 
-[Anticorruption Layer](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>)
+[Anticorruption Layer](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository>)
 
 [API Composer](<Orchestrator#api-composer-remote-facade-gateway-aggregation-composed-message-processor-scatter-gather-mapreduce>)
 
@@ -30,7 +36,7 @@
 
 [API Rate Limiter](<Proxy#firewall-api-rate-limiter-api-throttling>)
 
-[API Service](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>) \(adapter\)
+[API Service](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository>) \(adapter\)
 
 [API Throttling](<Proxy#firewall-api-rate-limiter-api-throttling>)
 
@@ -46,7 +52,7 @@
 
 [AUTOSAR Classic Platform](<Microkernel#autosar-classic-platform>) \(as Microkernel\)
 
-[Backend for Frontend](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>) \(adapter\)
+[Backend for Frontend](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository>) \(adapter\)
 
 [Backends for Frontends](<Backends for Frontends (BFF)>) \(BFF\)
 
@@ -72,7 +78,7 @@
 
 [Cell](<Services#cell-wso2-definition-service-of-services-domain-uber-definition-cluster>) \(WSO2 definition\)
 
-[Cell Gateway](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>) \(WSO2 Cell\-Based Architecture\)
+[Cell Gateway](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository>) \(WSO2 Cell\-Based Architecture\)
 
 [Cell Router](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) \(Amazon Cell\-Based Architecture\)
 
@@ -80,7 +86,7 @@
 
 [Cell\-Based Microservice Architecture](<Hierarchy#in-depth-hierarchy-cell-based-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services>) \(WSO2 version\)
 
-[Cells](<Shards#persistent-slice-sharding-shards-partitions-cells-amazon-definition>) \(Amazon definition\)
+[Cells](<Shards#persistent-slice-sharding-shards-partitions-multitenancy-cells-amazon-definition>) \(Amazon definition\)
 
 [Choreographed Event\-Driven Architecture](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>)
 
@@ -112,7 +118,7 @@
 
 [CQRS View Database](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>)
 
-[Create on Demand](<Shards#temporary-state-create-on-demand>) \(temporary instances\)
+[Create on Demand](<Shards#temporary-state-create-on-demand-actors>) \(temporary instances\)
 
 [Data Archiving](<Polyglot Persistence#historical-data-data-archiving>)
 
@@ -132,7 +138,7 @@
 
 [Database Cache](<Polyglot Persistence#database-cache-cache-aside>)
 
-[Database Abstraction Layer](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>) \(DBAL or DAL\)
+[Database Abstraction Layer](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository>) \(DBAL or DAL\)
 
 [Dependency Inversion](<Dependency inversion in architectural patterns>)
 
@@ -194,6 +200,8 @@
 
 [Eventually Consistent Saga](<Orchestrator#orchestrated-saga-saga-orchestrator-saga-execution-component-transaction-script-coordinator>)
 
+[Extensions](<Plugins>)
+
 [External Search Index](<Polyglot Persistence#external-search-index>)
 
 [FaaS](<Services#single-function-faas-nanoservices>) \(nanoservices\)
@@ -214,7 +222,7 @@
 
 [Game Development Engine](<Hexagonal Architecture#model-view-controller-mvc-action-domain-responder-adr-resource-method-representation-rmr-model-2-mvc2-game-development-engine>)
 
-[Gateway](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>) \(adapter\)
+[Gateway](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository>) \(adapter\)
 
 [Gateway Aggregation](<Orchestrator#api-composer-remote-facade-gateway-aggregation-composed-message-processor-scatter-gather-mapreduce>)
 
@@ -224,7 +232,7 @@
 
 [Half\-Sync/Half\-Async](<Monolith#inexact-half-synchalf-async-coroutines-or-fibers>)
 
-[Hardware Abstraction Layer](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>) \(HAL\)
+[Hardware Abstraction Layer](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository>) \(HAL\)
 
 [Hexagonal Architecture](<Hexagonal Architecture>)
 
@@ -292,7 +300,7 @@
 
 [Message Bus](<Middleware#message-bus>) \(as Middleware\)
 
-[Message Translator](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>) \(adapter\)
+[Message Translator](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository>) \(adapter\)
 
 [Messaging Grid](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) \(Space\-Based Architecture\)
 
@@ -330,7 +338,11 @@
 
 [Monolith](<Monolith>)
 
+[Monolithic Architecture](<Monolith>)
+
 [Monolithic Service](<Services#monolithic-service>)
+
+[Multitenancy](<Shards#persistent-slice-sharding-shards-partitions-multitenancy-cells-amazon-definition>)
 
 [Multitier Architecture](<Layers>)
 
@@ -358,11 +370,11 @@
 
 [Onion Architecture](<Hexagonal Architecture#ddd-style-hexagonal-architecture-onion-architecture-clean-architecture>)
 
-[Open Host Service](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>)
+[Open Host Service](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository>)
 
 [Operating System](<Microkernel#operating-system>)
 
-[Operating System Abstraction Layer](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>) \(OSAL or OAL\)
+[Operating System Abstraction Layer](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository>) \(OSAL or OAL\)
 
 [Orchestrated Saga](<Orchestrator#orchestrated-saga-saga-orchestrator-saga-execution-component-transaction-script-coordinator>)
 
@@ -374,7 +386,7 @@
 
 [Orchestrator of Orchestrators](<Hierarchy#top-down-hierarchy-orchestrator-of-orchestrators-presentation-abstraction-control-pac-hierarchical-model-view-controller-hmvc>)
 
-[Partition](<Shards#persistent-slice-sharding-shards-partitions-cells-amazon-definition>)
+[Partition](<Shards#persistent-slice-sharding-shards-partitions-multitenancy-cells-amazon-definition>)
 
 [Peer\-to\-Peer Networks](<Mesh#peer-to-peer-networks>)
 
@@ -384,7 +396,7 @@
 
 [Pipes and Filters](<Pipeline#pipes-and-filters-workflow-system>)
 
-[Platform Abstraction Layer](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>) \(PAL\)
+[Platform Abstraction Layer](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository>) \(PAL\)
 
 [Plug\-In Architecture](<Plugins>)
 
@@ -406,7 +418,7 @@
 
 [Proxy](<Proxy>)
 
-[Published Language](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>)
+[Published Language](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository>)
 
 [Query Service](<Polyglot Persistence#query-service-front-controller-data-warehouse-data-lake-aggregate-data-product-quantum-dpq-of-data-mesh>)
 
@@ -418,7 +430,7 @@
 
 [\(Re\)Actor\-with\-Extractors](<Monolith#inexact-reactor-with-extractors-phased-processing>)
 
-[Read\-Only Replica](<Polyglot Persistence#read-only-replica>)
+[Read\-Only Replicas](<Polyglot Persistence#read-only-replicas>)
 
 [Read\-Through Cache](<Proxy#response-cache-read-through-cache-write-through-cache-write-behind-cache-cache-caching-layer-distributed-cache-replicated-cache>)
 
@@ -434,7 +446,7 @@
 
 [Reporting Database](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>)
 
-[Repository](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>)
+[Repository](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository>)
 
 [Request Hedging](<Shards#persistent-copy-replica>)
 
@@ -482,7 +494,7 @@
 
 [Services of Services](<Hierarchy#in-depth-hierarchy-cell-based-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services>)
 
-[Sharding](<Shards#persistent-slice-sharding-shards-partitions-cells-amazon-definition>) \(persistent slices of data\)
+[Sharding](<Shards#persistent-slice-sharding-shards-partitions-multitenancy-cells-amazon-definition>) \(persistent slices of data\)
 
 [Sharding Proxy](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>)
 

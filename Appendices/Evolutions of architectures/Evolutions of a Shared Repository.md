@@ -14,7 +14,7 @@ Once a database appears, it is unlikely to go away\. I see the following evoluti
 </a>
 </div>
 
-<ins>Patterns</ins>: [Sharding](<Shards#persistent-slice-sharding-shards-partitions-cells-amazon-definition>) \([Shards](<Shards>)\), [Shared Repository](<Shared Repository>), maybe [Sharding Proxy](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>)\.
+<ins>Patterns</ins>: [Sharding](<Shards#persistent-slice-sharding-shards-partitions-multitenancy-cells-amazon-definition>) \([Shards](<Shards>)\), [Shared Repository](<Shared Repository>), maybe [Sharding Proxy](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>)\.
 
 <ins>Goal</ins>: increase capacity and performance of the database\.
 
@@ -124,7 +124,7 @@ If the data clearly follows subdomains, it may be possible to subdivide it accor
 
 <ins>Prerequisite</ins>: there are diverse data types or patterns of data access\.
 
-It is very likely that you can either use [*specialized databases*](<Polyglot Persistence#specialized-databases>) for various data types or deploy [*read\-only replicas*](<Polyglot Persistence#read-only-replica>) of your data for analytics\.
+It is very likely that you can either use [*specialized databases*](<Polyglot Persistence#specialized-databases>) for various data types or deploy [*read\-only replicas*](<Polyglot Persistence#read-only-replicas>) of your data for analytics\.
 
 <ins>Pros</ins>:
 

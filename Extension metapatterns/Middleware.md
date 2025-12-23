@@ -18,11 +18,11 @@
 
 The following combined patterns include *Middleware*:
 
-- \(with [*Adapters*](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>)\) Message Bus \[[EIP](<Books referenced#eip>)\],
-- \(with [*Proxies*](<Proxy>)\) Service Mesh \[[FSA](<Books referenced#fsa>), [MP](<Books referenced#mp>)\],
-- \(with an [*Orchestrator*](<Orchestrator>)\) Event Mediator \[[FSA](<Books referenced#fsa>)\],
 - \(with a [*Shared Repository*](<Shared Repository>)\) Persistent Event Log / Shared Event Store,
-- \(with an [*Orchestrator*](<Orchestrator>) and [*Adapters*](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>)\) [Enterprise Service Bus](https://www.confluent.io/learn/enterprise-service-bus/) \(ESB\) \[[FSA](<Books referenced#fsa>)\]\.
+- \(with [*Proxies*](<Proxy>)\) Service Mesh \[[FSA](<Books referenced#fsa>), [MP](<Books referenced#mp>)\],
+- \(with [*Adapters*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository>)\) Message Bus \[[EIP](<Books referenced#eip>)\],
+- \(with an [*Orchestrator*](<Orchestrator>)\) Event Mediator \[[FSA](<Books referenced#fsa>)\],
+- \(with an [*Orchestrator*](<Orchestrator>) and [*Adapters*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository>)\) [Enterprise Service Bus](https://www.confluent.io/learn/enterprise-service-bus/) \(ESB\) \[[FSA](<Books referenced#fsa>)\]\.
 
 
 <ins>Structure:</ins> A low\-level layer that provides connectivity\.
@@ -63,7 +63,7 @@ Each service depends both on the *Middleware* and on the API of every service it
 </a>
 </div>
 
-You may decide to use an [*Anticorruption Layer*](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>) \[[DDD](<Books referenced#ddd>)\] over your *Middleware* just in case you may need to change its vendor in the future\.
+You may decide to use an [*Anticorruption Layer*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository>) \[[DDD](<Books referenced#ddd>)\] over your *Middleware* just in case you may need to change its vendor in the future\.
 
 ### Applicability
 
@@ -159,41 +159,7 @@ The last configuration is simpler but features a single point of failure unless 
 
 ## Examples of merging Middleware and other metapatterns
 
-There are several patterns which extend *Middleware* with other functions: 
-
-### Message Bus
-
-<div align="center">
-<a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Message%20Bus.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Message%20Bus.png" alt="Message Bus" loading="lazy" width=100%/>
-</a>
-</div>
-
-A *Message Bus* \[[EIP](<Books referenced#eip>)\] employs one or more [*Adapters*](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>) per service to let the services intercommunicate even if they differ in protocols\. That helps to integrate legacy services without much change to their code but it degrades overall performance as up to two protocol translations per message are involved\.
-
-### Service Mesh
-
-<div align="center">
-<a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Microservices.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Microservices.png" alt="Microservices" loading="lazy" width=100%/>
-</a>
-</div>
-
-*Service Mesh* \[[FSA](<Books referenced#fsa>), [MP](<Books referenced#mp>)\] is a smart [*Mesh*](<Mesh>)\-based *Middleware* that manages service instances and employs at least one co\-located [*Proxy*](<Proxy>) \(called [*Sidecar*](<Proxy#on-the-system-side-sidecar>) \[[DDS](<Books referenced#dds>)\]\) per service instance deployed\. The *Sidecars* may provide protocol translation and cover cross\-cutting concerns such as encryption or logging\. They make a good place for shared libraries\.
-
-The internals of [*Service Mesh*](<Mesh#service-mesh>) are discussed in the [*Mesh* chapter](<Mesh>)\.
-
-### Event Mediator
-
-<div align="center">
-<a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Event%20Mediator.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Event%20Mediator.png" alt="Event Mediator" loading="lazy" width=100%/>
-</a>
-</div>
-
-*Event Mediator* \[[FSA](<Books referenced#fsa>)\], which pervades both [*Event\-Driven Architecture*s](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>) and [*Nanoservices*](<Pipeline#function-as-a-service-faas-nanoservices-pipelined>), melds a *Middleware* \(used for delivery of messages\) and an [*Orchestrator*](<Orchestrator>) \(that coordinates high\-level use cases\)\. A message arrives to a service and is responded to without any explicit component on the service’s side – it appears *out of thin Middleware* which implements the entire integration logic\.
-
-Slightly more details on the *Event Mediator* are [provided in the *Orchestrator* chapter](<Orchestrator#event-mediator>)\.
+There are several patterns which extend *Middleware* with other functions:
 
 ### Persistent Event Log, Shared Event Store
 
@@ -207,6 +173,40 @@ When a *Middleware* persists messages, it takes on the function \(and drawbacks\
 
 This pattern is detailed in the [*Combined Component* chapter](<Combined Component#persistent-event-log-shared-event-store>)\.
 
+### Service Mesh
+
+<div align="center">
+<a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Microservices.png">
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Microservices.png" alt="Microservices" loading="lazy" width=100%/>
+</a>
+</div>
+
+*Service Mesh* \[[FSA](<Books referenced#fsa>), [MP](<Books referenced#mp>)\] is a smart [*Mesh*](<Mesh>)\-based *Middleware* that manages service instances and employs at least one co\-located [*Proxy*](<Proxy>) \(called [*Sidecar*](<Proxy#on-the-system-side-sidecar>) \[[DDS](<Books referenced#dds>)\]\) per service instance deployed\. The *Sidecars* may provide protocol translation and cover cross\-cutting concerns such as encryption or logging\. They make a good place for shared libraries\.
+
+The internals of [*Service Mesh*](<Mesh#service-mesh>) are discussed in the [*Mesh* chapter](<Mesh>)\.
+
+### Message Bus
+
+<div align="center">
+<a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Message%20Bus.png">
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Message%20Bus.png" alt="Message Bus" loading="lazy" width=100%/>
+</a>
+</div>
+
+A *Message Bus* \[[EIP](<Books referenced#eip>)\] employs one or more [*Adapters*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository>) per service to let the services intercommunicate even if they differ in protocols\. That helps to integrate legacy services without much change to their code but it degrades overall performance as up to two protocol translations per message are involved\.
+
+### Event Mediator
+
+<div align="center">
+<a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Event%20Mediator.png">
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Event%20Mediator.png" alt="Event Mediator" loading="lazy" width=100%/>
+</a>
+</div>
+
+*Event Mediator* \[[FSA](<Books referenced#fsa>)\], which pervades both [*Event\-Driven Architecture*s](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>) and [*Nanoservices*](<Pipeline#function-as-a-service-faas-nanoservices-pipelined>), melds a *Middleware* \(used for delivery of messages\) and an [*Orchestrator*](<Orchestrator>) \(that coordinates high\-level use cases\)\. A message arrives to a service and is responded to without any explicit component on the service’s side – it appears *out of thin Middleware* which implements the entire integration logic\.
+
+Slightly more details on the *Event Mediator* are [provided in the *Orchestrator* chapter](<Orchestrator#event-mediator>)\.
+
 ### Enterprise Service Bus \(ESB\)
 
 <div align="center">
@@ -215,7 +215,7 @@ This pattern is detailed in the [*Combined Component* chapter](<Combined Compone
 </a>
 </div>
 
-[*Enterprise Service Bus*](https://www.confluent.io/learn/enterprise-service-bus/) \(*ESB*\) \[[FSA](<Books referenced#fsa>)\] is a mixture of *Message Bus* and *Event Mediator*\. A *ESB* blends a *Middleware* and an [*Orchestrator*](<Orchestrator>) and adds an [*Adapter*](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>) per service as a topping\. It emerged to connect components that originated in incompatible networks of organizations that had been acquired by a corporation\.
+[*Enterprise Service Bus*](https://www.confluent.io/learn/enterprise-service-bus/) \(*ESB*\) \[[FSA](<Books referenced#fsa>)\] is a mixture of *Message Bus* and *Event Mediator*\. A *ESB* blends a *Middleware* and an [*Orchestrator*](<Orchestrator>) and adds an [*Adapter*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository>) per service as a topping\. It emerged to connect components that originated in incompatible networks of organizations that had been acquired by a corporation\.
 
 See the [chapter about *Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)#enterprise-soa>)\.
 
