@@ -15,7 +15,7 @@
 
 <ins>Structure:</ins> Subdomain services divided into layers\.
 
-<ins>Type:</ins> Implementation of [*Services*](<Services>), [*Pipeline*](<Pipeline>) or [*Monolith*](<Monolith>), correspondingly\.
+<ins>Type:</ins> Implementation of [*Services*](<Services>), [*Pipeline*](<Pipeline>) or [*Monolith*](<Monolith>), respectively\.
 
 *Layered Services* is an umbrella architecture for common implementations of systems of [*Services*](<Services>)\. It does not introduce any special features as layers are completely encapsulated by the service which they belong to\. Still, as the services may communicate at different layers, there are a couple of things to learn by exploring the subject matter\.
 
@@ -34,7 +34,7 @@ Remarkable features of *Layered Services* include:
 </a>
 </div>
 
-- The option to establish additional communication channels between lower layers in order to drive [*CQRS*](#command-query-responsibility-segregation-cqrs) databases \([read/write replicas](<Polyglot Persistence#read-only-replica>) of the same database\) or [*CQRS Views*](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>) \(cached subsets of data from other services\) \[[MP](<Books referenced#mp>)\]\.
+- The option to establish additional communication channels between lower layers in order to drive [*CQRS*](#command-query-responsibility-segregation-cqrs) databases \([read/write replicas](<Polyglot Persistence#read-only-replicas>) of the same database\) or [*CQRS Views*](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>) \(cached subsets of data from other services\) \[[MP](<Books referenced#mp>)\]\.
 
 
 <div align="center">

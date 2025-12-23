@@ -61,7 +61,7 @@ If your system’s development [is finished](<Architecture and product life cycl
 
 <ins>Goal</ins>: scale the system\.
 
-<ins>Prerequisite</ins>: some layers are [stateless](<Shards#stateless-pool-instances-replicated-stateless-services-work-queue-lambdas>) or limited to the [data of a single client](<Shards#temporary-state-create-on-demand>)\.
+<ins>Prerequisite</ins>: some layers are [stateless](<Shards#stateless-pool-instances-replicated-stateless-services-work-queue-lambdas>) or limited to the [data of a single client](<Shards#temporary-state-create-on-demand-actors>)\.
 
 Multiple instances or layers can be created, with their number and deployment [varying from layer to layer](<Forces, asynchronicity, and distribution#distribution>)\. That may work seamlessly if each instance of the layer which receives an event which can start a use case knows the instance of the next layer to communicate to\. Otherwise you will need a *Load Balancer*\.
 
@@ -97,7 +97,7 @@ Multiple instances or layers can be created, with their number and deployment [v
 
 <ins>Prerequisite</ins>: there are isolated use cases for or subsets of the data\.
 
-If you have separated *commands* \(write requests\) from *queries* \(read requests\), you can serve the queries with [read\-only replicas](<Polyglot Persistence#read-only-replica>) of the database while the main database is reserved for the commands\.
+If you have separated *commands* \(write requests\) from *queries* \(read requests\), you can serve the queries with [read\-only replicas](<Polyglot Persistence#read-only-replicas>) of the database while the main database is reserved for the commands\.
 
 If your types of data or data processing algorithms vary, you may deploy several [specialized databases](<Polyglot Persistence#specialized-databases>), each matching a subset of your needs\. That lets you achieve the best performance in widely diverging cases\.
 

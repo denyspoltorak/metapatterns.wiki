@@ -117,7 +117,7 @@ The layers of *SOA* are:
 A huge business may build *SOA* of [*Cells*](<Services#cell-wso2-definition-service-of-services-domain-uber-definition-cluster>) \(called *Domains*\) instead of plain [*Services*](<Services>)\. That greatly simplifies:
 
 - administration \(by reducing the number of components at the system level – Uber [packed](https://www.uber.com/blog/microservice-architecture/) 2200 [*Microservices*](<Services#microservices>) into 70 *Domains*\),
-- refactoring of individual subsystems \(which are isolated behind [*Cell Gateways*](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>)\),
+- refactoring of individual subsystems \(which are isolated behind [*Cell Gateways*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository>)\),
 - development of business logic \(as programmers need to learn much fewer interfaces of components they rely on\)\.
 
 
@@ -175,7 +175,7 @@ Afterwards you may deal with the remaining orchestration\. The idea is to move t
 </a>
 </div>
 
-Still another step is unbundling the [*Middleware*](<Middleware>), which supports multiple protocols via [*Adapters*](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>):
+Still another step is unbundling the [*Middleware*](<Middleware>), which supports multiple protocols via [*Adapters*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository>):
 
 - If you have a [*Service Mesh*](<Mesh#service-mesh>), an *Adapter* may be put to a [*Sidecar*](<Proxy#on-the-system-side-sidecar>) \[[DDS](<Books referenced#dds>)\]\.
 - Otherwise there is an option of a [*hierarchical Middleware*](<Hierarchy#bottom-up-hierarchy-bus-of-buses-network-of-networks>) \(*Bus of Buses*\) if closely related components share protocols\.

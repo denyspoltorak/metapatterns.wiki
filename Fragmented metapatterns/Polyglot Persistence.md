@@ -14,20 +14,20 @@
 
 Independent storage:
 
-- Specialized Databases,
 - Private and Shared Databases,
+- Specialized Databases,
 - Data File / Content Delivery Network \(CDN\)\.
 
 
 Derived storage:
 
-- Read\-Only Replica,
-- [Reporting Database](https://martinfowler.com/bliki/ReportingDatabase.html) / CQRS View Database \[[MP](<Books referenced#mp>)\] / Event\-Sourced View \[[DEDS](<Books referenced#deds>)\] / Source\-Aligned \(Native\) Data Product Quantum \(DPQ\) of Data Mesh \[[SAHP](<Books referenced#sahp>)\],
+- Read\-Only Replicas,
+- Database Cache / [Cache\-Aside](https://www.enjoyalgorithms.com/blog/cache-aside-caching-strategy),
 - [Memory Image](https://martinfowler.com/bliki/MemoryImage.html) / Materialized View \[[DDIA](<Books referenced#ddia>)\],
+- [Reporting Database](https://martinfowler.com/bliki/ReportingDatabase.html) / CQRS View Database \[[MP](<Books referenced#mp>)\] / Event\-Sourced View \[[DEDS](<Books referenced#deds>)\] / Source\-Aligned \(Native\) Data Product Quantum \(DPQ\) of Data Mesh \[[SAHP](<Books referenced#sahp>)\],
 - Query Service \[[MP](<Books referenced#mp>)\] / Front Controller \[[SAHP](<Books referenced#sahp>) but [not](<Ambiguous patterns#front-controller>) [PEAA](<Books referenced#peaa>)\] / Data Warehouse \[[SAHP](<Books referenced#sahp>)\] / Data Lake \[[SAHP](<Books referenced#sahp>)\] / Aggregate Data Product Quantum \(DPQ\) of Data Mesh \[[SAHP](<Books referenced#sahp>)\],
 - External Search Index,
-- Historical Data / [Data Archiving](https://www.datacore.com/glossary/what-is-data-archiving/),
-- Database Cache / [Cache\-Aside](https://www.enjoyalgorithms.com/blog/cache-aside-caching-strategy)\.
+- Historical Data / [Data Archiving](https://www.datacore.com/glossary/what-is-data-archiving/)\.
 
 
 <ins>Structure:</ins> A layer of data services used by higher\-level components\.
@@ -50,7 +50,7 @@ You can choose a dedicated technology for each kind of data or pattern of data a
 *Polyglot Persistence* aims at improving performance through the following means:
 
 - Optimize for [specific data use cases](#specialized-databases)\. It is impossible for a single database to be good at everything\.
-- Redirect read traffic to [read\-only database *replicas*](#read-only-replica)\. The write\-enabled *leader* database then processes only the write requests\.
+- Redirect read traffic to [read\-only database *replicas*](#read-only-replicas)\. The write\-enabled *leader* database then processes only the write requests\.
 - [*Cache* any frequently used data](#database-cache-cache-aside) in a fast in\-memory database to let the majority of client requests be served without hitting the slower persistent storage\.
 - Build a [*view* of the states of other services](#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh) in the system to avoid querying them\.
 - Maintain an external [*index*](#external-search-index) or [*Memory Image*](#memory-image-materialized-view) for use with tasks that don’t need the history of changes\.
@@ -74,7 +74,7 @@ In general, each service depends on all of the databases which it uses\. There m
 
 *Polyglot Persistence* <ins>helps</ins>:
 
-- *High load and low latency projects\.* [*Specialized Databases*](#specialized-databases) shine when given fitting tasks\. [*Caching*](#database-cache-cache-aside) and [*Read\-Only Replicas*](#read-only-replica) take the load off the main database\. [*External Search Indices*](#external-search-index) save the day\.
+- *High load and low latency projects\.* [*Specialized Databases*](#specialized-databases) shine when given fitting tasks\. [*Caching*](#database-cache-cache-aside) and [*Read\-Only Replicas*](#read-only-replicas) take the load off the main database\. [*External Search Indices*](#external-search-index) save the day\.
 - *Event sourcing\.* [*Materialized Views*](#memory-image-materialized-view) maintain the current states of the system’s components\.
 - *Conflicting forces*\. An instance of a stateless service inherits many of the qualities of the database which it accesses for any given request it is processing\. When there are several databases, the qualities of a service instance may vary from request to request,depending on which database is involved\.
 
@@ -105,16 +105,6 @@ In general, each service depends on all of the databases which it uses\. There m
 
 Many cases of *Polyglot Persistence* use multiple datastores just because there is no single technology that matches all the application’s needs\. The databases used are filled with different subsets of the system’s data:
 
-### Specialized Databases
-
-<div align="center">
-<a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/PP%20-%20Specialized.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/PP%20-%20Specialized.png" alt="PP - Specialized" loading="lazy" width=100%/>
-</a>
-</div>
-
-Databases [vary in their optimal use cases](https://www.jamesserra.com/archive/2015/07/what-is-polyglot-persistence/)\. You can employ several different databases to achieve the best performance for each kind of data that you persist\.
-
 ### Private and Shared Databases
 
 <div align="center">
@@ -124,6 +114,16 @@ Databases [vary in their optimal use cases](https://www.jamesserra.com/archive/2
 </div>
 
 If several services or shards become coupled through a subset of the system’s data, that subset can be put into a separate database which is accessible to all the participants\. All the other data remains private to the [shards](<Shards>) or [services](<Services>)\.
+
+### Specialized Databases
+
+<div align="center">
+<a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/PP%20-%20Specialized.png">
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/PP%20-%20Specialized.png" alt="PP - Specialized" loading="lazy" width=100%/>
+</a>
+</div>
+
+Databases [vary in their optimal use cases](https://www.jamesserra.com/archive/2015/07/what-is-polyglot-persistence/)\. You can employ several different databases to achieve the best performance for each kind of data that you persist\.
 
 ### Data File, Content Delivery Network \(CDN\)
 
@@ -137,7 +137,7 @@ Some data is happy to stay in files\. Web frameworks load web page templates fro
 
 ## Variants with derived storage
 
-In other cases there is a single writable database \(*system of record* \[[DDIA](<Books referenced#ddia>)\]\) which is the main *source of truth* from which the other databases are derived\. The primary reason to use several databases is to [relieve the main database of read requests](#read-only-replica) and maybe support some additional qualities: special kinds of queries, aggregation for [*materialized*](#memory-image-materialized-view) and [*CQRS views*](#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh), full text search for [*text indices*](#external-search-index), huge dataset size for [*historical data*](#historical-data-data-archiving) or low latency for an [*in\-memory cache*](#database-cache-cache-aside)\.
+In other cases there is a single writable database \(*system of record* \[[DDIA](<Books referenced#ddia>)\]\) which is the main *source of truth* from which the other databases are derived\. The primary reason to use several databases is to [relieve the main database of read requests](#read-only-replicas) and maybe support some additional qualities: special kinds of queries, aggregation for [*materialized*](#memory-image-materialized-view) and [*CQRS views*](#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh), full text search for [*text indices*](#external-search-index), huge dataset size for [*historical data*](#historical-data-data-archiving) or low latency for an [*in\-memory cache*](#database-cache-cache-aside)\.
 
 The updates to the derived databases may come from:
 
@@ -153,15 +153,37 @@ The updates to the derived databases may come from:
 </a>
 </div>
 
-### Read\-Only Replica
+### Read\-Only Replicas
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Read-only%20Replica.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Read-only%20Replica.png" alt="Read-only Replica" loading="lazy" width=71%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Read-only%20Replica.png" alt="Read-only Replica" loading="lazy" width=75%/>
 </a>
 </div>
 
 Multiple instances of the database are deployed and one of them is the *leader* \[[DDIA](<Books referenced#ddia>)\] instance which processes all writes to the system’s data\. The changes are then replicated to the other instances \(via [*Change Data Capture*](https://www.dremio.com/wiki/change-data-capture/) \(*CDC*\)\) which are used for read requests\. Distributing workload over multiple instances increases maximum read throughput which the system is capable of, as the database is usually the system’s bottleneck\. Having several running [*replicas*](<Shards#persistent-copy-replica>) greatly improves reliability and allows for nearly instant recovery of database failures as any replica may quickly be promoted to the leader role to serve write traffic\.
+
+### Database Cache, Cache\-Aside
+
+<div align="center">
+<a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Cache-Aside.png">
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Cache-Aside.png" alt="Cache-Aside" loading="lazy" width=84%/>
+</a>
+</div>
+
+Database queries are resource\-heavy while databases scale only to a limited extent\. That means that a highly loaded system benefits from bypassing its main database with as many queries as possible, that is usually achieved by storing recent queries and their results in an in\-memory database \([*Cache\-Aside*](https://www.enjoyalgorithms.com/blog/cache-aside-caching-strategy)\)\. Each incoming query is first looked for in the fast cache, and if it is found then you are lucky to get the result immediately without having to consult the main database\.
+
+Keeping the cache consistent with the main database is the hard part\. There are quite a few strategies \(some of them treat the [cache as a *Proxy*](<Proxy#response-cache-read-through-cache-write-through-cache-write-behind-cache-cache-caching-layer-distributed-cache-replicated-cache>) for the database\): [write\-through](https://www.enjoyalgorithms.com/blog/write-through-caching-strategy), [write\-behind](https://www.enjoyalgorithms.com/blog/write-behind-caching-pattern), [write\-around](https://www.enjoyalgorithms.com/blog/write-around-caching-pattern) and [refresh\-ahead](https://www.enjoyalgorithms.com/blog/refresh-ahead-caching-pattern)\.
+
+### Memory Image, Materialized View
+
+<div align="center">
+<a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Memory%20Image.png">
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Memory%20Image.png" alt="Memory Image" loading="lazy" width=100%/>
+</a>
+</div>
+
+*Event sourcing* \(of [*Event\-Driven Architecture*](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>) or [*Microservices*](<Services#microservices>)\) is all about changes\. A service persists only *changes* to its data instead of the *current* data\. As a result, the service needs to aggregate its history into a [*Memory Image*](https://martinfowler.com/bliki/MemoryImage.html) \(*Materialized View* \[[DDIA](<Books referenced#ddia>)\]\) by loading a snapshot and replaying any further events to rebuild its current state \(which other architectural styles store in databases\) and start operating\.
 
 ### Reporting Database, CQRS View Database, Event\-Sourced View, Source\-Aligned \(Native\) Data Product Quantum \(DPQ\) of Data Mesh
 
@@ -174,16 +196,6 @@ Multiple instances of the database are deployed and one of them is the *leader* 
 It is common wisdom that a database is good for either *OLTP* \(transactions\) or *OLAP* \(queries\)\. Here we have two databases: one optimized for commands \(write traffic protected with transactions\) and another one for complex analytical queries\. The databases differ at least in schema \(OLAP schema is optimized for queries\) and often vary in type \(e\.g\. SQL vs NoSQL\)\.
 
 A [*Reporting Database*](https://martinfowler.com/bliki/ReportingDatabase.html) \(or *Source\-Aligned \(Native\) Data Product Quantum* of [*Data Mesh*](<Pipeline#data-mesh>) \[[SAHP](<Books referenced#sahp>)\]\) derives its data from a write\-enabled database in the same subsystem \(service\) while a *CQRS View* \[[MP](<Books referenced#mp>)\] or *Event\-Sourced View* \[[DEDS](<Books referenced#deds>)\] is fed a stream of events from another service from which it filters the data relevant to its owner\. This way a *CQRS View* lets its owner service query \(its replica of\) the data that originally belonged to other services\.
-
-### Memory Image, Materialized View
-
-<div align="center">
-<a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Memory%20Image.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Memory%20Image.png" alt="Memory Image" loading="lazy" width=100%/>
-</a>
-</div>
-
-*Event sourcing* \(of [*Event\-Driven Architecture*](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>) or [*Microservices*](<Services#microservices>)\) is all about changes\. A service persists only *changes* to its data instead of the *current* data\. As a result, the service needs to aggregate its history into a [*Memory Image*](https://martinfowler.com/bliki/MemoryImage.html) \(*Materialized View* \[[DDIA](<Books referenced#ddia>)\]\) by loading a snapshot and replaying any further events to rebuild its current state \(which other architectural styles store in databases\) and start operating\.
 
 ### Query Service, Front Controller, Data Warehouse, Data Lake, Aggregate Data Product Quantum \(DPQ\) of Data Mesh
 
@@ -218,18 +230,6 @@ Some domains require a kind of search which is not naturally supported by ordina
 </div>
 
 It is common to store the history of sales in a database\. However, once a month or two has passed, it is very unlikely that the historical records will ever be edited\. And though they are queried on very rare occasions, like audits, they still slow down your database\. Some businesses offload any data older than a couple of months to a cheaper [*archive storage*](https://www.datacore.com/glossary/what-is-data-archiving/) which does not allow changes to the data and has limited query capabilities in order to keep the main datasets small and fast\.
-
-### Database Cache, Cache\-Aside
-
-<div align="center">
-<a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Cache-Aside.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Cache-Aside.png" alt="Cache-Aside" loading="lazy" width=80%/>
-</a>
-</div>
-
-Database queries are resource\-heavy while databases scale only to a limited extent\. That means that a highly loaded system benefits from bypassing its main database with as many queries as possible, that is usually achieved by storing recent queries and their results in an in\-memory database \([*Cache\-Aside*](https://www.enjoyalgorithms.com/blog/cache-aside-caching-strategy)\)\. Each incoming query is first looked for in the fast cache, and if it is found then you are lucky to get the result immediately without having to consult the main database\.
-
-Keeping the cache consistent with the main database is the hard part\. There are quite a few strategies \(some of them treat the [cache as a *Proxy*](<Proxy#response-cache-read-through-cache-write-through-cache-write-behind-cache-cache-caching-layer-distributed-cache-replicated-cache>) for the database\): [write\-through](https://www.enjoyalgorithms.com/blog/write-through-caching-strategy), [write\-behind](https://www.enjoyalgorithms.com/blog/write-behind-caching-pattern), [write\-around](https://www.enjoyalgorithms.com/blog/write-around-caching-pattern) and [refresh\-ahead](https://www.enjoyalgorithms.com/blog/refresh-ahead-caching-pattern)\.
 
 ## Evolutions
 

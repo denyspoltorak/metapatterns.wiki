@@ -10,11 +10,11 @@ The most common modifications to a [system of *Services*](<Services>) involve su
 Those layers may also be merged into [*Combined Components*](<Combined Component>):
 
 - [*Message Bus*](<Combined Component#message-bus>) is a [*Middleware*](<Middleware>) that supports multiple protocols\.
-- [*API Gateway*](<Combined Component#api-gateway>) combines [*Gateway*](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>) \(a kind of [*Proxy*](<Proxy>)\) and [*Orchestrator*](<Orchestrator>)\.
+- [*API Gateway*](<Combined Component#api-gateway>) combines [*Gateway*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository>) \(a kind of [*Proxy*](<Proxy>)\) and [*Orchestrator*](<Orchestrator>)\.
 - [*Event Mediator*](<Combined Component#event-mediator>) is an [*orchestrating*](<Orchestrator>) [*Middleware*](<Middleware>)\.
 - [*Shared Event Store*](<Combined Component#persistent-event-log-shared-event-store>) combines [*Middleware*](<Middleware>) and [*Shared Repository*](<Shared Repository>)\.
 - [*Enterprise Service Bus \(ESB\)*](<Combined Component#enterprise-service-bus-esb>) is an [*orchestrating*](<Orchestrator>) [*Message Bus*](<Combined Component#message-bus>)\.
-- [*Space\-Based Architecture*](<Combined Component#middleware-of-space-based-architecture>) employs all the four layers: [*Gateway*](<Proxy#adapter-anticorruption-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-hardware-abstraction-layer-hal-operating-system-abstraction-layer-osal-platform-abstraction-layer-pal-database-abstraction-layer-dbal-or-dal-database-access-layer-data-mapper-repository>), [*Orchestrator*](<Orchestrator>), [*Shared Repository*](<Shared Repository>) and [*Middleware*](<Middleware>)\.
+- [*Space\-Based Architecture*](<Combined Component#middleware-of-space-based-architecture>) employs all the four layers: [*Gateway*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository>), [*Orchestrator*](<Orchestrator>), [*Shared Repository*](<Shared Repository>) and [*Middleware*](<Middleware>)\.
 
 
 ## Add a Middleware

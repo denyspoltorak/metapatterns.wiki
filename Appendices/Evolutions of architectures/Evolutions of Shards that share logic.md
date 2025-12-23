@@ -97,7 +97,7 @@ When a high\-level scenario uses multiple shards \([*Scatter\-Gather* and *MapRe
 
 - [*Shard* or *replicate* the *Orchestrator*](<Orchestrator#scaled>) to support higher load and to remain online if it fails\.
 - *Persist* the *Orchestrator* \(give it a dedicated database\) to make sure that it does not leave half\-committed transactions upon failure\.
-- *Divide* the *Orchestrator* [into *Backends for Frontends*](<Evolutions of Layers to gain flexibility#divide-the-orchestration-layer-into-backends-for-frontends>) or a [*SOA*\-style layer](<Orchestrator#a-service-per-use-case-soa-style>) if you have multiple kinds of clients or workflows, correspondingly\.
+- *Divide* the *Orchestrator* [into *Backends for Frontends*](<Evolutions of Layers to gain flexibility#divide-the-orchestration-layer-into-backends-for-frontends>) or a [*SOA*\-style layer](<Orchestrator#a-service-per-use-case-soa-style>) if you have multiple kinds of clients or workflows, respectively\.
 
 
 | \<\< [Evolutions of Shards that share data](<Evolutions of Shards that share data>) | ^ [Evolutions of architectures](<Evolutions of architectures>) ^ | [Evolutions of Layers that make more layers](<Evolutions of Layers that make more layers>) \>\> |

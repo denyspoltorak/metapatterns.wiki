@@ -57,7 +57,7 @@ Other forces predominantly push you towards merging all your code and data toget
 And there are forces that try to keep your code fragmented:
 
 - *Variability* – if your project needs to satisfy many [conflicting requirements](<Forces, asynchronicity, and distribution>), it is very hard to achieve that with a uniform codebase running in a single process\.
-- *Location* – you may need to run parts of your system on [its end users’ devices](<Forces, asynchronicity, and distribution#distribution>), in [regional data centers](<Shards#persistent-slice-sharding-shards-partitions-cells-amazon-definition>), or even on [specialized hardware](<Microkernel#autosar-classic-platform>)\.
+- *Location* – you may need to run parts of your system on [its end users’ devices](<Forces, asynchronicity, and distribution#distribution>), in [regional data centers](<Shards#persistent-slice-sharding-shards-partitions-multitenancy-cells-amazon-definition>), or even on [specialized hardware](<Microkernel#autosar-classic-platform>)\.
 - *Organizational structure* – according to [Conway’s law](https://en.wikipedia.org/wiki/Conway%27s_law), forcing everyone to work on a shared component is among the top team performance killers, especially when time zone differences are involved\.
 
 
