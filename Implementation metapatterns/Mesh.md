@@ -10,7 +10,9 @@
 
 <ins>Aspects:</ins> those of [*Middleware*](<Middleware>)\.
 
-<ins>Variants:</ins> *Meshes* vary greatly\. Examples include:
+<ins>Variants:</ins> *Meshes* vary greatly\. 
+
+<ins>Examples:</ins>
 
 - [Peer\-to\-Peer Networks](https://en.wikipedia.org/wiki/Peer-to-peer),
 - Leaf\-Spine Architecture / [Spine\-Leaf Architecture](https://www.geeksforgeeks.org/spine-leaf-architecture/),

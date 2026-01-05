@@ -37,7 +37,11 @@ By function:
 - API Composer \[[MP](<Books referenced#mp>)\] / Remote Facade \[[PEAA](<Books referenced#peaa>)\] / [Gateway Aggregation](https://learn.microsoft.com/en-us/azure/architecture/patterns/gateway-aggregation) / Composed Message Processor \[[EIP](<Books referenced#eip>)\] / [Scatter\-Gather](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/scatter-gather.html) \[[EIP](<Books referenced#eip>), [DDS](<Books referenced#dds>)\] / [MapReduce](https://en.wikipedia.org/wiki/MapReduce) \[[DDS](<Books referenced#dds>)\],
 - Process Manager \[[EIP](<Books referenced#eip>), [LDDD](<Books referenced#lddd>)\] / Orchestrator \[[FSA](<Books referenced#fsa>)\], 
 - \(Orchestrated\) Saga \[[LDDD](<Books referenced#lddd>)\] / Saga Orchestrator \[[MP](<Books referenced#mp>)\] / [Saga Execution Component](https://www.cs.cornell.edu/andru/cs711/2002fa/reading/sagas.pdf) / Transaction Script \[[PEAA](<Books referenced#peaa>), [LDDD](<Books referenced#lddd>)\] / Coordinator \[[POSA3](<Books referenced#posa3>)\],
-- [Integration \(Micro\-\)Service](https://github.com/wso2/reference-architecture/blob/master/event-driven-api-architecture.md) / Application Service,
+- [Integration \(Micro\-\)Service](https://github.com/wso2/reference-architecture/blob/master/event-driven-api-architecture.md) / Application Service\.
+
+
+<ins>Examples</ins> of composite patterns: 
+
 - \(with a [*Gateway*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository>)\) API Gateway \[[MP](<Books referenced#mp>)\] / Microgateway, 
 - \(with a [*Middleware*](<Middleware>)\) Event Mediator \[[FSA](<Books referenced#fsa>)\], 
 - \(with a [*Middleware*](<Middleware>) and [*Adapters*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository>)\) Enterprise Service Bus \(ESB\) \[[FSA](<Books referenced#fsa>)\]\.
@@ -317,7 +321,7 @@ An [*Integration Service*](https://github.com/wso2/reference-architecture/blob/m
 
 Example: Order Service in \[[MP](<Books referenced#mp>)\] seems to fit the description\.
 
-## Variants of composite patterns
+## Examples of composite patterns
 
 Several composite patterns involve an *Orchestrator* and are dominated by its behavior:
 

@@ -16,9 +16,9 @@
 
 [Adapter](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository>)
 
-[Add\-ins](<Plugins>)
+[Add\-in](<Plugins#addin-or-add-in>) \(component\)
 
-[Addons](<Plugins#by-integration>)
+[Addon](<Plugins#inexact-addon-or-add-on>) \(component\)
 
 [Aggregate Data Product Quantum](<Polyglot Persistence#query-service-front-controller-data-warehouse-data-lake-aggregate-data-product-quantum-dpq-of-data-mesh>) \(Data Mesh\)
 
@@ -97,6 +97,8 @@
 [Cluster](<Services#cell-wso2-definition-service-of-services-domain-uber-definition-cluster>) \(group of services\)
 
 [Combined Component](<Combined Component>)
+
+[Command Line Interface](<Proxy#user-interface-presentation-layer-separated-presentation-command-line-interface-cli-graphical-user-interface-gui-frontend-human-machine-interface-hmi-man-machine-interface-mmi-operator-interface>) \(CLI\)
 
 [Command Query Responsibility Segregation](<Layered Services#command-query-responsibility-segregation-cqrs>) \(CQRS\)
 
@@ -200,7 +202,7 @@
 
 [Eventually Consistent Saga](<Orchestrator#orchestrated-saga-saga-orchestrator-saga-execution-component-transaction-script-coordinator>)
 
-[Extensions](<Plugins>)
+[Extension](<Plugins#extension>) \(component\)
 
 [External Search Index](<Polyglot Persistence#external-search-index>)
 
@@ -216,6 +218,8 @@
 
 [Front Controller](<Combined Component#front-controller>) \(query service of a pipeline\)
 
+[Frontend](<Proxy#user-interface-presentation-layer-separated-presentation-command-line-interface-cli-graphical-user-interface-gui-frontend-human-machine-interface-hmi-man-machine-interface-mmi-operator-interface>)
+
 [Full Proxy](<Proxy#full-proxy>)
 
 [Function as a Service](<Services#distributed-runtime-backend-actors>)
@@ -225,6 +229,8 @@
 [Gateway](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository>) \(adapter\)
 
 [Gateway Aggregation](<Orchestrator#api-composer-remote-facade-gateway-aggregation-composed-message-processor-scatter-gather-mapreduce>)
+
+[Graphical User Interface](<Proxy#user-interface-presentation-layer-separated-presentation-command-line-interface-cli-graphical-user-interface-gui-frontend-human-machine-interface-hmi-man-machine-interface-mmi-operator-interface>) \(GUI\)
 
 [Grid](<Mesh>)
 
@@ -245,6 +251,8 @@
 [Historical Data](<Polyglot Persistence#historical-data-data-archiving>)
 
 [Hooks](<Plugins#by-granularity>) \(Plugins\)
+
+[Human\-Machine Interface](<Proxy#user-interface-presentation-layer-separated-presentation-command-line-interface-cli-graphical-user-interface-gui-frontend-human-machine-interface-hmi-man-machine-interface-mmi-operator-interface>) \(HMI\)
 
 [Hypervisor](<Microkernel#virtualizer-hypervisor-container-orchestrator-distributed-runtime>)
 
@@ -283,6 +291,8 @@
 [Leaf\-Spine Architecture](<Mesh#leaf-spine-architecture-spine-leaf-architecture>)
 
 [Load Balancer](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>)
+
+[Man\-Machine Interface](<Proxy#user-interface-presentation-layer-separated-presentation-command-line-interface-cli-graphical-user-interface-gui-frontend-human-machine-interface-hmi-man-machine-interface-mmi-operator-interface>) \(MMI\)
 
 [MapReduce](<Orchestrator#api-composer-remote-facade-gateway-aggregation-composed-message-processor-scatter-gather-mapreduce>)
 
@@ -376,6 +386,8 @@
 
 [Operating System Abstraction Layer](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository>) \(OSAL or OAL\)
 
+[Operator Interface](<Proxy#user-interface-presentation-layer-separated-presentation-command-line-interface-cli-graphical-user-interface-gui-frontend-human-machine-interface-hmi-man-machine-interface-mmi-operator-interface>)
+
 [Orchestrated Saga](<Orchestrator#orchestrated-saga-saga-orchestrator-saga-execution-component-transaction-script-coordinator>)
 
 [Orchestrated Services](<Orchestrator>)
@@ -400,6 +412,8 @@
 
 [Plug\-In Architecture](<Plugins>)
 
+[Plugin](<Plugins#true-plugin-or-plug-in>) \(component\)
+
 [Plugins](<Plugins>)
 
 [Polyglot Persistence](<Polyglot Persistence>)
@@ -409,6 +423,8 @@
 [Pool](<Shards#stateless-pool-instances-replicated-stateless-services-work-queue-lambdas>) \(stateless instances\)
 
 [Presentation\-Abstraction\-Control](<Hierarchy#top-down-hierarchy-orchestrator-of-orchestrators-presentation-abstraction-control-pac-hierarchical-model-view-controller-hmvc>) \(PAC\)
+
+[Presentation Layer](<Proxy#user-interface-presentation-layer-separated-presentation-command-line-interface-cli-graphical-user-interface-gui-frontend-human-machine-interface-hmi-man-machine-interface-mmi-operator-interface>)
 
 [Proactor](<Monolith#proactor-one-thread-many-tasks>)
 
@@ -539,6 +555,8 @@
 [Top\-Down Hierarchy](<Hierarchy#top-down-hierarchy-orchestrator-of-orchestrators-presentation-abstraction-control-pac-hierarchical-model-view-controller-hmvc>)
 
 [Transaction Script](<Orchestrator#orchestrated-saga-saga-orchestrator-saga-execution-component-transaction-script-coordinator>)
+
+[User Interface](<Proxy#user-interface-presentation-layer-separated-presentation-command-line-interface-cli-graphical-user-interface-gui-frontend-human-machine-interface-hmi-man-machine-interface-mmi-operator-interface>)
 
 [Virtualizer](<Microkernel#virtualizer-hypervisor-container-orchestrator-distributed-runtime>)
 

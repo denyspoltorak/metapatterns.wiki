@@ -10,6 +10,8 @@
 
 <ins>Aspects:</ins>
 
+- Isolation,
+- Translation,
 - Routing,
 - Offloading\.
 
@@ -29,14 +31,15 @@ By placement:
 - On the client side: Ambassador \[[DDS](<Books referenced#dds>)\]\.
 
 
-By function:
+<ins>Examples:</ins>
 
 - Firewall / [\(API\) Rate Limiter](https://testfully.io/blog/api-rate-limit/) / API Throttling,
 - Response Cache / [Read\-Through Cache](https://www.enjoyalgorithms.com/blog/read-through-caching-strategy) / [Write\-Through Cache](https://www.enjoyalgorithms.com/blog/write-through-caching-strategy) / [Write\-Behind Cache](https://www.enjoyalgorithms.com/blog/write-behind-caching-pattern) / Cache \[[DDS](<Books referenced#dds>)\] / Caching Layer \[[DDS](<Books referenced#dds>)\] / Distributed Cache / Replicated Cache,
 - [Load Balancer](https://en.wikipedia.org/wiki/Load_balancing_(computing)) \[[DDS](<Books referenced#dds>)\] / Sharding Proxy \[[DDS](<Books referenced#dds>)\] / [Cell Router](https://docs.aws.amazon.com/wellarchitected/latest/reducing-scope-of-impact-with-cell-based-architecture/cell-routing.html) / Messaging Grid \[[FSA](<Books referenced#fsa>)\] / Scheduler, 
 - Dispatcher \[[POSA1](<Books referenced#posa1>)\] / [Reverse Proxy](https://traefik.io/blog/reverse-proxy-vs-ingress-controller-vs-api-gateway/) / [Ingress Controller](https://traefik.io/blog/reverse-proxy-vs-ingress-controller-vs-api-gateway/) / [Edge Service](https://medium.com/knerd/api-infrastructure-at-knewton-whats-in-an-edge-service-51a3777aeb41) / [Microgateway](https://github.com/wso2/reference-architecture/blob/master/event-driven-api-architecture.md), 
 - [Adapter](https://refactoring.guru/design-patterns/adapter) \[[GoF](<Books referenced#gof>), [DDS](<Books referenced#dds>)\] / Anticorruption Layer \[[DDD](<Books referenced#ddd>)\] / Abstraction Layer / Open Host Service \[[DDD](<Books referenced#ddd>)\] / Gateway \[[PEAA](<Books referenced#peaa>)\] / Message Translator \[[EIP](<Books referenced#eip>), [POSA4](<Books referenced#posa4>)\] / [API Service](https://backendless.com/what-is-api-as-a-service/) / [Cell Gateway](https://github.com/wso2/reference-architecture/blob/master/reference-architecture-cell-based.md) / \(inexact\) Backend for Frontend / Database Access Layer \[[POSA4](<Books referenced#posa4>)\] / Data Mapper \[[PEAA](<Books referenced#peaa>)\] / [Repository](https://martinfowler.com/eaaCatalog/repository.html) \[[PEAA](<Books referenced#peaa>), [DDD](<Books referenced#ddd>)\]\.
-- \(with [*Orchestrator*](<Orchestrator>)\) API Gateway \[[MP](<Books referenced#mp>)\]\. 
+- \(with [*Orchestrator*](<Orchestrator>)\) API Gateway \[[MP](<Books referenced#mp>)\],
+- User Interface / Presentation Layer \[[DDD](<Books referenced#ddd>)\] / [Separated Presentation](https://martinfowler.com/eaaDev/SeparatedPresentation.html) / Command Line Interface \(CLI\) / Graphical User Interface \(GUI\) / Frontend / [Human\-Machine Interface](https://en.wikipedia.org/wiki/User_interface#Terminology) \(HMI\) / [Man\-Machine Interface](https://en.wikipedia.org/wiki/User_interface#Terminology) \(MMI\) / [Operator Interface](https://en.wikipedia.org/wiki/User_interface#Terminology)\.
 
 
 See also [*Backends for Frontends*](<Backends for Frontends (BFF)>) \(a *Gateway* per client type\)\.
@@ -50,13 +53,15 @@ See also [*Backends for Frontends*](<Backends for Frontends (BFF)>) \(a *Gateway
 | Separates cross\-cutting concerns from the services | A single point of failure |
 | Decouples the system from its clients | Most proxies degrade latency |
 | Low attack surface |  |
-| Available off the shelf |  |
+| Several kinds of Proxies are available off the shelf |  |
 
 <ins>References:</ins> Half of \[[DDS](<Books referenced#dds>)\] is about the use of *Proxies*\. See also: \[[POSA4](<Books referenced#posa4>)\] on *Proxy*; [Chris Richardson](https://microservices.io/patterns/apigateway.html) and [Microsoft](https://learn.microsoft.com/en-us/azure/architecture/microservices/design/gateway) on *API Gateway*; [Martin Fowler](https://martinfowler.com/articles/gateway-pattern.html) on *Gateway*, *Facade* and *API Gateway*\.
 
-A *Proxy* stands between a \(sub\)system’s implementation and its users\. It receives a request from a client, does some pre\-processing, then forwards the request to a lower\-level component\. In other words, a *Proxy* encapsulates selected aspects of the system’s communication with its clients by serving as yet another layer of indirection\. It may also decouple the system’s internals from changes in the public protocol\. The [main functions](https://learn.microsoft.com/en-us/azure/architecture/microservices/design/gateway) of a proxy include:
+A *Proxy* stands between a \(sub\)system’s implementation and its users\. It receives a request from a client, does some pre\-processing, then forwards the request to a lower\-level component\. In other words, a *Proxy* encapsulates selected aspects of the system’s communication with its clients by serving as yet another layer of indirection\. It may also decouple the system’s internals from changes in the public protocol\. The [main functions](https://learn.microsoft.com/en-us/azure/architecture/microservices/design/gateway) of a *Proxy* include:
 
-- *Routing* – a *Proxy* tracks addresses of deployed instances of the system’s components and is able to forward a client’s request to the [*shard*](<Shards>) or [*service*](<Services>) which can handle it\. Clients need to know only the public address of the *Proxy*\. A *Proxy* may also respond on its own if the request is invalid or there is a matching response in the *Proxy*’s cache\.
+- *Isolation* – the *Proxy* hides the internals of the system behind it from the clients\. This both improves security because access to other system components is supervised and permits changes to the system’s components or structure as nothing external knows what’s behind the *Proxy*\.
+- *Translation* – the *Proxy* may convert between the system’s internal protocol and its published interfaces\. [*User Interface*](#user-interface-presentation-layer-separated-presentation-command-line-interface-cli-graphical-user-interface-gui-frontend-human-machine-interface-hmi-man-machine-interface-mmi-operator-interface) is a translating *Proxy* taken to extremes: it represents the system’s internal data and commands as human\-readable information\.
+- *Routing* – the *Proxy* tracks addresses of deployed instances of the system’s components and is able to forward a client’s request to the [*shard*](<Shards>) or [*service*](<Services>) which can handle it\. Clients need to know only the public address of the *Proxy*\. A *Proxy* may also respond on its own if the request is invalid or there is a matching response in the *Proxy*’s cache\.
 - *Offloading* – a *Proxy* may implement generic aspects \([*cross\-cutting concerns*](https://en.wikipedia.org/wiki/Cross-cutting_concern)\) of the system’s public interface, such as authentication, authorisation, encryption, request logging, web protocol support, etc\. which would otherwise need to be implemented by the underlying system components\. That allows for the services to concentrate on what you write them for – the business logic\.
 
 
@@ -190,7 +195,7 @@ Finally, a *Proxy* may be co\-located with a component’s clients, making it an
 - [*Adapters*](#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository) that help client applications use an optimized or secure protocol\.
 
 
-## Variants by function
+## Examples
 
 *Proxies* are ubiquitous in backend systems as using one or several of them frees the underlying code from the need to provide boilerplate non\-business\-logic functionality\. It is common to have several kinds of *Proxies* deployed sequentially \(e\.g\. [*API Gateways*](#api-gateway) behind [*Load Balancers*](#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler) behind a [*Firewall*](#firewall-api-rate-limiter-api-throttling)\) with many of them [*pooled*](<Shards#stateless-pool-instances-replicated-stateless-services-work-queue-lambdas>) to improve performance and stability\. It is also possible to employ multiple kinds of *Proxies*, each serving its own kind of client, in parallel, resulting in [*Backends for Frontends*](<Backends for Frontends (BFF)>)\.
 
@@ -311,6 +316,25 @@ There is also a whole bunch of *Abstraction Layers* that aim to protect the busi
 *API Gateway* \[[MP](<Books referenced#mp>)\] is a fusion of [*Gateway*](#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository) \(*Proxy*\) and [*API Composer*](<Orchestrator#api-composer-remote-facade-gateway-aggregation-composed-message-processor-scatter-gather-mapreduce>) \([*Orchestrator*](<Orchestrator>)\)\. The *Gateway* aspect encapsulates the external \(public\) protocol while the *API Compose*r translates the system’s high\-level public API methods into multiple \(usually parallel\) calls to the APIs of internal components, collects the results and conjoins them into a response\.
 
 *API Gateway* is [discussed in more detail](<Orchestrator#api-gateway>) under *Orchestrator*\.
+
+### User Interface, Presentation Layer, Separated Presentation, Command Line Interface \(CLI\), Graphical User Interface \(GUI\), Frontend, Human\-Machine Interface \(HMI\), Man\-Machine Interface \(MMI\), Operator Interface
+
+<div align="center">
+<a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/User%20Interface.png">
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/User%20Interface.png" alt="User Interface" loading="lazy" width=100%/>
+</a>
+</div>
+
+An *Adapter* between a human and a computer system is called a *User Interface* \(*UI*\) or *Presentation Layer* \[[DDD](<Books referenced#ddd>)\]\. It translates user actions into commands to the underlying system and presents the results it returns and other information supposedly important to the user\. *UI* comes in several flavors:
+
+- *Command Line Interface* \(*CLI*\) is text\-based and sequential – it executes one command at a time\. It’s the simplest kind of *UI*\.
+- *Graphical User Interface* \(*GUI*\) is built around graphical representation of information and controls\. It may rely on the windowing system of the underlying OS, a third\-party framework, or build something unique, which takes place in games\.
+- *Frontend* is an [*Ambassador*](#on-the-client-side-ambassador) which runs in a client’s browser on the system’s behalf\.
+- [*Human\-Machine Interface*](https://en.wikipedia.org/wiki/User_interface#Terminology) \(*HMI*\) or *Man\-Machine Interface* \(*MMI*\) is usually used for human interaction with an embedded system\. Sometimes this term may include both input / output hardware \(e\.g\. mouse and display, or touch screen\) and software that operates it\.
+- [*Operator Interface*](https://en.wikipedia.org/wiki/User_interface#Terminology) is an *HMI* that grants its user access to a system of several embedded devices\.
+
+
+[*Separated Presentation*](https://martinfowler.com/eaaDev/SeparatedPresentation.html) is, basically, another name for *User Interface* except that this pattern focuses on dispensability of any implementation of a *UI*: the same system can be driven by a *CLI*, *GUI* or *Frontend* without noticing any difference\. Many variants of *Separated Presentation* are discussed in a [dedicated section](<Hexagonal Architecture#examples--separated-presentation>) under [*Hexagonal Architecture*](<Hexagonal Architecture>)\.
 
 ## Evolutions
 
