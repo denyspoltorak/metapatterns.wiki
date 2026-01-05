@@ -84,7 +84,7 @@ See the [*Choreography* chapter](<Choreography>) for more detailed discussion\.
 *Pipeline*:
 
 - Is a kind of [*Services*](<Services>) with unidirectional communication and often a single input method\.
-- Is [involved](<Pipelines in architectural patterns>) in [*CQRS*](<Layered Services#command-query-responsibility-segregation-cqrs>), [*Polyglot Persistence* with derived databases](<Polyglot Persistence#variants-with-derived-storage>), and [*MVC*](<Hexagonal Architecture#model-view-controller-mvc-action-domain-responder-adr-resource-method-representation-rmr-model-2-mvc2-game-development-engine>)\.
+- Is [involved](<Pipelines in architectural patterns>) in [*CQRS*](<Layered Services#command-query-responsibility-segregation-cqrs>), [*Polyglot Persistence* with derived databases](<Polyglot Persistence#examples-with-derived-storage>), and [*MVC*](<Hexagonal Architecture#model-view-controller-mvc-action-domain-responder-adr-resource-method-representation-rmr-model-2-mvc2-game-development-engine>)\.
 - Can be extended with a [*Proxy*](<Proxy>), [*Middleware*](<Middleware>), or [*Shared Repository*](<Shared Repository>)\.
 
 

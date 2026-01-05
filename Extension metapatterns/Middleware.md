@@ -16,7 +16,7 @@
 
 <ins>Variants:</ins> Implementations differ in many dimensions\.
 
-The following combined patterns include *Middleware*:
+<ins>Examples</ins> of combined patterns:
 
 - \(with a [*Shared Repository*](<Shared Repository>)\) Persistent Event Log / Shared Event Store,
 - \(with [*Proxies*](<Proxy>)\) Service Mesh \[[FSA](<Books referenced#fsa>), [MP](<Books referenced#mp>)\],

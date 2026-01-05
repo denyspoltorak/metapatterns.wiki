@@ -14,7 +14,7 @@
 - [Orchestrator](<Orchestrator>)\.
 
 
-<ins>Variants:</ins>
+<ins>Examples:</ins>
 
 - Operating System,
 - Software Framework,
@@ -91,7 +91,7 @@ The *applications* depend on the *API* of the *microkernel* while the *providers
 - May be implemented by [*Mesh*](<Mesh>)\.
 
 
-## Variants
+## Examples
 
 *Microkernel* can appear in many forms:
 
