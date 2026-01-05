@@ -128,6 +128,7 @@
 
 * [Martin Fowler's Bliki](https://martinfowler.com/architecture/)
 * [Software Architecture Chronicles](https://herbertograca.com/2017/07/03/the-software-architecture-chronicles/)
+* [Patterns and Principles](https://architectural-patterns.net/)
 * [Enterprise Integration Patterns](https://www.enterpriseintegrationpatterns.com/patterns/messaging/)
 * [Microservices Patterns](https://microservices.io/patterns/index.html)
 * [Gang of Four Design Patterns](https://refactoring.guru/design-patterns)
