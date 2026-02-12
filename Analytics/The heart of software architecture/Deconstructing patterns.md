@@ -101,7 +101,7 @@ Grouping related functionality:
   - *Decoupling* generic aspects simplifies business logic but usually increases latency\.
 - [*Orchestrator*](<Orchestrator>) collects a multitude of complex use cases into a dedicated layer:
   - *Cohesive* use cases are easy to comprehend and debug\.
-  - *Decoupling* use cases from domain logic allows for variation in technologies but increases latency and complicates in\-depth debugging\.
+  - *Decoupling* [use cases](<Layers#application-use-cases-or-integration>) from [domain logic](<Layers#domain-business-rules-or-model>) allows for variation in technologies but increases latency and complicates in\-depth debugging\.
 - [*Combined Component*](<Combined Component>) blends two or three of the above layers:
   - *Cohesion* improves performance but reduces flexibility\.
 

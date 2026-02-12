@@ -113,7 +113,7 @@ An [*Orchestrator*](<Orchestrator>) per client makes sense if the clients use th
 </a>
 </div>
 
-Clients vary in both access mode \(protocol\) and workflow\. [*Orchestrators*](<Orchestrator>) or [*Proxies*](<Proxy>) may be reused if some kinds of clients share only protocol or application logic\.
+Clients vary in both access mode \(protocol\) and workflow\. [*Orchestrators*](<Orchestrator>) or [*Proxies*](<Proxy>) may be reused if some kinds of clients share only protocol or [*application logic*](<Layers#application-use-cases-or-integration>)\.
 
 ### API Gateways
 

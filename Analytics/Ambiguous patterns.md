@@ -57,7 +57,7 @@ Thus, here we have two architectural patterns of arguably similar structure \([*
 </a>
 </div>
 
-I was told that [*Domain Services*](<Services#whole-subdomain-sub-domain-services>) of \[[FSA](<Books referenced#fsa>)\] are an incorrect term – because a *domain service* is always limited to the [*domain* layer](<Layers#domain-driven-design-ddd-layers>) of \[[DDD](<Books referenced#ddd>)\] while those of \[[FSA](<Books referenced#fsa>)\] also cover the *application* and, maybe, *infrastructure*\.
+I was told that [*Domain Services*](<Services#whole-subdomain-sub-domain-services>) of \[[FSA](<Books referenced#fsa>)\] are an incorrect term – because a *domain service* is always limited to the [*domain* layer](<Layers#domain-driven-design-ddd-layers>) of \[[DDD](<Books referenced#ddd>)\] while those of \[[FSA](<Books referenced#fsa>)\] also cover the [*application*](<Layers#application-use-cases-or-integration>) and, maybe, *infrastructure*\.
 
 I believe that both definitions are technically correct, if the difference in the meaning of *domain* is accounted for\. In \[[FSA](<Books referenced#fsa>)\] *domain* is almost synonymous with a *bounded context* of \[[DDD](<Books referenced#ddd>)\], while \[[DDD](<Books referenced#ddd>)\] more often uses that word for the name of its middle layer which contains *business rules*\.
 

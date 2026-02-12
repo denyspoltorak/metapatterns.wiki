@@ -2,9 +2,9 @@
 
 *Action* – an act of a *system* that changes its environment\.
 
-*API* \(*application programming interface*\) – a set of *methods* or *messages* that a *component* exposes to its *clients*\.
+[*API*](<Layers#interface-api-or-ui>) \(*application programming interface*\) – a set of *methods* or *messages* that a *component* exposes to its *clients*\.
 
-*Application* – the most *abstract* layer that usually *integrates components* of a less *abstract* layer\.
+[*Application*](<Layers#application-use-cases-or-integration>) – the most *abstract* layer that usually *integrates components* of a less *abstract* layer\.
 
 *Architectural pattern* – a way to structure a *system* or a part of a *system* to achieve desirable properties \(address a set of *forces*\)\.
 
@@ -66,7 +66,7 @@
 
 *Domain* – the whole of knowledge \(including *requirements*\) that is needed to build a *system*\.
 
-*Domain* – the middle layer of a *system* that contains its *business rules*\.
+[*Domain*](<Layers#domain-business-rules-or-model>) – the middle layer of a *system* that contains its *business rules*\.
 
 *Event* – a signal that carries some meaning for a *system* or *component*\. *Events* may carry data\.
 
@@ -102,7 +102,7 @@
 
 *Method call* – invocation of an *interface* method \(or procedure\) of a *component* by another *component*\.
 
-*Metapattern* – a cluster of *patterns* that have similar *structural diagrams* and address related issues\.
+*Metapattern* – a cluster of *patterns* that have similar *topologies* and address related issues\.
 
 *Module* – a *colocated* \(in\-process\) *component*\.
 
@@ -154,7 +154,7 @@
 
 *Single point of failure* – a software or hardware *component* which if fails makes the entire *system* non\-operational\. High\-*availability systems* should avoid *single points of failure*\.
 
-*SPI* \(*service provider interface*\) – a set of *methods* or *messages* that a *component* expects to be supported by the *components* it uses\.
+[*SPI*](<Layers#interface-api-or-ui>) \(*service provider interface*\) – a set of *methods* or *messages* that a *component* expects to be supported by the *components* it uses\.
 
 *State* – data that a *component* keeps between processing its *inputs*\.
 
@@ -175,6 +175,8 @@
 *Testing* – checking how satisfactorily the *system* behaves\.
 
 *Throughput* – the amount of data a *system* can *process* per unit of time\.
+
+*Topology* – A map of system components and their relations, similar to a *structural diagram*\.
 
 *Use case* – a behavior expected by *system*’s users\. A *system* is *implemented* to run *use cases*\. *Use cases* are the high\-level half of *business logic*\.
 
