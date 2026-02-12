@@ -19,7 +19,7 @@ The main drawback \(and benefit\) of [*Layers*](<Layers>) is that much or all of
 
 <ins>Prerequisite</ins>: the low\-level business logic comprises loosely coupled subdomains\.
 
-It is very common for a system’s domain to consist of weakly interacting *bounded contexts* \[[DDD](<Books referenced#ddd>)\]\. They are integrated through high\-level use cases and/or [relations in data](<Shared data>)\. For such a system it is relatively easy to divide the domain logic into *Services* while leaving the integration and data layers shared, yielding a *Cell*\.
+It is very common for a system’s domain to consist of weakly interacting *bounded contexts* \[[DDD](<Books referenced#ddd>)\]\. They are integrated through high\-level use cases and/or [relations in data](<Shared data>)\. For such a system it is relatively easy to divide the [domain logic](<Layers#domain-business-rules-or-model>) into *Services* while leaving the integration and data layers shared, yielding a *Cell*\.
 
 <ins>Pros</ins>: 
 

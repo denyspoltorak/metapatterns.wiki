@@ -55,13 +55,13 @@ Remarkable features of *Layered Services* include:
 </a>
 </div>
 
-Probably the most common backend architecture has [three layers](<Layers#domain-driven-design-ddd-layers>): *application*, *domain*, and *infrastructure* \[[DDD](<Books referenced#ddd>)\]\. The application layer [*orchestrates*](<Orchestration>) the domain layer\.
+Probably the most common backend architecture has [three layers](<Layers#domain-driven-design-ddd-layers>): [*application*](<Layers#application-use-cases-or-integration>), [*domain*](<Layers#domain-business-rules-or-model>), and *infrastructure* \[[DDD](<Books referenced#ddd>)\]\. The application layer [*orchestrates*](<Orchestration>) the domain layer\.
 
 If such an architecture is divided into [services](<Services>), each of them receives a part of every layer, including application, which means that now there are as many *Orchestrators* as services\. Each *Orchestrator* implements the API of its service by integrating \(calling or messaging into\) the domain layer of its service and APIs of other services, which makes all the *Orchestrators* interdependent:
 
 ### Dependencies
 
-The upper \(application\) layer of each service orchestrates both its middle \(domain\) layer and the upper layers of other services, resulting in [mutual orchestration and interdependencies](<Orchestration#mutual-orchestration>)\.
+The upper \([*application*](<Layers#application-use-cases-or-integration>)\) layer of each service orchestrates both its middle \(*domain*\) layer and the upper layers of other services, resulting in [mutual orchestration and interdependencies](<Orchestration#mutual-orchestration>)\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Mutual%20Orchestration%20-%204.png">
@@ -84,7 +84,7 @@ The good thing is that the majority of the code belongs to the domain layer whic
 
 *Orchestrated Layered Services* may become coupled, which is resolved either by merging their layers:
 
-- A part of or the whole application layer can be merged into a shared [*Orchestrator*](<Orchestrator>)\.
+- A part of or the whole [*application layer*](<Layers#application-use-cases-or-integration>) can be merged into a shared [*Orchestrator*](<Orchestrator>)\.
 - Some or all the *databases* can be united into a [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) or shared as [*Polyglot Persistence*](<Polyglot Persistence>)\.
 
 
@@ -125,7 +125,7 @@ If the services become too large:
 </a>
 </div>
 
-If there is no [*orchestration*](<Orchestration>), there is no role for the *application* layer\. [*Choreographed*](<Choreography>) systems are made up of services that implement individual steps of request processing\. The sequence of actions \(*integration logic*\) which three\-layered systems put in the [*Orchestrators*](<Orchestrator>) now moves to the graph of *event channels* between the services\. This means that with choreography the high\-level part of the business logic \(use cases\) exists outside of the code of the constituent services\.
+If there is no [*orchestration*](<Orchestration>), there is no role for the [*application* layer](<Layers#application-use-cases-or-integration>)\. [*Choreographed*](<Choreography>) systems are made up of services that implement individual steps of request processing\. The sequence of actions \(*integration logic*\) which three\-layered systems put in the [*Orchestrators*](<Orchestrator>) now moves to the graph of *event channels* between the services\. This means that with choreography the high\-level part of the business logic \(use cases\) exists outside of the code of the constituent services\.
 
 ### Dependencies
 

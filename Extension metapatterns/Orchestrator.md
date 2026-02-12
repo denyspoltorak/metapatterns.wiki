@@ -6,7 +6,7 @@
 
 *One ring to rule them all\.* Make a service to integrate other services\.
 
-<ins>Known as:</ins> Orchestrator \[[MP](<Books referenced#mp>), [FSA](<Books referenced#fsa>)\], Orchestrated Services, Service Layer \[[PEAA](<Books referenced#peaa>)\], Application Layer \[[DDD](<Books referenced#ddd>)\], Wrapper Facade \[[POSA4](<Books referenced#posa4>)\], Multi\-Worker \[[DDS](<Books referenced#dds>)\], Controller / Control, Workflow Owner \[[FSA](<Books referenced#fsa>)\] of [Microservices](<Services#microservices>), and Processing Grid \[[FSA](<Books referenced#fsa>)\] of [Space\-Based Architecture](<Combined Component#middleware-of-space-based-architecture>)\.
+<ins>Known as:</ins> Orchestrator \[[MP](<Books referenced#mp>), [FSA](<Books referenced#fsa>)\], Orchestrated Services, Service Layer \[[PEAA](<Books referenced#peaa>)\], [Application Layer](<Layers#application-use-cases-or-integration>) \[[DDD](<Books referenced#ddd>)\], Wrapper Facade \[[POSA4](<Books referenced#posa4>)\], Multi\-Worker \[[DDS](<Books referenced#dds>)\], Control, Workflow Owner \[[FSA](<Books referenced#fsa>)\] of [Microservices](<Services#microservices>), and Processing Grid \[[FSA](<Books referenced#fsa>)\] of [Space\-Based Architecture](<Combined Component#middleware-of-space-based-architecture>)\.
 
 <ins>Aspects:</ins>
 
@@ -115,7 +115,7 @@ Likewise, [control systems](<Four kinds of software#control-real-time-hardware-i
 
 *Orchestrators* <ins>shine</ins> with:
 
-- *Large projects\.* The partition of business logic into a high\-level application \(*Orchestrator*\) and the multiple [subdomain *Services*](<Services#whole-subdomain-sub-domain-services>) it relies on provides perfect code decoupling and team specialization\.
+- *Large projects\.* The partition of business logic into a high\-level [*application*](<Layers#application-use-cases-or-integration>) \(*Orchestrator*\) and the multiple [subdomain *Services*](<Services#whole-subdomain-sub-domain-services>) it relies on provides perfect code decoupling and team specialization\.
 - *Specialized teams\.* As an improvement over [*Services*](<Services>), the teams which develop deep knowledge of subdomains will delegate communication with customers to the application team\.
 - *Complex and unstable requirements*\. The *integration* layer \(*Orchestrator*\) should be high\-level and simple enough to be easily extended or modified to cover most of the customer requests or marketing experiments without much help from the domain teams\.
 
@@ -175,7 +175,7 @@ An *open Orchestrator* implements a subset of system\-wide scenarios that requir
 
 ## Variants by structure \(can be combined\)
 
-The orchestration \(application \[[DDD](<Books referenced#ddd>)\] / [integration](https://github.com/wso2/reference-architecture/blob/master/event-driven-api-architecture.md) / [composite](https://github.com/wso2/reference-architecture/blob/master/event-driven-api-architecture.md)\) layer has several structural \(implementation\) options:
+The orchestration \([application](<Layers#application-use-cases-or-integration>) \[[DDD](<Books referenced#ddd>)\] / [integration](https://github.com/wso2/reference-architecture/blob/master/event-driven-api-architecture.md) / [composite](https://github.com/wso2/reference-architecture/blob/master/event-driven-api-architecture.md)\) layer has several structural \(implementation\) options:
 
 ### Monolithic
 

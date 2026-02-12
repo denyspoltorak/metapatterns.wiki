@@ -26,5 +26,7 @@
 
 1\.1\.3 \(01\-2026\) – Added [examples of *Plugins*](<Plugins#examples>) and [*User Interface*](<Proxy#user-interface-presentation-layer-separated-presentation-command-line-interface-cli-graphical-user-interface-gui-frontend-human-machine-interface-hmi-man-machine-interface-mmi-operator-interface>)\.
 
+1\.1\.4 \(02\-2026\) – Added [*ECB*](<Layers#entity-control-boundary-ecb-entity-boundary-control-ebc-boundary-control-entity-bce>) and [descriptions of layer roles](<Layers#variants-of-layer-roles>)\.
+
 | \<\< [Glossary](<Glossary>) | ^ [Appendices](<Appendices>) ^ | [Index of patterns](<Index of patterns>) \>\> |
 | --- | --- | --- |

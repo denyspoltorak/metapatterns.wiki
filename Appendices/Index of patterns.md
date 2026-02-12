@@ -64,6 +64,8 @@
 
 [Bottom\-Up Hierarchy](<Hierarchy#bottom-up-hierarchy-bus-of-buses-network-of-networks>)
 
+[Boundary\-Control\-Entity](<Layers#entity-control-boundary-ecb-entity-boundary-control-ebc-boundary-control-entity-bce>) \(BCE\)
+
 [Broker](<Middleware>) \(Middleware\)
 
 [Broker Topology Event\-Driven Architecture](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>)
@@ -113,8 +115,6 @@
 [Content Delivery Network](<Polyglot Persistence#data-file-content-delivery-network-cdn>) \(CDN\)
 
 [Control](<Orchestrator>) \(Orchestrator\)
-
-[Controller](<Orchestrator>) \(Orchestrator\)
 
 [Coordinator](<Orchestrator#orchestrated-saga-saga-orchestrator-saga-execution-component-transaction-script-coordinator>) \(Saga\)
 
@@ -187,6 +187,10 @@
 [Enterprise Service\-Oriented Architecture](<Service-Oriented Architecture (SOA)#enterprise-soa>)
 
 [Enterprise SOA](<Service-Oriented Architecture (SOA)#enterprise-soa>)
+
+[Entity\-Boundary\-Control](<Layers#entity-control-boundary-ecb-entity-boundary-control-ebc-boundary-control-entity-bce>) \(EBC\)
+
+[Entity\-Control\-Boundary](<Layers#entity-control-boundary-ecb-entity-boundary-control-ebc-boundary-control-entity-bce>) \(ECB\)
 
 [Event Collaboration](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>)
 

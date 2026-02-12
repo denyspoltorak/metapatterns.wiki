@@ -18,7 +18,7 @@ A project in an unknown domain starts humble and small, likely as a proof of con
 </a>
 </div>
 
-When you have the thing working, you may start reflecting on the rules and the code you wrote\. What belongs where, what can be subject to change, which tests will you need? At this point you clearly see the levels of abstractness: the high\-level *application* \(integration, orchestration\) logic, the lower\-level *domain* \(business\) rules, and the generic *infrastructure* \[[DDD](<Books referenced#ddd>)\]\. Now that you know better the whats and the hows, you divide the code \(either old or rewritten from scratch\) into [*Layers*](<Layers>) or [*Hexagonal Architecture*](<Hexagonal Architecture>) to make it both structured and flexible, still without heavy development overhead caused by interfaces between subdomains\.
+When you have the thing working, you may start reflecting on the rules and the code you wrote\. What belongs where, what can be subject to change, which tests will you need? At this point you clearly see the levels of abstractness: the high\-level [*application*](<Layers#application-use-cases-or-integration>) \(integration, orchestration\) logic, the lower\-level [*domain*](<Layers#domain-business-rules-or-model>) \(business\) rules, and the generic *infrastructure* \[[DDD](<Books referenced#ddd>)\]\. Now that you know better the whats and the hows, you divide the code \(either old or rewritten from scratch\) into [*Layers*](<Layers>) or [*Hexagonal Architecture*](<Hexagonal Architecture>) to make it both structured and flexible, still without heavy development overhead caused by interfaces between subdomains\.
 
 ### Youth \(development of features\) – fragmented architectures
 

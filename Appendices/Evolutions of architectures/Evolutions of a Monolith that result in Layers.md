@@ -20,7 +20,7 @@ Another drawback of [*Monolith*](<Monolith>) is its … er … monolithism\. The
 
 <ins>Prerequisite</ins>: there is a natural way to separate the high\-level logic from the low level implementation details and dependencies\.
 
-Most systems apply *layering* by default as it grants a lot of flexibility at very little cost\. [Common sets of layers](<Layers#examples>) are: UI, tasks \(orchestration\), domain \(detailed business rules\) and infrastructure \(database and libraries\) or frontend, backend and data\.
+Most systems apply *layering* by default as it grants a lot of flexibility at very little cost\. [Common sets of layers](<Layers#examples>) are: [UI](<Layers#interface-api-or-ui>), [tasks](<Layers#application-use-cases-or-integration>) \(orchestration\), [domain](<Layers#domain-business-rules-or-model>) \(detailed business rules\) and infrastructure \(database and libraries\) or frontend, backend and data\.
 
 <ins>Pros</ins>:
 
