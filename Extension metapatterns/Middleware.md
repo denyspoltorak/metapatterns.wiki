@@ -91,7 +91,7 @@ You may decide to use an [*Anticorruption Layer*](<Proxy#adapter-anticorruption-
 *Middleware*:
 
 - Extends [*Services*](<Services>), [*Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)>), or in rare cases, [*Shards*](<Shards>) or [*Layers*](<Layers>)\.
-- Can make a [*Bus of Buses*](<Hierarchy#bottom-up-hierarchy-bus-of-buses-network-of-networks>) \([*Hierarchy*](<Hierarchy>)\) or be merged with other *extension metapatterns* into several kinds of [*Combined Components*](<Combined Component>)\.
+- Can make a [*Bus of Buses*](<Hierarchy#bottom-up-hierarchy-bus-of-buses-network-of-networks>) \([*Hierarchy*](<Hierarchy>)\) or be merged with other *extension metapatterns*\.
 - Is closely related to [*Shared Repository*](<Shared Repository>)\. A persistent *Middleware* employs a *Shared Repository*\.
 - Is usually implemented by a [*Mesh*](<Mesh>) or [*Microkernel*](<Microkernel>) \(which is often based on a *Mesh*\)\.
 
@@ -100,7 +100,7 @@ You may decide to use an [*Anticorruption Layer*](<Proxy#adapter-anticorruption-
 
 There are several dimensions of freedom with a *Middleware*, some of them may be configurable:
 
-### By addressing \(channels, actors, pub/sub, gossip\)
+### By addressing \(channels, [actors](<Mesh#actors>), pub/sub, gossip\)
 
 Systems vary in the way their components address each other:
 
@@ -138,13 +138,13 @@ A *Middleware* with a delivery guarantee needs to store messages whose delivery 
 - Replicated over an in\-memory *Mesh* storage \(like [*Data Grid*](<Shared Repository#data-grid-of-space-based-architecture-sba-replicated-cache-distributed-cache>)\)\.
 
 
-If the messages are stored indefinitely, the *Middleware* becomes a *Persistent* [*Event Log*](https://medium.com/sundaytech/event-sourcing-audit-logs-and-event-logs-deb8f3c54663) or even a *Shared* [*Event Store*](https://cloudnative.ly/event-driven-architectures-edas-vs-event-sourcing-c8582578e87) with the schemas of the stored events coupling the involved services \[[DEDS](<Books referenced#deds>)\] just like the database schema does in [*Shared Repository*](<Shared Repository>)\.
+If the messages are stored indefinitely, the *Middleware* [becomes](#persistent-event-log-shared-event-store) a *Persistent* [*Event Log*](https://medium.com/sundaytech/event-sourcing-audit-logs-and-event-logs-deb8f3c54663) or even a *Shared* [*Event Store*](https://cloudnative.ly/event-driven-architectures-edas-vs-event-sourcing-c8582578e87) with the schemas of the stored events coupling the involved services \[[DEDS](<Books referenced#deds>)\] just like the database schema does in [*Shared Repository*](<Shared Repository>)\.
 
-### By structure \(Microkernel, Mesh, Broker\)
+### By structure \([Microkernel](<Microkernel>), [Mesh](<Mesh>), Broker\)
 
 <div align="center">
-<a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Misc/Middleware.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Misc/Middleware.png" alt="Middleware" loading="lazy" width=100%/>
+<a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Middleware%20-%20Structure.png">
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Middleware%20-%20Structure.png" alt="Middleware - Structure" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -161,7 +161,7 @@ The last configuration is simpler but features a single point of failure unless 
 
 There are several patterns which extend *Middleware* with other functions:
 
-### Persistent Event Log, Shared Event Store
+### [Persistent Event Log, Shared Event Store](<Shared Repository#persistent-event-log-shared-event-store>)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Middleware%20-%20Shared%20Event%20Store.png">
@@ -171,9 +171,7 @@ There are several patterns which extend *Middleware* with other functions:
 
 When a *Middleware* persists messages, it takes on the function \(and drawbacks\) of a [*Shared Repository*](<Shared Repository>)\. A *Persistent Event Log* allows to replay incoming events for a given service \(to help a debug session or fix data corrupted by a bug\) while a *Shared Event Store* also captures changes of the internal states of the services \[[DEDS](<Books referenced#deds>)\], [replacing their private databases](https://cloudnative.ly/event-driven-architectures-edas-vs-event-sourcing-c8582578e87)\. However, with either approach, changing an event field impacts all the services that use the event and may involve rewriting the entire event log \(system’s history\) \[[DEDS](<Books referenced#deds>)\]\.
 
-This pattern is detailed in the [*Combined Component* chapter](<Combined Component#persistent-event-log-shared-event-store>)\.
-
-### Service Mesh
+### [Service Mesh](<Mesh#service-mesh>)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Microservices.png">
@@ -195,7 +193,7 @@ The internals of [*Service Mesh*](<Mesh#service-mesh>) are discussed in the [*Me
 
 A *Message Bus* \[[EIP](<Books referenced#eip>)\] employs one or more [*Adapters*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository>) per service to let the services intercommunicate even if they differ in protocols\. That helps to integrate legacy services without much change to their code but it degrades overall performance as up to two protocol translations per message are involved\.
 
-### Event Mediator
+### [Event Mediator](<Orchestrator#event-mediator>)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Event%20Mediator.png">
@@ -207,7 +205,7 @@ A *Message Bus* \[[EIP](<Books referenced#eip>)\] employs one or more [*Adapters
 
 Slightly more details on the *Event Mediator* are [provided in the *Orchestrator* chapter](<Orchestrator#event-mediator>)\.
 
-### Enterprise Service Bus \(ESB\)
+### [Enterprise Service Bus](<Orchestrator#enterprise-service-bus-esb>) \(ESB\)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Enterprise%20Service%20Bus.png">
@@ -219,7 +217,7 @@ Slightly more details on the *Event Mediator* are [provided in the *Orchestrator
 
 See the [chapter about *Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)#enterprise-soa>)\.
 
-## Evolutions
+## [Evolutions](<Evolutions of a Middleware>)
 
 A *Middleware* is unlikely to be removed \(though it may be replaced\) once it is built into a system\. There are [few evolutions for *Middleware*](<Evolutions of a Middleware>) because it is usually a third\-party product and thus unlikely to be modified in\-house:
 

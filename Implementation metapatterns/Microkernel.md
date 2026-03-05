@@ -86,7 +86,7 @@ The *applications* depend on the *API* of the *microkernel* while the *providers
 
 - Is a specialization of [*Plugins*](<Plugins>)\.
 - Is related to [*Backends for Frontends*](<Backends for Frontends (BFF)>), which is a layer of [*Orchestrators*](<Orchestrator>) over a layer of [*Services*](<Services>); *Microkernel* adds a [*Middleware*](<Middleware>) in between\.
-- Is a kind of 2\-layered [*SOA*](<Service-Oriented Architecture (SOA)#enterprise-soa>) with an [*ESB*](<Combined Component#enterprise-service-bus-esb>)\.
+- Is a kind of 2\-layered [*SOA*](<Service-Oriented Architecture (SOA)#enterprise-soa>) with an [*ESB*](<Orchestrator#enterprise-service-bus-esb>)\.
 - The *microkernel* layer serves as \(implements\) a [*Middleware*](<Middleware>) for the upper \(*external*\) [*Services*](<Services>) and often makes an [*Orchestrator*](<Orchestrator>) for the lower \(*internal*\) *Services*\.
 - May be implemented by [*Mesh*](<Mesh>)\.
 
@@ -115,7 +115,7 @@ The original inspiration for *Microkernel*, namely *operating systems*, provides
 
 The *microkernel* is a [*Facade*](<Orchestrator>) \[[GoF](<Books referenced#gof>)\] that integrates a set of libraries and exposes a user\-friendly high\-level interface\. [PAM](https://docs.oracle.com/cd/E23824_01/html/819-2145/pam-01.html) looks like a reasonably good example\.
 
-### Virtualizer, Hypervisor, Container Orchestrator, Distributed Runtime
+### Virtualizer, Hypervisor, Container Orchestrator, [Distributed Runtime](<Services#distributed-runtime-backend-actors>)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Virtualizer.png">
@@ -145,7 +145,7 @@ User\-provided *scripts* are run by an *Interpreter* \[[GoF](<Books referenced#g
 
 *Configuration files* may be regarded as short\-lived *scripts* that configure the underlying modules at the start of the system\. The parser of the configuration file is a transient *microkernel*\.
 
-### Saga Engine
+### [Saga](<Orchestrator#orchestrated-saga-saga-orchestrator-saga-execution-component-transaction-script-coordinator>) Engine
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Saga%20engine.png">

@@ -2,7 +2,7 @@
 
 There are a couple of *Pipeline*\-specific evolutions:
 
-- The first service of the *Pipeline* can be promoted to [*Front Controller*](<Combined Component#front-controller>) \[[SAHP](<Books referenced#sahp>)\] which tracks status updates for every request it handles\.
+- The first service of the *Pipeline* can be promoted to [*Front Controller*](<Orchestrator#inexact-front-controller>) \[[SAHP](<Books referenced#sahp>)\] which tracks status updates for every request it handles\.
 - Adding an [*Orchestrator*](<Orchestrator>) turns a [*Pipeline*](<Pipeline>) into [*Services*](<Services>)\. As the high\-level business logic moves to the orchestration layer, the services don’t need to interact directly, the interservice communication channels disappear and the system becomes identical to [*Orchestrated Services*](<Orchestrator>)\.
 
 

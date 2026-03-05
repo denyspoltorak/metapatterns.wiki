@@ -24,11 +24,11 @@
 
 [Ambassador](<Proxy#on-the-client-side-ambassador>)
 
+[Ambassador Plugin](<Plugins#ambassador-plugin-logic-extension>)
+
 [Anticorruption Layer](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository>)
 
 [API Composer](<Orchestrator#api-composer-remote-facade-gateway-aggregation-composed-message-processor-scatter-gather-mapreduce>)
-
-[API Gateway](<Combined Component#api-gateway>)
 
 [API Gateway](<Orchestrator#api-gateway>) \(as Orchestrator\)
 
@@ -62,6 +62,8 @@
 
 [Blackboard](<Shared Repository#blackboard>)
 
+[Blackboard System](<Sandwich#blackboard-system>)
+
 [Bottom\-Up Hierarchy](<Hierarchy#bottom-up-hierarchy-bus-of-buses-network-of-networks>)
 
 [Boundary\-Control\-Entity](<Layers#entity-control-boundary-ecb-entity-boundary-control-ebc-boundary-control-entity-bce>) \(BCE\)
@@ -78,7 +80,7 @@
 
 [Caching Layer](<Proxy#response-cache-read-through-cache-write-through-cache-write-behind-cache-cache-caching-layer-distributed-cache-replicated-cache>)
 
-[Cell](<Services#cell-wso2-definition-service-of-services-domain-uber-definition-cluster>) \(WSO2 definition\)
+[Cell](<Hexagonal Architecture#examples--cell>) \(WSO2 definition\)
 
 [Cell Gateway](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository>) \(WSO2 Cell\-Based Architecture\)
 
@@ -96,9 +98,7 @@
 
 [Clean Architecture](<Hexagonal Architecture#ddd-style-hexagonal-architecture-onion-architecture-clean-architecture>)
 
-[Cluster](<Services#cell-wso2-definition-service-of-services-domain-uber-definition-cluster>) \(group of services\)
-
-[Combined Component](<Combined Component>)
+[Cluster](<Hexagonal Architecture#basic-cell-cluster>) \(group of services\)
 
 [Command Line Interface](<Proxy#user-interface-presentation-layer-separated-presentation-command-line-interface-cli-graphical-user-interface-gui-frontend-human-machine-interface-hmi-man-machine-interface-mmi-operator-interface>) \(CLI\)
 
@@ -164,7 +164,7 @@
 
 [Document\-View](<Hexagonal Architecture#model-view-presenter-mvp-model-view-adapter-mva-model-view-viewmodel-mvvm-model-1-mvc1-document-view>)
 
-[Domain](<Services#cell-wso2-definition-service-of-services-domain-uber-definition-cluster>) \(Uber definition for WSO2\-style Cell\)
+[Domain](<Hexagonal Architecture#full-featured-cell-domain>) \(Uber definition for WSO2\-style Cell\)
 
 [Domain\-Driven Design](<Layers#domain-driven-design-ddd-layers>) \(layers\)
 
@@ -177,8 +177,6 @@
 [Edge Service](<Proxy#dispatcher-reverse-proxy-ingress-controller-edge-service-microgateway>)
 
 [Embedded systems](<Layers#embedded-systems>) \(layers\)
-
-[Enterprise Service Bus](<Combined Component#enterprise-service-bus-esb>) \(ESB\)
 
 [Enterprise Service Bus](<Middleware#enterprise-service-bus-esb>) \(as Middleware\)
 
@@ -196,8 +194,6 @@
 
 [Event\-Driven Architecture](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>) \(EDA\)
 
-[Event Mediator](<Combined Component#event-mediator>)
-
 [Event Mediator](<Middleware#event-mediator>) \(as Middleware\)
 
 [Event Mediator](<Orchestrator#event-mediator>) \(as Orchestrator\)
@@ -207,6 +203,8 @@
 [Eventually Consistent Saga](<Orchestrator#orchestrated-saga-saga-orchestrator-saga-execution-component-transaction-script-coordinator>)
 
 [Extension](<Plugins#extension>) \(component\)
+
+[Extension Architecture](<Plugins>)
 
 [External Search Index](<Polyglot Persistence#external-search-index>)
 
@@ -220,7 +218,7 @@
 
 [Flavors](<Plugins#by-linkage>) \(Plugins\)
 
-[Front Controller](<Combined Component#front-controller>) \(query service of a pipeline\)
+[Front Controller](<Orchestrator#inexact-front-controller>) \(query service of a pipeline\)
 
 [Frontend](<Proxy#user-interface-presentation-layer-separated-presentation-command-line-interface-cli-graphical-user-interface-gui-frontend-human-machine-interface-hmi-man-machine-interface-mmi-operator-interface>)
 
@@ -278,7 +276,7 @@
 
 [Lambdalith](<Monolith#inexact-lambda-monolith-monolambda-lambdalith>)
 
-[Lambdas](<Shards#stateless-pool-instances-replicated-stateless-services-work-queue-lambdas>)
+[Lambdas](<Shards#stateless-pool-instances-replicated-load-balanced-services-work-queue-lambdas>)
 
 [Layered Architecture](<Layers>)
 
@@ -296,6 +294,8 @@
 
 [Load Balancer](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>)
 
+[Logic Extension](<Plugins#ambassador-plugin-logic-extension>)
+
 [Man\-Machine Interface](<Proxy#user-interface-presentation-layer-separated-presentation-command-line-interface-cli-graphical-user-interface-gui-frontend-human-machine-interface-hmi-man-machine-interface-mmi-operator-interface>) \(MMI\)
 
 [MapReduce](<Orchestrator#api-composer-remote-facade-gateway-aggregation-composed-message-processor-scatter-gather-mapreduce>)
@@ -310,9 +310,7 @@
 
 [Message Broker](<Middleware>)
 
-[Message Bus](<Combined Component#message-bus>)
-
-[Message Bus](<Middleware#message-bus>) \(as Middleware\)
+[Message Bus](<Middleware#message-bus>)
 
 [Message Translator](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository>) \(adapter\)
 
@@ -406,7 +404,9 @@
 
 [Peer\-to\-Peer Networks](<Mesh#peer-to-peer-networks>)
 
-[Persistent Event Log](<Combined Component#persistent-event-log-shared-event-store>)
+[Persistent Event Log](<Middleware#persistent-event-log-shared-event-store>) \(as Middleware\)
+
+[Persistent Event Log](<Shared Repository#persistent-event-log-shared-event-store>) \(as Shared Repository\)
 
 [Pipeline](<Pipeline>)
 
@@ -424,7 +424,7 @@
 
 [Ports and Adapters](<Hexagonal Architecture#hexagonal-architecture-ports-and-adapters>)
 
-[Pool](<Shards#stateless-pool-instances-replicated-stateless-services-work-queue-lambdas>) \(stateless instances\)
+[Pool](<Shards#stateless-pool-instances-replicated-load-balanced-services-work-queue-lambdas>) \(stateless instances\)
 
 [Presentation\-Abstraction\-Control](<Hierarchy#top-down-hierarchy-orchestrator-of-orchestrators-presentation-abstraction-control-pac-hierarchical-model-view-controller-hmvc>) \(PAC\)
 
@@ -462,7 +462,7 @@
 
 [Replicated Cache](<Proxy#response-cache-read-through-cache-write-through-cache-write-behind-cache-cache-caching-layer-distributed-cache-replicated-cache>)
 
-[Replicated Stateless Services](<Shards#stateless-pool-instances-replicated-stateless-services-work-queue-lambdas>) \(instances\)
+[Replicated Load\-Balanced Services](<Shards#stateless-pool-instances-replicated-load-balanced-services-work-queue-lambdas>) \(instances\)
 
 [Reporting Database](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>)
 
@@ -482,6 +482,8 @@
 
 [Saga Orchestrator](<Orchestrator#orchestrated-saga-saga-orchestrator-saga-execution-component-transaction-script-coordinator>)
 
+[Sandwich](<Sandwich>)
+
 [Scaled Service](<Services#scaled-service>)
 
 [Scatter\-Gather](<Orchestrator#api-composer-remote-facade-gateway-aggregation-composed-message-processor-scatter-gather-mapreduce>)
@@ -499,8 +501,6 @@
 [Service\-Based Architecture](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) \(shared database\)
 
 [Service Layer](<Orchestrator>) \(Orchestrator\)
-
-[Service Mesh](<Combined Component#service-mesh>)
 
 [Service Mesh](<Mesh#service-mesh>) \(as Mesh\)
 
@@ -524,7 +524,9 @@
 
 [Shared Databases](<Polyglot Persistence#private-and-shared-databases>) \(Polyglot Persistence\)
 
-[Shared Event Store](<Combined Component#persistent-event-log-shared-event-store>)
+[Shared Event Store](<Middleware#persistent-event-log-shared-event-store>) \(as Middleware\)
+
+[Shared Event Store](<Shared Repository#persistent-event-log-shared-event-store>) \(as Shared Repository\)
 
 [Shared File System](<Shared Repository#shared-file-system>)
 
@@ -540,7 +542,7 @@
 
 [Space\-Based Architecture](<Mesh#space-based-architecture>) \(as Mesh\)
 
-[Space\-Based Architecture](<Combined Component#middleware-of-space-based-architecture>) \(as Middleware\)
+[Space\-Based Architecture](<Sandwich#space-based-architecture>) \(as Sandwich\)
 
 [Specialized Databases](<Polyglot Persistence#specialized-databases>)
 
@@ -564,7 +566,7 @@
 
 [Virtualizer](<Microkernel#virtualizer-hypervisor-container-orchestrator-distributed-runtime>)
 
-[Work Queue](<Shards#stateless-pool-instances-replicated-stateless-services-work-queue-lambdas>)
+[Work Queue](<Shards#stateless-pool-instances-replicated-load-balanced-services-work-queue-lambdas>)
 
 [Workflow System](<Pipeline#pipes-and-filters-workflow-system>)
 

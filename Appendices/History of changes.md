@@ -20,13 +20,7 @@
 
 1\.1 \(07\-2025\) – Lars Noodén edited the book, fixing my poor English\. Patterns are now in *Title Case Italics*\. [*Domain\-Oriented Microservice Architecture*](<Service-Oriented Architecture (SOA)#domain-oriented-microservice-architecture-doma>) was added\. There are now short explanation sections \(in gray\) throughout the book\.
 
-1\.1\.1 \(10\-2025\) – Renamed [Appendix E](<Evolutions of architectures>) and its subchapters\. Made other minor SEO improvements and bugfixes\.
-
-1\.1\.2 \(12\-2025\) – Added [*Cell*](<Combined Component#inexact-cell-wso2-definition>) and [*Lambdalith*](<Monolith#inexact-lambda-monolith-monolambda-lambdalith>)\. Added the OS GUI layer to the diagrams for [*MVC*](<Hexagonal Architecture#model-view-controller-mvc-action-domain-responder-adr-resource-method-representation-rmr-model-2-mvc2-game-development-engine>) and [*MVP*](<Hexagonal Architecture#model-view-presenter-mvp-model-view-adapter-mva-model-view-viewmodel-mvvm-model-1-mvc1-document-view>)\. Reshuffled several sections\.
-
-1\.1\.3 \(01\-2026\) – Added [examples of *Plugins*](<Plugins#examples>) and [*User Interface*](<Proxy#user-interface-presentation-layer-separated-presentation-command-line-interface-cli-graphical-user-interface-gui-frontend-human-machine-interface-hmi-man-machine-interface-mmi-operator-interface>)\.
-
-1\.1\.4 \(02\-2026\) – Added [*ECB*](<Layers#entity-control-boundary-ecb-entity-boundary-control-ebc-boundary-control-entity-bce>) and [descriptions of layer roles](<Layers#variants-of-layer-roles>)\.
+1\.2 \(03\-2026\) – Replaced the boring *Combined Component* with [*Sandwich*](<Sandwich>)\. Added [*Cell*](<Hexagonal Architecture#examples--cell>), [*ECB*](<Layers#entity-control-boundary-ecb-entity-boundary-control-ebc-boundary-control-entity-bce>), [*User Interface*](<Proxy#user-interface-presentation-layer-separated-presentation-command-line-interface-cli-graphical-user-interface-gui-frontend-human-machine-interface-hmi-man-machine-interface-mmi-operator-interface>), [examples of *Plugins*](<Plugins#examples>), and [descriptions of layer roles](<Layers#variants-of-layer-roles>)\. Many minor changes\.
 
 | \<\< [Glossary](<Glossary>) | ^ [Appendices](<Appendices>) ^ | [Index of patterns](<Index of patterns>) \>\> |
 | --- | --- | --- |

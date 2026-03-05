@@ -14,7 +14,7 @@ One issue peculiar to [*Shards*](<Shards>) is that of coordinating the instances
 </a>
 </div>
 
-<ins>Patterns</ins>: [Pool](<Shards#stateless-pool-instances-replicated-stateless-services-work-queue-lambdas>) \([Shards](<Shards>)\), [Shared Database](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) \([Shared Repository](<Shared Repository>)\), [Load Balancer](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) \([Proxy](<Proxy>)\), [Layers](<Layers>)\.
+<ins>Patterns</ins>: [Pool](<Shards#stateless-pool-instances-replicated-load-balanced-services-work-queue-lambdas>) \([Shards](<Shards>)\), [Shared Database](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) \([Shared Repository](<Shared Repository>)\), [Load Balancer](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) \([Proxy](<Proxy>)\), [Layers](<Layers>)\.
 
 <ins>Goal</ins>: don’t struggle against the coupling of the shards, keep it simple and stupid\.
 

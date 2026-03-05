@@ -37,7 +37,7 @@ Applicable to:
 
 <ins>References:</ins> The [original article](https://samnewman.io/patterns/architectural/bff/), a [smaller one](https://learn.microsoft.com/en-us/azure/architecture/patterns/backends-for-frontends) from Microsoft and an [excerpt](https://microservices.io/patterns/apigateway.html) from \[[MP](<Books referenced#mp>)\]\. Here are [reference diagrams](https://github.com/wso2/reference-architecture/blob/master/api-driven-microservice-architecture.md) from WSO2 \(notice multiple *Microgateway* \+ *Integration Microservice* pairs\)\.
 
-If some aspect\(s\) of serving our system’s clients strongly vary by client type \(e\.g\. OLAP vs OLTP, user vs admin, buyer vs seller vs customer support\), it makes sense to use a dedicated component \(the titular *Backend for Frontend* or *BFF*\) per client type to encapsulate the variation\. Protocol variations call for multiple [*Proxies*](<Proxy>), workflow variations – for several [*Orchestrators*](<Orchestrator>), both coming together – for [*API Gateways*](<Combined Component#api-gateway>) or *Proxy \+ Orchestrator* pairs\. It is even possible to vary the *BFF*’s programming language on a per client basis\. The drawback is that once the clients get their dedicated *BFFs* it becomes hard to share a common functionality between them, unless you are willing to add yet another new utility [*service*](<Services>) or [*layer*](<Layers>) that can be used by each of them \(and that will strongly smell of [*SOA*](<Service-Oriented Architecture (SOA)>)\)\.
+If some aspect\(s\) of serving our system’s clients strongly vary by client type \(e\.g\. OLAP vs OLTP, user vs admin, buyer vs seller vs customer support\), it makes sense to use a dedicated component \(the titular *Backend for Frontend* or *BFF*\) per client type to encapsulate the variation\. Protocol variations call for multiple [*Proxies*](<Proxy>), workflow variations – for several [*Orchestrators*](<Orchestrator>), both coming together – for [*API Gateways*](<Orchestrator#api-gateway>) or *Proxy \+ Orchestrator* pairs\. It is even possible to vary the *BFF*’s programming language on a per client basis\. The drawback is that once the clients get their dedicated *BFFs* it becomes hard to share a common functionality between them, unless you are willing to add yet another new utility [*service*](<Services>) or [*layer*](<Layers>) that can be used by each of them \(and that will strongly smell of [*SOA*](<Service-Oriented Architecture (SOA)>)\)\.
 
 ### Performance
 
@@ -78,14 +78,14 @@ Each *BFF* depends on all the services it uses \(usually every service in the sy
 *Backends for Frontends*:
 
 - Extends [*Services*](<Services>) or rarely [*Monolith*](<Monolith>), [*Layers*](<Layers>), or [*Shards*](<Shards>)\.
-- Is derived from a client\-facing extension metapattern: [*Gateway*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository>), [*Orchestrator*](<Orchestrator>), [*API Gateway*](<Combined Component#event-mediator>), or [*Event Mediator*](<Combined Component#event-mediator>)\.
+- Is derived from a client\-facing extension metapattern: [*Gateway*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository>), [*Orchestrator*](<Orchestrator>), [*API Gateway*](<Orchestrator#api-gateway>), or [*Event Mediator*](<Orchestrator#event-mediator>)\.
 
 
 ## Variants
 
 *Backends for Frontends* vary in the kind of component that gets dedicated to each client:
 
-### Proxies
+### [Proxies](<Proxy>)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/BFF%20-%20Gateways.png">
@@ -95,7 +95,7 @@ Each *BFF* depends on all the services it uses \(usually every service in the sy
 
 Dedicating a [*Gateway*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository>) per client is useful when the clients differ in the mode of access to the system \(protocols / encryption / authorization\) but not in workflows\.
 
-### Orchestrators
+### [Orchestrators](<Orchestrator>)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/BFF%20-%20Orchestrators.png">
@@ -105,7 +105,7 @@ Dedicating a [*Gateway*](<Proxy#adapter-anticorruption-layer-abstraction-layer-o
 
 An [*Orchestrator*](<Orchestrator>) per client makes sense if the clients use the system in completely unrelated ways, e\.g\. a shop’s customers have little to share with its administrators\.
 
-### Proxy \+ Orchestrator pairs
+### [Proxy](<Proxy>) \+ [Orchestrator](<Orchestrator>) pairs
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/BFF%20-%20Gateways%20+%20Orchestrators.png">
@@ -115,7 +115,7 @@ An [*Orchestrator*](<Orchestrator>) per client makes sense if the clients use th
 
 Clients vary in both access mode \(protocol\) and workflow\. [*Orchestrators*](<Orchestrator>) or [*Proxies*](<Proxy>) may be reused if some kinds of clients share only protocol or [*application logic*](<Layers#application-use-cases-or-integration>)\.
 
-### API Gateways
+### [API Gateways](<Orchestrator#api-gateway>)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/BFF%20-%20API%20gateways.png">
@@ -123,11 +123,11 @@ Clients vary in both access mode \(protocol\) and workflow\. [*Orchestrators*](<
 </a>
 </div>
 
-Clients vary in access mode \(protocol\) and workflow and there is a third\-party [*API Gateway*](<Combined Component#api-gateway>) framework which seems to fit your requirements off the shelf\.
+Clients vary in access mode \(protocol\) and workflow and there is a third\-party [*API Gateway*](<Orchestrator#api-gateway>) framework which seems to fit your requirements off the shelf\.
 
 Multiple *API Gateways* match the literal meaning of *Backends for Frontends* – each UI team \([backend, mobile, desktop](https://www.thoughtworks.com/insights/blog/bff-soundcloud); or [end\-device\-specific](https://netflixtechblog.com/embracing-the-differences-inside-the-netflix-api-redesign-15fd8b3dc49d) teams\) gets some code on the backend side to adapt the system’s API and protocols to its needs by building a new, probably higher\-level specialized API with a convenient transport\.
 
-### Event Mediators
+### [Event Mediators](<Orchestrator#event-mediator>)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/BFF%20-%20Event%20mediators.png">
@@ -135,7 +135,7 @@ Multiple *API Gateways* match the literal meaning of *Backends for Frontends* �
 </a>
 </div>
 
-\[[FSA](<Books referenced#fsa>)\] mentions that multiple [*Event Mediators*](<Combined Component#event-mediator>) may be deployed in [*Event\-Driven Architecture*](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>) to split the codebase and improve stability\.
+\[[FSA](<Books referenced#fsa>)\] mentions that multiple [*Event Mediators*](<Orchestrator#event-mediator>) may be deployed in [*Event\-Driven Architecture*](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>) to split the codebase and improve stability\.
 
 ## Evolutions
 
@@ -143,7 +143,7 @@ Multiple *API Gateways* match the literal meaning of *Backends for Frontends* �
 
 - The *BFF*s can be merged into a single [*Orchestrator*](<Orchestrator>) if their functionality becomes mostly identical\.
 - A shared *orchestration* [*layer*](<Layers>) with common functionality may be added for use by the *BFF*s\.
-- A layer of *Integration Services* under the *BFF*s simplifies them by providing shared high\-level APIs for the resulting [*Cells*](<Services#cell-wso2-definition-service-of-services-domain-uber-definition-cluster>)\.
+- A layer of *Integration Services* under the *BFF*s simplifies them by providing shared high\-level APIs for the resulting [*Cells*](<Hexagonal Architecture#examples--cell>)\.
 - [*Sidecars*](<Proxy#on-the-system-side-sidecar>) \[[DDS](<Books referenced#dds>)\] \(of [*Service Mesh*](<Mesh#service-mesh>)\) are a way to share libraries among the *BFF*s\.
 
 

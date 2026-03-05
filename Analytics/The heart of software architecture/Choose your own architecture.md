@@ -12,7 +12,7 @@ Therefore, a one day task will likely be [*monolithic*](<Monolith>), a man\-mont
 </a>
 </div>
 
-Any inherent decoupling within your domain is another factor to consider in the initial design\. For example, the layer with [domain logic](<Layers#domain-business-rules-or-model>) is very likely to contain independent subdomains which naturally make modules or services at next to no development or runtime cost\. Likewise, [*Top\-Down Hierarchy*](<Hierarchy#top-down-hierarchy-orchestrator-of-orchestrators-presentation-abstraction-control-pac-hierarchical-model-view-controller-hmvc>) is a good fit for a hierarchical domain\. A domain that builds around stepwise processing of data or events may be modeled as a [*Pipeline*](<Pipeline>), which is a very flexible architectural style\.
+Any inherent decoupling within your domain is another factor to consider in the initial design\. For example, the layer with [*domain* logic](<Layers#domain-business-rules-or-model>) is very likely to contain independent subdomains which naturally make modules or services at next to no development or runtime cost \(see [*Sandwich*](<Sandwich>)\)\. Likewise, [*Top\-Down Hierarchy*](<Hierarchy#top-down-hierarchy-orchestrator-of-orchestrators-presentation-abstraction-control-pac-hierarchical-model-view-controller-hmvc>) is a good fit for a hierarchical domain\. A domain that builds around stepwise processing of data or events may be modeled as a [*Pipeline*](<Pipeline>), which is a very flexible architectural style\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Size-2.png">
@@ -56,7 +56,7 @@ Once you go distributed, you will likely employ a [*Middleware*](<Middleware>) t
 
 Moreover, there are non\-functional requirements, such as performance and fault tolerance\.
 
-High throughput is achieved by [*sharding*](<Shards#persistent-slice-sharding-shards-partitions-multitenancy-cells-amazon-definition>) or [*replicating*](<Shards#persistent-copy-replica>) your business logic or even your data\. Sharding also helps process huge datasets while replication improves fault tolerance\. [*Space\-Based Architecture*](<Combined Component#middleware-of-space-based-architecture>) replicates the entire dataset in memory for faster access\.
+High throughput is achieved by [*sharding*](<Shards#persistent-slice-sharding-shards-partitions-multitenancy-cells-amazon-definition>) or [*replicating*](<Shards#persistent-copy-replica>) your business logic or even your data\. Sharding also helps process huge datasets while replication improves fault tolerance\. [*Space\-Based Architecture*](<Sandwich#space-based-architecture>) replicates the entire dataset in memory for faster access\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Performance-1.png">
@@ -72,7 +72,7 @@ Alternatively, you may use several specialized databases \([*Polyglot Persistenc
 </a>
 </div>
 
-Scalability under uneven load is achieved through [*Function as a Service*](<Services#single-function-faas-nanoservices>) \(*Nanoservices*\), [*Service\-Mesh*](<Combined Component#service-mesh>)\-based [*Microservices*](<Services#microservices>) and, to a greater extent, [*Space\-Based Architecture*](<Mesh#space-based-architecture>)\.
+Scalability under uneven load is achieved through [*Function as a Service*](<Services#single-function-faas-nanoservices>) \(*Nanoservices*\), [*Service\-Mesh*](<Mesh#service-mesh>)\-based [*Microservices*](<Services#microservices>) and, to a greater extent, [*Space\-Based Architecture*](<Mesh#space-based-architecture>)\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Performance-3.png">
