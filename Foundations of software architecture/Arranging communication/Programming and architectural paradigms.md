@@ -1,4 +1,4 @@
-Sharing a database is the greatest sin when you architect [*Microservices*](<Services#microservices>) yet [*Space\-Based Architecture*](<Mesh#space-based-architecture>) is built around shared data\. How do these approaches coexist? Do *Microservices* make any sense if blatantly violating their rules still results in successful projects?
+Sharing a database is the greatest sin when you architect [*Microservices*](<Services#microservices>) yet [*Space\-Based Architecture*](<Sandwich#space-based-architecture>) is built around shared data\. How do these approaches coexist? Do *Microservices* make any sense if blatantly violating their rules still results in successful projects?
 
 Another programming paradox holds a clue\. There was C\. Then there came C\+\+ to kill C\. Then we’ve got Rust to kill C\+\+\. Now we have C, C\+\+, and Rust, all of them alive and kickin’\.
 
@@ -71,7 +71,7 @@ The final approach is integration through data\. There are cases where the domai
 </a>
 </div>
 
-In the data\-centric paradigm *logic* and *data* are structured independently\. In procedural programming, like in object\-oriented paradigm, *control* is implemented inside the logic, making the logic layer hierarchical \(*orchestrated*\)\. Another, much less common, option relies on [*Observer*](https://refactoring.guru/design-patterns/observer) \[[GoF](<Books referenced#gof>)\] to provide data change notifications, resulting in decentralized \(*choreographed*\) application logic:
+In the data\-centric paradigm *logic* and *data* are structured independently\. In procedural programming, like in object\-oriented paradigm, *control* is implemented inside the logic, making the logic layer hierarchical \([*orchestrated*](<Orchestration>)\)\. Another, much less common, option relies on [*Observer*](https://refactoring.guru/design-patterns/observer) \[[GoF](<Books referenced#gof>)\] to provide data change notifications, resulting in decentralized \([*choreographed*](<Choreography>)\) application logic:
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Paradigms%20-%20Data-centric%20-%20Notifications.png">
@@ -79,7 +79,7 @@ In the data\-centric paradigm *logic* and *data* are structured independently\. 
 </a>
 </div>
 
-The data\-centric approach works well for moderately\-sized projects with a stable data model \(like reservation of seats in trains or game of chess\)\. The best\-known distributed data\-centric architectures include [*Services with a Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) and [*Space\-Based Architecture*](<Shared Repository#data-grid-of-space-based-architecture-sba-replicated-cache-distributed-cache>)\.
+The data\-centric approach works well for moderately\-sized projects with a stable data model \(like reservation of seats in trains or game of chess\)\. The best\-known distributed data\-centric architectures include [*Services with a Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) and [*Space\-Based Architecture*](<Sandwich#space-based-architecture>)\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Paradigms%20-%20Data-centric%20-%20Variants.png">
@@ -92,8 +92,8 @@ The data\-centric approach works well for moderately\-sized projects with a stab
 The three programming paradigms tend to collaborate:
 
 - An ordinary class is object\-oriented on the outside but procedural inside: each of its methods can access any of its private data members\. Moreover, code inside methods may chain function calls, locally applying the functional paradigm\.
-- [*Cell\-Based Architecture*](<Hierarchy#in-depth-hierarchy-cell-based-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services>) tends to use *choreography* \(pub/sub\) between *Cells* \[[DEDS](<Books referenced#deds>)\] and *orchestration* or communication via a *shared database* inside them\.
-- A system of [*Services*](<Services>) \(or [*Space\-Based Architecture*](<Combined Component#middleware-of-space-based-architecture>)\) may be integrated through both [*Orchestrator*](<Orchestrator>) and [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) \(or *processing grid* and [*data grid*](<Shared Repository#data-grid-of-space-based-architecture-sba-replicated-cache-distributed-cache>), respectively\)\.
+- [*Cell\-Based Architecture*](<Hierarchy#in-depth-hierarchy-cell-based-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services>) tends to use [*choreography*](<Choreography>) \(pub/sub\) between [*Cells*](<Hexagonal Architecture#examples--cell>) and [*orchestration*](<Orchestration>) or communication via a [*shared database*](<Shared data>) inside them \[[DEDS](<Books referenced#deds>)\]\.
+- A system of [*Services*](<Services>) \(or [*Space\-Based Architecture*](<Sandwich#space-based-architecture>)\) may be integrated through both [*Orchestrator*](<Orchestrator>) and [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) \(or *processing grid* and [*data grid*](<Shared Repository#data-grid-of-space-based-architecture-sba-replicated-cache-distributed-cache>), respectively\), see [*Sandwich*](<Sandwich>)\.
 
 
 ## Reality is more complex

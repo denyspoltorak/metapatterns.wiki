@@ -66,7 +66,7 @@ Finally, let’s close the book by iterating over the metapatterns and looking i
 </a>
 </div>
 
-Basic architectures:
+[Basic architectures](<Basic metapatterns>):
 
 - [*Monolith*](<Monolith>) keeps everything together for quick and dirty projects:
   - Total *cohesiveness* results in low latency, cost\-efficient performance, and easy debugging\.
@@ -88,7 +88,7 @@ Basic architectures:
 </a>
 </div>
 
-Grouping related functionality:
+[Grouping related functionality](<Extension metapatterns>):
 
 - [*Middleware*](<Middleware>) separates the implementation of communication and/or instance management from the business logic:
   - The *cohesive* communication layer is reliable and uniform, thus it is easy to learn\.
@@ -102,8 +102,9 @@ Grouping related functionality:
 - [*Orchestrator*](<Orchestrator>) collects a multitude of complex use cases into a dedicated layer:
   - *Cohesive* use cases are easy to comprehend and debug\.
   - *Decoupling* [use cases](<Layers#application-use-cases-or-integration>) from [domain logic](<Layers#domain-business-rules-or-model>) allows for variation in technologies but increases latency and complicates in\-depth debugging\.
-- [*Combined Component*](<Combined Component>) blends two or three of the above layers:
-  - *Cohesion* improves performance but reduces flexibility\.
+- [*Sandwich*](<Sandwich>) distantiates both control and data from domain rules, which become segmented:
+  - *Cohesive* protocol, use cases, and data integrate the system\.
+  - *Decoupling* subdomain components from each other and from the system\-wide layers keeps every part of the system reasonably small and independent\.
 
 
 <div align="center">
@@ -112,7 +113,7 @@ Grouping related functionality:
 </a>
 </div>
 
-Decoupled systems:
+[Decoupled topologies](<Fragmented metapatterns>):
 
 - [*Layered Services*](<Layered Services>) first decouple the subdomains, and then the layers within each subdomain:
   - *Decoupled* subdomains allow for multi\-team development and large codebases but complicate global use cases\. *Decoupled* layers enable variation in technologies within a subdomain and [limit interdependencies](<Orchestration#mutual-orchestration>) between subdomains to a single layer\.
@@ -133,7 +134,7 @@ Decoupled systems:
 </a>
 </div>
 
-Component implementation:
+[Component implementation](<Implementation metapatterns>):
 
 - [*Plugins*](<Plugins>) separate customizable aspects of a system’s behavior:
   - *Decoupling* several aspects of a system allows for it to be fine\-tuned but requires careful design and may lower performance\.

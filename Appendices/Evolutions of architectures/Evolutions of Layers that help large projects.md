@@ -1,6 +1,6 @@
 The main drawback \(and benefit\) of [*Layers*](<Layers>) is that much or all of the business logic is kept together in one or two components\. That allows for easy debugging and fast development in the initial stages of the project but slows down and complicates work as the project [grows in size](<Architecture and product life cycle#youth-development-of-features--fragmented-architectures>)\. The only way for a growing project to survive and continue evolving at a reasonable speed is to divide its business logic into several smaller, thus less [complex](<Modules and complexity>), components that match subdomains \(*bounded contexts* \[[DDD](<Books referenced#ddd>)\]\)\. There are several options for such a change whose applicability depends on the domain:
 
-- The middle layer with the main business logic can be divided into [*Services*](<Services>) leaving the upper [*Orchestrator*](<Orchestrator>) and lower [*database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) layers intact for future evolutions\.
+- In a [*Sandwich*](<Sandwich>) the middle layer with the main business logic is divided into [*Services*](<Services>) leaving the upper [*Orchestrator*](<Orchestrator>) and lower [*database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) layers intact for future evolutions\.
 - Sometimes the business logic can be represented as a set of directed graphs which is known as [*Event\-Driven Architecture*](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>)\.
 - If you are lucky, your domain is naturally a [*Top\-Down Hierarchy*](<Hierarchy#top-down-hierarchy-orchestrator-of-orchestrators-presentation-abstraction-control-pac-hierarchical-model-view-controller-hmvc>)\.
 
@@ -13,13 +13,13 @@ The main drawback \(and benefit\) of [*Layers*](<Layers>) is that much or all of
 </a>
 </div>
 
-<ins>Patterns</ins>: [Cell](<Combined Component#inexact-cell-wso2-definition>), [Services](<Services>), [Shared Database](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) \([Shared Repository](<Shared Repository>)\), [Orchestrator](<Orchestrator>)\.
+<ins>Patterns</ins>: [Sandwich](<Sandwich>) \([Layers](<Layers>), [Services](<Services>), [Shared Database](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) \([Shared Repository](<Shared Repository>)\), [Orchestrator](<Orchestrator>)\)\.
 
 <ins>Goal</ins>: make the code simpler and let several teams work on the project efficiently\.
 
 <ins>Prerequisite</ins>: the low\-level business logic comprises loosely coupled subdomains\.
 
-It is very common for a system’s domain to consist of weakly interacting *bounded contexts* \[[DDD](<Books referenced#ddd>)\]\. They are integrated through high\-level use cases and/or [relations in data](<Shared data>)\. For such a system it is relatively easy to divide the [domain logic](<Layers#domain-business-rules-or-model>) into *Services* while leaving the integration and data layers shared, yielding a *Cell*\.
+It is very common for a system’s domain to consist of weakly interacting *bounded contexts* \[[DDD](<Books referenced#ddd>)\]\. They are integrated through high\-level use cases and/or [relations in data](<Shared data>)\. For such a system it is relatively easy to divide the [domain logic](<Layers#domain-business-rules-or-model>) into *Services* while leaving the integration and data layers shared, yielding a *Sandwich*\.
 
 <ins>Pros</ins>: 
 

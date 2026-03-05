@@ -1,20 +1,11 @@
 The most common modifications to a [system of *Services*](<Services>) involve supplementary system\-wide *layers* which compensate for the inability of the *Services* to share anything among themselves:
 
-- A [*Middleware*](<Middleware>) knows of all the deployed service [instances](<Shards#stateless-pool-instances-replicated-stateless-services-work-queue-lambdas>)\. It mediates communication between them and may manage their scaling and failure recovery\.
+- A [*Middleware*](<Middleware>) knows of all the deployed service [instances](<Shards#stateless-pool-instances-replicated-load-balanced-services-work-queue-lambdas>)\. It mediates communication between them and may manage their scaling and failure recovery\.
 - [*Sidecars*](<Proxy#on-the-system-side-sidecar>) \[[DDS](<Books referenced#dds>)\] of a [*Service Mesh*](<Mesh#service-mesh>) make a virtual layer of [shared libraries](<Sharing functionality or data among services>) for the [*Microservices*](<Services#microservices>) it hosts\.
 - A [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) simplifies the initial phases of development and provides data consistency and [interservice communication](<Shared data>)\.
 - [*Proxies*](<Proxy>) stand between the system and its clients and take care of shared aspects that otherwise would need to be implemented by every service\.
 - An [*Orchestrator*](<Orchestrator>) is the single place for the high\-level logic of every use case\.
-
-
-Those layers may also be merged into [*Combined Components*](<Combined Component>):
-
-- [*Message Bus*](<Combined Component#message-bus>) is a [*Middleware*](<Middleware>) that supports multiple protocols\.
-- [*API Gateway*](<Combined Component#api-gateway>) combines [*Gateway*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository>) \(a kind of [*Proxy*](<Proxy>)\) and [*Orchestrator*](<Orchestrator>)\.
-- [*Event Mediator*](<Combined Component#event-mediator>) is an [*orchestrating*](<Orchestrator>) [*Middleware*](<Middleware>)\.
-- [*Shared Event Store*](<Combined Component#persistent-event-log-shared-event-store>) combines [*Middleware*](<Middleware>) and [*Shared Repository*](<Shared Repository>)\.
-- [*Enterprise Service Bus \(ESB\)*](<Combined Component#enterprise-service-bus-esb>) is an [*orchestrating*](<Orchestrator>) [*Message Bus*](<Combined Component#message-bus>)\.
-- [*Space\-Based Architecture*](<Combined Component#middleware-of-space-based-architecture>) employs all the four layers: [*Gateway*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository>), [*Orchestrator*](<Orchestrator>), [*Shared Repository*](<Shared Repository>) and [*Middleware*](<Middleware>)\.
+- Transforming *Services* into a [*Sandwich*](<Sandwich>) greatly simplifies their integration\.
 
 
 ## Add a Middleware
@@ -62,7 +53,7 @@ Distributed systems may fail in a zillion ways\. You want to ruminate neither on
 
 <ins>Goal</ins>: support dynamic scaling and interservice communication out of the box; share libraries among the services\.
 
-<ins>Prerequisite</ins>: service instances are mostly [stateless](<Shards#stateless-pool-instances-replicated-stateless-services-work-queue-lambdas>)\.
+<ins>Prerequisite</ins>: service instances are mostly [stateless](<Shards#stateless-pool-instances-replicated-load-balanced-services-work-queue-lambdas>)\.
 
 The [*Microservices*](<Services#microservices>) architecture boasts dynamic scaling under load thanks to its *Mesh*\-based *Middleware*\. It also allows for the services to share libraries in *Sidecars* \[[DDS](<Books referenced#dds>)\] – additional containers co\-located with each service instance – to avoid duplication of generic code among the services\.
 
@@ -99,6 +90,7 @@ You don’t really need every service to have a private database\. A shared one 
 
 - It is easy for the services to share and synchronize data\.
 - Lower operational complexity\.
+- No data duplication\.
 
 
 <ins>Cons</ins>: 
@@ -189,5 +181,44 @@ Extract the high\-level business logic from the choreographed services or their 
 - The *Orchestrator* can be [scaled](<Orchestrator#scaled>) and can have its own database\.
 
 
-| \<\< [Evolutions of Services that add or remove services](<Evolutions of Services that add or remove services>) | ^ [Evolutions of architectures](<Evolutions of architectures>) ^ | [Evolutions of a Pipeline](<Evolutions of a Pipeline>) \>\> |
+## Make a Sandwich
+
+<div align="center">
+<a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services%20to%20Sandwich.png">
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services%20to%20Sandwich.png" alt="Services to Sandwich" loading="lazy" width=100%/>
+</a>
+</div>
+
+<ins>Patterns</ins>: [Sandwich](<Sandwich>) \([Layers](<Layers>), [Services](<Services>), [Shared Database](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) \([Shared Repository](<Shared Repository>)\), [Orchestrator](<Orchestrator>)\)\.
+
+<ins>Goal</ins>: simplify integration of tightly coupled services\.
+
+<ins>Prerequisite</ins>: the services have compatible technologies in their use cases and data layers\.
+
+Tightly coupled services waste a lot of programming effort and performance on boilerplate communication and data transfer\. At the same time, their [*domain* logic](<Layers#domain-business-rules-or-model>) remains fairly independent, making full merge into a [*Monolith*](<Monolith>) impractical\.
+
+Try merging only the [*use cases*](<Layers#application-use-cases-or-integration>) and [*persistence*](<Layers#data-persistence>) while leaving the *domain* layer subdivided\.
+
+<ins>Pros</ins>: 
+
+- *Use cases* become much easier to debug\.
+- No boilerplate code for communication between the services\.
+- No data duplication or data transfer among the services\.
+- You have a new team dedicated to use cases and interaction with customers\.
+- Many changes in *use cases* can be implemented and deployed without touching the *domain* logic\.
+
+
+<ins>Cons</ins>: 
+
+- The services are coupled in their properties\.
+- There are single points of failure that leave the system totally inoperational\.
+- The *Shared Database* limits the system’s performance\.
+
+
+<ins>Further steps</ins>:
+
+- [*Space\-Based Architecture*](<Mesh#space-based-architecture>) scales the *data* layer\.
+
+
+| \<\< [Evolutions of Services that restructure services](<Evolutions of Services that restructure services>) | ^ [Evolutions of architectures](<Evolutions of architectures>) ^ | [Evolutions of a Pipeline](<Evolutions of a Pipeline>) \>\> |
 | --- | --- | --- |

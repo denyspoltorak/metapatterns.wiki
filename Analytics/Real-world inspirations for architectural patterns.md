@@ -4,11 +4,11 @@ Another thought to consider is that it’s not in human nature to invent somethi
 
 Let’s go\!
 
-## Basic metapatterns
+## [Basic metapatterns](<Basic metapatterns>)
 
-The basic patterns lay the foundation for any system by paving ways to *divide* it into components to *conquer* its [complexity](<Modules and complexity>)\. We are going to observe them all around:
+The [basic patterns](<Basic metapatterns>) lay the foundation for any system by paving ways to *divide* it into components to *conquer* its [complexity](<Modules and complexity>)\. We are going to observe them all around:
 
-### Monolith
+### [Monolith](<Monolith>)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Monolith.png">
@@ -26,7 +26,7 @@ The basic patterns lay the foundation for any system by paving ways to *divide* 
 - A whole distributed system may be hidden behind a web page in your browser – and you never imagine its complexity unless you have worked on something of a kind\.
 
 
-### Shards
+### [Shards](<Shards>)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Shards.png">
@@ -44,7 +44,7 @@ The basic patterns lay the foundation for any system by paving ways to *divide* 
 - A client application of a multi\-user online game is a shard\.
 
 
-### Layers
+### [Layers](<Layers>)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Layers.png">
@@ -60,7 +60,7 @@ The basic patterns lay the foundation for any system by paving ways to *divide* 
 - Your web browser executes a frontend which communicates to a backend which uses a database\.
 
 
-### Services
+### [Services](<Services>)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Services.png">
@@ -78,7 +78,7 @@ The basic patterns lay the foundation for any system by paving ways to *divide* 
 - \[[DDD](<Books referenced#ddd>)\] describes the way to subdivide a large system into loosely coupled components\.
 
 
-### Pipeline
+### [Pipeline](<Pipeline>)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Pipeline.png">
@@ -96,11 +96,11 @@ The basic patterns lay the foundation for any system by paving ways to *divide* 
 - Finally, a UI wizard passes its users through a series of screens\.
 
 
-## Extension metapatterns
+## [Extension metapatterns](<Extension metapatterns>)
 
-An extension pattern encapsulates one or two aspects of the system’s implementation\. It may appear only on design levels which have those particular aspects:
+An [extension pattern](<Extension metapatterns>) encapsulates one or two aspects of the system’s implementation\. It may appear only on design levels which have those particular aspects:
 
-### Middleware
+### [Middleware](<Middleware>)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Middleware.png">
@@ -117,7 +117,7 @@ A [*Middleware*](<Middleware>) abstracts scaling and/or intercommunication:
 - A distributed [actor framework](<Services#actors>) allows an actor to address another actor without knowing where it is deployed\.
 
 
-### Shared Repository
+### [Shared Repository](<Shared Repository>)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Shared%20Repository.png">
@@ -134,7 +134,7 @@ A [*Shared Repository*](<Shared Repository>) provides data storage and/or data c
 - Services or service instances may share a database\.
 
 
-### Proxy
+### [Proxy](<Proxy>)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Proxy.png">
@@ -150,7 +150,7 @@ A [*Proxy*](<Proxy>) isolates a system from its environment by translating betwe
 - A compiler is a kind of proxy between source code and bytecode\.
 
 
-### Orchestrator
+### [Orchestrator](<Orchestrator>)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Orchestrator.png">
@@ -165,11 +165,26 @@ An [*Orchestrator*](<Orchestrator>) integrates several components by implementin
 - A linker composes a working program out of disjunct modules\.
 
 
-## Fragmented metapatterns
+### [Sandwich](<Sandwich>)
 
-A fragmented pattern uses small specialized components to approach a case which is hard to resolve with more generic means\. The high degree of specialization leads to even fewer examples:
+<div align="center">
+<a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Sandwich.png">
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Sandwich.png" alt="Sandwich" loading="lazy" width=91%/>
+</a>
+</div>
 
-### Polyglot Persistence
+In [*Sandwich*](<Sandwich>) a varied and segmented layer with the most valuable code is operated and held in place by other, cohesive layers:
+
+- A sandwich is an obvious example\.  
+- This is how we make down jackets and thermal insulation in general\.
+- A [cell membrane](https://en.wikipedia.org/wiki/Cell_membrane) which includes many transporters and receptors looks like that\.
+
+
+## [Fragmented metapatterns](<Fragmented metapatterns>)
+
+A [fragmented pattern](<Fragmented metapatterns>) uses small specialized components to approach a case which is hard to resolve with more generic means\. The high degree of specialization leads to even fewer examples:
+
+### [Polyglot Persistence](<Polyglot Persistence>)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Polyglot%20Persistence.png">
@@ -184,7 +199,7 @@ A fragmented pattern uses small specialized components to approach a case which 
 - There are map, list, and array – each with its pros and cons\. A large class would often use two or three kinds of containers and not without reason\.
 
 
-### Backends for Frontends
+### [Backends for Frontends](<Backends for Frontends (BFF)>)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Backends%20for%20Frontends.png">
@@ -199,7 +214,7 @@ A fragmented pattern uses small specialized components to approach a case which 
 - A multiplayer game may provide desktop and mobile client applications\.
 
 
-### Service\-Oriented Architecture
+### [Service\-Oriented Architecture](<Service-Oriented Architecture (SOA)>)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Service-Oriented%20Architecture.png">
@@ -214,7 +229,7 @@ A fragmented pattern uses small specialized components to approach a case which 
 - It’s the same with user space of operating systems: there is a shared UI framework which interfaces with as\-many\-as\-needed applications, each of which calls shared libraries \(DLLs\)\.
 
 
-### Hierarchy
+### [Hierarchy](<Hierarchy>)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Hierarchy.png">
@@ -228,11 +243,11 @@ A fragmented pattern uses small specialized components to approach a case which 
 - Large projects are made of services which contain modules which contain classes which contain methods\.
 
 
-## Implementation metapatterns
+## [Implementation metapatterns](<Implementation metapatterns>)
 
-An implementation pattern highlights the peculiar internal arrangements of a component\. Such patterns are deeply specialized:
+An [implementation pattern](<Implementation metapatterns>) highlights the peculiar internal arrangements of a component\. Such patterns are deeply specialized:
 
-### Plugins
+### [Plugins](<Plugins>)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Plugins.png">
@@ -246,7 +261,7 @@ An implementation pattern highlights the peculiar internal arrangements of a com
 - [*Strategy*](https://refactoring.guru/design-patterns/strategy) \[[GoF](<Books referenced#gof>)\] is the thing\.
 
 
-### Hexagonal Architecture
+### [Hexagonal Architecture](<Hexagonal Architecture>)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Hexagonal%20Architecture.png">
@@ -257,11 +272,12 @@ An implementation pattern highlights the peculiar internal arrangements of a com
 [*Hexagonal Architecture*](<Hexagonal Architecture>) protects the internals of a system from its environment:
 
 - A drill or a screwdriver has replaceable bits\.
+- A living cell is encapsulated by its [membrane](https://en.wikipedia.org/wiki/Cell_membrane) and relies on [protein adapters](https://en.wikipedia.org/wiki/Membrane_protein) for interactions with its environment\. [A kind of *Hexagonal Architecture*](<Hexagonal Architecture#examples--cell>) was named after it\.
 - *OS Abstraction Layer* and *Hardware Abstraction Layer* in embedded systems or *Anti\-Corruption Layer* in \[[DDD](<Books referenced#ddd>)\] are all about that\.
 - The [*impure/pure/impure sandwich*](https://blog.ploeh.dk/2020/03/02/impureim-sandwich/) of functional programming is closely related\. In both cases the core of the system cannot change anything outside of itself directly \(any external communication relies on *adapters*\) and it is [deterministic if single\-threaded](http://ithare.com/chapter-vc-modular-architecture-client-side-on-debugging-distributed-systems-deterministic-logic-and-finite-state-machines/)\.
 
 
-### Microkernel
+### [Microkernel](<Microkernel>)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Microkernel.png">
@@ -276,7 +292,7 @@ An implementation pattern highlights the peculiar internal arrangements of a com
 - Cloud services are based on sharing computation resources among clients\.
 
 
-### Mesh
+### [Mesh](<Mesh>)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Mesh.png">

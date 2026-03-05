@@ -129,7 +129,6 @@ Systems of [*Services*](<Services>) or [*Pipelines*](<Pipeline>) are quite often
 - [*Shared Repository*](<Shared Repository>) lets services operate on and communicate through [shared data](<Shared data>)\.
 - [*Proxies*](<Proxy>) are ready\-to\-use components that add generic functionality to the system\.
 - [*Orchestrator*](<Orchestrator>) encapsulates use cases that involve multiple services, so that the services don’t need to know about each other\.
-- Finally, there are [*Combined Components*](<Combined Component>) that implement two or more of the above patterns in a single framework\. 
 
 
 <div align="center">

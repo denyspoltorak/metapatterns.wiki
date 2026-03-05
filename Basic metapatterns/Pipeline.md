@@ -151,7 +151,7 @@ Those points translate to difference in structure: while *Pipes and Filters* is 
 
 Pipelined *Event\-Driven Architecture* \(often boosted with [event sourcing](https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing)\) works well for highly loaded systems of moderate size, but larger projects are likely to grow prohibitively complex graphs of event flows and service dependencies\. The architecture’s scalability is limited by the services’ databases and the pub/sub framework employed\.
 
-*Event\-Driven Architecture* may involve a [*Gateway*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository>) as a user\-facing event source and sink and a [*Middleware*](<Middleware>) for an application\-wise pub/sub engine\. [*Front Controller*](<Combined Component#front-controller>) \[[SAHP](<Books referenced#sahp>)\] or [*Stamp Coupling*](<Shared Repository#inexact-stamp-coupling>) \[[SAHP](<Books referenced#sahp>)\] are used if it is important to know the state of requests that are being processed by the pipeline\.
+*Event\-Driven Architecture* may involve a [*Gateway*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository>) as a user\-facing event source and sink and a [*Middleware*](<Middleware>) for an application\-wise pub/sub engine\. [*Front Controller*](<Orchestrator#inexact-front-controller>) \[[SAHP](<Books referenced#sahp>)\] or [*Stamp Coupling*](<Shared Repository#inexact-stamp-coupling>) \[[SAHP](<Books referenced#sahp>)\] are used if it is important to know the state of requests that are being processed by the pipeline\.
 
 Examples: high performance web services\.
 
@@ -188,13 +188,13 @@ A [*nanoservice*](<Services#single-function-faas-nanoservices>) is, literally, a
 
 *Nanoservices* are good for rapid development of small elastic \(dynamically scalable\) applications\. The supported load is limited by the *Shared Database*, and the project evolvability is limited by the complexity of scenarios\. As any use case is going to involve many asynchronous steps, latency is not a strong side of *Nanoservices*\.
 
-## Evolutions
+## [Evolutions](<Evolutions of a Pipeline>)
 
 *Pipeline* [inherits its set of evolutions from *Services*](<Services#evolutions>)\. Filters can be added, split in two, merged, or replaced\. Many systems employ a [*Middleware*](<Middleware>) \(a pub/sub or pipeline framework\), a [*Shared Repository*](<Shared Repository>) \(which may be a database or a file system\), or [*Proxies*](<Proxy>)\.
 
 There are a couple of [pipeline\-specific evolutions](<Evolutions of a Pipeline>), with more details provided in [Appendix E](<Evolutions of architectures>):
 
-- The first service of the *Pipeline* can be promoted to a [*Front Controller*](<Combined Component#front-controller>) \[[SAHP](<Books referenced#sahp>)\] which tracks the status updates for every request it handles\.
+- The first service of the *Pipeline* can be promoted to a [*Front Controller*](<Orchestrator#inexact-front-controller>) \[[SAHP](<Books referenced#sahp>)\] which tracks the status updates for every request it handles\.
 
 
 <div align="center">

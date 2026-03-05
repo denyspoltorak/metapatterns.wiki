@@ -110,7 +110,7 @@ There is a number of optimizations to skip interlayer calls:
 </a>
 </div>
 
-*Strategy injection*: an upper layer installs an event handler \(hook\) into the lower layer\. The goal is for the hook to do basic pre\-processing, filtering, aggregation, and decision making to process the majority of events autonomously while escalating to the upper layer in exceptional or important cases\. That may help in such time\-critical domains as high\-frequency trading\.
+*Strategy injection*: an upper layer installs an event handler \(hook or [*Ambassador Plugin*](<Plugins#ambassador-plugin-logic-extension>)\) into the lower layer\. The goal is for the hook to do basic pre\-processing, filtering, aggregation, and decision making to process the majority of events autonomously while escalating to the upper layer in exceptional or important cases\. That may help in such time\-critical domains as high\-frequency trading\.
 
 Layers can be scaled independently, as [exemplified](<Forces, asynchronicity, and distribution#distribution>) by common web applications that comprise a highly scalable and resource\-consuming frontend, somewhat scalable backend and unscalable data layer\. Another example is an OS \(lower layer\) that runs multiple user applications \(upper layer\)\.
 
@@ -173,7 +173,7 @@ If you ever need to *scale* \(run multiple instances of\) a layer, you may notic
 
 - Can be applied to the internals of any module, for example, layering [*Services*](<Services>) results in [*Layered Services*](<Layered Services>)\.
 - Can be altered by [*Plugins*](<Plugins>) or extended with a [*Proxy*](<Proxy>), [*Orchestrator*](<Orchestrator>), and/or [*Shared Repository*](<Shared Repository>) to form an extra layer\.
-- Can be implemented by [*Services*](<Services>) yielding layers of services present in [*Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)>), [*Backends for Frontends*](<Backends for Frontends (BFF)>), or [*Polyglot Persistence*](<Polyglot Persistence>)\.
+- Can be implemented by [*Services*](<Services>) yielding layers of services present in [*Sandwich*](<Sandwich>), [*Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)>), [*Backends for Frontends*](<Backends for Frontends (BFF)>), or [*Polyglot Persistence*](<Polyglot Persistence>)\.
 - May be closely related to [*Hexagonal Architecture*](<Hexagonal Architecture>) or the derived [*Separated Presentation*](<Hexagonal Architecture#examples--separated-presentation>)\.
 - A layer often serves as a [*Proxy*](<Proxy>), [*Orchestrator*](<Orchestrator>), and/or [*\(Shared\) Repository*](<Shared Repository>)\.
 
@@ -286,7 +286,7 @@ An interface layer can contain multiple components \(services, modules, or high\
 
 ### Application \(use cases or integration\)
 
-The *application* is *what* your system does\. If it faces clients, the *application* runs client commands, called *use cases*, by executing chains of calls to its [*model*](#domain-business-rules-or-model) which knows *how* to do simple actions – the building blocks from which a use case consists\.
+The *application* determines *what* a system does\. If it faces clients, the *application* runs client commands, called *use cases*, by executing chains of calls to its [*model*](#domain-business-rules-or-model) which knows *how* to do simple actions – the building blocks from which a use case consists\.
 
 For example, to transfer money between accounts, the *application* asks the *model* to:
 
@@ -299,7 +299,7 @@ For example, to transfer money between accounts, the *application* asks the *mod
 
 It is also responsible for dealing with any error that may occur in the process\. For example, if the target account does not exist or is blocked, the *application* will need to both refund the client and return a meaningful error message in the client’s preferred language\.
 
-Another form of application, called [*control systems*](<Four kinds of software#control-real-time-hardware-input>), is written to supervise hardware or software entities\. In that case there are no client requests or use cases – instead, the system reacts to signals from the components controlled\. It is the application layer which is responsible for the system’s behavior: if a smoke sensor detects fire, the application tells an alarm to sound\. This role is called *integration* – the system acts as a living organism, all its parts orderly moving in response to a stimulus perceived by a sense\.
+Other software, called [*control systems*](<Four kinds of software#control-real-time-hardware-input>), is written to supervise hardware or software entities\. In that case there are no client requests or use cases – instead, the system reacts to signals from the components controlled\. It is the application layer which is responsible for the system’s behavior: if a smoke sensor detects fire, the application tells an alarm to sound\. This role is called *integration* – the system acts as a living organism, all its parts orderly moving in response to a stimulus perceived by a sense\.
 
 When an application resides in a dedicated layer, it is called an [*Orchestrator*](<Orchestrator>)\. Like the [*interface*](#interface-api-or-ui) layer, the *application* layer may also contain multiple components: the bank will likely have distinct applications for its clients and for its managers\. The corresponding pattern is also called [*Backends for Frontends*](<Backends for Frontends (BFF)>) \(there is little distinction between [*Proxies*](<Proxy>) and *Orchestrators* in that topology\)\.
 
@@ -329,7 +329,7 @@ In most cases the *domain* layer is the largest one and it is the one which make
 
 As the largest layer, the *domain* is the first among them to be subdivided:
 
-- The most common way is to partition it into *subdomains* – loosely coupled subsets of your system’s functionality – yielding [*Services*](<Services>) \(when other layers are fragmented along the same lines or replicated among the subdomain components\) or a [derived architecture with several layers remaining intact](<Extension metapatterns>)\.
+- The most common way is to partition it into *subdomains* – loosely coupled subsets of your system’s functionality – yielding [*Services*](<Services>) \(when other layers are fragmented along the same lines or replicated among the subdomain components\) or a [*Sandwich*](<Sandwich>)\.
 - Rare cases allow for [*hierarchical* decomposition](<Hierarchy>) where most components blend [*application*](#application-use-cases-or-integration) and *domain* roles\.
 - Last but not least, we can use separate *models* for making changes \(executing *commands*\) and for analytics \(running *queries*\), giving rise to [*Command Query Responsibility Segregation* \(*CQRS*\)](<Layered Services#command-query-responsibility-segregation-cqrs>)\. This makes sense because a command usually involves many fields of a single record \(database row\) while a query runs over select rows of all the records – they vary in how they access and treat the data\. It is common to have a record wrapped into an OOP class in the command model, while the query model, if it is not omitted completely, provides for direct access to the database\.
 
@@ -532,7 +532,7 @@ It is also common to:
 
 The main drawback \(and benefit as well\) of *Layers* is that much or all of the business logic is kept together in one or two components\. That allows for easy debugging and fast development in the initial stages of the project but slows down and complicates work as the project grows in size \[[MP](<Books referenced#mp>)\]\. The only way for a growing project to survive and continue evolving at a reasonable speed is to divide its business logic into several smaller, [thus less complex](<Modules and complexity>), components that match subdomains \(*bounded contexts* \[[DDD](<Books referenced#ddd>)\]\)\. There are several options for such a change, with their applicability depending on the domain:
 
-- The middle layer with the main business logic can be divided into [*Services*](<Services>) leaving the upper [*Orchestrator*](<Orchestrator>) and lower [*database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) layers intact for future evolutions\.
+- In a [*Sandwich*](<Sandwich>) the middle layer with the main business logic is divided into [*Services*](<Services>) leaving the upper [*Orchestrator*](<Orchestrator>) and lower [*database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) layers intact for future evolutions\.
 
 
 <div align="center">

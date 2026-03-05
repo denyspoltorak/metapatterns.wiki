@@ -25,7 +25,7 @@
 
 Remarkable features of *Layered Services* include:
 
-- Independent scaling of layers of the services\. It is common to have multiple [instances](<Shards#stateless-pool-instances-replicated-stateless-services-work-queue-lambdas>) \(with the number varying from service to service and changing dynamically under load\) of the layers that contain business logic while the corresponding data layers \(databases\) are limited to a single instance\.
+- Independent scaling of layers of the services\. It is common to have multiple [instances](<Shards#stateless-pool-instances-replicated-load-balanced-services-work-queue-lambdas>) \(with the number varying from service to service and changing dynamically under load\) of the layers that contain business logic while the corresponding data layers \(databases\) are limited to a single instance\.
 
 
 <div align="center">
@@ -85,7 +85,8 @@ The good thing is that the majority of the code belongs to the domain layer whic
 *Orchestrated Layered Services* may become coupled, which is resolved either by merging their layers:
 
 - A part of or the whole [*application layer*](<Layers#application-use-cases-or-integration>) can be merged into a shared [*Orchestrator*](<Orchestrator>)\.
-- Some or all the *databases* can be united into a [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) or shared as [*Polyglot Persistence*](<Polyglot Persistence>)\.
+- Some or all the [*databases*](<Layers#data-persistence>) can be united into a [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) or shared as [*Polyglot Persistence*](<Polyglot Persistence>)\.
+- Both the *application* and *data* layers can be merged into a [*Sandwich*](<Sandwich>)*\.*
 
 
 <div align="center">
@@ -108,7 +109,7 @@ or by building derived datasets:
 
 If the services become too large:
 
-- The middle layer can be split into [*Cells*](<Services#cell-wso2-definition-service-of-services-domain-uber-definition-cluster>)\.
+- The middle layer can be split into [*Sandwiches*](<Sandwich>) or [*Cells*](<Hexagonal Architecture#examples--cell>)\.
 
 
 <div align="center">
@@ -172,7 +173,7 @@ An overgrown service can be:
 </a>
 </div>
 
-## Command Query Responsibility Segregation \(CQRS\)
+## [Command Query Responsibility Segregation](<Sandwich#command-query-responsibility-segregation-cqrs>) \(CQRS\)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/CQRS.png">
@@ -229,7 +230,7 @@ Each backend depends on its database \(its technology and schema\)\. The OLTP to
 
 - You will usually need a [*Reverse Proxy*](<Proxy#dispatcher-reverse-proxy-ingress-controller-edge-service-microgateway>) or an [*API Gateway*](<Proxy#api-gateway>) to segregate commands from queries\.
 - If the commands and queries become intermixed, the business logic can be merged together but the databases are left separate, resulting in [*Polyglot Persistence*](<Polyglot Persistence>)\.
-- Both read and write backends can be split into [*Layers*](<Layers>) or [*Services*](<Services>) \(yielding [*Cells*](<Services#cell-wso2-definition-service-of-services-domain-uber-definition-cluster>)\)\.
+- Both read and write backends can be split into [*Layers*](<Layers>) or [*Services*](<Services>) \(yielding [*Cells*](<Hexagonal Architecture#examples--cell>)\)\.
 - Applying [*Space\-Based Architecture*](<Shared Repository#data-grid-of-space-based-architecture-sba-replicated-cache-distributed-cache>) may further improve performance\.
 - Multiple schemas or even kinds of OLAP databases can be used simultaneously \([*Polyglot Persistence*](<Polyglot Persistence>)\)\.
 

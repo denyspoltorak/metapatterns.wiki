@@ -120,7 +120,7 @@ Example: an intrusion alarm logic may need to discern between cat\-affected IR s
 
 ## Variants by direction
 
-### Top\-Down Hierarchy, Orchestrator of Orchestrators, Presentation\-Abstraction\-Control \(PAC\), Hierarchical Model\-View\-Controller \(HMVC\)
+### Top\-Down Hierarchy, [Orchestrator](<Orchestrator>) of Orchestrators, Presentation\-Abstraction\-Control \(PAC\), Hierarchical [Model\-View\-Controller](<Hexagonal Architecture#model-view-controller-mvc-action-domain-responder-adr-resource-method-representation-rmr-model-2-mvc2-game-development-engine>) \(HMVC\)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Hierarchy%20-%20Top-down.png">
@@ -140,7 +140,7 @@ In the most common case *Hierarchy* is applied to business logic to build a laye
 </a>
 </div>
 
-### Bottom\-Up Hierarchy, Bus of Buses, Network of Networks
+### Bottom\-Up Hierarchy, [Bus](<Middleware#message-bus>) of Buses, Network of Networks
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Hierarchy%20-%20Bottom-up.png">
@@ -152,7 +152,7 @@ Other cases require building a common base for intercommunication between severa
 
 Example: [Automotive networks](https://www.mdpi.com/1424-8220/21/23/7917), integration of corporate networks, [the Internet](https://en.wikipedia.org/wiki/Internet_service_provider)\.
 
-### In\-Depth Hierarchy, Cell\-Based \(Microservice\) Architecture \(WSO2 version\), Segmented Microservice Architecture, Services of Services, Clusters of Services
+### In\-Depth Hierarchy, [Cell](<Hexagonal Architecture#examples--cell>)\-Based \(Microservice\) Architecture \(WSO2 version\), Segmented Microservice Architecture, [Services](<Services>) of Services, Clusters of Services
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Cell-Based%20Architecture.png">
@@ -160,9 +160,9 @@ Example: [Automotive networks](https://www.mdpi.com/1424-8220/21/23/7917), integ
 </a>
 </div>
 
-When several [*services*](<Services>) in a system grow large, in some cases it is possible to divide each of them into *subservices*\. Each group of the resulting subservices \(known as a [*Cell*](<Services#cell-wso2-definition-service-of-services-domain-uber-definition-cluster>), [*Domain*](https://www.uber.com/blog/microservice-architecture/) or *Cluster* \[[DEDS](<Books referenced#deds>)\]\) usually implements a *bounded context* \[[DDD](<Books referenced#ddd>)\]\. It is hidden behind its own [*Cell Gateway*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository>) and may even use its own [*Middleware*](<Middleware>)\. Subservices of a *Cell* may [*share a database*](<Shared Repository>) and may be deployed as a single unit\. This keeps the system’s integration complexity \(the length of its APIs and the number of deployable units\) reasonable while still scaling development among many teams, each owning a service\. If each instance of a *Cell* owns a [*shard*](<Shards>) of its database, the system [becomes more stable](https://docs.aws.amazon.com/wellarchitected/latest/reducing-scope-of-impact-with-cell-based-architecture/what-is-a-cell-based-architecture.html) as there is no single point of failure \(except for the [*Load Balancer*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) called *Cell Router*\)\. Another benefit is that *Cells* can be deployed to regional data centers to improve locality for users of the system\. However, that will likely cause data synchronization traffic between the data centers\.
+When several [*services*](<Services>) in a system grow large, in some cases it is possible to divide each of them into *subservices*\. Each group of the resulting subservices \(known as a [*Cell*](<Hexagonal Architecture#examples--cell>), [*Domain*](https://www.uber.com/blog/microservice-architecture/) or *Cluster* \[[DEDS](<Books referenced#deds>)\]\) usually implements a *bounded context* \[[DDD](<Books referenced#ddd>)\]\. It is hidden behind its own [*Cell Gateway*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository>) and may even use its own [*Middleware*](<Middleware>)\. Subservices of a *Cell* may [*share a database*](<Shared Repository>) and may be deployed as a single unit\. This keeps the system’s integration complexity \(the length of its APIs and the number of deployable units\) reasonable while still scaling development among many teams, each owning a service\. If each instance of a *Cell* owns a [*shard*](<Shards>) of its database, the system [becomes more stable](https://docs.aws.amazon.com/wellarchitected/latest/reducing-scope-of-impact-with-cell-based-architecture/what-is-a-cell-based-architecture.html) as there is no single point of failure \(except for the [*Load Balancer*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) called *Cell Router*\)\. Another benefit is that *Cells* can be deployed to regional data centers to improve locality for users of the system\. However, that will likely cause data synchronization traffic between the data centers\.
 
-The [*Cell\-Based Architecture*](https://github.com/wso2/reference-architecture/blob/master/reference-architecture-cell-based.md) \([*Segmented Microservice Architecture*](https://github.com/wso2/reference-architecture/blob/master/api-driven-microservice-architecture.md)\) may be seen as a combination of an *Orchestrator of Orchestrators* and a *Bus of Buses* where the subservices are leaf nodes of both *hierarchies* while the [*API Gateways*](<Combined Component#api-gateway>) of the *Cells* are their internal nodes\.
+The [*Cell\-Based Architecture*](https://github.com/wso2/reference-architecture/blob/master/reference-architecture-cell-based.md) \([*Segmented Microservice Architecture*](https://github.com/wso2/reference-architecture/blob/master/api-driven-microservice-architecture.md)\) may be seen as a combination of an *Orchestrator of Orchestrators* and a *Bus of Buses* where the subservices are leaf nodes of both *hierarchies* while the [*API Gateways*](<Proxy#api-gateway>) of the *Cells* are their internal nodes\.
 
 Uber [compacted](https://www.uber.com/blog/microservice-architecture/) 2200 [*Microservices*](<Services#microservices>) into 70 *Cells* arranged in [*SOA*](<Service-Oriented Architecture (SOA)>)\-style [*Layers*](<Layers>) called [*Domain\-Oriented Microservice Architecture*](<Service-Oriented Architecture (SOA)#domain-oriented-microservice-architecture-doma>)\.
 

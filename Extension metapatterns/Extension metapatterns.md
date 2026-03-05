@@ -8,7 +8,7 @@ These patterns extend [*Services*](<Services>), [*Shards*](<Shards>), or even a 
 </a>
 </div>
 
-[*Middleware*](<Middleware>) is a layer that implements communication between instances of the system’s components and it may also manage the instances\. This way each instance is relieved of the need to track the other instances which it accesses\.
+A [*Middleware*](<Middleware>) is a layer that implements communication between instances of the system’s components and it may also manage the instances\. This way each instance is relieved of the need to track the other instances which it accesses\.
 
 *<ins>Includes</ins>*: \(Message\) Broker and Deployment Manager\.
 
@@ -34,7 +34,7 @@ A [*Shared Repository*](<Shared Repository>) stores the system’s data, maintai
 
 A [*Proxy*](<Proxy>) mediates between a system and its clients, transparently taking care of some generic functionality\.
 
-*<ins>Includes</ins>*: Full Proxy and Half\-Proxy; Sidecar and Ambassador; Firewall, Response Cache, Load Balancer, Reverse Proxy and various Adapters, e\.g\. Anticorruption Layer, Open Host Service, XXX Abstraction Layers, Repository and even User Interface\.
+*<ins>Includes</ins>*: Full Proxy and Half\-Proxy; Sidecar and Ambassador; Firewall, Response Cache, Load Balancer, Reverse Proxy and various Adapters, e\.g\. Anticorruption Layer, Open Host Service, many Abstraction Layers, Repository and even User Interface\.
 
 ### [Orchestrator](<Orchestrator>)
 
@@ -48,11 +48,17 @@ An [*Orchestrator*](<Orchestrator>) implements use cases as sequences of calls t
 
 *<ins>Includes</ins>*: Workflow Owner, Application Layer, Facade, Mediator; API Composer, Scatter\-Gather, MapReduce, Process Manager, Saga Execution Component, and Integration \(Micro\-\)Service\.
 
-### [Combined Component](<Combined Component>)
+### [Sandwich](<Sandwich>)
 
-Several patterns [combine the functionality](<Combined Component>) of two or more extension layers\.
+<div align="center">
+<a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Sandwich.png">
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Sandwich.png" alt="Sandwich" loading="lazy" width=93%/>
+</a>
+</div>
 
-*<ins>Includes</ins>*: Message Bus, API Gateway, Event Mediator, Enterprise Service Bus, Service Mesh, Middleware of Space\-Based Architecture, and Shared Event Store\.
+[*Sandwich*](<Sandwich>) subdivides the largest and loosely coupled [*domain* layer](<Layers#domain-business-rules-or-model>) into modules or services while the other layers remain monolithic\.
+
+*<ins>Includes</ins>*: Service\-Based Architecture, Space\-Based Architecture, Blackboard Architecture, Command Query Responsibility Segregation \(CQRS\)\.
 
 | \<\< [Pipeline](<Pipeline>) | ^ [Home](<Home>) ^ | [Middleware](<Middleware>) \>\> |
 | --- | --- | --- |

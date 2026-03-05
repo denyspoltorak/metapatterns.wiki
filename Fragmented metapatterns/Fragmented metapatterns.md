@@ -60,5 +60,5 @@ Some domains allow for [hierarchical composition](<Hierarchy>) where the functio
 
 *<ins>Includes</ins>*: Orchestrator of Orchestrators, Presentation\-Abstraction\-Control \(PAC\) and Hierarchical Model\-View\-Controller \(HMVC\), Bus of Buses, and Cell\-Based \(Microservice\) Architecture \(WSO2 version\) \(Services of Services\)\.
 
-| \<\< [Combined Component](<Combined Component>) | ^ [Home](<Home>) ^ | [Layered Services](<Layered Services>) \>\> |
+| \<\< [Sandwich](<Sandwich>) | ^ [Home](<Home>) ^ | [Layered Services](<Layered Services>) \>\> |
 | --- | --- | --- |

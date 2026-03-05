@@ -74,7 +74,7 @@ A datastore is non\-trivial to implement\. While ordinary files are good for sma
 
 <ins>Further steps</ins>:
 
-- Deploy multiple [*instances*](<Shards#stateless-pool-instances-replicated-stateless-services-work-queue-lambdas>) of your application behind a [*Load Balancer*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>)\.
+- Deploy multiple [*instances*](<Shards#stateless-pool-instances-replicated-load-balanced-services-work-queue-lambdas>) of your application behind a [*Load Balancer*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>)\.
 - Continue the transition to [*Layers*](<Layers>) by separating the high\-level and low\-level business logic\.
 - [*Polyglot Persistence*](<Polyglot Persistence>) improves performance of the data layer\.
 - [*CQRS*](<Layered Services#command-query-responsibility-segregation-cqrs>) passes read and write requests through dedicated services\. 
@@ -166,7 +166,7 @@ Those were evolutions from *Layers* to [*Layers*](<Layers>)\.
 Another set of evolutions stems from splitting one or more *layers* into [*Services*](<Services>):
 
 - Splitting a [*Proxy*](<Proxy>) and/or [*Orchestrator*](<Orchestrator>) yields [*Backends for Frontends*](<Backends for Frontends (BFF)>) where requests from each kind of client are processed by a dedicated component\.
-- Splitting the layer with the main business logic results in [*Services*](<Services>), possibly augmented with layers of [*Middleware*](<Middleware>), [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>), [*Proxies*](<Proxy>) and/or [*Orchestrator*](<Orchestrator>)\.
+- Splitting the layer with the main business logic results in [*Services*](<Services>), possibly augmented with layers of [*Middleware*](<Middleware>), [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>), [*Proxies*](<Proxy>) and/or [*Orchestrator*](<Orchestrator>)\. If all the other layers remain monolithic, it is a [*Sandwich*](<Sandwich>)\.
 - Splitting the *database layer* leads to [*Polyglot Persistence*](<Polyglot Persistence>) with specialized storages\.
 - If all the layers share the domain dimension and are split along it, [*Layered Services*](<Layered Services>) \(or its subtype [*CQRS*](<Layered Services#command-query-responsibility-segregation-cqrs>)\) emerge\.
 - If each layer is split along its own domain, the system follows [*Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)>) that is built around component reuse\.

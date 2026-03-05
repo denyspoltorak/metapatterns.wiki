@@ -121,7 +121,7 @@ As we aspire to build a unified classification for both distributed and local sy
 
 A true *Monolith* features [no clear internal structure](http://laputan.org/mud/)\. If it has any components, they are so tightly coupled that the entire thing behaves as a single cohesive module\. This is what we explore in the current chapter\.
 
-### \(inexact\) Lambda Monolith, Monolambda, Lambdalith
+### \(inexact\) Lambda Monolith, Monolambda, [Lambdalith](<Shards#stateless-pool-instances-replicated-load-balanced-services-work-queue-lambdas>)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Lambdalith.png">
@@ -129,9 +129,9 @@ A true *Monolith* features [no clear internal structure](http://laputan.org/mud/
 </a>
 </div>
 
-A [*Monolambda*](https://jesseduffield.com/Notes-On-Lambda/) or [*Lambdalith*](https://theburningmonk.com/2025/03/the-pros-and-cons-of-lambdalith/) is a dynamic [*Pool* of stateless instances](<Shards#stateless-pool-instances-replicated-stateless-services-work-queue-lambdas>) of a system\. Though each instance may contain [*layers*](<Layers>) or [*subdomain modules*](<Services#synchronous-modules-modular-monolith-modulith>), the whole is often called a *Monolith* [because it is deployed as a single unit](<Ambiguous patterns#monolith>)\.
+A [*Monolambda*](https://jesseduffield.com/Notes-On-Lambda/) or [*Lambdalith*](https://theburningmonk.com/2025/03/the-pros-and-cons-of-lambdalith/) is a dynamic [*Pool* of stateless instances](<Shards#stateless-pool-instances-replicated-load-balanced-services-work-queue-lambdas>) of a system\. Though each instance may contain [*layers*](<Layers>) or [*subdomain modules*](<Services#synchronous-modules-modular-monolith-modulith>), the whole is often called a *Monolith* [because it is deployed as a single unit](<Ambiguous patterns#monolith>)\.
 
-### \(misapplied\) Layered Monolith
+### \(misapplied\) [Layered Monolith](<Layers#synchronous-layers-layered-monolith>)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Layered%20Monolith.png">
@@ -141,7 +141,7 @@ A [*Monolambda*](https://jesseduffield.com/Notes-On-Lambda/) or [*Lambdalith*](h
 
 When they say [*Layered Monolith*](<Layers#synchronous-layers-layered-monolith>) \[[FSA](<Books referenced#fsa>)\], that refers to a non\-distributed application with a layered structure, which is a proper [*Layers*](<Layers>) architecture and will be discussed in the corresponding chapter\. It is called a *Monolith* for the [sole reason that it is not distributed](<Ambiguous patterns#monolith>)\. Nevertheless, *Layers* resemble *Monolith* in many aspects, including easy debugging and the risk of outgrowing the comfort zone of developers\.
 
-### \(misapplied\) Modular Monolith \(Modulith\)
+### \(misapplied\) [Modular Monolith](<Services#synchronous-modules-modular-monolith-modulith>) \(Modulith\)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Modular%20Monolith.png">
@@ -151,7 +151,7 @@ When they say [*Layered Monolith*](<Layers#synchronous-layers-layered-monolith>)
 
 A [*Modular Monolith*](<Services#asynchronous-modules-modular-monolith-modulith-embedded-actors>) \(*Modulith*\) \[[FSA](<Books referenced#fsa>)\] is a single\-process application subdivided into modules that correspond to subdomains\. If the modules communicate via in\-process messaging, the architecture is nearly identical to coarse\-grained [*Actors*](<Services#actors>), thus it is a *Monolith* only in name\. *Modulith* [is a kind of](https://en.wikipedia.org/wiki/Duck_typing) [*Services*](<Services>) – it supports development by multiple teams and the asynchronous variant is hard to debug\. The relation to *Monolith* is mostly limited to the inability to scale individual parts of the system\.
 
-### \(misapplied\) Distributed Monolith
+### \(misapplied\) [Distributed Monolith](<Service-Oriented Architecture (SOA)#distributed-monolith>)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Distributed%20Monolith.png">
@@ -161,7 +161,7 @@ A [*Modular Monolith*](<Services#asynchronous-modules-modular-monolith-modulith-
 
 A [*Distributed Monolith*](<Service-Oriented Architecture (SOA)#distributed-monolith>) \[[MP](<Books referenced#mp>)\] is a highly distributed system \(usually [*Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)>) or [*Services*](<Services>)\) where all the components still need to be deployed together because of their interdependencies\. It is said to have the drawbacks of both *Monolith* \(low fault tolerance and coupled release cycles\) and *Services* \(poor debuggability, high latency, and operational complexity\)\.
 
-### \(inexact\) Plugins and Hexagonal Architecture
+### \(inexact\) [Plugins](<Plugins>) and [Hexagonal Architecture](<Hexagonal Architecture>)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Hexagonal%20Monolith.png">
@@ -203,7 +203,7 @@ That makes sense when the module owns and provides access to a hardware componen
 </a>
 </div>
 
-A [*Reactor*](https://www.dre.vanderbilt.edu/~schmidt/PDF/reactor-siemens.pdf) \[[POSA2](<Books referenced#posa2>)\] may employ multiple threads by having a [*pool*](<Shards#stateless-pool-instances-replicated-stateless-services-work-queue-lambdas>) of them waiting for a request or data to come\. The incoming event activates a thread, which becomes dedicated to processing it, does several blocking calls and, finally, sends back a response\. When the request processing is complete, the thread returns to the pool of idle threads to wait for the next event to process\.
+A [*Reactor*](https://www.dre.vanderbilt.edu/~schmidt/PDF/reactor-siemens.pdf) \[[POSA2](<Books referenced#posa2>)\] may employ multiple threads by having a [*pool*](<Shards#stateless-pool-instances-replicated-load-balanced-services-work-queue-lambdas>) of them waiting for a request or data to come\. The incoming event activates a thread, which becomes dedicated to processing it, does several blocking calls and, finally, sends back a response\. When the request processing is complete, the thread returns to the pool of idle threads to wait for the next event to process\.
 
 This is the default simple & stupid implementation of backend services\. Its pitfalls include contention for shared resources, deadlocks, and high memory consumption by OS\-level threads\.
 
@@ -293,7 +293,7 @@ One of the main drawbacks of monolithic architecture is its lack of scalability 
 </a>
 </div>
 
-- A [*Pool*](<Shards#stateless-pool-instances-replicated-stateless-services-work-queue-lambdas>) of stateless instances with a [*Load Balancer*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) and a [*Shared Repository*](<Shared Repository>) – any instance can process any request, but the shared database or file system limits the throughput\.
+- A [*Pool*](<Shards#stateless-pool-instances-replicated-load-balanced-services-work-queue-lambdas>) of stateless instances with a [*Load Balancer*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) and a [*Shared Repository*](<Shared Repository>) – any instance can process any request, but the shared database or file system limits the throughput\.
 
 
 <div align="center">
