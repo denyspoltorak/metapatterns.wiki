@@ -1,6 +1,6 @@
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Microkernel.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Microkernel.png" alt="Microkernel" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Microkernel.png" alt="A diagram for Microkernel, in abstractness-subdomain-sharding coordinates." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -8,26 +8,9 @@
 
 <ins>Known as:</ins> Microkernel \[[POSA1](<Books referenced#posa1>), [POSA4](<Books referenced#posa4>) but [not](<Ambiguous patterns#microkernel>) [SAP](<Books referenced#sap>) and [FSA](<Books referenced#fsa>)\]\.
 
-<ins>Aspects:</ins>
-
-- [Middleware](<Middleware>),
-- [Orchestrator](<Orchestrator>)\.
-
-
-<ins>Examples:</ins>
-
-- Operating System,
-- Software Framework,
-- Virtualizer / Hypervisor / Container Orchestrator \[[DDS](<Books referenced#dds>)\] / Distributed Runtime,
-- Interpreter \[[GoF](<Books referenced#gof>)\] / Script / Domain\-Specific Language \(DSL\),
-- Configurator / Configuration File,
-- Saga Engine,
-- [AUTOSAR Classic Platform](https://www.autosar.org/fileadmin/standards/R20-11/CP/AUTOSAR_EXP_VFB.pdf)\.
-
-
 <ins>Structure:</ins> A layer of [*Orchestrators*](<Orchestrator>) over a [*Middleware*](<Middleware>) over a layer of [*Services*](<Services>)\.
 
-<ins>Type:</ins> Implementation\.
+<ins>Type:</ins> System topology, Implementation\.
 
 | *Benefits* | *Drawbacks* |
 | --- | --- |
@@ -56,7 +39,7 @@ The *applications* depend on the *API* of the *microkernel* while the *providers
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Microkernel.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Microkernel.png" alt="Microkernel" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Microkernel.png" alt="Applications depend on the API of the microkernel. Providers depend on its SPIs." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -66,7 +49,7 @@ The *applications* depend on the *API* of the *microkernel* while the *providers
 
 - *System programming\.* You manage system resources and services which will be used by untrusted client applications\. Hide the real resources behind a trusted proxy layer\. Be ready to change the hardware platform without affecting existing client code\.
 - *Frameworks that integrate several subdomains\.* The microkernel component coordinates multiple specialized libraries\. Its API is a [*Facade*](https://refactoring.guru/design-patterns/facade) \[[GoF](<Books referenced#gof>)\] for the managed functionality\.
-- *Scripting or* [*DSL*](https://en.wikipedia.org/wiki/Domain-specific_language)*s\.* The microkernel is an *Interpreter* \[[GoF](<Books referenced#gof>)\] which lets your clients’ code manage the underlying system\.
+- *Scripting or* [*DSL*](https://en.wikipedia.org/wiki/Domain-specific_language)*s\.* The microkernel is an [*Interpreter*](#interpreter-script-domain-specific-language-dsl) \[[GoF](<Books referenced#gof>)\] which lets your clients’ code manage the underlying system\.
 
 
 *Microkernel* <ins>does not fit</ins>:
@@ -78,7 +61,7 @@ The *applications* depend on the *API* of the *microkernel* while the *providers
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Relations/Microkernel.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Relations/Microkernel.png" alt="Microkernel" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Relations/Microkernel.png" alt="Microkernel as a middleware and as an orchestrator; applications of Microkernel Architecture as Backends for Frontends." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -95,31 +78,40 @@ The *applications* depend on the *API* of the *microkernel* while the *providers
 
 *Microkernel* can appear in many forms:
 
+- An [*Operating System*](#operating-system) shares hardware resources among many applications\.
+- A [*Software Framework*](#software-framework-pluggable-component-framework) provides a unified interface to access several libraries\.
+- A [*Virtualizer*](#virtualizer-hypervisor-container-orchestrator-distributed-runtime) maintains a generic interface to run guest software on any host OS and hardware\.
+- An [*Interpreter*](#interpreter-script-domain-specific-language-dsl) executes client scripts in a sandbox\.
+- A [*Configurator*](#configurator-configuration-file) sets up a system in accordance with a configuration file\.
+- A [*Saga Engine*](#saga-engine) runs distributed transactions\.
+- An [*AUTOSAR Classic Platform*](#autosar-classic-platform) provides automotive applications with access to any chip on board\.
+
+
 ### Operating System
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/OS.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/OS.png" alt="OS" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/OS.png" alt="Each application communicates with its runtime interfacing the shared operating system kernel which communicates with device drivers that adapt hardware components." loading="lazy" width=100%/>
 </a>
 </div>
 
-The original inspiration for *Microkernel*, namely *operating systems*, provides an almost perfect example of the pattern, even though their kernels are not that “micro\-” \(unless you are running [MINIX](https://en.wikipedia.org/wiki/Minix_3#Architecture) or [QNX](https://en.wikipedia.org/wiki/QNX#Technology)\)\. [Device *drivers*](<Services#inexact-device-drivers>) \(*internal services*\) encapsulate available hardware resources and make them accessible to user\-space *applications* \(*external services*\) via an OS *kernel*\. *Drivers* for a given kind of subsystem \(e\.g\. network adapter or disk drive\) are polymorphic towards the kernel and match the hardware installed\. 
+The original inspiration for *Microkernel*, namely *operating systems*, provides an almost perfect example of the pattern, even though their kernels are not that “micro\-” \(unless you are running [MINIX](https://en.wikipedia.org/wiki/Minix_3#Architecture) or [QNX](https://en.wikipedia.org/wiki/QNX#Technology)\)\. [Device *drivers*](<Services#inexact-device-drivers-pedestal>) \(*internal services*\) encapsulate available hardware resources \(see [*Pedestal*](<Hexagonal Architecture#pedestal>)\) and make them accessible to user\-space *applications* \(*external services*\) via an OS *kernel*\. *Drivers* for a given kind of subsystem \(e\.g\. network adapter or disk drive\) are polymorphic towards the kernel and match the hardware installed\. 
 
-### Software Framework
+### Software Framework, Pluggable Component Framework
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Framework.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Framework.png" alt="Framework" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Framework.png" alt="A framework is a facade between a user application and several lower-level components." loading="lazy" width=100%/>
 </a>
 </div>
 
-The *microkernel* is a [*Facade*](<Orchestrator>) \[[GoF](<Books referenced#gof>)\] that integrates a set of libraries and exposes a user\-friendly high\-level interface\. [PAM](https://docs.oracle.com/cd/E23824_01/html/819-2145/pam-01.html) looks like a reasonably good example\.
+In a *Software Framework* or *Pluggable Component Framework* \[[DDD](<Books referenced#ddd>)\] the *microkernel* \(*abstract core* \[[DDD](<Books referenced#ddd>)\]\) is a [*Facade*](<Orchestrator>) \[[GoF](<Books referenced#gof>)\] that integrates a set of libraries and exposes a user\-friendly high\-level interface\. [PAM](https://docs.oracle.com/cd/E23824_01/html/819-2145/pam-01.html) looks like a reasonably good example\.
 
 ### Virtualizer, Hypervisor, Container Orchestrator, [Distributed Runtime](<Services#distributed-runtime-backend-actors>)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Virtualizer.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Virtualizer.png" alt="Virtualizer" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Virtualizer.png" alt="A virtualizer stands between user applications and several instances of an operating system each running on a separate computer." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -129,7 +121,7 @@ The *microkernel* is a [*Facade*](<Orchestrator>) \[[GoF](<Books referenced#gof>
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Interpreter.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Interpreter.png" alt="Interpreter" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Interpreter.png" alt="Each script runs over its instance of an interprester. All the interpreters share a set of libraries." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -139,7 +131,7 @@ User\-provided *scripts* are run by an *Interpreter* \[[GoF](<Books referenced#g
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Config%20file.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Config%20file.png" alt="Config file" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Config%20file.png" alt="A configurator runs at a system's startup, reads a configuration file, and sets up a system of services." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -149,7 +141,7 @@ User\-provided *scripts* are run by an *Interpreter* \[[GoF](<Books referenced#g
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Saga%20engine.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Saga%20engine.png" alt="Saga engine" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Saga%20engine.png" alt="A saga engine calls several services while executing multiple short-lived sagas." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -159,7 +151,7 @@ A [*Saga*](<Orchestrator#orchestrated-saga-saga-orchestrator-saga-execution-comp
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/AUTOSAR%20classic.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/AUTOSAR%20classic.png" alt="AUTOSAR classic" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/AUTOSAR%20classic.png" alt="AUTOSAR Classic defines three segmented layers: applications, runtime environment with a shared Virtual Functional Bus, and basic software with generic and hardware-specific services." loading="lazy" width=100%/>
 </a>
 </div>
 

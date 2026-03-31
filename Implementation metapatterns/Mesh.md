@@ -1,25 +1,12 @@
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Mesh.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Mesh.png" alt="Mesh" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Mesh.png" alt="A diagram for Services over a mesh, in abstractness-subdomain-sharding coordinates." loading="lazy" width=100%/>
 </a>
 </div>
 
 *Hive mind\.* Go decentralized\.
 
 <ins>Known as:</ins> Mesh, Grid\.
-
-<ins>Aspects:</ins> those of [*Middleware*](<Middleware>)\.
-
-<ins>Variants:</ins> *Meshes* vary greatly\. 
-
-<ins>Examples:</ins>
-
-- [Peer\-to\-Peer Networks](https://en.wikipedia.org/wiki/Peer-to-peer),
-- Leaf\-Spine Architecture / [Spine\-Leaf Architecture](https://www.geeksforgeeks.org/spine-leaf-architecture/),
-- Actors,
-- [Service Mesh](https://buoyant.io/service-mesh-manifesto) \[[FSA](<Books referenced#fsa>), [MP](<Books referenced#mp>)\],
-- [Space\-Based Architecture](https://en.wikipedia.org/wiki/Space-based_architecture) \[[SAP](<Books referenced#sap>), [FSA](<Books referenced#fsa>)\]\.
-
 
 <ins>Structure:</ins> A system of interconnected [*Shards*](<Shards>) which usually make a [*Middleware*](<Middleware>)\.
 
@@ -105,11 +92,20 @@ The connected *nodes* of a *Mesh* may be:
 
 ## Examples
 
+The diversity of *Meshes* can be seen in the following examples:
+
+- [*Peer\-to\-Peer Networks*](#peer-to-peer-networks) for sharing files, CPU time, or Internet access\.
+- [*Leaf\-Spine Architecture*](#leaf-spine-architecture-spine-leaf-architecture) found in datacenters\.
+- [*Actors*](#actors) – class\-like software entities that communicate through messaging\.
+- [*Service Mesh*](#service-mesh) which hosts *Microservices*\.
+- [*Space\-Based Architecture*](#space-based-architecture) co\-locates services instances with nodes of a distributed in\-memory database\.
+
+
 ### Peer\-to\-Peer Networks
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/P2P.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/P2P.png" alt="P2P" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/P2P.png" alt="Each application is connected to a node of a mesh. The nodes find each other's addresses in a registry and then communicate directly." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -121,7 +117,7 @@ Examples: torrent, onion routing \(Tor\), blockchain\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Leaf-Spine.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Leaf-Spine.png" alt="Leaf-Spine" loading="lazy" width=81%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Leaf-Spine.png" alt="Each server of a datacenter is connected to a leaf node. Each leaf communicates with every spine node." loading="lazy" width=81%/>
 </a>
 </div>
 
@@ -131,7 +127,7 @@ This [datacenter network architecture](https://www.geeksforgeeks.org/spine-leaf-
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Actors.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Actors.png" alt="Actors" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Actors.png" alt="Each actor reads from its message queue and writes to other actors' message queues." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -141,14 +137,14 @@ A system of *Actors* may be classified as a *fully connected Mesh* with the acto
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Service%20Mesh.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Service%20Mesh.png" alt="Service Mesh" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Service%20Mesh.png" alt="A service mesh comprises services each of which is connected to a sidecar connected to a mesh node. The mesh nodes communicate with a monitoring and control infrastructure." loading="lazy" width=100%/>
 </a>
 </div>
 
 A [*Service Mesh*](https://buoyant.io/service-mesh-manifesto) \[[FSA](<Books referenced#fsa>), [MP](<Books referenced#mp>)\] is a distributed [*Middleware*](<Middleware>) for running [*Microservices*](<Services#microservices>)\. It is a 2\-layer *Mesh* which contains one or few management nodes \(*control plane*\) and many user nodes \(*data plane*\)\. Each data plane node colocates:
 
 - A *mesh engine node* that deals with connectivity,
-- One or more [*Sidecars*](<Proxy#on-the-system-side-sidecar>) \[[DDS](<Books referenced#dds>)\] \([*Proxies*](<Proxy>) where the support of *cross\-cutting concerns* – the identical code for use by every service, e\.g\. logging or encryption – resides\),
+- One or more [*Sidecars*](<Proxy#on-the-system-side-sidecar>) \([*Proxies*](<Proxy>) where the support of *cross\-cutting concerns* – the identical code for use by every service, e\.g\. logging or encryption – resides\),
 - A user *application* \(*microservice*\) that differs from node to node\.
 
 
@@ -162,7 +158,7 @@ Ready\-to\-use *Service Mesh* frameworks are popular with the *Microservices* ar
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Space-Based%20Architecture.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Space-Based%20Architecture.png" alt="Space-Based Architecture" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Space-Based%20Architecture.png" alt="Each processing unit is connected to a node of a data grid. The nodes directly exchange data updates and store them into a persistent database via a writer. There is also a reader to initiate nodes." loading="lazy" width=100%/>
 </a>
 </div>
 

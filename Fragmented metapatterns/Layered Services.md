@@ -1,21 +1,14 @@
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Layered%20Services.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Layered%20Services.png" alt="Layered Services" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Layered%20Services.png" alt="A diagram for Layered Services, in abstractness-subdomain-sharding coordinates." loading="lazy" width=100%/>
 </a>
 </div>
 
 *Cut the cake\.* Divide each service into layers\.
 
-<ins>Variants:</ins> 
-
-- [Orchestrated](<Orchestration>) Three\-Layered Services,
-- \(*Pipelined*\) [Choreographed](<Choreography>) Two\-Layered Services,
-- \(*Pipelined*\) Command Query Responsibility Segregation \(CQRS\) \[[MP](<Books referenced#mp>), [LDDD](<Books referenced#lddd>)\]\.
-
-
 <ins>Structure:</ins> Subdomain services divided into layers\.
 
-<ins>Type:</ins> Implementation of [*Services*](<Services>), [*Pipeline*](<Pipeline>) or [*Monolith*](<Monolith>), respectively\.
+<ins>Type:</ins> Implementation of [*Services*](<Services>), [*Pipeline*](<Pipeline>) or [*Monolith*](<Monolith>)\.
 
 *Layered Services* is an umbrella architecture for common implementations of systems of [*Services*](<Services>)\. It does not introduce any special features as layers are completely encapsulated by the service which they belong to\. Still, as the services may communicate at different layers, there are a couple of things to learn by exploring the subject matter\.
 
@@ -30,7 +23,7 @@ Remarkable features of *Layered Services* include:
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Layered%20Services%20-%20sharding.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Layered%20Services%20-%20sharding.png" alt="Layered Services - sharding" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Layered%20Services%20-%20sharding.png" alt="The use of scaled stateless services and load balancers in Layered Services." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -39,7 +32,7 @@ Remarkable features of *Layered Services* include:
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Layered%20Services%20-%20channels.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Layered%20Services%20-%20channels.png" alt="Layered Services - channels" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Layered%20Services%20-%20channels.png" alt="Data streams in Three-Layered Services: from data layer to data layer, from domain layer to data layer, and between two domain-level components." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -47,11 +40,16 @@ Remarkable features of *Layered Services* include:
 
 *Layered Services* vary in the number of [layers](<Layers>) and in the layer through which the [services](<Services>) communicate:
 
+- In [*Orchestrated Three\-Layered Services*](#orchestrated-three-layered-services) the application layer of any service may call the same layer in other services\.
+- In [*Choreographed Two\-Layered Services*](#choreographed-two-layered-services) the domain layers of services are assembled into a *Pipeline*\.
+- [*Command Query Responsibility Segregation*](#command-query-responsibility-segregation-cqrs) streams changes from a transactional to an analytical database\.
+
+
 ## Orchestrated Three\-Layered Services 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Three-Layered%20Services.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Three-Layered%20Services.png" alt="Three-Layered Services" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Three-Layered%20Services.png" alt="In three-layered services the application layer of every service calls the domain layer of its service and the application layers of other services." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -65,7 +63,7 @@ The upper \([*application*](<Layers#application-use-cases-or-integration>)\) lay
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Mutual%20Orchestration%20-%204.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Mutual%20Orchestration%20-%204.png" alt="Mutual Orchestration - 4" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Mutual%20Orchestration%20-%204.png" alt="In Layered Services only the application layers of the services are interdependent." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -91,30 +89,30 @@ The good thing is that the majority of the code belongs to the domain layer whic
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/Three-Layered%20Services%20-%201.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/Three-Layered%20Services%20-%201.png" alt="Three-Layered Services - 1" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/Three-Layered%20Services%20-%201.png" alt="Diagrams for Three-Layered Services with partially merged application layer, partially merged databases and shared databases, and a Sandwich." loading="lazy" width=84%/>
 </a>
 </div>
 
 or by building derived datasets:
 
-- A [*CQRS View*](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>) \[[MP](<Books referenced#mp>)\] inside a service aggregates any events from other services which its owner is interested in\.
-- A dedicated [*Query Service*](<Polyglot Persistence#query-service-front-controller-data-warehouse-data-lake-aggregate-data-product-quantum-dpq-of-data-mesh>) \[[MP](<Books referenced#mp>)\] captures the whole system’s state by subscribing to events from all the services\.
+- A [*CQRS View*](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>) inside a service aggregates any events from other services which its owner is interested in\.
+- A dedicated [*Query Service*](<Polyglot Persistence#query-service-front-controller-data-warehouse-data-lake-aggregate-data-product-quantum-dpq-of-data-mesh>) captures the whole system’s state by subscribing to events from all the services\.
 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/Three-Layered%20Services%20-%202.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/Three-Layered%20Services%20-%202.png" alt="Three-Layered Services - 2" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/Three-Layered%20Services%20-%202.png" alt="Diagrams for Three-Layered Services employing CQRS views and a Query Service." loading="lazy" width=100%/>
 </a>
 </div>
 
 If the services become too large:
 
-- The middle layer can be split into [*Sandwiches*](<Sandwich>) or [*Cells*](<Hexagonal Architecture#examples--cell>)\.
+- The middle layer can be split into [*Sandwiches*](<Sandwich>) or [*Cells*](<Hexagonal Architecture#cell-cluster-domain>)\.
 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/Three-Layered%20Services%20-%203.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/Three-Layered%20Services%20-%203.png" alt="Three-Layered Services - 3" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/Three-Layered%20Services%20-%203.png" alt="The domain layer of a large three-layered service is split into sub-subdomain components, resulting in a Sandwich Cell." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -122,7 +120,7 @@ If the services become too large:
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Two-Layered%20Services.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Two-Layered%20Services.png" alt="Two-Layered Services" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Two-Layered%20Services.png" alt="The domain-level components of two-layered services participate in multiple pipelines and access their service's databases." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -150,15 +148,15 @@ If *Choreographed Layered Services* become coupled:
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/Two-Layered%20Services%20-%201.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/Two-Layered%20Services%20-%201.png" alt="Two-Layered Services - 1" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/Two-Layered%20Services%20-%201.png" alt="Diagrams for Two-Layered Services with partially merged domain layer, partially merged databases, and shared databases." loading="lazy" width=100%/>
 </a>
 </div>
 
-[*CQRS Views*](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>) \[[MP](<Books referenced#mp>)\] or [*Query Services*](<Polyglot Persistence#query-service-front-controller-data-warehouse-data-lake-aggregate-data-product-quantum-dpq-of-data-mesh>) \[[MP](<Books referenced#mp>)\] are also an option:
+[*CQRS Views*](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>) or [*Query Services*](<Polyglot Persistence#query-service-front-controller-data-warehouse-data-lake-aggregate-data-product-quantum-dpq-of-data-mesh>) are also an option:
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/Two-Layered%20Services%20-%202.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/Two-Layered%20Services%20-%202.png" alt="Two-Layered Services - 2" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/Two-Layered%20Services%20-%202.png" alt="Diagrams for Two-Layered Services employing CQRS views and a Query Service." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -169,7 +167,7 @@ An overgrown service can be:
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/Two-Layered%20Services%20-%203.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/Two-Layered%20Services%20-%203.png" alt="Two-Layered Services - 3" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/Two-Layered%20Services%20-%203.png" alt="The domain layer of a large two-layered service is split in half." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -177,7 +175,7 @@ An overgrown service can be:
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/CQRS.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/CQRS.png" alt="CQRS" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/CQRS.png" alt="Write requests from a client go to the write backend and OLTP database which feeds OLAP databases. Read requests go to the scaled read backend and the scaled OLAP database." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -185,7 +183,7 @@ An overgrown service can be:
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/CQRS%20-%20pipeline%20view.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/CQRS%20-%20pipeline%20view.png" alt="CQRS - pipeline view" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/CQRS%20-%20pipeline%20view.png" alt="In CQRS data streams from the client to the write backend, then to the OLTP database, to the OLAP database, to the read backend and, finally, returns to the client." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -193,13 +191,13 @@ This separation brings in the pros and cons of [*Services*](<Services>): command
 
 *CQRS* has several variations:
 
-- The database may be shared, commands and queries may use dedicated databases, or the read service may maintain a [*Memory Image*](https://martinfowler.com/bliki/MemoryImage.html) / [*Materialized View*](<Polyglot Persistence#memory-image-materialized-view>) \[[DDIA](<Books referenced#ddia>)\] fed by events from the write service \(as in other kinds of *Layered Services*\)\.
+- The database may be shared, commands and queries may use dedicated databases, or the read service may maintain a [*Memory Image*](https://martinfowler.com/bliki/MemoryImage.html) / [*Materialized View*](<Polyglot Persistence#memory-image-materialized-view>) fed by events from the write service \(as in other kinds of *Layered Services*\)\.
 - Data [replication](<Shards#persistent-copy-replica>) may be implemented as a [*pipeline*](<Pipeline>) between the databases \(based on nightly snapshots or [log\-based replication](https://www.dremio.com/wiki/log-based-replication/)\) or a [direct event feed](https://martinfowler.com/bliki/EagerReadDerivation.html) from the OLTP code to the OLAP database\.
 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/CQRS%20-%20subtypes.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/CQRS%20-%20subtypes.png" alt="CQRS - subtypes" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/CQRS%20-%20subtypes.png" alt="In CQRS the OLAP databases receive data from the OLTP database or from events originating in the write backend. Alternatively, the read and write backends may share a database." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -213,7 +211,7 @@ Each backend depends on its database \(its technology and schema\)\. The OLTP to
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/CQRS.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/CQRS.png" alt="CQRS" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/CQRS.png" alt="In CQRS each service depends on its database while the OLAP database depends on the source of its event feed." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -230,14 +228,14 @@ Each backend depends on its database \(its technology and schema\)\. The OLTP to
 
 - You will usually need a [*Reverse Proxy*](<Proxy#dispatcher-reverse-proxy-ingress-controller-edge-service-microgateway>) or an [*API Gateway*](<Proxy#api-gateway>) to segregate commands from queries\.
 - If the commands and queries become intermixed, the business logic can be merged together but the databases are left separate, resulting in [*Polyglot Persistence*](<Polyglot Persistence>)\.
-- Both read and write backends can be split into [*Layers*](<Layers>) or [*Services*](<Services>) \(yielding [*Cells*](<Hexagonal Architecture#examples--cell>)\)\.
+- Both read and write backends can be split into [*Layers*](<Layers>) or [*Services*](<Services>) \(yielding [*Cells*](<Hexagonal Architecture#cell-cluster-domain>)\)\.
 - Applying [*Space\-Based Architecture*](<Shared Repository#data-grid-of-space-based-architecture-sba-replicated-cache-distributed-cache>) may further improve performance\.
 - Multiple schemas or even kinds of OLAP databases can be used simultaneously \([*Polyglot Persistence*](<Polyglot Persistence>)\)\.
 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/CQRS.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/CQRS.png" alt="CQRS" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/CQRS.png" alt="Diagrams of CQRS behind an API Gateway, with a single backend, with multiple OLAP databases, with layered backends, Cells for backends, and Data Grid for a database." loading="lazy" width=100%/>
 </a>
 </div>
 

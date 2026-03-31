@@ -1,6 +1,6 @@
 > This chapter is loosely based on [A Philosophy of Software Design](https://blog.pragmaticengineer.com/a-philosophy-of-software-design-review/) by John Ousterhout and [my article](https://medium.com/itnext/introduction-to-software-architecture-with-actors-part-1-89de6000e0d3)\.
 
-Any software system which we encounter is very likely to be too complex to comprehend all at once – the human mind is incapable of discerning a large number of entities and their relations\. It tends to simplify reality by building abstractions: as soon as we define the many shiny pieces of metal, glass and rubber as a ‘car’ we can identify ‘highways’, ‘parking spaces’ and ‘passengers’ – we live in a world of the abstractions which we create\. In the same way the software we write is built of services, processes, files, classes, procedures – modules that conceal the swarm of bits and pieces which we are powerless against\. Let’s reflect on that\.
+Any software system which we encounter is very likely to be too complex to comprehend all at once – the human mind is incapable of discerning a large number of entities and their relations \[[DDD](<Books referenced#ddd>)\]\. It tends to simplify reality by building abstractions: as soon as we define the many shiny pieces of metal, glass and rubber as a ‘car’ we can identify ‘highways’, ‘parking spaces’ and ‘passengers’ – we live in a world of the abstractions which we create\. In the same way the software we write is built of services, processes, files, classes, procedures – modules that conceal the swarm of bits and pieces which we are powerless against\. Let’s reflect on that\.
 
 ## Concepts and complexity
 
@@ -12,7 +12,7 @@ Concepts are important because it is their number \(or the number of the corresp
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-1.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-1.png" alt="Modules-1" loading="lazy" width=52%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-1.png" alt="Complexity represented as the number of interconnected nodes." loading="lazy" width=52%/>
 </a>
 
 Figure 1: Complexity correlates with the number of entities\.
@@ -23,11 +23,11 @@ Figure 1: Complexity correlates with the number of entities\.
 
 Let’s return to our example\. As you implement the phonebook you find out that sorting and search are way more complex than you originally thought\. Once you prepare to enter the international market you are in [deep trouble](https://en.wikipedia.org/wiki/Alphabetical_order#Language-specific_conventions)\. Some telephony providers send 7\-digit numbers, others use 10 digits, still others – 13 digits \(with either “\+” or “0” for the first character\)\. German has “ß” which is identical to “ss” while Japanese uses two alphabets simultaneously\. Once you start reading standards, implementing all the weird behavior and responding to user complaints you feel that your phonebook implementation is drowning in the unrelated logic of foreign alphabets’ special cases\. You need *encapsulation*\.
 
-Enter *modules*\. A module wraps several concepts, effectively hiding them from external users, and exposes a simplified view of its contents\. Introducing modules splits a complex system into several, usually less complex, parts\.
+Enter *modules*\. A module wraps several concepts, effectively hiding them from external users, and exposes a simplified view of its contents \[[DDD](<Books referenced#ddd>)\]\. Introducing modules splits a complex system into several, usually less complex, parts\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-2.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-2.png" alt="Modules-2" loading="lazy" width=66%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-2.png" alt="A module hides a cluster of the original nodes but creates new interface nodes which add to the complexity of the modules that use them." loading="lazy" width=66%/>
 </a>
 
 Figure 2: Dividing a system into modules, bounded contexts highlighted\.
@@ -56,7 +56,7 @@ Apart from dividing the problem into simpler subproblems, modules open the path 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-3.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-3.png" alt="Modules-3" loading="lazy" width=64%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-3.png" alt="Some of the interface nodes are grouped to lower the complexity." loading="lazy" width=64%/>
 </a>
 
 Figure 3: Merged two API concepts in the green module\.
@@ -73,11 +73,11 @@ We need to learn a couple of new concepts in order to use modules efficiently:
 
 *Cohesion* is a measure of the number \(density\) of connections inside a module relative to the module’s size\.
 
-The rule of thumb is to aim for *low coupling and high cohesion*, meaning that each module should encapsulate a cluster of related \(intensely interacting\) concepts\. This is how we have split the system in figures 2 and 3\. Now let’s see what happens if we violate the rules:
+The rule of thumb is to aim for *low coupling and high cohesion*, meaning that each module should encapsulate a cluster of related \(intensely interacting\) concepts \[[DDD](<Books referenced#ddd>)\]\. This is how we have split the system in figures 2 and 3\. Now let’s see what happens if we violate the rules:
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-4.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-4.png" alt="Modules-4" loading="lazy" width=75%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-4.png" alt="Subdividing a complex module with many internal connections results in two complex modules because many new interface nodes are created." loading="lazy" width=75%/>
 </a>
 
 Figure 4: The upper modules are tightly coupled\.
@@ -88,7 +88,7 @@ Splitting a cohesive module \(a cluster of concepts that interact with each othe
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-5.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-5.png" alt="Modules-5" loading="lazy" width=64%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-5.png" alt="Merging loosely coupled modules only marginally reduces the overall number of nodes in the system." loading="lazy" width=64%/>
 </a>
 
 Figure 5: The lower module has low cohesion\.
@@ -119,7 +119,7 @@ A module may encapsulate not only individual concepts, but even other modules\. 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-6.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-6.png" alt="Modules-6" loading="lazy" width=58%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-6.png" alt="When a module is hidden inside another module, there is no clear way to expose it to external clients." loading="lazy" width=58%/>
 </a>
 
 Figure 6: Composition of modules prevents reuse\.
@@ -132,7 +132,7 @@ If the functionality of our internal module is needed by our clients, we have tw
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-7.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-7.png" alt="Modules-7" loading="lazy" width=59%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-7.png" alt="The interface of the internal module is duplicated in the interface of the wrapping module." loading="lazy" width=59%/>
 </a>
 
 Figure 7: Forwarding the API of an internal module\.
@@ -143,7 +143,7 @@ We can add the API of a module which we encapsulate to our public API and forwar
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-8.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-8.png" alt="Modules-8" loading="lazy" width=78%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-8.png" alt="The internal module itself is duplicated outside of the module which wraps it." loading="lazy" width=78%/>
 </a>
 
 Figure 8: Duplicating an internal module\.

@@ -4,7 +4,7 @@ These patterns extend [*Services*](<Services>), [*Shards*](<Shards>), or even a 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Middleware.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Middleware.png" alt="Middleware" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Middleware.png" alt="A diagram of Services with a middleware, with explanations." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -16,7 +16,7 @@ A [*Middleware*](<Middleware>) is a layer that implements communication between 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Shared%20Repository.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Shared%20Repository.png" alt="Shared Repository" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Shared%20Repository.png" alt="A diagram of Services with a shared repository, with explanations." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -28,7 +28,7 @@ A [*Shared Repository*](<Shared Repository>) stores the system’s data, maintai
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Proxy.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Proxy.png" alt="Proxy" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Proxy.png" alt="A diagram of Services with a proxy, with explanations." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -40,7 +40,7 @@ A [*Proxy*](<Proxy>) mediates between a system and its clients, transparently ta
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Orchestrator.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Orchestrator.png" alt="Orchestrator" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Orchestrator.png" alt="A diagram of Services with an orchestrator, with explanations." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -52,13 +52,13 @@ An [*Orchestrator*](<Orchestrator>) implements use cases as sequences of calls t
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Sandwich.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Sandwich.png" alt="Sandwich" loading="lazy" width=93%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Sandwich.png" alt="A diagram of Sandwich Architecture, with explanations." loading="lazy" width=93%/>
 </a>
 </div>
 
 [*Sandwich*](<Sandwich>) subdivides the largest and loosely coupled [*domain* layer](<Layers#domain-business-rules-or-model>) into modules or services while the other layers remain monolithic\.
 
-*<ins>Includes</ins>*: Service\-Based Architecture, Space\-Based Architecture, Blackboard Architecture, Command Query Responsibility Segregation \(CQRS\)\.
+*<ins>Includes</ins>*: Service\-Based Architecture, Space\-Based Architecture, Blackboard Architecture, Nanoservices, Command Query Responsibility Segregation \(CQRS\)\.
 
 | \<\< [Pipeline](<Pipeline>) | ^ [Home](<Home>) ^ | [Middleware](<Middleware>) \>\> |
 | --- | --- | --- |

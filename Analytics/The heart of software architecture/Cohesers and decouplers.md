@@ -6,7 +6,7 @@ Let’s explore how a force influences the structure of a project\. Consider the
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Pain.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Pain.png" alt="Pain" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Pain.png" alt="A chart that shows that unstructured code is the least painful solution for a tiny project while something large is unbearable if not decomposed into services." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -26,7 +26,7 @@ Such a behavior is common for forces and, by the way, it is also the case with e
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Hierarchy.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Hierarchy.png" alt="Hierarchy" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Hierarchy.png" alt="The hierarchical decomposition of logic into methods of classes in a service is compared to that of data in a B-tree." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -65,7 +65,7 @@ And there are forces that try to keep your code fragmented:
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Lifecycle.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Lifecycle.png" alt="Lifecycle" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Lifecycle.png" alt="A monolith transforming into Layered Services, whose application layers partially merge and domain layers split, only to finally glue into Layers with multiple databases." loading="lazy" width=100%/>
 </a>
 </div>
 

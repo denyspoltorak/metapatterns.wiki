@@ -4,14 +4,14 @@
 - A service may grow too large to be developed by a single team, calling for division\.
 - Two services may become so strongly coupled that they fare better when merged together\.
 - The entire system may need to be glued back into a [*Monolith*](<Monolith>) if domain knowledge changes or interservice communication strongly degrades performance\.
-- Alternatively, coupled services may be clustered into co\-deployed [*Cells*](<Hexagonal Architecture#examples--cell>) to reduce operational complexity\.
+- Alternatively, coupled services may be clustered into co\-deployed [*Cells*](<Hexagonal Architecture#cell-cluster-domain>) to reduce operational complexity\.
 
 
 ## Add or split a service
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services_%20Split.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services_%20Split.png" alt="Services: Split" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services_%20Split.png" alt="A service is split in half." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -44,7 +44,7 @@ If one of your services has grown too large, you should look for a way to subdiv
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services_%20Merge.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services_%20Merge.png" alt="Services: Merge" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services_%20Merge.png" alt="Two services are merged." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -80,11 +80,11 @@ Alternatively, as domain knowledge changes \[[DDD](<Books referenced#ddd>)\], yo
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services_%20Cluster.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services_%20Cluster.png" alt="Services: Cluster" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services_%20Cluster.png" alt="Services are grouped into Cells, reducing their interdependencies." loading="lazy" width=100%/>
 </a>
 </div>
 
-<ins>Patterns</ins>: [Cell](<Hexagonal Architecture#examples--cell>) \([Hexagonal Architecture](<Hexagonal Architecture>), [Services](<Services>)\)\.
+<ins>Patterns</ins>: [Cell](<Hexagonal Architecture#cell-cluster-domain>) \([Hexagonal Architecture](<Hexagonal Architecture>), [Services](<Services>)\)\.
 
 <ins>Goal</ins>: reduce operational complexity, decouple subdomains, and improve performance\.
 
@@ -111,7 +111,7 @@ Therefore cluster services that share a subdomain into a co\-deployed cohesive *
 
 <ins>Further steps</ins>:
 
-- [Complete *Cell* encapsulation](<Hexagonal Architecture#full-featured-cell-domain>) through the use of [*Adapters*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository>) and [*Ambassador Plugins*](<Plugins#ambassador-plugin-logic-extension>)\.
+- Complete *Cell* encapsulation through the use of [*Adapters*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) and [*Ambassador Plugins*](<Plugins#ambassador-plugin-logic-extension>)\.
 - Transform any strongly coupled *Cells* into [*Sandwiches*](<Sandwich>)\.
 
 

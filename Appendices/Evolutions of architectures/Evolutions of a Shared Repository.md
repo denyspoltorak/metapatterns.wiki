@@ -10,7 +10,7 @@ Once a database appears, it is unlikely to go away\. I see the following evoluti
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Shared%20Database_%20Shard.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Shared%20Database_%20Shard.png" alt="Shared Database: Shard" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Shared%20Database_%20Shard.png" alt="The shared database is sharded so that each database instance holds a subset of data," loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -40,6 +40,7 @@ Modern distributed databases support sharding out of the box, but an overgrown t
 
 <ins>Further steps</ins>:
 
+- [*Replicate*](<Shards#persistent-copy-replica>) each shard to improve fault tolerance and possibly read throughput\.
 - [*Polyglot Persistence*](<Polyglot Persistence>) or [*CQRS*](<Layered Services#command-query-responsibility-segregation-cqrs>) describe pre\-calculating aggregates into another analytical database \([*Reporting Database*](https://martinfowler.com/bliki/ReportingDatabase.html)\)\.
 - [*Space\-Based Architecture*](<Mesh#space-based-architecture>) may be cheaper as it scales dynamically\. However, in its default and highly performant configuration it is prone to write collisions\.
 
@@ -48,7 +49,7 @@ Modern distributed databases support sharding out of the box, but an overgrown t
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Shared%20Database%20to%20Space-Based%20Architecture.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Shared%20Database%20to%20Space-Based%20Architecture.png" alt="Shared Database to Space-Based Architecture" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Shared%20Database%20to%20Space-Based%20Architecture.png" alt="The shared database is migrated to a Data Grid, resulting in Space-Based Architecture" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -79,7 +80,7 @@ Modern distributed databases support sharding out of the box, but an overgrown t
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Shared%20Database%20to%20Services.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Shared%20Database%20to%20Services.png" alt="Shared Database to Services" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Shared%20Database%20to%20Services.png" alt="The shared database is split into databases dedicated to subdomains, resulting in Layered Services." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -107,14 +108,14 @@ If the data clearly follows subdomains, it may be possible to subdivide it accor
 
 <ins>Further steps</ins>:
 
-- [*CQRS Views*](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>) \[[MP](<Books referenced#mp>)\] or a [*Query Service*](<Polyglot Persistence#query-service-front-controller-data-warehouse-data-lake-aggregate-data-product-quantum-dpq-of-data-mesh>) \[[MP](<Books referenced#mp>)\] help a service access and join data that belongs to other services\.
+- [*CQRS Views*](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>) or a [*Query Service*](<Polyglot Persistence#query-service-front-controller-data-warehouse-data-lake-aggregate-data-product-quantum-dpq-of-data-mesh>) help a service access and join data that belongs to other services\.
 
 
 ## Deploy specialized databases
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Shared%20Database%20to%20Polyglot%20Persistence.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Shared%20Database%20to%20Polyglot%20Persistence.png" alt="Shared Database to Polyglot Persistence" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Shared%20Database%20to%20Polyglot%20Persistence.png" alt="The shared database is migrated to specialized databases." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -124,7 +125,7 @@ If the data clearly follows subdomains, it may be possible to subdivide it accor
 
 <ins>Prerequisite</ins>: there are diverse data types or patterns of data access\.
 
-It is very likely that you can either use [*specialized databases*](<Polyglot Persistence#specialized-databases>) for various data types or deploy [*read\-only replicas*](<Polyglot Persistence#read-only-replicas>) of your data for analytics\.
+It is very likely that you can either use [*specialized databases*](<Polyglot Persistence#specialized-databases>) for various data types or deploy [*read\-only replicas*](<Polyglot Persistence#read-only-replicas>) of your data for queries\.
 
 <ins>Pros</ins>:
 

@@ -1,6 +1,6 @@
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Proxy.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Proxy.png" alt="Proxy" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Proxy.png" alt="A diagram for Services with a proxy, in abstractness-subdomain-sharding coordinates." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -8,45 +8,9 @@
 
 <ins>Known as:</ins> [Proxy](https://refactoring.guru/design-patterns/proxy) \[[GoF](<Books referenced#gof>)\]\.
 
-<ins>Aspects:</ins>
-
-- Isolation,
-- Translation,
-- Routing,
-- Offloading\.
-
-
-<ins>Variants:</ins>
-
-By [transparency](https://community.f5.com/kb/technicalarticles/what-is-a-proxy/282718):
-
-- Full Proxy,
-- Half\-Proxy\.
-
-
-By placement:
-
-- Separate deployment,
-- On the system side: Sidecar \[[DDS](<Books referenced#dds>)\],
-- On the client side: Ambassador \[[DDS](<Books referenced#dds>)\]\.
-
-
-<ins>Examples:</ins>
-
-- Firewall / [\(API\) Rate Limiter](https://testfully.io/blog/api-rate-limit/) / API Throttling,
-- Response Cache / [Read\-Through Cache](https://www.enjoyalgorithms.com/blog/read-through-caching-strategy) / [Write\-Through Cache](https://www.enjoyalgorithms.com/blog/write-through-caching-strategy) / [Write\-Behind Cache](https://www.enjoyalgorithms.com/blog/write-behind-caching-pattern) / Cache \[[DDS](<Books referenced#dds>)\] / Caching Layer \[[DDS](<Books referenced#dds>)\] / Distributed Cache / Replicated Cache,
-- [Load Balancer](https://en.wikipedia.org/wiki/Load_balancing_(computing)) \[[DDS](<Books referenced#dds>)\] / Sharding Proxy \[[DDS](<Books referenced#dds>)\] / [Cell Router](https://docs.aws.amazon.com/wellarchitected/latest/reducing-scope-of-impact-with-cell-based-architecture/cell-routing.html) / Messaging Grid \[[FSA](<Books referenced#fsa>)\] / Scheduler, 
-- Dispatcher \[[POSA1](<Books referenced#posa1>)\] / [Reverse Proxy](https://traefik.io/blog/reverse-proxy-vs-ingress-controller-vs-api-gateway/) / [Ingress Controller](https://traefik.io/blog/reverse-proxy-vs-ingress-controller-vs-api-gateway/) / [Edge Service](https://medium.com/knerd/api-infrastructure-at-knewton-whats-in-an-edge-service-51a3777aeb41) / [Microgateway](https://github.com/wso2/reference-architecture/blob/master/event-driven-api-architecture.md), 
-- [Adapter](https://refactoring.guru/design-patterns/adapter) \[[GoF](<Books referenced#gof>), [DDS](<Books referenced#dds>)\] / Anticorruption Layer \[[DDD](<Books referenced#ddd>)\] / Abstraction Layer / Open Host Service \[[DDD](<Books referenced#ddd>)\] / Gateway \[[PEAA](<Books referenced#peaa>)\] / Message Translator \[[EIP](<Books referenced#eip>), [POSA4](<Books referenced#posa4>)\] / [API Service](https://backendless.com/what-is-api-as-a-service/) / [Cell Gateway](https://github.com/wso2/reference-architecture/blob/master/reference-architecture-cell-based.md) / \(inexact\) Backend for Frontend / Database Access Layer \[[POSA4](<Books referenced#posa4>)\] / Data Mapper \[[PEAA](<Books referenced#peaa>)\] / [Repository](https://martinfowler.com/eaaCatalog/repository.html) \[[PEAA](<Books referenced#peaa>), [DDD](<Books referenced#ddd>)\]\.
-- \(with [*Orchestrator*](<Orchestrator>)\) API Gateway \[[MP](<Books referenced#mp>)\],
-- User Interface / Presentation Layer \[[DDD](<Books referenced#ddd>)\] / [Separated Presentation](https://martinfowler.com/eaaDev/SeparatedPresentation.html) / Command Line Interface \(CLI\) / Graphical User Interface \(GUI\) / Frontend / [Human\-Machine Interface](https://en.wikipedia.org/wiki/User_interface#Terminology) \(HMI\) / [Man\-Machine Interface](https://en.wikipedia.org/wiki/User_interface#Terminology) \(MMI\) / [Operator Interface](https://en.wikipedia.org/wiki/User_interface#Terminology)\.
-
-
-See also [*Backends for Frontends*](<Backends for Frontends (BFF)>) \(a *Gateway* per client type\)\.
-
 <ins>Structure:</ins> A layer that pre\-processes and/or routes user requests\.
 
-<ins>Type:</ins> Extension\.
+<ins>Type:</ins> Extension component\.
 
 | *Benefits* | *Drawbacks* |
 | --- | --- |
@@ -71,7 +35,7 @@ Most kinds of proxies trade latency \(the extra network hop\) for some other qua
 
 - A [*Firewall*](#firewall-api-rate-limiter-api-throttling) slows down processing of good requests but *protects* the system from attacks\.
 - Both a [*Load Balancer*](#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler) and a [*Dispatcher*](#dispatcher-reverse-proxy-ingress-controller-edge-service-microgateway) allow for the use of multiple servers \(with identical or specialized components, respectively\) to improve the system’s *throughput* but they still add to the minimum latency\.
-- An [*Adapter*](#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository) adds *compatibility* but its latency cost is higher than with other *Proxies* as it not only forwards the original message but also changes its payload – an activity which involves data processing and serialization\.
+- An [*Adapter*](#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver) adds *compatibility* but its latency cost is higher than with other *Proxies* as it not only forwards the original message but also changes its payload – an activity which involves data processing and serialization\.
 
 
 A [*Cache*](#response-cache-read-through-cache-write-through-cache-write-behind-cache-cache-caching-layer-distributed-cache-replicated-cache) is a bit weird in that respect\. It improves latency and throughput for repeated requests but degrades latency for unique ones\. Furthermore, it is often colocated with some other kind of *Proxy* to avoid the extra network hop between the *Proxies*, which makes caching almost free in terms of latency\.
@@ -101,7 +65,7 @@ In fact, because *Proxies* tend to have their dependencies configured on startup
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Relations/Proxy.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Relations/Proxy.png" alt="Proxy" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Relations/Proxy.png" alt="A proxy for a monolith, shards, layers, and services." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -122,17 +86,17 @@ A *Proxy* [may either fully isolate the system it represents or merely help esta
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Full%20Proxy.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Full%20Proxy.png" alt="Full Proxy" loading="lazy" width=94%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Full%20Proxy.png" alt="A full proxy mediates all messages between a client and a server." loading="lazy" width=94%/>
 </a>
 </div>
 
-A *Full Proxy* processes every message between the system and its clients\. It completely isolates the system and may meddle with the protocols but it is resource\-heavy and adds to latency\. [*Adapters*](#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository) and [*Response Caches*](#response-cache-read-through-cache-write-through-cache-write-behind-cache-cache-caching-layer-distributed-cache-replicated-cache) are always *Full Proxies*\.
+A *Full Proxy* processes every message between the system and its clients\. It completely isolates the system and may meddle with the protocols but it is resource\-heavy and adds to latency\. [*Adapters*](#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver) and [*Response Caches*](#response-cache-read-through-cache-write-through-cache-write-behind-cache-cache-caching-layer-distributed-cache-replicated-cache) are always *Full Proxies*\.
 
 ### Half\-Proxy
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Half%20Proxy.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Half%20Proxy.png" alt="Half Proxy" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Half%20Proxy.png" alt="A half-proxy intercepts only the session establishment request and is transparent to the following in-session communication between the client and server." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -146,7 +110,7 @@ As a *Proxy* stands between a \(sub\)system and its client\(s\), we can imagine 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Proxy%20placement%20-%20Standalone.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Proxy%20placement%20-%20Standalone.png" alt="Proxy placement - Standalone" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Proxy%20placement%20-%20Standalone.png" alt="A standalone proxy is placed between a client and a layer of services." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -160,11 +124,11 @@ We can deploy a *Proxy* as a separate system component\. This has the downside o
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Proxy%20placement%20-%20Sidecar.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Proxy%20placement%20-%20Sidecar.png" alt="Proxy placement - Sidecar" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Proxy%20placement%20-%20Sidecar.png" alt="A sidecar is co-located with the services and translates from the client's protocol to the service's API." loading="lazy" width=100%/>
 </a>
 </div>
 
-We can often co\-locate a *Proxy* with our system when the latter is not distributed\. That avoids the extra network delay, traffic, operational complexity and does not add any new hardware which can fail at the most untimely moments\. Such a placement is called *Sidecar* \[[DDS](<Books referenced#dds>)\] and it is mostly applicable to [*Adapters*](#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository)\.
+We can often co\-locate a *Proxy* with our system when the latter is not distributed\. That avoids the extra network delay, traffic, operational complexity and does not add any new hardware which can fail at the most untimely moments\. Such a placement is called *Sidecar* \[[DDS](<Books referenced#dds>)\] \(after the motorcycle add\-on\) and it is mostly applicable to [*Adapters*](#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver)\.
 
 It should be noted that *Sidecar* – co\-locating a generic component and business logic – is more of a DevOps approach than an architectural pattern, thus we can see it used in a variety of ways \[[DDS](<Books referenced#dds>)\]:
 
@@ -176,7 +140,7 @@ It should be noted that *Sidecar* – co\-locating a generic component and busin
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Sidecars.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Sidecars.png" alt="Sidecars" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Sidecars.png" alt="A proxy between a service and its client; one between a service and a middleware; an extension aside of a service; a utility layer below a service." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -186,21 +150,21 @@ It should be noted that *Sidecar* – co\-locating a generic component and busin
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Proxy%20placement%20-%20Ambassador.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Proxy%20placement%20-%20Ambassador.png" alt="Proxy placement - Ambassador" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Proxy%20placement%20-%20Ambassador.png" alt="An ambassador runs on the client side and translates the client's protocol into the one in use with the service." loading="lazy" width=100%/>
 </a>
 </div>
 
 Finally, a *Proxy* may be co\-located with a component’s clients, making it an *Ambassador*  \[[DDS](<Books referenced#dds>)\]\. Its use cases include:
 
 - Low\-latency systems with [stateful *shards*](<Shards#persistent-slice-sharding-shards-partitions-multitenancy-cells-amazon-definition>) – each client should access the shard that has their data, which the *Proxy* knows how to choose\.
-- [*Adapters*](#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository) that help client applications use an optimized or secure protocol\.
+- [*Adapters*](#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver) that help client applications use an optimized or secure protocol\.
 
 
 Notably, a [*Plugin*](<Plugins>) may act as an *Ambassador* for its origin subsystem\. It makes local decisions in some scenarios while others cause it to communicate with the service it represents\. See [*Ambassador Plugin*](<Plugins#ambassador-plugin-logic-extension>)\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Ambassador%20Plugin.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Ambassador%20Plugin.png" alt="Ambassador Plugin" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Ambassador%20Plugin.png" alt="An ambassador plugin is a part of one service hosted inside another service. When called, it may consult its origin service or make independent decisions." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -208,15 +172,24 @@ Notably, a [*Plugin*](<Plugins>) may act as an *Ambassador* for its origin subsy
 
 *Proxies* are ubiquitous in backend systems as using one or several of them frees the underlying code from the need to provide boilerplate non\-business\-logic functionality\. It is common to have several kinds of *Proxies* deployed sequentially \(e\.g\. [*API Gateways*](#api-gateway) behind [*Load Balancers*](#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler) behind a [*Firewall*](#firewall-api-rate-limiter-api-throttling)\) with many of them [*pooled*](<Shards#stateless-pool-instances-replicated-load-balanced-services-work-queue-lambdas>) to improve performance and stability\. It is also possible to employ multiple kinds of *Proxies*, each serving its own kind of client, in parallel, resulting in [*Backends for Frontends*](<Backends for Frontends (BFF)>)\.
 
-As *Proxies* are used for many purposes, there are a variety of their specializations and names\. Below is a very rough categorization, complicated by the fact that real\-world *Proxies* often implement several categories at once\.
+As *Proxies* are used for many purposes, there are a variety of their specializations and names\. Below is a very rough categorization, complicated by the fact that real\-world *Proxies* often implement several categories at once:
 
 > For example, NGINX claims to be: an HTTP web server, [*Reverse Proxy*](#dispatcher-reverse-proxy-ingress-controller-edge-service-microgateway), content [*Cache*](#response-cache-read-through-cache-write-through-cache-write-behind-cache-cache-caching-layer-distributed-cache-replicated-cache), [*Load Balancer*](#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler), TCP/UDP *Proxy* server, and mail *Proxy* server – all at once\.
+
+- A [*Firewall*](#firewall-api-rate-limiter-api-throttling) defends a system from attacks\.
+- A [*Response Cache*](#response-cache-read-through-cache-write-through-cache-write-behind-cache-cache-caching-layer-distributed-cache-replicated-cache) reuses a system’s responses to reduce load on the system\.
+- A [*Load Balancer*](#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler) evenly distributes requests over several instances of a service\.
+- A [*Reverse Proxy*](#dispatcher-reverse-proxy-ingress-controller-edge-service-microgateway) dispatches requests that come through a single entry point to several internal services\.
+- An [*Adapter*](#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver) translates between a pair of protocols or interfaces\.
+- An [*API Gateway*](#api-gateway) parses a client protocol, interprets compound requests, and forwards the subrequests to multiple internal services\.
+- A [*User Interface*](#user-interface-presentation-layer-separated-presentation-command-line-interface-cli-graphical-user-interface-gui-frontend-human-machine-interface-hmi-man-machine-interface-mmi-operator-interface) represents a system in a way convenient for human interaction\.
+
 
 ### Firewall, \(API\) Rate Limiter, API Throttling
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Firewall.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Firewall.png" alt="Firewall" loading="lazy" width=92%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Firewall.png" alt="A firewall lets a request from a good client pass through while requests from a malicious client are blocked." loading="lazy" width=92%/>
 </a>
 </div>
 
@@ -230,11 +203,11 @@ The *Firewall* is a component for white\- and black\-listing network traffic, mo
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Cache.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Cache.png" alt="Cache" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Cache.png" alt="A cache proxies requests and remembers responses to shortcircuit the processing of future requests." loading="lazy" width=100%/>
 </a>
 </div>
 
-If a system often gets identical requests, it is possible to remember its responses to most frequent of them and return the cached response without fully re\-processing the request\. The real thing is more complicated because users tend to change the data which the system stores, necessitating a variety of *cache refresh policies*\. A *Response Cache* may be co\-located with a *Load Balancer* or it may be \[[DDS](<Books referenced#dds>)\] [*sharded*](<Shards#persistent-slice-sharding-shards-partitions-multitenancy-cells-amazon-definition>) \(each *Cache* processes a unique subset of requests\) and/or [*replicated*](<Shards#persistent-copy-replica>) \(all the *Caches* are similar\) and thus require a *Load Balancer* of its own\.
+If a system often gets identical requests, it is possible to remember its responses to most frequent of them and return the cached response without fully re\-processing the request\. The real thing is more complicated because users tend to change the data which the system stores, necessitating a variety of *cache refresh policies*\. A *Response Cache* may be co\-located with a [*Load Balancer*](#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler) or it may be \[[DDS](<Books referenced#dds>)\] [*sharded*](<Shards#persistent-slice-sharding-shards-partitions-multitenancy-cells-amazon-definition>) \(each *Cache* processes a unique subset of requests\) and/or [*replicated*](<Shards#persistent-copy-replica>) \(all the *Caches* are similar\) and thus require a *Load Balancer* of its own\.
 
 It is called *Response Cache* because it stores the system’s responses to requests of its users or just *Cache* \[[DDS](<Books referenced#dds>)\] because it is the most common kind of *Cache* in system architecture\.
 
@@ -256,7 +229,7 @@ It is possible to combine multiple servers into a virtual *Caching Layer* \[[DDS
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Load%20Balancer.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Load%20Balancer.png" alt="Load Balancer" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Load%20Balancer.png" alt="A load balancer forwards a client's request to any idle instance of a stateless service. A sharding proxy forwards a client's request to the shard that contains the client's data." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -274,7 +247,7 @@ Here we have a hardware or software component which distributes user traffic amo
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Dispatcher.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Dispatcher.png" alt="Dispatcher" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Dispatcher.png" alt="A dispatcher exposes an interface which merges the interfaces of the services below the dispatcher." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -282,13 +255,13 @@ The [*Reverse Proxy*, *Ingress Controller*](https://traefik.io/blog/reverse-prox
 
 *Dispatcher* \[[POSA1](<Books referenced#posa1>)\] is a similar component for a single\-process application\. It serves a complex command line interface by receiving and preprocessing user commands only to forward each command to a module which knows how to handle it\. The modules may register their commands with the *Dispatcher* at startup or there may be a static dispatch table in the code\.
 
-You could have noticed that *Dispatcher* or *Reverse Proxy* is quite similar to *Load Balancer* or *Sharding Proxy* – they differ mostly in what kind of system lies below them: [*Services*](<Services>) or [*Shards*](<Shards>)\.
+You could have noticed that *Dispatcher* or *Reverse Proxy* is quite similar to [*Load Balancer* or *Sharding Proxy*](#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler) – they differ mostly in what kind of system lies below them: [*Services*](<Services>) or [*Shards*](<Shards>)\.
 
-### Adapter, Anticorruption Layer, Abstraction Layer, Open Host Service, Gateway, Message Translator, API Service, Cell Gateway, \(inexact\) Backend for Frontend, Database Access Layer, Data Mapper, Repository
+### Adapter, [Anticorruption Layer, Abstraction Layer](<Hexagonal Architecture#lower-half-pedestal-abstraction-layer-anticorruption-layer>), [Open Host Service](<Hexagonal Architecture#upper-half-separated-presentation-open-host-service>), Gateway, Message Translator, API Service, Cell Gateway, \(inexact\) Backend for Frontend, Database Access Layer, Data Mapper, Repository, [Driver](<Services#inexact-device-drivers-pedestal>)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Adapter.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Adapter.png" alt="Adapter" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Adapter.png" alt="An adapter between a client and a service provider translates between their protocols." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -296,15 +269,17 @@ An [*Adapter*](https://refactoring.guru/design-patterns/adapter) \[[GoF](<Books 
 
 As an *Adapter* adapts in two directions, it is often found between two components \(in [*Hexagonal Architecture*](<Hexagonal Architecture>)\) or between a component and [*Middleware*](<Middleware>) \(in [*Enterprise Service Bus*](<Middleware#enterprise-service-bus-esb>) and [*Service Mesh*](<Middleware#service-mesh>)\)\.
 
-In \[[DDD](<Books referenced#ddd>)\], when one component \(*consumer*\) depends on another \(*supplier*\), there may be an *Adapter* in between to decouple them\. It is called *Anticorruption Layer* \[[DDD](<Books referenced#ddd>)\] when owned by the *consumer*’s team or *Open Host Service* \[[DDD](<Books referenced#ddd>)\] if the *supplier* adds it to grant one or more stable interfaces \(*Published Languages* \[[DDD](<Books referenced#ddd>)\]\)\.
+In \[[DDD](<Books referenced#ddd>)\], when one component \(*consumer*\) depends on another \(*supplier*\), there may be an *Adapter* in between to decouple them\. It is called *Anticorruption Layer* \[[DDD](<Books referenced#ddd>)\] \(as it protects its host from changes in its dependencies\) when owned by the *consumer*’s team or *Open Host Service* \[[DDD](<Books referenced#ddd>)\] \(for its readiness to serve any clients\) if the *supplier* adds it to grant one or more stable interfaces \(*Published Languages* \[[DDD](<Books referenced#ddd>)\]\)\.
 
-A *Gateway* \[[PEAA](<Books referenced#peaa>)\] or [*API Service*](https://backendless.com/what-is-api-as-a-service/) often implies an *Adapter* with extra functionality, like *Reverse Proxy*, authorization and authentication\. [*Cell Gateway*](https://github.com/wso2/reference-architecture/blob/master/reference-architecture-cell-based.md) is a *Gateway* for a [*Cell*](<Hexagonal Architecture#examples--cell>)\.
+A *Gateway* \[[PEAA](<Books referenced#peaa>)\] or [*API Service*](https://backendless.com/what-is-api-as-a-service/) often implies an *Adapter* with extra functionality, like *Reverse Proxy*, authorization and authentication\. [*Cell Gateway*](https://github.com/wso2/reference-architecture/blob/master/reference-architecture-cell-based.md) is a *Gateway* for a [*Cell*](<Hexagonal Architecture#cell-cluster-domain>)\.
 
 When a *Gateway* translates a single public API method into several calls towards internal services, it becomes an *API Gateway* \[[MP](<Books referenced#mp>)\] which is an aggregate of *Proxy* \(for protocol translation\) and [*Orchestrator*](<Orchestrator>)\.
 
 An *Adapter* between an end\-user client \(web interface, mobile application, etc\.\) and the system’s API is often called [*Backend for Frontend*](<Backends for Frontends (BFF)>)\. It decouples the UI from the backend\-owned system’s API, giving the teams behind both components freedom to work with less synchronization\.
 
-There is also a whole bunch of *Abstraction Layers* that aim to protect the business logic from its environment, the idea which is perfected by [*Hexagonal Architecture*](<Hexagonal Architecture>):
+Adapters between software and hardware components are called \(*device*\) *Drivers*\.
+
+There is also a whole bunch of *Abstraction Layers* that aim to protect the business logic from its environment, the idea which [is perfected](<Hexagonal Architecture#lower-half-pedestal-abstraction-layer-anticorruption-layer>) by [*Hexagonal Architecture*](<Hexagonal Architecture>):
 
 - [*Hardware Abstraction Layer*](https://en.wikipedia.org/wiki/Hardware_abstraction) \(*HAL*\) hides details of hardware to make the code portable\.
 - [*Operating System Abstraction Layer*](https://en.wikipedia.org/wiki/Operating_system_abstraction_layer) \(*OSAL*\) or *Platform Abstraction Layer* \(*PAL*\) abstracts the OS to make the application cross\-platform\.
@@ -318,23 +293,23 @@ There is also a whole bunch of *Abstraction Layers* that aim to protect the busi
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/API%20Gateway.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/API%20Gateway.png" alt="API Gateway" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/API%20Gateway.png" alt="An API Gateway both translates from the client's to the system's protocol and calls services in parallel." loading="lazy" width=100%/>
 </a>
 </div>
 
-*API Gateway* \[[MP](<Books referenced#mp>)\] is a fusion of [*Gateway*](#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository) \(*Proxy*\) and [*API Composer*](<Orchestrator#api-composer-remote-facade-gateway-aggregation-composed-message-processor-scatter-gather-mapreduce>) \([*Orchestrator*](<Orchestrator>)\)\. The *Gateway* aspect encapsulates the external \(public\) protocol while the *API Compose*r translates the system’s high\-level public API methods into multiple \(usually parallel\) calls to the APIs of internal components, collects the results and conjoins them into a response\.
+*API Gateway* \[[MP](<Books referenced#mp>)\] is a fusion of [*Gateway*](#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver) \(*Proxy*\) and [*API Composer*](<Orchestrator#api-composer-remote-facade-gateway-aggregation-composed-message-processor-scatter-gather-mapreduce>) \([*Orchestrator*](<Orchestrator>)\)\. The *Gateway* aspect encapsulates the external \(public\) protocol while the *API Compose*r translates the system’s high\-level public API methods into multiple \(usually parallel\) calls to the APIs of internal components, collects the results and conjoins them into a response\.
 
 *API Gateway* is [discussed in more detail](<Orchestrator#api-gateway>) under *Orchestrator*\.
 
-### User Interface, Presentation Layer, Separated Presentation, Command Line Interface \(CLI\), Graphical User Interface \(GUI\), Frontend, Human\-Machine Interface \(HMI\), Man\-Machine Interface \(MMI\), Operator Interface
+### User Interface, Presentation Layer, [Separated Presentation](<Hexagonal Architecture#upper-half-separated-presentation-open-host-service>), Command Line Interface \(CLI\), Graphical User Interface \(GUI\), Frontend, Human\-Machine Interface \(HMI\), Man\-Machine Interface \(MMI\), Operator Interface
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/User%20Interface.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/User%20Interface.png" alt="User Interface" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/User%20Interface.png" alt="A user interface stands between a human and software. It receives mouse input and produces output on a display." loading="lazy" width=100%/>
 </a>
 </div>
 
-An *Adapter* between a human and a computer system is called a [*User Interface*](<Layers#interface-api-or-ui>) \(*UI*\) or *Presentation Layer* \[[DDD](<Books referenced#ddd>)\]\. It translates user actions into commands to the underlying system and presents the results it returns and other information supposedly important to the user\. *UI* comes in several flavors:
+An *Adapter* between a human and a computer system is called a [*User Interface*](<Layers#interface-api-or-ui>) \(*UI*\) or *Presentation Layer* \[[DDD](<Books referenced#ddd>)\]\. Though a *UI* mainly translates user actions into commands to the underlying system and presents the results the system returns and other information supposedly important to the user, it may also include [*integration logic*](<Layers#application-use-cases-or-integration>) \(use cases\) which may be tightly coupled to the visual behavior\. *UI* comes in several flavors:
 
 - *Command Line Interface* \(*CLI*\) is text\-based and sequential – it executes one command at a time\. It’s the simplest kind of *UI*\.
 - *Graphical User Interface* \(*GUI*\) is built around graphical representation of information and controls\. It may rely on the windowing system of the underlying OS, a third\-party framework, or build something unique, which takes place in games\.
@@ -343,7 +318,7 @@ An *Adapter* between a human and a computer system is called a [*User Interface*
 - [*Operator Interface*](https://en.wikipedia.org/wiki/User_interface#Terminology) is an *HMI* that grants its user access to a system of several embedded devices\.
 
 
-[*Separated Presentation*](https://martinfowler.com/eaaDev/SeparatedPresentation.html) is, basically, another name for *User Interface* except that this pattern focuses on dispensability of any implementation of a *UI*: the same system can be driven by a *CLI*, *GUI* or *Frontend* without noticing any difference\. Many variants of *Separated Presentation* are discussed in a [dedicated section](<Hexagonal Architecture#examples--separated-presentation>) under [*Hexagonal Architecture*](<Hexagonal Architecture>)\.
+[*Separated Presentation*](https://martinfowler.com/eaaDev/SeparatedPresentation.html) is, basically, another name for *User Interface* except that this pattern focuses on dispensability of any implementation of a *UI*: the same system can be driven by a *CLI*, *GUI* or *Frontend* without noticing any difference\. Many variants of *Separated Presentation* are known as [*MVP*](<Hexagonal Architecture#model-view-presenter-mvp-model-view-adapter-mva-model-view-viewmodel-mvvm-model-1-mvc1-document-view>) and [*MVC*](<Hexagonal Architecture#model-view-controller-mvc-action-domain-responder-adr-resource-method-representation-rmr-model-2-mvc2-game-development-engine>) families of patterns discussed under [*Hexagonal Architecture*](<Hexagonal Architecture>)\.
 
 ## [Evolutions](<Evolutions of a Proxy>)
 
@@ -356,7 +331,7 @@ As *Proxies* are usually third\-party products, there is not much [we can change
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Proxy%20add%20Proxy.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Proxy%20add%20Proxy.png" alt="Proxy add Proxy" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Proxy%20add%20Proxy.png" alt="A proxy is added on top of an existing proxy." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -365,7 +340,7 @@ As *Proxies* are usually third\-party products, there is not much [we can change
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Proxy%20to%20Backends%20for%20Frontends.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Proxy%20to%20Backends%20for%20Frontends.png" alt="Proxy to Backends for Frontends" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Proxy%20to%20Backends%20for%20Frontends.png" alt="A proxy is subdivided into Backends for Frontends." loading="lazy" width=100%/>
 </a>
 </div>
 

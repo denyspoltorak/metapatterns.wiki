@@ -28,7 +28,7 @@ The diagrams are *NoUML* and most of them belong to one of the following kinds:
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Misc/Diagrams.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Misc/Diagrams.png" alt="Diagrams" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Misc/Diagrams.png" alt="A structural, sequence, and dependency diagrams in NoSQL notation as used throughout the Architectural Metapatterns book." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -38,6 +38,12 @@ Components in the diagrams are colored according to the kind of code they contai
 - Business rules \([domain logic](<Layers#domain-business-rules-or-model>)\) are blue\.
 - Generic code is white\.
 - The data is gray\.
+
+
+There are also non\-code \(external\) components:
+
+- Users and clients resemble milk chocolate\.
+- Hardware and the operating system are steel\-colored\.
 
 
 Please refer to the [following chapter](<Metapatterns#the-system-of-coordinates>) for the system of coordinates used in the diagrams\.

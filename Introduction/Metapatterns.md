@@ -40,7 +40,7 @@ Our set of architectural patterns is still not known to be complete, is not smal
 
 ## The system of coordinates
 
-Inventing a generic coordinate system to fit any pattern’s representation, from [*Iterator*](https://refactoring.guru/design-patterns/iterator) \[[GoF](<Books referenced#gof>)\] to [*Half\-Sync/Half\-Async*](<Monolith#inexact-half-synchalf-async-coroutines-or-fibers>) \[[POSA2](<Books referenced#posa2>)\], may be too hard, but we surely can find something for architectural patterns, as all of them share the scope, namely the system as a whole\. Which dimensions an implementation of a system would usually be plotted along?
+Inventing a generic coordinate system to fit any pattern’s representation, from [*Iterator*](https://refactoring.guru/design-patterns/iterator) to [*Half\-Sync/Half\-Async*](<Monolith#inexact-half-synchalf-async-coroutines-or-fibers>), may be too hard, but we surely can find something for architectural patterns, as all of them share the scope, namely the system as a whole\. Which dimensions an implementation of a system would usually be plotted along?
 
 1.  *Abstractness* – there are high\-level [use cases](<Layers#application-use-cases-or-integration>) and low\-level details\. A single highly abstract operation unrolls into many lower\-level ones: Python scripts run on top of a C runtime and assembly drivers; orchestrators call API methods of services, which themselves run SQL queries towards their databases which are full of low\-level computations and disk operations\.
 2.  *Subdomain* – any complex system manages multiple subdomains\. An OS needs to deal with a variety of peripheral devices and protocols: a video card driver has very little resemblance to an HDD driver or to the TCP/IP stack\. An enterprise has multiple departments, each operating a software that fits its needs\.
@@ -51,7 +51,7 @@ We’ll draw the abstractness axis vertically with higher\-level modules positio
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/CQRS%20with%20notes.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/CQRS%20with%20notes.png" alt="CQRS with notes" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/CQRS%20with%20notes.png" alt="A diagram of a CQRS system in abstractness-subdomain-sharding coordinates with a detailed legend." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -73,7 +73,7 @@ Let’s consider the following structure:
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Example-Undefined.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Example-Undefined.png" alt="Example-Undefined" loading="lazy" width=93%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Example-Undefined.png" alt="Two high-level components interact with one low-level component." loading="lazy" width=93%/>
 </a>
 </div>
 
@@ -86,7 +86,7 @@ It features two \(or more in real life\) high\-level modules that communicate wi
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Example-Defined.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Example-Defined.png" alt="Example-Defined" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Example-Defined.png" alt="Diagrams for Services with a Middleware, Services with a shared database and Model-View-Controller." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -94,9 +94,9 @@ My idea of grouping patterns by structure seems to have backfired – we got thr
 
 Notwithstanding, each of the patterns we found is a part of a distinct cluster:
 
-- [*Middleware*](<Middleware>) is also known as *\(Message\) Broker* \[[POSA1](<Books referenced#posa1>), [POSA4](<Books referenced#posa4>), [EIP](<Books referenced#eip>), [MP](<Books referenced#mp>)\] and is an integral part of *Message Bus* \[[EIP](<Books referenced#eip>)\], *Service Mesh* \[[FSA](<Books referenced#fsa>)\], *Event Mediator* \[[FSA](<Books referenced#fsa>)\], *Enterprise Service Bus* \[[FSA](<Books referenced#fsa>)\] and *Space\-Based Architecture* \[[SAP](<Books referenced#sap>), [FSA](<Books referenced#fsa>)\]\.
-- *Shared Database* is a kind of [*Shared Repository*](<Shared Repository>) \[[POSA4](<Books referenced#posa4>)\] \(*Shared Memory*, *Shared File System*\), and the foundation for *Blackboard* \[[POSA1](<Books referenced#posa1>), [POSA4](<Books referenced#posa4>)\], *Space\-Based Architecture* \[[SAP](<Books referenced#sap>), [FSA](<Books referenced#fsa>)\], and *Service\-Based Architecture* \[[FSA](<Books referenced#fsa>)\]\.
-- *Model\-View\-Controller* \[[POSA1](<Books referenced#posa1>), [POSA4](<Books referenced#posa4>)\] is a special kind of [*Hexagonal Architecture*](<Hexagonal Architecture>) \(aka *Ports and Adapters*, *Onion Architecture* and *Clean Architecture*\) which itself is derived from [*Plugins*](<Plugins>) \[[PEAA](<Books referenced#peaa>)\] \(*Addons*, *Plug\-In Architecture* \[[FSA](<Books referenced#fsa>)\], or the misnomer *Microkernel Architecture* \[[SAP](<Books referenced#sap>), [FSA](<Books referenced#fsa>)\]\)\.
+- [*Middleware*](<Middleware>) is also known as *\(Message\) Broker* \[[POSA1](<Books referenced#posa1>), [POSA4](<Books referenced#posa4>), [EIP](<Books referenced#eip>), [MP](<Books referenced#mp>)\] and is an integral part of [*Message Bus*](<Middleware#message-bus>) \[[EIP](<Books referenced#eip>)\], [*Service Mesh*](<Middleware#service-mesh>) \[[FSA](<Books referenced#fsa>)\], [*Event Mediator*](<Middleware#event-mediator>) \[[FSA](<Books referenced#fsa>)\], [*Enterprise Service Bus*](<Middleware#enterprise-service-bus-esb>) \[[FSA](<Books referenced#fsa>)\] and [*Space\-Based Architecture*](<Sandwich#space-based-architecture>) \[[SAP](<Books referenced#sap>), [FSA](<Books referenced#fsa>)\]\.
+- *Shared Database* is a kind of [*Shared Repository*](<Shared Repository>) \[[POSA4](<Books referenced#posa4>)\] \([*Shared Memory*](<Shared Repository#shared-memory>), [*Shared File System*](<Shared Repository#shared-file-system>)\), and the foundation for [*Blackboard*](<Shared Repository#blackboard>) \[[POSA1](<Books referenced#posa1>), [POSA4](<Books referenced#posa4>)\], [*Space\-Based Architecture*](<Sandwich#space-based-architecture>) \[[SAP](<Books referenced#sap>), [FSA](<Books referenced#fsa>)\], and [*Service\-Based Architecture*](<Sandwich#service-based-architecture>) \[[FSA](<Books referenced#fsa>)\]\.
+- *Model\-View\-Controller* \[[POSA1](<Books referenced#posa1>), [POSA4](<Books referenced#posa4>)\] is a special kind of [*Hexagonal Architecture*](<Hexagonal Architecture>) \(aka [*Ports and Adapters*](<Hexagonal Architecture#ports-and-adapters-hexagonal-architecture>), [*Onion Architecture* and *Clean Architecture*](<Hexagonal Architecture#ddd-style-hexagonal-architecture-onion-architecture-clean-architecture>)\) which itself is derived from [*Plugins*](<Plugins>) \[[PEAA](<Books referenced#peaa>)\] \(*Addons*, *Plug\-In Architecture* \[[FSA](<Books referenced#fsa>)\], or the [misnomer](<Ambiguous patterns#microkernel>) *Microkernel Architecture* \[[SAP](<Books referenced#sap>), [FSA](<Books referenced#fsa>)\]\)\.
 
 
 Our touching on a single geometry of structural diagrams revealed a web of 20 or so pattern names that spreads all around\. With such a pace there is a hope of exploring the whole fabric which is known as *pattern language* \[[GoF](<Books referenced#gof>), [POSA1](<Books referenced#posa1>), [POSA2](<Books referenced#posa2>), [POSA5](<Books referenced#posa5>)\]\.

@@ -12,6 +12,13 @@ I had no time to research every idea collected while the book was being written 
 
 Other smaller topics that I was able to look into made the following chapters:
 
+- [Comparison](<Comparison of architectural patterns>) of the ways different architectures [share functionality or data](<Sharing functionality or data among services>), [build pipelines](<Pipelines in architectural patterns>), and use [dependency inversion](<Dependency inversion in architectural patterns>) and [indirection](<Indirection in commands and queries>)\.
+- [Ambiguous patterns](<Ambiguous patterns>) whose meaning differs from author to author\.
+- [Evolution of software architecture](<Architecture and product life cycle>) during a product’s life cycle\.
+- [Real\-world examples](<Real-world inspirations for architectural patterns>) that inspire metapatterns\.
+- [Cohesion and decoupling](<The heart of software architecture>) as the main architectural drivers: their [influence on forces](<Cohesers and decouplers>), [interplay in patterns](<Deconstructing patterns>) and, finally, a short guide on [choosing an architecture](<Choose your own architecture>) suitable for your project\.
+
+
 ## Contents:
 
 - [Comparison of architectural patterns](<Comparison of architectural patterns>)

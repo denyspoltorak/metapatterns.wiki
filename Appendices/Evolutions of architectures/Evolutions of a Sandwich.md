@@ -10,7 +10,7 @@ Unique evolutions of a [*Sandwich*](<Sandwich>) involve the system’s domain lo
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Sandwich%20add%20remove%20Service.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Sandwich%20add%20remove%20Service.png" alt="Sandwich add remove Service" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Sandwich%20add%20remove%20Service.png" alt="One of the domain-level services is removed and another one is added." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -39,7 +39,7 @@ Though the *Sandwich* architecture allows for subdomains to be pretty independen
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Sandwich%20split%20merge%20Services.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Sandwich%20split%20merge%20Services.png" alt="Sandwich split merge Services" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Sandwich%20split%20merge%20Services.png" alt="One domain-level service is split in half while two other services are merged together." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -51,9 +51,11 @@ Though the *Sandwich* architecture allows for subdomains to be pretty independen
 
 [Ideally](<Modules and complexity#coupling-and-cohesion>), each service should be kept cohesive, while the services should be decoupled from each other\. However, business likes to mess up your plans\. If you ignore the results, your teams will be slowed down by mutual dependencies or become overburdened by the size of the components which they maintain\. Therefore restructure both the system and teams once the divergence between the domain knowledge and system architecture starts to negatively impact development\.
 
+> If an architecture is misaligned with the domain which it models, some components implement functions which don’t properly belong to them while others need a lot of help from their neighbors\. There are many dependencies between components which both increase complexity \(you cannot develop a component without knowing other components\) and slow down the system \(calls between components tend to be inefficient\)\.
+
 <ins>Pros</ins>: 
 
-- The system architecture is kept clear as it follows the domain knowledge\.
+- The system architecture is realigned with the domain knowledge\.
 - System components remain cohesive inside and decoupled from each other\.
 - The development teams are narrowly specialized, thus effective\.
 
@@ -68,7 +70,7 @@ Though the *Sandwich* architecture allows for subdomains to be pretty independen
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Sandwich%20to%20Layers.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Sandwich%20to%20Layers.png" alt="Sandwich to Layers" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Sandwich%20to%20Layers.png" alt="The entire domain layer is merged, resulting in Layers." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -96,7 +98,7 @@ Often the project grows in an unexpected manner\. If you see that the domain\-le
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Sandwich%20to%20Layered%20Services.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Sandwich%20to%20Layered%20Services.png" alt="Sandwich to Layered Services" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Sandwich%20to%20Layered%20Services.png" alt="The integration and data layers are divided into subdomains, producing Three-Layered Services." loading="lazy" width=100%/>
 </a>
 </div>
 

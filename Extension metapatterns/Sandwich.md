@@ -1,23 +1,14 @@
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Sandwich.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Sandwich.png" alt="Sandwich" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Sandwich.png" alt="A diagram for Sandwich Architecture, in abstractness-subdomain-sharding coordinates." loading="lazy" width=100%/>
 </a>
 </div>
 
 *Follow the line of least resistance\.* Divide where it is loosely coupled\.
 
-<ins>Examples:</ins>
-
-- [Blackboard System](https://en.wikipedia.org/wiki/Blackboard_system) \[[POSA1](<Books referenced#posa1>), [POSA4](<Books referenced#posa4>)\],
-- Space\-Based Architecture \[[SAP](<Books referenced#sap>), [FSA](<Books referenced#fsa>)\],
-- Service\-Based Architecture \[[FSA](<Books referenced#fsa>) [but not](<Ambiguous patterns#service-based-architecture>) [DEDS](<Books referenced#deds>)\],
-- [Command Query Responsibility Segregation](https://martinfowler.com/bliki/CQRS.html) \(CQRS\),
-- \(inexact\) Replicated Load\-Balanced Services \[[DDS](<Books referenced#deds>)\] / [Lambdas](https://jesseduffield.com/Notes-On-Lambda/)\.
-
-
 <ins>Structure:</ins> A layer of domain\-level services between shared integration and data layers\.
 
-<ins>Type:</ins> Main, implementation\.
+<ins>Type:</ins> System topology, implementation\.
 
 | *Benefits* | *Drawbacks* |
 | --- | --- |
@@ -29,7 +20,7 @@
 
 A *Sandwich* is a \(sub\)system midway between [*Layers*](<Layers>) and [*Services*](<Services>)\. It emerges when a *layered* component outgrows its architecture and its middle \([*domain*](<Layers#domain-business-rules-or-model>)\) layer – which tends to be both the largest and least cohesive – is divided into subdomains while the [*application*](<Layers#application-use-cases-or-integration>) and [*data*](<Layers#data-persistence>) layers remain intact\. Another, less common, origin is a \(sub\)system of [*\(Micro\)Services*](<Services#part-of-a-subdomain-microservices>) which becomes so tightly coupled that it needs to be partially merged\.
 
-A *Sandwich* includes the following components:
+A *Sandwich*, named after the shape of its diagram, includes the following components:
 
 - A shared [*integration layer*](<Layers#application-use-cases-or-integration>) which receives client requests and dispatches them to the underlying *domain\-level services*\. Though this layer may either implement use cases as an [*Orchestrator*](<Orchestrator>), forward each client action to a matching service as a [*Proxy*](<Proxy>), or do both as an [*API Gateway*](<Orchestrator#api-gateway>), it remains the component that ties the entire system together\.
 - [*Domain\-level*](<Layers#domain-business-rules-or-model>) [*services*](<Services#distributed-services-service-based-architecture-space-based-architecture-microservices>) \(if distributed\) or [*modules*](<Services#synchronous-modules-modular-monolith-modulith>) \(otherwise\) that implement the bulk of the system’s business logic and thus contain most of the system’s code\.
@@ -44,7 +35,7 @@ As [*domain*\-level](<Layers#domain-business-rules-or-model>) services rarely in
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Sandwich.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Sandwich.png" alt="Sandwich" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Sandwich.png" alt="Control and data flow is identical in Sandwich and Layers." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -54,7 +45,7 @@ The *Sandwich*’s [*integration* layer](<Layers#application-use-cases-or-integr
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Sandwich.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Sandwich.png" alt="Sandwich" loading="lazy" width=87%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Sandwich.png" alt="The integration layer depends on every service. Every service depends on the data layer." loading="lazy" width=87%/>
 </a>
 </div>
 
@@ -88,7 +79,7 @@ Having two shared layers provides three options for invoking the [*domain*](<Lay
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Relations/Sandwich.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Relations/Sandwich.png" alt="Sandwich" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Relations/Sandwich.png" alt="Transitions between Layers, a Sandwich, a Service-Based Architecture, and Layered Services." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -97,21 +88,29 @@ Having two shared layers provides three options for invoking the [*domain*](<Lay
 - Is a system in transition between [*Layers*](<Layers>) and [*Services*](<Services>)\.
 - Is [*Layers*](<Layers>) with a middle layer split into services or [*Services*](<Services>) sandwiched between layers\.
 - May implement a [*Monolith*](<Monolith>) or *service*\.
-- Often provides the internals of a [*Cell*](<Hexagonal Architecture#examples--cell>)\.
+- Often provides the internals of a [*Cell*](<Hexagonal Architecture#cell-cluster-domain>)\.
 - Includes a [*Shared Repository*](<Shared Repository>) and an [*Orchestrator*](<Orchestrator>) and/or [*Proxy*](<Proxy>)\.
 
 
-> A [*Cell*](<Hexagonal Architecture#examples--cell>) encapsulates several services so that they can be treated as a single entity with the goal of reducing the number of top\-level system components\. Typically, interdependent and closely communicating services are clustered into a single *Cell*, predisposing the *Cell*’s internals for further merging to reduce the communication overhead and the amount of boilerplate code\. Such a scenario often results in a *Sandwich* trapped inside a *Cell*\.
+> A [*Cell*](<Hexagonal Architecture#cell-cluster-domain>) encapsulates several services so that they can be treated as a single entity with the goal of reducing the number of top\-level system components\. Typically, interdependent and closely communicating services are clustered into a single *Cell*, predisposing the *Cell*’s internals for further merging to reduce the communication overhead and the amount of boilerplate code\. Such a scenario often results in a *Sandwich* trapped inside a *Cell*\.
 
 ## Examples
 
 Though most real\-world *Sandwiches* stay beneath the radar as non\-standard architectures, there are two well\-documented and highly specialized occurrences of this topology in [data\-centric](<Programming and architectural paradigms#procedural-data-centric-paradigm--shared-data>) domains and a few less stringent generic cases:
 
+- [*Blackboard System*](#blackboard-system) describes how specialized algorithms cooperate to try solving a non\-deterministic problem\.
+- [*Space\-Based Architecture*](#space-based-architecture) runs multiple instances of services co\-located with a distributed in\-memory database\.
+- [*Service\-Based Architecture*](#service-based-architecture) comprises large services that often share a database\.
+- [*Nanoservices*](#nanoservices) is a system of functions deployed to a cloud\.
+- [*Command Query Responsibility Segregation*](#command-query-responsibility-segregation-cqrs) uses different models for read\-write and read\-only scenarios\. 
+- [*Replicated Load\-Balanced Services*](#inexact-replicated-load-balanced-services-lambdas) are identical instances of a stateless service that access a shared database\.
+
+
 ### [Blackboard](<Shared Repository#blackboard>) System
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Blackboard.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Blackboard.png" alt="Blackboard" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Blackboard.png" alt="A Blackboard System includes a control which orchestrates knowledge sources which access a blackboard with shared data." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -137,7 +136,7 @@ This architecture makes best use of every system layer:
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Multifunctional%20-%20Space-Based%20Architecture.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Multifunctional%20-%20Space-Based%20Architecture.png" alt="Multifunctional - Space-Based Architecture" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Multifunctional%20-%20Space-Based%20Architecture.png" alt="Space-Based Architecture comprises the following layers: a messaging grid, a processing grid, scaled processing units, a data grid, a deployment manager, and a persistent database." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -145,7 +144,7 @@ This architecture makes best use of every system layer:
 
 Aside from *processing units*, which contain the main business logic, *Space\-Based Architecture* involves:
 
-- A *messaging grid* which is a [*Proxy*](<Proxy>) \(combination of [*Gateway*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository>), [*Dispatcher*](<Proxy#dispatcher-reverse-proxy-ingress-controller-edge-service-microgateway>), and [*Load Balancer*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>)\) that receives, preprocesses, and persists client requests\. Simple requests are forwarded to the least loaded *processing unit* \(service with [domain logic](<Layers#domain-business-rules-or-model>)\) while anything complicated goes to the *processing grid*\.
+- A *messaging grid* which is a [*Proxy*](<Proxy>) \(combination of [*Gateway*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>), [*Dispatcher*](<Proxy#dispatcher-reverse-proxy-ingress-controller-edge-service-microgateway>), and [*Load Balancer*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>)\) that receives, preprocesses, and persists client requests\. Simple requests are forwarded to the least loaded *processing unit* \(service with [domain logic](<Layers#domain-business-rules-or-model>)\) while anything complicated goes to the *processing grid*\.
 - A *processing grid* is an optional [*Orchestrator*](<Orchestrator>) which manages multi\-step workflows for complicated requests that involve branching and error handling\.
 - A [*data grid*](<Shared Repository#data-grid-of-space-based-architecture-sba-replicated-cache-distributed-cache>) is a distributed in\-memory database\. It is built of caching [*Mesh*](<Mesh>) nodes which are co\-located with instances of *processing units*, making database access extremely fast\. However, the speed and scalability is paid for with stability – any data in memory is prone to disappearing\. Therefore the *data grid* backs up all the changes to a slower *persistent database*\.
 - A *deployment manager* is a [*Middleware*](<Middleware>) that creates and destroys instances of *processing units* \(which are paired to the nodes of the *data grid*\), just like [*Service Mesh*](<Middleware#service-mesh>) does for [*Microservices*](<Services#microservices>) \(which are paired to [*Sidecars*](<Proxy#on-the-system-side-sidecar>)\)\. However, in contrast to *Service Mesh*, it does not provide a messaging infrastructure because *processing units* communicate by sharing data via the *data grid*, not by sending messages\.
@@ -153,27 +152,43 @@ Aside from *processing units*, which contain the main business logic, *Space\-Ba
 
 As *Space\-Based Architecture* runs every component in a [*Mesh*](<Mesh>), it avoids the fault tolerance and database performance drawbacks inherent to *Sandwich*, trading them for possibility of write conflicts when multiple clients cause changes to the same piece of data simultaneously\.
 
-### [Service\-Based Architecture](<Services#service-based-architecture-sba>)
+### [Service\-Based Architecture](<Services#service-based-architecture-sba-macroservices>)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Service-Based%20Architecture.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Service-Based%20Architecture.png" alt="Service-Based Architecture" loading="lazy" width=95%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Service-Based%20Architecture.png" alt="A Sandwich-like topology with user interface, a layer of domain services, and a shared database." loading="lazy" width=95%/>
 </a>
 </div>
 
-*Service\-Based Architecture* \[[FSA](<Books referenced#fsa>) [but not](<Ambiguous patterns#service-based-architecture>) [DEDS](<Books referenced#deds>)\] is the most pragmatic and loosely defined of topologies based on *Services* \(hence the name\)\. In basic *Service\-Based Architecture* [*subdomain services*](<Services#whole-subdomain-sub-domain-services>) are integrated by a [*User Interface*](<Proxy#user-interface-presentation-layer-separated-presentation-command-line-interface-cli-graphical-user-interface-gui-frontend-human-machine-interface-hmi-man-machine-interface-mmi-operator-interface>) layer, usually a *Frontend*, and there is a single [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>)\. However, as there are no rules for *Service\-Based Architecture*, multiple databases or finer\-grained *GUI*s may be used for programmers’ convenience, disintegrating the *Sandwich* architecture for the sake of less coupled [*Layered Service*s](<Layered Services>)\.
+*Service\-Based Architecture* \[[FSA](<Books referenced#fsa>) [but not](<Ambiguous patterns#service-based-architecture>) [DEDS](<Books referenced#deds>)\] is the most pragmatic and loosely defined of topologies based on *Services* \(hence the name\)\. In basic *Service\-Based Architecture* [*subdomain services*](<Services#whole-subdomain-sub-domain-services-macroservices>) are integrated by a [*User Interface*](<Proxy#user-interface-presentation-layer-separated-presentation-command-line-interface-cli-graphical-user-interface-gui-frontend-human-machine-interface-hmi-man-machine-interface-mmi-operator-interface>) layer, usually a *Frontend*, and there is a single [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>)\. However, as there are no rules for *Service\-Based Architecture*, multiple databases or finer\-grained *GUI*s may be used for programmers’ convenience, disintegrating the *Sandwich* architecture for the sake of less coupled [*Layered Service*s](<Layered Services>)\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Service-Based%20to%20Layered%20Services.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Service-Based%20to%20Layered%20Services.png" alt="Service-Based to Layered Services" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Service-Based%20to%20Layered%20Services.png" alt="A Sandwich-like topology with shared user interface and database is gradually transformed into layered services." loading="lazy" width=100%/>
 </a>
 </div>
+
+### [Nanoservices](<Services#inexact-nanoservices-api-layer>)
+
+<div align="center">
+<a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Nanoservices.png">
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Nanoservices.png" alt="Nanoservices form a Sandwich-shaped architecture. The upper layer is an API Gateway for an orchestrated system or a gateway for pipelined Nanoservices. The lower layer is a shared datastore." loading="lazy" width=100%/>
+</a>
+</div>
+
+*Nanoservices* is a loosely defined architecture built of *functions* \([FaaS](https://en.wikipedia.org/wiki/Function_as_a_service)\) individually deployed to the cloud\. It is highly elastic and relies on a cloud provider for operational support, saving costs for small businesses\.
+
+As a single *nanoservice* is too small to implement a use case, there must be an [*integration layer*](<Layers#application-use-cases-or-integration>) that receives client or user requests, runs several *nasoservices* to execute it, and returns a response\. The integration layer may be a [*Frontend*](<Proxy#user-interface-presentation-layer-separated-presentation-command-line-interface-cli-graphical-user-interface-gui-frontend-human-machine-interface-hmi-man-machine-interface-mmi-operator-interface>), [*API Gateway*](<Orchestrator#api-gateway>), or an [*Event Mediator*](<Orchestrator#event-mediator>) for [*orchestrated Nanoservices*](<Services#inexact-nanoservices-api-layer>) or an ordinary [*Gateway*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) that initiates a [*pipelined*](<Pipeline>) scenario and receives its response from a [*choreographed* system](<Pipeline#function-as-a-service-faas-nanoservices-pipelined>)\.
+
+As each *nanoservice* is stateless, for the system to be stateful there must be a *datastore*\. And as each *nanoservice* can do one thing \(read, write, or search\), the *datastore* must be [*shared*](<Shared Repository>) to be of any use\.
+
+This example shows how a fine\-grained decomposition of business logic necessarily results in a *Sandwich* architecture\.
 
 ### [Command Query Responsibility Segregation](<Layered Services#command-query-responsibility-segregation-cqrs>) \(CQRS\)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/CQRS.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/CQRS.png" alt="CQRS" loading="lazy" width=84%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/CQRS.png" alt="A large read and smaller write models between a user interface and database." loading="lazy" width=84%/>
 </a>
 </div>
 
@@ -183,7 +198,7 @@ In the simplest case the [*data* layer](<Layers#data-persistence>) is kept monol
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/CQRS%20to%20Layered%20Services.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/CQRS%20to%20Layered%20Services.png" alt="CQRS to Layered Services" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/CQRS%20to%20Layered%20Services.png" alt="The single database of a Sandwich-like CQRS with a shared database is subdivided into OLTP and OLAP databases, forming Layered Services." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -191,13 +206,13 @@ In the simplest case the [*data* layer](<Layers#data-persistence>) is kept monol
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Shards%20-%20Pool.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Shards%20-%20Pool.png" alt="Shards - Pool" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Shards%20-%20Pool.png" alt="A load balancer connects a new client to a free instance of a stateless backend that accesses a database shared among all the backend instances." loading="lazy" width=100%/>
 </a>
 </div>
 
 Replicating a system’s [*domain*](<Layers#domain-business-rules-or-model>) [*tier*](<Layers#distributed-tiers>) along the [*sharding* axis](<Metapatterns#the-system-of-coordinates>) also results in a *Sandwich*\-like topology, albeit with altered properties: while the original *Sandwich*’s subdivision of the codebase along the [*subdomain* axis](<Metapatterns#the-system-of-coordinates>) allows for multiteam development and easy integration of new functionality, replication along the *sharding* axis only makes it simple to add or remove instances of the middle tier as the system load changes\.
 
-*Replicated Load\-Balanced Services* \[[DDS](<Books referenced#dds>)\] is the general name for running multiple instances of a stateless service that [*share a database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) and run under a [*Load Balancer*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>)\. [*Lambdas*](https://jesseduffield.com/Notes-On-Lambda/) is a synonym for a similar setup from cloud computing providers\.
+*Replicated Load\-Balanced Services* \[[DDS](<Books referenced#dds>)\] is the general name for running multiple instances of a stateless service that [*share a database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) and run under a [*Load Balancer*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>)\. [*Lambdas*](https://jesseduffield.com/Notes-On-Lambda/) is a synonym for a similar setup from cloud computing providers \(see [*Nanoservices*](#nanoservices)\)\.
 
 ## Evolutions
 
@@ -205,14 +220,14 @@ The components of a *Sandwich* provide plenty of ways to alter the system, with 
 
 ### [Primary evolutions](<Evolutions of a Sandwich>)
 
-Some evolutions involve the system’s [domain logic](<Layers#domain-business-rules-or-model>) or its topology:
+[Some evolutions](<Evolutions of a Sandwich>) involve the system’s [domain logic](<Layers#domain-business-rules-or-model>) or its topology:
 
 - The *domain\-level services* are independent enough to be easily added or removed\.
 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Sandwich%20add%20remove%20Service.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Sandwich%20add%20remove%20Service.png" alt="Sandwich add remove Service" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Sandwich%20add%20remove%20Service.png" alt="One of the domain-level services is removed and another one is added." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -221,7 +236,7 @@ Some evolutions involve the system’s [domain logic](<Layers#domain-business-ru
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Sandwich%20split%20merge%20Services.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Sandwich%20split%20merge%20Services.png" alt="Sandwich split merge Services" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Sandwich%20split%20merge%20Services.png" alt="One domain-level service is split in half while two other services are merged together." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -230,7 +245,7 @@ Some evolutions involve the system’s [domain logic](<Layers#domain-business-ru
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Sandwich%20to%20Layers.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Sandwich%20to%20Layers.png" alt="Sandwich to Layers" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Sandwich%20to%20Layers.png" alt="The entire domain layer is merged, resulting in Layers." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -239,7 +254,7 @@ Some evolutions involve the system’s [domain logic](<Layers#domain-business-ru
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Sandwich%20to%20Layered%20Services.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Sandwich%20to%20Layered%20Services.png" alt="Sandwich to Layered Services" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Sandwich%20to%20Layered%20Services.png" alt="The integration and data layers are divided into subdomains, producing Three-Layered Services." loading="lazy" width=100%/>
 </a>
 </div>
 

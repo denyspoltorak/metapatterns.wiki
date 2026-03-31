@@ -4,7 +4,7 @@ We’ve seen a single pattern come under many names, as happens with [*Orchestra
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Ambiguous-Monolith.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Ambiguous-Monolith.png" alt="Ambiguous-Monolith" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Ambiguous-Monolith.png" alt="Diagrams of a Monolith as a single component, a co-deployed system, a synchronous distributed system, a Layered Architecture, and modules with a shared database." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -20,7 +20,7 @@ The novel misnomers, [*Layered Monolith*](<Layers#synchronous-layers-layered-mon
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Subtypes%20of%20Monolith.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Subtypes%20of%20Monolith.png" alt="Subtypes of Monolith" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Subtypes%20of%20Monolith.png" alt="Control flow diagrams for Reactor, Proactor, and Half-Sync/Half-Async." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -37,7 +37,7 @@ In most cases we’ll hear of *Proactor* being called *Reactor* – probably bec
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Ambiguous-Microkernel.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Ambiguous-Microkernel.png" alt="Ambiguous-Microkernel" loading="lazy" width=80%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Ambiguous-Microkernel.png" alt="Diagrams of Microkernel according to Pattern-Oriented Software Architecture and of Plugins Architecture" loading="lazy" width=80%/>
 </a>
 </div>
 
@@ -53,11 +53,11 @@ Thus, here we have two architectural patterns of arguably similar structure \([*
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Ambiguous-DomainServices.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Ambiguous-DomainServices.png" alt="Ambiguous-DomainServices" loading="lazy" width=74%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Ambiguous-DomainServices.png" alt="Diagrams of domain services according to Domain-Driven Design and Fundamentals of Software Architecture." loading="lazy" width=74%/>
 </a>
 </div>
 
-I was told that [*Domain Services*](<Services#whole-subdomain-sub-domain-services>) of \[[FSA](<Books referenced#fsa>)\] are an incorrect term – because a *domain service* is always limited to the [*domain* layer](<Layers#domain-driven-design-ddd-layers>) of \[[DDD](<Books referenced#ddd>)\] while those of \[[FSA](<Books referenced#fsa>)\] also cover the [*application*](<Layers#application-use-cases-or-integration>) and, maybe, *infrastructure*\.
+I was told that [*Domain Services*](<Services#whole-subdomain-sub-domain-services-macroservices>) of \[[FSA](<Books referenced#fsa>)\] are an incorrect term – because a *domain service* is always limited to the [*domain* layer](<Layers#domain-driven-design-ddd-layers>) of \[[DDD](<Books referenced#ddd>)\] while those of \[[FSA](<Books referenced#fsa>)\] also cover the [*application*](<Layers#application-use-cases-or-integration>) and, maybe, *infrastructure*\.
 
 I believe that both definitions are technically correct, if the difference in the meaning of *domain* is accounted for\. In \[[FSA](<Books referenced#fsa>)\] *domain* is almost synonymous with a *bounded context* of \[[DDD](<Books referenced#ddd>)\], while \[[DDD](<Books referenced#ddd>)\] more often uses that word for the name of its middle layer which contains *business rules*\.
 
@@ -65,13 +65,13 @@ I believe that both definitions are technically correct, if the difference in th
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Ambiguous-ServiceBasedArchitecture.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Ambiguous-ServiceBasedArchitecture.png" alt="Ambiguous-ServiceBasedArchitecture" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Ambiguous-ServiceBasedArchitecture.png" alt="Diagrams of Service-Based Architecture, Microservices, and Service-Oriented Architecture." loading="lazy" width=100%/>
 </a>
 </div>
 
 \[[DEDS](<Books referenced#deds>)\] calls anything service\-based a *service\-based architecture*\.
 
-\[[FSA](<Books referenced#fsa>)\] differentiates [*Microservices*](<Services#microservices>) and [*Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)>), leaving whatever remains \(large [subdomain\-scale services](<Services#whole-subdomain-sub-domain-services>)\) under the name of [*Service\-Based Architecture*](<Services#service-based-architecture-sba>)\.
+\[[FSA](<Books referenced#fsa>)\] differentiates [*Microservices*](<Services#microservices>) and [*Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)>), leaving whatever remains \(large [subdomain\-scale services](<Services#whole-subdomain-sub-domain-services-macroservices>)\) under the name of [*Service\-Based Architecture*](<Services#service-based-architecture-sba-macroservices>)\.
 
 Both definitions are technically correct\. One is wider than the other\.
 
@@ -79,7 +79,7 @@ Both definitions are technically correct\. One is wider than the other\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Ambiguous-FrontController.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Ambiguous-FrontController.png" alt="Ambiguous-FrontController" loading="lazy" width=70%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Ambiguous-FrontController.png" alt="Diagrams of Front Controller according to Patterns of Enterprise Application Architecture and Software Architecture: the Hard Parts." loading="lazy" width=70%/>
 </a>
 </div>
 
@@ -91,13 +91,13 @@ The definition from \[[SAHP](<Books referenced#sahp>)\] is much more interesting
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Ambiguous-Cells.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Ambiguous-Cells.png" alt="Ambiguous-Cells" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Ambiguous-Cells.png" alt="Diagrams of WSO2 Cells and Amazon Cells." loading="lazy" width=100%/>
 </a>
 </div>
 
 The fresh *Cell\-Based Architecture* also has multiple definitions\. 
 
-- WSO2 [wrote](https://github.com/wso2/reference-architecture/blob/master/reference-architecture-cell-based.md) about a [*Cell*](<Hexagonal Architecture#examples--cell>) as a group of services which is encapsulated from the remaining system by a [*Gateway*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository>) \(for incoming traffic\) and sometimes *Adapters* \(for outgoing traffic\) and often uses a dedicated [*Middleware*](<Middleware>) – causing each *Cell*, though internally distributed, to be treated by other components as a single service\. This makes designing and managing a large system a bit simpler by introducing a [*hierarchy*](<Hierarchy>)\.
+- WSO2 [wrote](https://github.com/wso2/reference-architecture/blob/master/reference-architecture-cell-based.md) about a [*Cell*](<Hexagonal Architecture#cell-cluster-domain>) as a group of services which is encapsulated from the remaining system by a [*Gateway*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) \(for incoming traffic\) and sometimes *Adapters* \(for outgoing traffic\) and often uses a dedicated [*Middleware*](<Middleware>) – causing each *Cell*, though internally distributed, to be treated by other components as a single service\. This makes designing and managing a large system a bit simpler by introducing a [*hierarchy*](<Hierarchy>)\.
 - Amazon [promotes](https://docs.aws.amazon.com/wellarchitected/latest/reducing-scope-of-impact-with-cell-based-architecture/what-is-a-cell-based-architecture.html) its [*Cells*](<Shards#persistent-slice-sharding-shards-partitions-multitenancy-cells-amazon-definition>) as [*Shards*](<Shards>) of the whole system which run in multiple geographic regions\. That grants fault tolerance and improves performance as each client has an instance of the system deployed to a nearby datacenter, but it does not have much impact on organization and complexity of the code\.
 
 
@@ -107,20 +107,20 @@ This case looks like Amazon’s hijacking and redefining a popular emerging tech
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Ambiguous-Nanoservices.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Ambiguous-Nanoservices.png" alt="Ambiguous-Nanoservices" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Ambiguous-Nanoservices.png" alt="Diagrams of Nanoservices as an API layer over a shared database, a pipeline, a Space-Based Architecture, actors, and a Service-Based Architecture." loading="lazy" width=100%/>
 </a>
 </div>
 
 The *Nanoservices* pattern is another emerging technology and it seems to have never been strictly defined\. Most sources agree that a [*nanoservice*](<Services#single-function-faas-nanoservices>) is a cloud\-based function \([*FaaS*](https://en.wikipedia.org/wiki/Function_as_a_service)\), similar to a *service* with a single API method but, just as with the old good [*services*](<Services>), they differ in the ways they use the novel technology:
 
 - Diego Zanon in *Building Serverless Web Applications* proposes a [single layer of nanoservices](<Services#inexact-nanoservices-api-layer>), each implementing a method of the system’s public API, to be used as a thin backend\.
-- [Here](https://increment.com/software-architecture/the-rise-of-nanoservices/) we have nanoservices [built into](<Pipeline#function-as-a-service-faas-nanoservices-pipelined>) a [*Pipeline*](<Pipeline>), similar to [*Choreographed Event\-Driven Architecture*](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>) \[[FSA](<Books referenced#fsa>)\]\. 
+- [Here](https://increment.com/software-architecture/the-rise-of-nanoservices/) we have nanoservices [built into](<Pipeline#function-as-a-service-faas-nanoservices-pipelined>) a [*Pipeline*](<Pipeline>), similar to [*Choreographed Event\-Driven Architecture*](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>)\. 
 - [Another article](https://medium.com/@ido.vapner/unlocking-the-power-of-nano-services-a-new-era-in-microservices-architecture-22647ea36f22) proposes to [\(re\)use them](<Service-Oriented Architecture (SOA)#nanoservices>) in [*SOA*](<Service-Oriented Architecture (SOA)>) style\.
 
 
 Moreover, there are a couple of sources that call a nanoservice something totally different:
 
-- [There is a concept](https://nanoservices.io/docs/docs/building/introduction/) of nanoservice as a module that can run both as a separate service and as a part of a binary – allowing for a team to choose if they want their system to run as a single process or become distributed\. *Nano\-* is because an in\-process module is more lightweight than a [*microservice*](<Services#microservices>)\. This idea resembles [*Modular Monolith*](<Services#asynchronous-modules-modular-monolith-modulith-embedded-actors>) \[[FSA](<Books referenced#fsa>)\] and [*Actor Frameworks*](<Services#actors>)\.
+- [There is a concept](https://nanoservices.io/docs/docs/building/introduction/) of nanoservice as a module that can run both as a separate service and as a part of a binary – allowing for a team to choose if they want their system to run as a single process or become distributed\. *Nano\-* is because an in\-process module is more lightweight than a [*microservice*](<Services#microservices>)\. This idea resembles [*Modular Monolith*](<Services#asynchronous-modules-modular-monolith-modulith-embedded-actors>) and [*Actor Frameworks*](<Services#actors>)\.
 - And [here](https://dev.to/siy/nanoservices-or-alternative-to-monoliths-and-microservices-12bb) we have something akin to [*Space\-Based Architecture*](<Mesh#space-based-architecture>) but it is also called *Nanoservices* – as the proposed framework makes new components so easy to create that programmers tend to write many smaller *nanoservices* instead of a single [*microservice*](<Services#part-of-a-subdomain-microservices>)\.
 
 
