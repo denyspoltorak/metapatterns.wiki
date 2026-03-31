@@ -12,7 +12,7 @@ The [basic patterns](<Basic metapatterns>) lay the foundation for any system by 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Monolith.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Monolith.png" alt="Monolith" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Monolith.png" alt="A diagram of Monolith, with explanations." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -30,7 +30,7 @@ The [basic patterns](<Basic metapatterns>) lay the foundation for any system by 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Shards.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Shards.png" alt="Shards" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Shards.png" alt="A diagram of Shards, with explanations." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -48,7 +48,7 @@ The [basic patterns](<Basic metapatterns>) lay the foundation for any system by 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Layers.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Layers.png" alt="Layers" loading="lazy" width=95%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Layers.png" alt="A diagram of Layered Architecture, with explanations." loading="lazy" width=95%/>
 </a>
 </div>
 
@@ -64,7 +64,7 @@ The [basic patterns](<Basic metapatterns>) lay the foundation for any system by 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Services.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Services.png" alt="Services" loading="lazy" width=95%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Services.png" alt="A diagram of Services, with explanations." loading="lazy" width=95%/>
 </a>
 </div>
 
@@ -82,7 +82,7 @@ The [basic patterns](<Basic metapatterns>) lay the foundation for any system by 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Pipeline.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Pipeline.png" alt="Pipeline" loading="lazy" width=95%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Pipeline.png" alt="A diagram of Pipeline, with explanations." loading="lazy" width=95%/>
 </a>
 </div>
 
@@ -104,7 +104,7 @@ An [extension pattern](<Extension metapatterns>) encapsulates one or two aspects
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Middleware.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Middleware.png" alt="Middleware" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Middleware.png" alt="A diagram of Services with a middleware, with explanations." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -121,7 +121,7 @@ A [*Middleware*](<Middleware>) abstracts scaling and/or intercommunication:
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Shared%20Repository.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Shared%20Repository.png" alt="Shared Repository" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Shared%20Repository.png" alt="A diagram of Services with a shared repository, with explanations." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -138,7 +138,7 @@ A [*Shared Repository*](<Shared Repository>) provides data storage and/or data c
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Proxy.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Proxy.png" alt="Proxy" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Proxy.png" alt="A diagram of Services with a proxy, with explanations." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -154,7 +154,7 @@ A [*Proxy*](<Proxy>) isolates a system from its environment by translating betwe
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Orchestrator.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Orchestrator.png" alt="Orchestrator" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Orchestrator.png" alt="A diagram of Services with an orchestrator, with explanations." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -169,7 +169,7 @@ An [*Orchestrator*](<Orchestrator>) integrates several components by implementin
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Sandwich.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Sandwich.png" alt="Sandwich" loading="lazy" width=91%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Sandwich.png" alt="A diagram of Sandwich Architecture, with explanations." loading="lazy" width=91%/>
 </a>
 </div>
 
@@ -188,7 +188,7 @@ A [fragmented pattern](<Fragmented metapatterns>) uses small specialized compone
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Polyglot%20Persistence.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Polyglot%20Persistence.png" alt="Polyglot Persistence" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Polyglot%20Persistence.png" alt="A diagram of Services with Polyglot Persistence, with explanations." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -203,7 +203,7 @@ A [fragmented pattern](<Fragmented metapatterns>) uses small specialized compone
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Backends%20for%20Frontends.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Backends%20for%20Frontends.png" alt="Backends for Frontends" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Backends%20for%20Frontends.png" alt="A diagram of Services with Backends for Frontends, with explanations." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -218,7 +218,7 @@ A [fragmented pattern](<Fragmented metapatterns>) uses small specialized compone
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Service-Oriented%20Architecture.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Service-Oriented%20Architecture.png" alt="Service-Oriented Architecture" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Service-Oriented%20Architecture.png" alt="A diagram of Service-Oriented Architecture, with explanations." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -233,14 +233,14 @@ A [fragmented pattern](<Fragmented metapatterns>) uses small specialized compone
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Hierarchy.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Hierarchy.png" alt="Hierarchy" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Hierarchy.png" alt="A diagram of Hierarchy, with explanations." loading="lazy" width=100%/>
 </a>
 </div>
 
 [*Hierarchy*](<Hierarchy>) distributes system’s complexity over multiple levels:
 
 - This is how large companies and armies are managed\.
-- Large projects are made of services which contain modules which contain classes which contain methods\.
+- Large projects [are made](<Cohesers and decouplers#building-a-hierarchy>) of services which contain modules which contain classes which contain methods\.
 
 
 ## [Implementation metapatterns](<Implementation metapatterns>)
@@ -251,7 +251,7 @@ An [implementation pattern](<Implementation metapatterns>) highlights the peculi
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Plugins.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Plugins.png" alt="Plugins" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Plugins.png" alt="A diagram of Plugins Architecture, with explanations." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -265,15 +265,15 @@ An [implementation pattern](<Implementation metapatterns>) highlights the peculi
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Hexagonal%20Architecture.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Hexagonal%20Architecture.png" alt="Hexagonal Architecture" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Hexagonal%20Architecture.png" alt="A diagram of Hexagonal Architecture, with explanations." loading="lazy" width=100%/>
 </a>
 </div>
 
 [*Hexagonal Architecture*](<Hexagonal Architecture>) protects the internals of a system from its environment:
 
 - A drill or a screwdriver has replaceable bits\.
-- A living cell is encapsulated by its [membrane](https://en.wikipedia.org/wiki/Cell_membrane) and relies on [protein adapters](https://en.wikipedia.org/wiki/Membrane_protein) for interactions with its environment\. [A kind of *Hexagonal Architecture*](<Hexagonal Architecture#examples--cell>) was named after it\.
-- *OS Abstraction Layer* and *Hardware Abstraction Layer* in embedded systems or *Anti\-Corruption Layer* in \[[DDD](<Books referenced#ddd>)\] are all about that\.
+- A living cell is encapsulated by its [membrane](https://en.wikipedia.org/wiki/Cell_membrane) and relies on [protein adapters](https://en.wikipedia.org/wiki/Membrane_protein) for interactions with its environment\. [A kind of *Hexagonal Architecture*](<Hexagonal Architecture#cell-cluster-domain>) was named after it\.
+- [*OS Abstraction Layer* and *Hardware Abstraction Layer*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) in embedded systems or [*Anti\-Corruption Layer*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) in \[[DDD](<Books referenced#ddd>)\] are all about that\.
 - The [*impure/pure/impure sandwich*](https://blog.ploeh.dk/2020/03/02/impureim-sandwich/) of functional programming is closely related\. In both cases the core of the system cannot change anything outside of itself directly \(any external communication relies on *adapters*\) and it is [deterministic if single\-threaded](http://ithare.com/chapter-vc-modular-architecture-client-side-on-debugging-distributed-systems-deterministic-logic-and-finite-state-machines/)\.
 
 
@@ -281,7 +281,7 @@ An [implementation pattern](<Implementation metapatterns>) highlights the peculi
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Microkernel.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Microkernel.png" alt="Microkernel" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Microkernel.png" alt="A diagram of Microkernel, with explanations." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -296,7 +296,7 @@ An [implementation pattern](<Implementation metapatterns>) highlights the peculi
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Mesh.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Mesh.png" alt="Mesh" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Mesh.png" alt="A diagram of Services over a mesh, with explanations." loading="lazy" width=100%/>
 </a>
 </div>
 

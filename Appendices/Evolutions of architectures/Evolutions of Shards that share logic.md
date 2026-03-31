@@ -10,7 +10,7 @@ Other cases are better solved by extracting the logic that manipulates multiple 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards%20add%20Middleware.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards%20add%20Middleware.png" alt="Shards add Middleware" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards%20add%20Middleware.png" alt="A middleware manages shards and lets them communicate to each other." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -38,7 +38,7 @@ A *Middleware* transports messages between shards, checks their health and recov
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards%20add%20Load%20Balancer.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards%20add%20Load%20Balancer.png" alt="Shards add Load Balancer" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards%20add%20Load%20Balancer.png" alt="A sharding proxy relieves clients from the need to find the appropriate shard." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -59,7 +59,7 @@ The client application may know the address of the shard which serves it and con
 
 <ins>Cons</ins>: 
 
-- The extra network hop increases latency unless you deploy the *Sharding Proxy* as an [*Ambassador*](<Proxy#on-the-client-side-ambassador>) \[[DDS](<Books referenced#dds>)\] co\-located with every client, which brings back the issue of client software updates\.
+- The extra network hop increases latency unless you deploy the *Sharding Proxy* as an [*Ambassador*](<Proxy#on-the-client-side-ambassador>) co\-located with every client, which brings back the issue of client software updates\.
 - The *Sharding Proxy* is a single point of failure unless [*replicated*](<Shards#persistent-copy-replica>)\.
 
 
@@ -67,7 +67,7 @@ The client application may know the address of the shard which serves it and con
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards%20use%20Orchestrator.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards%20use%20Orchestrator.png" alt="Shards use Orchestrator" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards%20use%20Orchestrator.png" alt="The high-level logic of shards moves to a shared orchestrator which integrates the data stored within and processed by individual shards." loading="lazy" width=100%/>
 </a>
 </div>
 

@@ -8,7 +8,7 @@ Thanks to Max Grom and other participants of the Ukrainian software architecture
 
 Many thanks to Lars Noodén for editing the entire book\.
 
-I must thank my mother and our neighbor Halyna for helping me throughout the war\.
+I must thank my mother and our neighbor Halyna for helping me throughout the war\. Thanks to Yaroslav for his support\.
 
 I want to thank everybody who prayed for me\.
 

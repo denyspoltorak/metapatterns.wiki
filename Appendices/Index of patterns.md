@@ -1,4 +1,6 @@
-[Abstraction Layer](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository>)
+[Abstraction Layer](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) \(as a Proxy\)
+
+[Abstraction Layer](<Hexagonal Architecture#lower-half-pedestal-abstraction-layer-anticorruption-layer>) \(as a part of Hexagonal Architecture\)
 
 [Action\-Domain\-Responder](<Hexagonal Architecture#model-view-controller-mvc-action-domain-responder-adr-resource-method-representation-rmr-model-2-mvc2-game-development-engine>) \(ADR\)
 
@@ -14,7 +16,7 @@
 
 [Actors](<Services#class-like-actors>) \(scope\)
 
-[Adapter](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository>)
+[Adapter](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>)
 
 [Add\-in](<Plugins#addin-or-add-in>) \(component\)
 
@@ -26,17 +28,19 @@
 
 [Ambassador Plugin](<Plugins#ambassador-plugin-logic-extension>)
 
-[Anticorruption Layer](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository>)
+[Anticorruption Layer](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) \(as a Proxy\)
+
+[Anticorruption Layer](<Hexagonal Architecture#lower-half-pedestal-abstraction-layer-anticorruption-layer>) \(as a part of Hexagonal Architecture\)
 
 [API Composer](<Orchestrator#api-composer-remote-facade-gateway-aggregation-composed-message-processor-scatter-gather-mapreduce>)
 
-[API Gateway](<Orchestrator#api-gateway>) \(as Orchestrator\)
+[API Gateway](<Orchestrator#api-gateway>) \(as an Orchestrator\)
 
-[API Gateway](<Proxy#api-gateway>) \(as Proxy\)
+[API Gateway](<Proxy#api-gateway>) \(as a Proxy\)
 
 [API Rate Limiter](<Proxy#firewall-api-rate-limiter-api-throttling>)
 
-[API Service](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository>) \(adapter\)
+[API Service](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) \(adapter\)
 
 [API Throttling](<Proxy#firewall-api-rate-limiter-api-throttling>)
 
@@ -52,7 +56,7 @@
 
 [AUTOSAR Classic Platform](<Microkernel#autosar-classic-platform>) \(as Microkernel\)
 
-[Backend for Frontend](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository>) \(adapter\)
+[Backend for Frontend](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) \(adapter\)
 
 [Backends for Frontends](<Backends for Frontends (BFF)>) \(BFF\)
 
@@ -80,9 +84,9 @@
 
 [Caching Layer](<Proxy#response-cache-read-through-cache-write-through-cache-write-behind-cache-cache-caching-layer-distributed-cache-replicated-cache>)
 
-[Cell](<Hexagonal Architecture#examples--cell>) \(WSO2 definition\)
+[Cell](<Hexagonal Architecture#cell-cluster-domain>) \(WSO2 definition\)
 
-[Cell Gateway](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository>) \(WSO2 Cell\-Based Architecture\)
+[Cell Gateway](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) \(WSO2 Cell\-Based Architecture\)
 
 [Cell Router](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) \(Amazon Cell\-Based Architecture\)
 
@@ -98,7 +102,7 @@
 
 [Clean Architecture](<Hexagonal Architecture#ddd-style-hexagonal-architecture-onion-architecture-clean-architecture>)
 
-[Cluster](<Hexagonal Architecture#basic-cell-cluster>) \(group of services\)
+[Cluster](<Hexagonal Architecture#cell-cluster-domain>) \(group of services\)
 
 [Command Line Interface](<Proxy#user-interface-presentation-layer-separated-presentation-command-line-interface-cli-graphical-user-interface-gui-frontend-human-machine-interface-hmi-man-machine-interface-mmi-operator-interface>) \(CLI\)
 
@@ -140,13 +144,13 @@
 
 [Database Cache](<Polyglot Persistence#database-cache-cache-aside>)
 
-[Database Abstraction Layer](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository>) \(DBAL or DAL\)
+[Database Abstraction Layer](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) \(DBAL or DAL\)
 
 [Dependency Inversion](<Dependency inversion in architectural patterns>)
 
 [Deployment Manager](<Middleware>)
 
-[Device Drivers](<Services#inexact-device-drivers>)
+[Device Drivers](<Services#inexact-device-drivers-pedestal>)
 
 [Direct Server Return](<Proxy#half-proxy>)
 
@@ -164,15 +168,17 @@
 
 [Document\-View](<Hexagonal Architecture#model-view-presenter-mvp-model-view-adapter-mva-model-view-viewmodel-mvvm-model-1-mvc1-document-view>)
 
-[Domain](<Hexagonal Architecture#full-featured-cell-domain>) \(Uber definition for WSO2\-style Cell\)
+[Domain](<Hexagonal Architecture#cell-cluster-domain>) \(Uber definition for WSO2\-style Cell\)
 
 [Domain\-Driven Design](<Layers#domain-driven-design-ddd-layers>) \(layers\)
 
 [Domain\-Oriented Microservice Architecture](<Service-Oriented Architecture (SOA)#domain-oriented-microservice-architecture-doma>) \(DOMA\)
 
-[Domain Services](<Services#whole-subdomain-sub-domain-services>) \(scope\)
+[Domain Services](<Services#whole-subdomain-sub-domain-services-macroservices>) \(scope\)
 
 [Domain\-Specific Language](<Microkernel#interpreter-script-domain-specific-language-dsl>) \(DSL\)
+
+[Driver](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>)
 
 [Edge Service](<Proxy#dispatcher-reverse-proxy-ingress-controller-edge-service-microgateway>)
 
@@ -183,8 +189,6 @@
 [Enterprise Service Bus](<Orchestrator#enterprise-service-bus-esb>) \(as Orchestrator\)
 
 [Enterprise Service\-Oriented Architecture](<Service-Oriented Architecture (SOA)#enterprise-soa>)
-
-[Enterprise SOA](<Service-Oriented Architecture (SOA)#enterprise-soa>)
 
 [Entity\-Boundary\-Control](<Layers#entity-control-boundary-ecb-entity-boundary-control-ebc-boundary-control-entity-bce>) \(EBC\)
 
@@ -224,11 +228,9 @@
 
 [Full Proxy](<Proxy#full-proxy>)
 
-[Function as a Service](<Services#distributed-runtime-backend-actors>)
-
 [Game Development Engine](<Hexagonal Architecture#model-view-controller-mvc-action-domain-responder-adr-resource-method-representation-rmr-model-2-mvc2-game-development-engine>)
 
-[Gateway](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository>) \(adapter\)
+[Gateway](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) \(adapter\)
 
 [Gateway Aggregation](<Orchestrator#api-composer-remote-facade-gateway-aggregation-composed-message-processor-scatter-gather-mapreduce>)
 
@@ -240,7 +242,7 @@
 
 [Half\-Sync/Half\-Async](<Monolith#inexact-half-synchalf-async-coroutines-or-fibers>)
 
-[Hardware Abstraction Layer](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository>) \(HAL\)
+[Hardware Abstraction Layer](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) \(HAL\)
 
 [Hexagonal Architecture](<Hexagonal Architecture>)
 
@@ -296,6 +298,8 @@
 
 [Logic Extension](<Plugins#ambassador-plugin-logic-extension>)
 
+[Macroservices](<Services#service-based-architecture-sba-macroservices>)
+
 [Man\-Machine Interface](<Proxy#user-interface-presentation-layer-separated-presentation-command-line-interface-cli-graphical-user-interface-gui-frontend-human-machine-interface-hmi-man-machine-interface-mmi-operator-interface>) \(MMI\)
 
 [MapReduce](<Orchestrator#api-composer-remote-facade-gateway-aggregation-composed-message-processor-scatter-gather-mapreduce>)
@@ -312,7 +316,7 @@
 
 [Message Bus](<Middleware#message-bus>)
 
-[Message Translator](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository>) \(adapter\)
+[Message Translator](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) \(adapter\)
 
 [Messaging Grid](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) \(Space\-Based Architecture\)
 
@@ -344,6 +348,8 @@
 
 [Modular Monolith](<Services#asynchronous-modules-modular-monolith-modulith-embedded-actors>)
 
+[Modules](<Services>)
+
 [Modulith](<Services#asynchronous-modules-modular-monolith-modulith-embedded-actors>)
 
 [Monolambda](<Monolith#inexact-lambda-monolith-monolambda-lambdalith>) \(lambda Monolith\)
@@ -364,6 +370,8 @@
 
 [Nanoservices](<Services#distributed-runtime-backend-actors>) \(as runtime\)
 
+[Nanoservices](<Sandwich#nanoservices>) \(as a Sandwich\)
+
 [Nanoservices](<Pipeline#function-as-a-service-faas-nanoservices-pipelined>) \(pipelined\)
 
 [Nanoservices](<Services#single-function-faas-nanoservices>) \(scope\)
@@ -382,11 +390,13 @@
 
 [Onion Architecture](<Hexagonal Architecture#ddd-style-hexagonal-architecture-onion-architecture-clean-architecture>)
 
-[Open Host Service](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository>)
+[Open Host Service](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) \(as a Proxy\)
+
+[Open Host Service](<Hexagonal Architecture#upper-half-separated-presentation-open-host-service>) \(as a part of Hexagonal Architecture\)
 
 [Operating System](<Microkernel#operating-system>)
 
-[Operating System Abstraction Layer](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository>) \(OSAL or OAL\)
+[Operating System Abstraction Layer](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) \(OSAL or OAL\)
 
 [Operator Interface](<Proxy#user-interface-presentation-layer-separated-presentation-command-line-interface-cli-graphical-user-interface-gui-frontend-human-machine-interface-hmi-man-machine-interface-mmi-operator-interface>)
 
@@ -402,6 +412,8 @@
 
 [Partition](<Shards#persistent-slice-sharding-shards-partitions-multitenancy-cells-amazon-definition>)
 
+[Pedestal](<Hexagonal Architecture#pedestal>)
+
 [Peer\-to\-Peer Networks](<Mesh#peer-to-peer-networks>)
 
 [Persistent Event Log](<Middleware#persistent-event-log-shared-event-store>) \(as Middleware\)
@@ -412,7 +424,9 @@
 
 [Pipes and Filters](<Pipeline#pipes-and-filters-workflow-system>)
 
-[Platform Abstraction Layer](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository>) \(PAL\)
+[Platform Abstraction Layer](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) \(PAL\)
+
+[Pluggable Component Framework](<Microkernel#software-framework-pluggable-component-framework>)
 
 [Plug\-In Architecture](<Plugins>)
 
@@ -422,7 +436,7 @@
 
 [Polyglot Persistence](<Polyglot Persistence>)
 
-[Ports and Adapters](<Hexagonal Architecture#hexagonal-architecture-ports-and-adapters>)
+[Ports and Adapters](<Hexagonal Architecture#ports-and-adapters-hexagonal-architecture>)
 
 [Pool](<Shards#stateless-pool-instances-replicated-load-balanced-services-work-queue-lambdas>) \(stateless instances\)
 
@@ -438,7 +452,7 @@
 
 [Proxy](<Proxy>)
 
-[Published Language](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository>)
+[Published Language](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>)
 
 [Query Service](<Polyglot Persistence#query-service-front-controller-data-warehouse-data-lake-aggregate-data-product-quantum-dpq-of-data-mesh>)
 
@@ -466,7 +480,7 @@
 
 [Reporting Database](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>)
 
-[Repository](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository>)
+[Repository](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>)
 
 [Request Hedging](<Shards#persistent-copy-replica>)
 
@@ -494,9 +508,9 @@
 
 [Segmented Microservice Architecture](<Hierarchy#in-depth-hierarchy-cell-based-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services>)
 
-[Separated Presentation](<Hexagonal Architecture#examples--separated-presentation>)
+[Separated Presentation](<Hexagonal Architecture#upper-half-separated-presentation-open-host-service>)
 
-[Service\-Based Architecture](<Services#service-based-architecture-sba>) \(architecture\)
+[Service\-Based Architecture](<Services#service-based-architecture-sba-macroservices>) \(architecture\)
 
 [Service\-Based Architecture](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) \(shared database\)
 
@@ -536,7 +550,7 @@
 
 [Sidecar](<Proxy#on-the-system-side-sidecar>)
 
-[Software Framework](<Microkernel#software-framework>) \(Microkernel\)
+[Software Framework](<Microkernel#software-framework-pluggable-component-framework>) \(Microkernel\)
 
 [Source\-Aligned Data Product Quantum](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>) \(Data Mesh\)
 

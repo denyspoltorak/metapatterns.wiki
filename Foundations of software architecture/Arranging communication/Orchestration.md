@@ -1,8 +1,8 @@
-The most straightforward way to integrate services is to add a coordinating layer \([*Orchestrator*](<Orchestrator>)\) on top of them:
+The most straightforward way to integrate services is to add a coordinating layer, called [*Orchestrator*](<Orchestrator>) after the person that assigns parts in an orchestra, on top of them:
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Services%20to%20Orchestrator.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Services%20to%20Orchestrator.png" alt="Services to Orchestrator" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Services%20to%20Orchestrator.png" alt="After a monolith is subdivided into services, an orchestrator is added to communicate with the client and with each service." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -12,11 +12,11 @@ Orchestration is the default approach for single\-process \(desktop\) applicatio
 
 ## Roles
 
-In a backend which serves client requests an *Orchestrator* takes the role of [*Facade*](https://refactoring.guru/design-patterns/facade) \[[GoF](<Books referenced#gof>)\] – a module that provides and implements a high\-level interface for a multicomponent system\. It sends requests to the underlying services and waits for their confirmations – the mode of action that can be wrapped in an [*RPC*](https://en.wikipedia.org/wiki/Remote_procedure_call) \(*remote procedure call*\)\. The state of each scenario that the facade runs resides in the associated thread’s or coroutine’s call stack \(for [*Reactor*](<Monolith#single-threaded-reactor-one-thread-one-task>) \[[POSA2](<Books referenced#posa2>)\] or [*Half\-Sync/Half\-Async*](<Monolith#inexact-half-synchalf-async-coroutines-or-fibers>) \[[POSA2](<Books referenced#posa2>)\] implementations, respectively\) or in a dedicated object \(for [*Proactor*](<Monolith#proactor-one-thread-many-tasks>) \[[POSA2](<Books referenced#posa2>)\]\)\.
+In a backend which serves client requests an *Orchestrator* takes the role of [*Facade*](https://refactoring.guru/design-patterns/facade) \[[GoF](<Books referenced#gof>)\] – a module that provides and implements a high\-level interface for a multicomponent system\. It sends requests to the underlying services and waits for their confirmations – the mode of action that can be wrapped in an [*RPC*](https://en.wikipedia.org/wiki/Remote_procedure_call) \(*remote procedure call*\)\. The state of each scenario that the facade runs resides in the associated thread’s or coroutine’s call stack \(for [*Reactor*](<Monolith#single-threaded-reactor-one-thread-one-task>) or [*Half\-Sync/Half\-Async*](<Monolith#inexact-half-synchalf-async-coroutines-or-fibers>) implementations, respectively\) or in a dedicated object \(for [*Proactor*](<Monolith#proactor-one-thread-many-tasks>)\)\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Facade.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Facade.png" alt="Facade" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Facade.png" alt="A facade uses request/confirm pairs of messages to communicate with the services which it orchestrates." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -24,7 +24,7 @@ A *Facade* also supports querying the services in parallel and collecting the da
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Facade%20-%20Parallel.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Facade%20-%20Parallel.png" alt="Facade - Parallel" loading="lazy" width=90%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Facade%20-%20Parallel.png" alt="A facade initiates communication with every service that it orchestrates simultaneously in a fan-out manner." loading="lazy" width=90%/>
 </a>
 </div>
 
@@ -32,7 +32,7 @@ Embedded and system programming – the areas that deal with automating [*contro
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Mediator.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Mediator.png" alt="Mediator" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Mediator.png" alt="A mediator receives an input from one component, processes it, and initiates actions in other components." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -40,11 +40,11 @@ Such a difference may be rooted in the direction of the control and information 
 
 ## Dependencies
 
-By default an *Orchestrator* depends on each service which it manages – that means that a change in a service’s interface or contract – caused by fixing a bug, adding a feature, or optimizing performance – requires corresponding changes in the *Orchestrator*\. That is acceptable as the *Orchestrator*’s client\-facing, high\-level logic tends to evolve much faster than the business rules of the lower layer of services, therefore the team behind the orchestrator, unrestricted by other components depending on it, will likely release way more often than any other team\. However, as the number of the managed services and the lengths of their APIs increase, so does the amount of information that the *Orchestrator*’s team must remember and the influx of changes they must integrate in their code\. For a large project the workload of supporting the *orchestration layer* may paralyze its development – that was a major reason behind the decline of [*Enterprise SOA*](<Service-Oriented Architecture (SOA)#enterprise-soa>) \[[FSA](<Books referenced#fsa>)\] where [*ESB*](<Orchestrator#enterprise-service-bus-esb>) used to orchestrate all the interactions in the system, including those between domain\-level services and components of the utility layer\.
+By default an *Orchestrator* depends on each service which it manages – that means that a change in a service’s interface or contract – caused by fixing a bug, adding a feature, or optimizing performance – requires corresponding changes in the *Orchestrator*\. That is acceptable as the *Orchestrator*’s client\-facing, high\-level logic tends to evolve much faster than the business rules of the lower layer of services, therefore the team behind the orchestrator, unrestricted by other components depending on it, will likely release way more often than any other team\. However, as the number of the managed services and the lengths of their APIs increase, so does the amount of information that the *Orchestrator*’s team must remember and the influx of changes they must integrate in their code\. For a large project the workload of supporting the *orchestration layer* may paralyze its development – that was a major reason behind the decline of [*Enterprise SOA*](<Service-Oriented Architecture (SOA)#enterprise-soa>) where [*ESB*](<Orchestrator#enterprise-service-bus-esb>) used to orchestrate all the interactions in the system, including those between domain\-level services and components of the utility layer\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Orchestrator%20-%20Dependencies.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Orchestrator%20-%20Dependencies.png" alt="Orchestrator - Dependencies" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Orchestrator%20-%20Dependencies.png" alt="An orchestrator depends on every service which it uses." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -52,7 +52,7 @@ Another option, which appears in [*Plugins*](<Plugins>) and develops in [*Microk
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Microkernel%20-%20Dependencies.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Microkernel%20-%20Dependencies.png" alt="Microkernel - Dependencies" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Microkernel%20-%20Dependencies.png" alt="In a Microkernel each managed service depends on a dedicated Service Provider Interface of the microkernel." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -60,7 +60,7 @@ Furthermore, some domains develop that idea into a [*Hierarchy*](<Hierarchy>): w
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Hierarchy%20-%20Dependencies.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Hierarchy%20-%20Dependencies.png" alt="Hierarchy - Dependencies" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Hierarchy%20-%20Dependencies.png" alt="In a hierarchy each child component depends on the same Service Provider Interface of their parent component." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -68,7 +68,7 @@ All kinds of orchestration allow for an easy addition of new use cases which may
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Orchestrator%20add%20a%20Use%20Case.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Orchestrator%20add%20a%20Use%20Case.png" alt="Orchestrator add a Use Case" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Orchestrator%20add%20a%20Use%20Case.png" alt="Adding a new use case to an orchestrated system changes only the orchestrator." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -78,7 +78,7 @@ In some systems there are several services that have their own kinds of clients 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Mutual%20Orchestration%20-%201.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Mutual%20Orchestration%20-%201.png" alt="Mutual Orchestration - 1" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Mutual%20Orchestration%20-%201.png" alt="A set of services which call each other while executing requests from their clients." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -86,7 +86,7 @@ As each of the services depends on the APIs of the others, any change to any int
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Mutual%20Orchestration%20-%202.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Mutual%20Orchestration%20-%202.png" alt="Mutual Orchestration - 2" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Mutual%20Orchestration%20-%202.png" alt="Each service depends on every other service which it calls." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -94,13 +94,13 @@ In real life services are likely to be layered, with their upper layers acting a
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Mutual%20Orchestration%20-%203.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Mutual%20Orchestration%20-%203.png" alt="Mutual Orchestration - 3" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Mutual%20Orchestration%20-%203.png" alt="In Layered Services only the application layers of the services call each other." loading="lazy" width=100%/>
 </a>
 </div>
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Mutual%20Orchestration%20-%204.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Mutual%20Orchestration%20-%204.png" alt="Mutual Orchestration - 4" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Mutual%20Orchestration%20-%204.png" alt="In Layered Services only the application layers of the services are interdependent." loading="lazy" width=100%/>
 </a>
 </div>
 

@@ -1,61 +1,16 @@
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Services.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Services.png" alt="Services" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Services.png" alt="A diagram for Services, in abstractness-subdomain-sharding coordinates." loading="lazy" width=100%/>
 </a>
 </div>
 
 *Divide and conquer\.* Gain flexibility through decoupling subdomains\.
 
-<ins>Known as:</ins> Services, Domain Services \[[FSA](<Books referenced#fsa>) and [SAHP](<Books referenced#sahp>), [but not](<Ambiguous patterns#domain-services>) [DDD](<Books referenced#ddd>)\]\.
-
-<ins>Variants:</ins> [*Pipeline*](<Pipeline>) has a dedicated chapter\. Many modifications are listed in the [Evolutions section](#evolutions)\.
-
-By isolation:
-
-- Synchronous modules: [Modular Monolith](https://medium.com/design-microservices-architecture-with-patterns/microservices-killer-modular-monolithic-architecture-ac83814f6862) \[[FSA](<Books referenced#fsa>)\] \(Modulith\),
-- Asynchronous modules: [Modular Monolith](https://medium.com/design-microservices-architecture-with-patterns/microservices-killer-modular-monolithic-architecture-ac83814f6862) \(Modulith\) / [Embedded Actors](https://medium.com/itnext/introduction-to-software-architecture-with-actors-part-1-89de6000e0d3),
-- Multiple processes,
-- Distributed runtime: [Backend Actors](https://volodymyrpavlyshyn.medium.com/actors-actor-systems-as-massively-distributed-scalability-architecture-5e40f5ea9e86),
-- Distributed services: Service\-Based Architecture \[[FSA](<Books referenced#fsa>)\] / Space\-Based Architecture \[[FSA](<Books referenced#fsa>)\] / Microservices\.
-
-
-By communication:
-
-- Direct method calls,
-- [RPC](https://en.wikipedia.org/wiki/Remote_procedure_call)s and commands \(request/confirm pairs\),
-- Notifications \(pub/sub\) and shared data,
-- \(inexact\) No communication\.
-
-
-By size:
-
-- Whole subdomain: Domain Services \[[FSA](<Books referenced#fsa>)\],
-- Part of a subdomain: Microservices,
-- Class\-like: [Actors](https://volodymyrpavlyshyn.medium.com/actors-actor-systems-as-massively-distributed-scalability-architecture-5e40f5ea9e86),
-- Single function: [FaaS](https://en.wikipedia.org/wiki/Function_as_a_service) \[[DDS](<Books referenced#dds>)\] / [Nanoservices](https://medium.com/@ido.vapner/unlocking-the-power-of-nano-services-a-new-era-in-microservices-architecture-22647ea36f22)\.
-
-
-By internal structure:
-
-- Monolithic service,
-- Hexagonal service,
-- Scaled service,
-- Layered service,
-- Cell \([WSO2 definition](https://github.com/wso2/reference-architecture/blob/master/reference-architecture-cell-based.md)\) \(service of services\) / Domain \([Uber definition](https://www.uber.com/blog/microservice-architecture/)\) / Cluster \[[DEDS](<Books referenced#deds>)\]\.
-
-
-Examples:
-
-- Service\-Based Architecture \(SBA\) \[[FSA](<Books referenced#fsa>) [but not](<Ambiguous patterns#service-based-architecture>) [DEDS](<Books referenced#deds>)\],
-- Microservices \[[MP](<Books referenced#mp>), [FSA](<Books referenced#fsa>)\],
-- [Actors](https://volodymyrpavlyshyn.medium.com/actors-actor-systems-as-massively-distributed-scalability-architecture-5e40f5ea9e86),
-- \(inexact\) Nanoservices \(API layer\),
-- \(inexact\) Device Drivers\.
-
+<ins>Known as:</ins> Services, Domain Services \[[FSA](<Books referenced#fsa>) and [SAHP](<Books referenced#sahp>), [but not](<Ambiguous patterns#domain-services>) [DDD](<Books referenced#ddd>)\], Modules \[[DDD](<Books referenced#ddd>)\]\.
 
 <ins>Structure:</ins> A component per subdomain\.
 
-<ins>Type:</ins> Main\.
+<ins>Type:</ins> System topology\.
 
 | *Benefits* | *Drawbacks* |
 | --- | --- |
@@ -67,7 +22,7 @@ Examples:
 
 <ins>References:</ins> \[[FSA](<Books referenced#fsa>)\] has a chapter on *Service\-Based Architecture*; \[[MP](<Books referenced#mp>)\] is dedicated to *Microservices*\.
 
-Splitting a [*Monolith*](<Monolith>) by *subdomain* allows for mostly independent properties, development, and deployment of the resulting components\. However, for the system to benefit from the division, the subdomains must be loosely coupled and, ideally, of comparable size\. In that case the partitioning can reduce complexity of the project’s code by cutting accidental dependencies between the subdomains\. Moreover, if one of the resulting services grows unmanageably large, it can often be further partitioned by sub\-subdomains to form a [*Cell*](#cell-wso2-definition-service-of-services-domain-uber-definition-cluster)\. This flexibility is paid for through the complexity and performance of use cases which involve multiple subdomains\. Another issue to remember is that boundaries between services are [nearly impossible](https://martinfowler.com/bliki/MonolithFirst.html) to move at later project stages as the services grow to vary in technologies and implementation styles, thus separation into services assumes perfect practical knowledge of the domain and relatively stable requirements\.
+Splitting a [*Monolith*](<Monolith>) by *subdomain* allows for mostly independent properties, development, and deployment of the resulting components \(distributed *services* or colocated *modules*\)\. However, for the system to benefit from the division, the subdomains must be loosely coupled and, ideally, of comparable size\. In that case the partitioning can reduce complexity of the project’s code by cutting accidental dependencies between the subdomains\. Moreover, if one of the resulting services grows unmanageably large, it can often be further partitioned by sub\-subdomains to form a [*Cell*](#cell-wso2-definition-service-of-services-domain-uber-definition-cluster)\. This flexibility is paid for through the complexity and performance of use cases which involve multiple subdomains\. Another issue to remember is that boundaries between services are [nearly impossible](https://martinfowler.com/bliki/MonolithFirst.html) to move at later project stages as the services grow to vary in technologies and implementation styles, thus separation into services assumes perfect practical knowledge of the domain and relatively stable requirements\.
 
 > [Research](https://www.qsm.com/team-size-can-be-key-successful-software-project) shows that when more than five programmers work on the same subject, their performance degrades\. Therefore, if we want our employees to be efficient, they should be grouped into small teams and each team should be given ownership of a dedicated component\.
 
@@ -77,7 +32,7 @@ Interservice communication is relatively slow and resource\-consuming, therefore
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Services.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Services.png" alt="Services" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Services.png" alt="Performance of Services is the best when the request is limited to a single service and the worst when the state of several services needs to be synchronized." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -95,7 +50,7 @@ When we see a service to *request* help from other services and then receive the
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Services-1.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Services-1.png" alt="Services-1" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Services-1.png" alt="With request/confirm a service depends on whatever it uses." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -103,23 +58,23 @@ Another way for services to communicate is [*choreography*](<Choreography>) – 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Services-2.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Services-2.png" alt="Services-2" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Services-2.png" alt="With pub/sub a service depends on its notification sources." loading="lazy" width=100%/>
 </a>
 </div>
 
-If the system relies on notifications \(services publish *domain events*\), it is possible to avoid interservice *queries* \(pairs of a *read* request and confirmation with the data retrieved\) by aggregating data from notifications in a [*CQRS* \(or *materialized*\) *View*](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>) \[[MP](<Books referenced#mp>)\], which can reside [in memory](https://martinfowler.com/bliki/MemoryImage.html) or in a database\. Views can be planted inside every service that needs data owned by other services or can be gathered into a dedicated [*Query Service*](<Polyglot Persistence#query-service-front-controller-data-warehouse-data-lake-aggregate-data-product-quantum-dpq-of-data-mesh>) \[[MP](<Books referenced#mp>)\]\. Though the main goal of *CQRS Views* is to resolve distributed joins from databases of multiple services, they also help [remove dependencies](<Indirection in commands and queries#query-olap-systems>) in the code of services and optimize out interservice queries, simplifying APIs and improving performance\. Further examples will be discussed in the chapter on [*Polyglot Persistence*](<Polyglot Persistence>)\.
+If the system relies on notifications \(services publish *domain events*\), it is possible to avoid interservice *queries* \(pairs of a *read* request and confirmation with the data retrieved\) by aggregating data from notifications in a [*CQRS* \(or *materialized*\) *View*](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>), which can reside [in memory](https://martinfowler.com/bliki/MemoryImage.html) or in a database\. Views can be planted inside every service that needs data owned by other services or can be gathered into a dedicated [*Query Service*](<Polyglot Persistence#query-service-front-controller-data-warehouse-data-lake-aggregate-data-product-quantum-dpq-of-data-mesh>)\. Though the main goal of *CQRS Views* is to resolve distributed joins from databases of multiple services, they also help [remove dependencies](<Indirection in commands and queries#query-olap-systems>) in the code of services and optimize out interservice queries, simplifying APIs and improving performance\. Further examples will be discussed in the chapter on [*Polyglot Persistence*](<Polyglot Persistence>)\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Services-3.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Services-3.png" alt="Services-3" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Services-3.png" alt="A CQRS view breaks dependencies between services." loading="lazy" width=100%/>
 </a>
 </div>
 
-In general, a large service should wrap its dependencies with an [*Anticorruption Layer*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository>) \[[DDD](<Books referenced#ddd>)\], following the ideas of [*Hexagonal Architecture*](<Hexagonal Architecture>)\. The layer consists of [*Adapters*](https://refactoring.guru/design-patterns/adapter) \[[GoF](<Books referenced#gof>)\] between the internal domain model of the service and the APIs of the components it uses\. The *Adapters* isolate the business logic from the external environment, granting that no change in the interface of an external service or library may ever take much work to support on the side of the team that writes our business logic as all the ensuing updates are limited to a small adapter\.
+In general, a large service should wrap its dependencies with an [*Anticorruption Layer*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>), following the ideas of [*Hexagonal Architecture*](<Hexagonal Architecture>)\. The layer consists of [*Adapters*](https://refactoring.guru/design-patterns/adapter) \[[GoF](<Books referenced#gof>)\] between the internal domain model of the service and the APIs of the components it uses\. The *Adapters* isolate the business logic from the external environment, granting that no change in the interface of an external service or library may ever take much work to support on the side of the team that writes our business logic as all the ensuing updates are limited to a small adapter\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Services-4.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Services-4.png" alt="Services-4" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Services-4.png" alt="Adapters isolate a service from its dependencies." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -145,13 +100,13 @@ In general, a large service should wrap its dependencies with an [*Anticorruptio
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Relations/Services.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Relations/Services.png" alt="Services" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Relations/Services.png" alt="Splitting an Orchestrator into Backends for Frontends." loading="lazy" width=100%/>
 </a>
 </div>
 
 - Division by subdomain can be applied to [*Layers*](<Layers>) to form [*Sandwich*](<Sandwich>) \(partial subdivision\) or [*Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)>) \(layers of services\); to [*Proxy*](<Proxy>), [*Orchestrator*](<Orchestrator>), or [*API Gateway*](<Orchestrator#api-gateway>) to make [*Backends for Frontends*](<Backends for Frontends (BFF)>); to a [\(shared\) database](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) resulting in [*Polyglot Persistence*](<Polyglot Persistence>)\.
 - Services can be extended with a [*Proxy*](<Proxy>), [*Orchestrator*](<Orchestrator>), [*Middleware*](<Middleware>), or [*Shared Repository*](<Shared Repository>)\.
-- Each service can be implemented by [*Layers*](<Layers>) \(making a [*layered service*](<Layered Services>)\), [*Hexagonal Architecture*](<Hexagonal Architecture>), or a [*Cell*](<Hexagonal Architecture#examples--cell>)\.
+- Each service can be implemented by [*Layers*](<Layers>) \(making a [*layered service*](<Layered Services>)\), [*Hexagonal Architecture*](<Hexagonal Architecture>), or a [*Cell*](<Hexagonal Architecture#cell-cluster-domain>)\.
 
 
 ## Variants by isolation
@@ -245,7 +200,7 @@ A service may do something, publish a notification or write results to a shared 
 
 ### \(inexact\) No communication
 
-Finally, some kinds of services, namely [*device drivers*](#inexact-device-drivers) and [*Nanoservices*](#inexact-nanoservices-api-layer), never communicate with each other\. Strictly speaking, such services don’t make a system – instead, they are isolated *Monoliths* which are managed by a higher\-level component \(OS kernel for drivers, client for *Nanoservices*\)\.
+Finally, some kinds of services, namely [*device drivers*](#inexact-device-drivers-pedestal) and [*Nanoservices*](#inexact-nanoservices-api-layer), never communicate with each other\. Strictly speaking, such services don’t make a system – instead, they are isolated *Monoliths* which are managed by a higher\-level component \(OS kernel for drivers, client or a [*Gateway*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) for *Nanoservices*\)\.
 
 Nevertheless, it is a fun fact that if the services don’t intercommunicate, the main drawbacks of the *Services* architecture disappear:
 
@@ -258,9 +213,9 @@ Nevertheless, it is a fun fact that if the services don’t intercommunicate, th
 
 Last but not least, the simplest classification of subdomain\-separated components is by their size:
 
-### Whole subdomain: [\(Sub\-\)Domain Services](<Sandwich#service-based-architecture>)
+### Whole subdomain: [\(Sub\-\)Domain Services, Macroservices](<Sandwich#service-based-architecture>)
 
-Each *Domain Service* \[[FSA](<Books referenced#fsa>)\] of [*Service\-Based Architecture*](#service-based-architecture-sba) \[[FSA](<Books referenced#fsa>)\] implements a whole subdomain\. It is the product of the full\-time work of a dedicated team\. A project is unlikely to have more than 10 of such services \(in part because the number of top\-level subdomains in any domain is usually limited\)\.
+Each *Domain Service* \[[FSA](<Books referenced#fsa>)\] \(*Macroservice*\) of [*Service\-Based Architecture*](#service-based-architecture-sba-macroservices) implements a whole subdomain\. It is the product of the full\-time work of a dedicated team\. A project is unlikely to have more than 10 of such services \(in part because the number of top\-level subdomains in any domain is usually limited\)\.
 
 ### Part of a subdomain: [Microservices](#microservices)
 
@@ -280,7 +235,7 @@ A service is not necessarily monolithic inside\. Because a service is encapsulat
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Subtypes%20of%20Services.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Subtypes%20of%20Services.png" alt="Subtypes of Services" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Subtypes%20of%20Services.png" alt="A monolithic service, layered service, hexagonal services, scaled service, and a Cell interconnected into a single system." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -288,7 +243,7 @@ A service is not necessarily monolithic inside\. Because a service is encapsulat
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Service%20-%20Monolithic.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Service%20-%20Monolithic.png" alt="Service - Monolithic" loading="lazy" width=27%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Service%20-%20Monolithic.png" alt="A diagram of a monolithic component." loading="lazy" width=27%/>
 </a>
 </div>
 
@@ -298,7 +253,7 @@ A *monolithic service* is a service with no definite internal structure, probabl
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Service%20-%20Hexagonal.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Service%20-%20Hexagonal.png" alt="Service - Hexagonal" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Service%20-%20Hexagonal.png" alt="A core connected to: a protocol adapter, a Database Abstraction Layer with a database behind it, and an adapter with a library behind it." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -310,7 +265,7 @@ This is a real\-world application of [*Hexagonal Architecture*](<Hexagonal Archi
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Service%20-%20Scaled.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Service%20-%20Scaled.png" alt="Service - Scaled" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Service%20-%20Scaled.png" alt="Stateless instances between a load balancer and a database; stateful shards behind a sharding proxy." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -320,7 +275,7 @@ With *scaled services* there are multiple [*instances*](<Shards#stateless-pool-i
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Service%20-%20Layered.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Service%20-%20Layered.png" alt="Service - Layered" loading="lazy" width=84%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Service%20-%20Layered.png" alt="The integration, core and database layers." loading="lazy" width=84%/>
 </a>
 </div>
 
@@ -330,15 +285,15 @@ Layering provides all of the benefits from the [*Layers*](<Layers>) pattern, inc
 
 Another benefit comes from the existence of the upper integration layer which may [orchestrate interactions with other services](<Orchestration#mutual-orchestration>), isolating the lower layers from external dependencies\.
 
-### [Cell](<Hexagonal Architecture#examples--cell>) \(WSO2 definition\) \(service of services\), Domain \(Uber definition\), Cluster
+### [Cell](<Hexagonal Architecture#cell-cluster-domain>) \(WSO2 definition\) \(service of services\), Domain \(Uber definition\), Cluster
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Service%20-%20Cell.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Service%20-%20Cell.png" alt="Service - Cell" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Service%20-%20Cell.png" alt="Three subservices behind a Cell gateway. Two of them share a database." loading="lazy" width=100%/>
 </a>
 </div>
 
-When a service is split into a set of subservices, it makes [a kind of *Hexagonal Architecture*](<Hexagonal Architecture#examples--cell>) called [*Cell*](https://github.com/wso2/reference-architecture/blob/master/reference-architecture-cell-based.md) \(WSO2 name\), [*Domain*](https://www.uber.com/blog/microservice-architecture/) \(Uber name\), or *Cluster* \[[DEDS](<Books referenced#deds>)\]\. All the incoming communication passes through a [*Cell Gateway*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository>) which encapsulates the *Cell* from its environment\. Outgoing communication may involve the *Cell Gateway* or dedicated [*Adapters*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository>) \(*Anticorruption Layer* \[[DDD](<Books referenced#ddd>)\]\) A *Cell* may deploy its own [*Middleware*](<Middleware>) and/or [*share a database*](<Shared Repository>) among its components\. 
+When a service is split into a set of subservices, it makes [a kind of *Hexagonal Architecture*](<Hexagonal Architecture#cell-cluster-domain>) called [*Cell*](https://github.com/wso2/reference-architecture/blob/master/reference-architecture-cell-based.md) \(WSO2 name\), [*Domain*](https://www.uber.com/blog/microservice-architecture/) \(Uber name\), or *Cluster* \[[DEDS](<Books referenced#deds>)\]\. All the incoming communication passes through a [*Cell Gateway*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) which encapsulates the *Cell* from its environment\. Outgoing communication may involve the *Cell Gateway* or dedicated [*Adapters*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) \(*Anticorruption Layer* \[[DDD](<Books referenced#ddd>)\]\) A *Cell* may deploy its own [*Middleware*](<Middleware>) and/or [*share a database*](<Shared Repository>) among its components\. 
 
 [*Cell\-Based Architecture*](<Hierarchy#in-depth-hierarchy-cell-based-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services>) \([according to WSO2](https://github.com/wso2/reference-architecture/blob/master/reference-architecture-cell-based.md), as opposed to [Amazon's alias](https://docs.aws.amazon.com/wellarchitected/latest/reducing-scope-of-impact-with-cell-based-architecture/what-is-a-cell-based-architecture.html) for [*Shards*](<Shards>)\) appears when there is a need to recursively split a service, either because it grew too large or because it makes sense to use several incompatible technologies for its parts\. It may also be applied to group services if there are too many of them in the system\.
 
@@ -350,21 +305,28 @@ When a service is split into a set of subservices, it makes [a kind of *Hexagona
 
 Examples of *Services* include:
 
-### [Service\-Based Architecture](<Sandwich#service-based-architecture>) \(SBA\)
+- [*Service\-Based Architecture*](#service-based-architecture-sba-macroservices) with subdomain\-sized services which may share a database\.
+- Highly scalable, and usually smaller, [*Microservices*](#microservices)\.
+- [*Actors*](#actors) that are like classes with asynchronous interfaces\.
+- [*Nanoservices*](#inexact-nanoservices-api-layer) – stand\-alone functions deployed to a cloud\.
+- [*Device Drivers*](#inexact-device-drivers-pedestal) that interface hardware components inside an operating system\.
+
+
+### [Service\-Based Architecture](<Sandwich#service-based-architecture>) \(SBA\), [Macroservices](#whole-subdomain-sub-domain-services-macroservices)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Service-Based%20Architecture.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Service-Based%20Architecture.png" alt="Service-Based Architecture" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Service-Based%20Architecture.png" alt="Three interconnected services, two of which share a database." loading="lazy" width=100%/>
 </a>
 </div>
 
-This is the simplest use of *Services* where each subdomain gets a dedicated component\. A *Service\-Based Architecture* \(*SBA*\) \[[FSA](<Books referenced#fsa>)\] tends to consist of a few coarse\-grained services, some of which may [*share a database*](<Shared Repository>) and have little direct communication\. An [*API Gateway*](<Orchestrator#api-gateway>) is often present as well, making the *SBA* a kind of [*Sandwich*](<Sandwich>)\.
+This is the simplest use of *Services* where each subdomain gets a dedicated component\. A *Service\-Based Architecture* \(*SBA*\) \[[FSA](<Books referenced#fsa>)\] or *Macroservices* tends to consist of a few coarse\-grained services, some of which may [*share a database*](<Shared Repository>) and thus have little direct communication\. An [*API Gateway*](<Orchestrator#api-gateway>) is often present as well, making the *SBA* a kind of [*Sandwich*](<Sandwich>)\.
 
 ### Microservices
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Microservices.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Microservices.png" alt="Microservices" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Microservices.png" alt="Multiple instances of several services connected to their sidecars which are connected to a shared mesh engine. Instances of each service access its single database." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -372,7 +334,7 @@ This is the simplest use of *Services* where each subdomain gets a dedicated com
 
 *Microservices* fit loosely coupled domains with parts which [vary drastically](https://medium.com/swlh/stop-this-microservices-madness-8e4e0695805b) in both forces and technologies\. Any attempt to use them for an unfamiliar domain is [calling for trouble](https://martinfowler.com/bliki/MonolithFirst.html)\. Some authors insist that the “micro\-” means that a microservice should not be larger in scope than a couple of weeks of work for a programming team\. That allows rewriting one from scratch instead of refactoring\. Others assert that too high a granularity makes everything [overcomplicated](https://dwmkerr.com/the-death-of-microservice-madness-in-2018/)\. Such a diversity of opinions may mean that the applicability and the very definition of *Microservices* varies from domain to domain\.
 
-This architecture usually relies on a [*Service Mesh*](<Middleware#service-mesh>) for [*Middleware*](<Middleware>) where common functionality, like logging, is implemented in co\-located [*Sidecars*](<Proxy#on-the-system-side-sidecar>) \[[DDS](<Books referenced#dds>)\]\. A layer of [*Orchestrators*](<Orchestrator>) \(called *Integration Microservices*\) [may be present](https://github.com/wso2/reference-architecture/blob/master/api-driven-microservice-architecture.md), resulting in [*Cell\-Based Architecture*](<Hierarchy#in-depth-hierarchy-cell-based-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services>) or [*Backends for Frontends*](<Backends for Frontends (BFF)>)\.
+This architecture usually relies on a [*Service Mesh*](<Middleware#service-mesh>) for [*Middleware*](<Middleware>) where common functionality, like logging, is implemented in co\-located [*Sidecars*](<Proxy#on-the-system-side-sidecar>)\. A layer of [*Orchestrators*](<Orchestrator>) \(called *Integration Microservices*\) [may be present](https://github.com/wso2/reference-architecture/blob/master/api-driven-microservice-architecture.md), resulting in [*Cell\-Based Architecture*](<Hierarchy#in-depth-hierarchy-cell-based-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services>) or [*Backends for Frontends*](<Backends for Frontends (BFF)>)\.
 
 *Dynamically scaled* [*Pools*](<Shards#stateless-pool-instances-replicated-load-balanced-services-work-queue-lambdas>) of service instances are common thanks to the elasticity of hosting in a cloud\. Extreme elasticity requires [*Space\-Based Architecture*](<Mesh#space-based-architecture>), which puts a [distributed in\-memory database](<Shared Repository#data-grid-of-space-based-architecture-sba-replicated-cache-distributed-cache>) node in each *Sidecar*\.
 
@@ -382,7 +344,7 @@ This architecture usually relies on a [*Service Mesh*](<Middleware#service-mesh>
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Actors.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Actors.png" alt="Actors" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Actors.png" alt="Actors running over an actor framework." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -394,27 +356,27 @@ If we apply a bit of generalization, we can deduce that any server or backend se
 
 > A [*deadlock*](https://en.wikipedia.org/wiki/Deadlock_(computer_science)) happens when several threads in a system wait for each other to release unique resources they have each taken\. As no thread involved in the *deadlock* can continue its operation, the system cannot complete its task\. A single\-threaded actor cannot *deadlock* because it does not contain multiple threads in the first place\.
 
-### \(inexact\) Nanoservices \(API layer\)
+### \(inexact\) [Nanoservices](<Pipeline#function-as-a-service-faas-nanoservices-pipelined>) \(API layer\)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Nanoservices%20-%20API%20Layer.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Nanoservices%20-%20API%20Layer.png" alt="Nanoservices - API Layer" loading="lazy" width=82%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Nanoservices%20-%20API%20Layer.png" alt="Nanoservices dedicated to Get and Post methods between a client and a shared database." loading="lazy" width=82%/>
 </a>
 </div>
 
 Though *Nanoservices* are defined by their size \(a single function\), not system topology, I want to mention a specific application from Diego Zanon’s book *Building Serverless Web Applications*\. That example is interesting because it comprises a single layer of isolated functions \(each providing a single API method\) which may share functionality by including code from a common repository\. As nanoservices of this kind never interact directly \([they rely](<Shared data>) on a [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) instead\) the common drawbacks of *Services* \(poor debugging and high latency\) don’t apply to them\.
 
-### \(inexact\) Device Drivers
+### \(inexact\) [Device Drivers](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>), [Pedestal](<Hexagonal Architecture#pedestal>)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Drivers.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Drivers.png" alt="Drivers" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Drivers.png" alt="Applications call a System Call Interface which dispatches their requests to device drivers." loading="lazy" width=100%/>
 </a>
 </div>
 
-An operating system must run efficiently with an unpredictable combination of hardware components, any of which can come from different manufacturers\. It is impossible to know all the combinations beforehand\. Thus it employs one service \(called *driver*\) per hardware device\. A driver *adapts* a manufacturer\- and model\-specific hardware interface to the generic interface of the OS *kernel*, allowing for the kernel to operate the hardware it controls without the detailed knowledge of the model\. Internally, a driver is usually [*layered*](<Layers#embedded-systems>):
+An operating system must run efficiently with an unpredictable combination of hardware components, any of which can come from different manufacturers\. It is impossible to know all the combinations beforehand\. Thus it builds a [*Pedestal*](https://alistair.cockburn.us/hexagonal-architecture) by employing one service \(called [*driver*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>)\) per hardware device\. A driver *adapts* a manufacturer\- and model\-specific hardware interface to the generic interface of the OS *kernel*, allowing for the kernel to operate the hardware it controls without the detailed knowledge of the model\. Internally, a driver is usually [*layered*](<Layers#embedded-systems>):
 
-- The lowest layer, called the [*Hardware Abstraction Layer*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository>) \(*HAL*\), provides a model\-independent interface for a whole family of devices from a manufacturer\. 
+- The lowest layer, called the [*Hardware Abstraction Layer*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) \(*HAL*\), provides a model\-independent interface for a whole family of devices from a manufacturer\. 
 - The next layer of a driver is likely to contain manufacturer\-specific algorithms for efficient use of the hardware\.
 - The third layer, if present, is probably busy with high\-level tasks which are common for all devices of the given type and may be implemented by the kernel programmers\.
 
@@ -434,7 +396,7 @@ The whole system of kernel, drivers, and user applications comprises the [*Micro
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services_%20Split.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services_%20Split.png" alt="Services: Split" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services_%20Split.png" alt="A service is split in half." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -443,16 +405,16 @@ The whole system of kernel, drivers, and user applications comprises the [*Micro
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services_%20Merge.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services_%20Merge.png" alt="Services: Merge" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services_%20Merge.png" alt="Two services are merged." loading="lazy" width=100%/>
 </a>
 </div>
 
-- Alternatively, coupled services may be clustered into co\-deployed [*Cells*](<Hexagonal Architecture#examples--cell>) to reduce operational complexity\.
+- Alternatively, coupled services may be clustered into co\-deployed [*Cells*](<Hexagonal Architecture#cell-cluster-domain>) to reduce operational complexity\.
 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services_%20Cluster.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services_%20Cluster.png" alt="Services: Cluster" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services_%20Cluster.png" alt="Services are grouped into Cells, reducing their interdependencies." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -465,16 +427,16 @@ The most common modifications of a system of *Services* involve supplementary sy
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services%20add%20Middleware.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services%20add%20Middleware.png" alt="Services add Middleware" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services%20add%20Middleware.png" alt="The communication aspect of services can be covered by a dedicated middleware." loading="lazy" width=100%/>
 </a>
 </div>
 
-- [*Sidecars*](<Proxy#on-the-system-side-sidecar>) \[[DDS](<Books referenced#dds>)\] of a [*Service Mesh*](<Middleware#service-mesh>) make a virtual layer of shared libraries for the [*Microservices*](#microservices) it hosts\.
+- [*Sidecars*](<Proxy#on-the-system-side-sidecar>) of a [*Service Mesh*](<Middleware#service-mesh>) make a virtual layer of shared libraries for the [*Microservices*](#microservices) it hosts\.
 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Multifunctional%20-%20Service%20Mesh.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Multifunctional%20-%20Service%20Mesh.png" alt="Multifunctional - Service Mesh" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Multifunctional%20-%20Service%20Mesh.png" alt="Scaled services reside on a shared layer of sidecars which is placed on top of a shared mesh engine. All instances of each service access the service's database." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -483,7 +445,7 @@ The most common modifications of a system of *Services* involve supplementary sy
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services%20to%20Shared%20Database.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services%20to%20Shared%20Database.png" alt="Services to Shared Database" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services%20to%20Shared%20Database.png" alt="The data of individual services is merged into a shared repository." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -492,7 +454,7 @@ The most common modifications of a system of *Services* involve supplementary sy
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services%20add%20Proxy.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services%20add%20Proxy.png" alt="Services add Proxy" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services%20add%20Proxy.png" alt="Generic aspects of services move to a shared proxy." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -501,7 +463,7 @@ The most common modifications of a system of *Services* involve supplementary sy
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services%20use%20Orchestrator.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services%20use%20Orchestrator.png" alt="Services use Orchestrator" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services%20use%20Orchestrator.png" alt="The application logic is extracted from individual services into a shared orchestrator." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -510,7 +472,7 @@ The most common modifications of a system of *Services* involve supplementary sy
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services%20to%20Sandwich.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services%20to%20Sandwich.png" alt="Services to Sandwich" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services%20to%20Sandwich.png" alt="The application and data parts of services are separated from the domain logic and merged into system-wide layers, resulting in a Sandwich." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -519,10 +481,10 @@ The most common modifications of a system of *Services* involve supplementary sy
 Each service starts as either a [*Monolith*](<Monolith>) or as [*Layers*](<Layers>) and may undergo the corresponding evolutions:
 
 - [*Layers*](<Layers>) help to reuse third\-party components \(e\.g\. a database\), organize the code, support conflicting forces and the upper layer of the service may [orchestrate other services](<Orchestration#mutual-orchestration>)\.
-- [*Sandwich*](<Sandwich>) or [*Cell*](<Hexagonal Architecture#examples--cell>) subdivide the code into smaller components and allow for the deployment of  multiple teams\.
+- [*Sandwich*](<Sandwich>) or [*Cell*](<Hexagonal Architecture#cell-cluster-domain>) subdivide the code into smaller components and allow for the deployment of  multiple teams\.
 - A service may use a [*Load Balancer*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) or a load balancing [*Middleware*](<Middleware>) to scale\. Its [*instances*](<Shards#stateless-pool-instances-replicated-load-balanced-services-work-queue-lambdas>) usually rely on a [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) for persistence\.
 - [*Polyglot Persistence*](<Polyglot Persistence>) or [*CQRS*](<Layered Services#command-query-responsibility-segregation-cqrs>) may be used inside a service to improve the performance of its data layer\.
-- [*CQRS Views*](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>) \[[MP](<Books referenced#mp>)\] or a [*Query Service*](<Polyglot Persistence#query-service-front-controller-data-warehouse-data-lake-aggregate-data-product-quantum-dpq-of-data-mesh>) \[[MP](<Books referenced#mp>)\] help reconstruct the state of other services from *event sourcing*\.
+- [*CQRS Views*](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>) or a [*Query Service*](<Polyglot Persistence#query-service-front-controller-data-warehouse-data-lake-aggregate-data-product-quantum-dpq-of-data-mesh>) help reconstruct the state of other services from *event sourcing*\.
 - [*Hexagonal Architecture*](<Hexagonal Architecture>) isolates the business logic of the service from external dependencies\.
 - In rare cases [*Plugins*](<Plugins>) or [*Scripts*](<Microkernel#interpreter-script-domain-specific-language-dsl>) help to vary the behavior of a service\.
 

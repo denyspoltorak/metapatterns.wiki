@@ -1,6 +1,6 @@
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Pipeline.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Pipeline.png" alt="Pipeline" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Pipeline.png" alt="A diagram for Pipeline, in abstractness-subdomain-sharding coordinates." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -8,25 +8,9 @@
 
 <ins>Known as:</ins> Pipeline \[[DDS](<Books referenced#dds>)\]\.
 
-<ins>Variants:</ins>
-
-By scheduling:
-
-- Stream processing \[[DDIA](<Books referenced#ddia>)\] / Nearline system \[[DDIA](<Books referenced#ddia>)\],
-- Batch processing \[[DDIA](<Books referenced#ddia>), [DDS](<Books referenced#dds>)\] / Offline system \[[DDIA](<Books referenced#ddia>)\]\.
-
-
-Examples:
-
-- Pipes and Filters \[[POSA1](<Books referenced#posa1>), [POSA4](<Books referenced#posa4>), [EIP](<Books referenced#eip>)\] / Workflow System \[[DDS](<Books referenced#dds>), [DDIA](<Books referenced#ddia>)\], 
-- Choreographed \(Broker Topology\) Event\-Driven Architecture \(EDA\) \[[SAP](<Books referenced#sap>), [FSA](<Books referenced#fsa>), [DDS](<Books referenced#dds>)\] / [Event Collaboration](https://martinfowler.com/eaaDev/EventCollaboration.html) \[[DEDS](<Books referenced#deds>)\],
-- [Data Mesh](https://martinfowler.com/articles/data-mesh-principles.html) \[[LDDD](<Books referenced#lddd>), [SAHP](<Books referenced#sahp>)\],
-- [Function as a Service](https://en.wikipedia.org/wiki/Function_as_a_service) \(FaaS\) \[[DDS](<Books referenced#dds>)\] / [Nanoservices](https://increment.com/software-architecture/the-rise-of-nanoservices/) \(pipelined\)\.
-
-
 <ins>Structure:</ins> A component per step of data processing\.
 
-<ins>Type:</ins> Main\.
+<ins>Type:</ins> System topology\.
 
 | *Benefits* | *Drawbacks* |
 | --- | --- |
@@ -57,7 +41,7 @@ There are three ways to build communication in a pipeline, each with different d
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Pipeline.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Pipeline.png" alt="Pipeline" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Pipeline.png" alt="Commands cause downstream dependencies. Notifications cause upstream dependencies. If a shared message schema is used, every component depends on the shared message." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -106,15 +90,21 @@ A pipeline may be either always active or just run once in a while:
 
 Such a variety of options enables the use of pipelines in a wide range of domains\. Notwithstanding, there are a few mainstream types of *Pipeline* architectures:
 
+- [*Pipes and Filters*](#pipes-and-filters-workflow-system) for local processing of data streams\.
+- Distributed and usually branched [*Choreographed Event\-Driven Architecture*](#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration)\.
+- [*Data Mesh*](#data-mesh) which builds a reporting pipeline for analytical data\.
+- Extremely elastic [*Pipelined Nanoservices*](#function-as-a-service-faas-nanoservices-pipelined)\.
+
+
 ### Pipes and Filters, Workflow System
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Pipes%20and%20Filters.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Pipes%20and%20Filters.png" alt="Pipes and Filters" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Pipes%20and%20Filters.png" alt="A pipeline chaining: source, three filters, and sink." loading="lazy" width=100%/>
 </a>
 </div>
 
-*Pipes and Filters* \[[POSA1](<Books referenced#posa1>), [POSA4](<Books referenced#posa4>), [EIP](<Books referenced#eip>)\] usually name a linear local system which obtains data with its *source*, passes the data through a chain of *filters*, connected by *pipes*, and outputs it via a *sink*\. The entire *pipeline* may run as a single process to avoid the overhead of data serialization\. It may range from a Unix shell script which passes file contents through a series of utilities to a hardware pipeline for image processing in a video [camera](<Four kinds of software#camera>)\. The filters tend to be single\-purpose \(handle one type of payload\) and stateless\. In some cases a filter may use dedicated hardware \(for encryption or audio/video processing\)\. The entire pipeline often operates a single data format \([*Stamp Coupling*](<Shared Repository#inexact-stamp-coupling>) \[[SAHP](<Books referenced#sahp>)\]\)\.
+*Pipes and Filters* \[[POSA1](<Books referenced#posa1>), [POSA4](<Books referenced#posa4>), [EIP](<Books referenced#eip>)\] usually name a linear local system which obtains data with its *source*, passes the data through a chain of *filters*, connected by *pipes*, and outputs it via a *sink*\. The entire *pipeline* may run as a single process to avoid the overhead of data serialization\. It may range from a Unix shell script which passes file contents through a series of utilities to a hardware pipeline for image processing in a video [camera](<Four kinds of software#camera>)\. The filters tend to be single\-purpose \(handle one type of payload\) and stateless\. In some cases a filter may use dedicated hardware \(for encryption or audio/video processing\)\. The entire pipeline often operates a single data format \([*Stamp Coupling*](<Shared Repository#inexact-stamp-coupling>)\)\.
 
 Though most commonly a filter waits for data to appear in its input pipe, processes it, and pushes the result to its output pipe, thus allowing for multiple filters to run in parallel, some implementations may let the source push the data through the entire pipeline all the way to the sink, with each filter directly calling the next filter in the line or, alternatively, the sink can pull the data by making direct upstream calls \[[POSA1](<Books referenced#posa1>)\]\. The last two approaches remove the need for pipes but are then limited to using a single CPU core\.
 
@@ -126,7 +116,7 @@ Examples: Unix shell pipes, processing of video streams, many types of hardware\
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Event-Driven%20Architecture.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Event-Driven%20Architecture.png" alt="Event-Driven Architecture" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Event-Driven%20Architecture.png" alt="Event-Driven Architecture as a branched pipeline built from a group of services." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -151,7 +141,7 @@ Those points translate to difference in structure: while *Pipes and Filters* is 
 
 Pipelined *Event\-Driven Architecture* \(often boosted with [event sourcing](https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing)\) works well for highly loaded systems of moderate size, but larger projects are likely to grow prohibitively complex graphs of event flows and service dependencies\. The architecture’s scalability is limited by the services’ databases and the pub/sub framework employed\.
 
-*Event\-Driven Architecture* may involve a [*Gateway*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository>) as a user\-facing event source and sink and a [*Middleware*](<Middleware>) for an application\-wise pub/sub engine\. [*Front Controller*](<Orchestrator#inexact-front-controller>) \[[SAHP](<Books referenced#sahp>)\] or [*Stamp Coupling*](<Shared Repository#inexact-stamp-coupling>) \[[SAHP](<Books referenced#sahp>)\] are used if it is important to know the state of requests that are being processed by the pipeline\.
+*Event\-Driven Architecture* may involve a [*Gateway*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) as a user\-facing event source and sink and a [*Middleware*](<Middleware>) for an application\-wise pub/sub engine\. [*Front Controller*](<Orchestrator#inexact-front-controller>) or [*Stamp Coupling*](<Shared Repository#inexact-stamp-coupling>) are used if it is important to know the state of requests that are being processed by the pipeline\.
 
 Examples: high performance web services\.
 
@@ -159,7 +149,7 @@ Examples: high performance web services\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Data%20Mesh.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Data%20Mesh.png" alt="Data Mesh" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Data%20Mesh.png" alt="Data Mesh builds an extra graph of services that stream and process analytical data." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -176,11 +166,11 @@ The *analytical system* contains *Data Product Quanta* \(*DPQ*\) – services th
 
 There is a pragmatic option to allow an operational service to resort to the analytical system’s *DPQs* to query other services’ data instead of messaging them directly or implementing a [*CQRS View*](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>) and subscribing it to events that flow in the operational system\.
 
-### Function as a Service \(FaaS\), Nanoservices \(pipelined\)
+### Function as a Service \(FaaS\), [Nanoservices](<Sandwich#nanoservices>) \(pipelined\)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Nanoservices.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Nanoservices.png" alt="Nanoservices" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Nanoservices.png" alt="Many Nanoservices access a shared database to implement CRUD functionality." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -194,12 +184,12 @@ A [*nanoservice*](<Services#single-function-faas-nanoservices>) is, literally, a
 
 There are a couple of [pipeline\-specific evolutions](<Evolutions of a Pipeline>), with more details provided in [Appendix E](<Evolutions of architectures>):
 
-- The first service of the *Pipeline* can be promoted to a [*Front Controller*](<Orchestrator#inexact-front-controller>) \[[SAHP](<Books referenced#sahp>)\] which tracks the status updates for every request it handles\.
+- The first service of the *Pipeline* can be promoted to a [*Front Controller*](<Orchestrator#inexact-front-controller>) which tracks the status updates for every request it handles\.
 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Pipeline%20promote%20Front%20Controller.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Pipeline%20promote%20Front%20Controller.png" alt="Pipeline promote Front Controller" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Pipeline%20promote%20Front%20Controller.png" alt="The first service of a pipeline subscribes to notifications from other services and thus becomes a Front Controller." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -208,7 +198,7 @@ There are a couple of [pipeline\-specific evolutions](<Evolutions of a Pipeline>
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Pipeline%20use%20Orchestrator.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Pipeline%20use%20Orchestrator.png" alt="Pipeline use Orchestrator" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Pipeline%20use%20Orchestrator.png" alt="Adding an orchestrator transforms a pipeline into Orchestrated Services." loading="lazy" width=100%/>
 </a>
 </div>
 

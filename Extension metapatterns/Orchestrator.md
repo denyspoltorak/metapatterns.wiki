@@ -1,6 +1,6 @@
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Orchestrator.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Orchestrator.png" alt="Orchestrator" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Orchestrator.png" alt="A diagram for Services with an orchestrator, in abstractness-subdomain-sharding coordinates." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -8,49 +8,9 @@
 
 <ins>Known as:</ins> Orchestrator \[[MP](<Books referenced#mp>), [FSA](<Books referenced#fsa>)\], Orchestrated Services, Service Layer \[[PEAA](<Books referenced#peaa>)\], [Application Layer](<Layers#application-use-cases-or-integration>) \[[DDD](<Books referenced#ddd>)\], Wrapper Facade \[[POSA4](<Books referenced#posa4>)\], Multi\-Worker \[[DDS](<Books referenced#dds>)\], Control, Workflow Owner \[[FSA](<Books referenced#fsa>)\] of [Microservices](<Services#microservices>), and Processing Grid \[[FSA](<Books referenced#fsa>)\] of [Space\-Based Architecture](<Sandwich#space-based-architecture>)\.
 
-<ins>Aspects:</ins>
-
-- [Mediator](https://refactoring.guru/design-patterns/mediator) \[[GoF](<Books referenced#gof>), [SAHP](<Books referenced#sahp>)\],
-- [Facade](https://refactoring.guru/design-patterns/facade) \[[GoF](<Books referenced#gof>)\]\.
-
-
-<ins>Variants:</ins> 
-
-By transparency:
-
-- Closed or strict,
-- Open or relaxed\.
-
-
-By structure \(not exclusive\):
-
-- Monolithic,
-- Sharded, 
-- Layered \[[FSA](<Books referenced#fsa>)\],
-- A service per client type \([*Backends for Frontends*](<Backends for Frontends (BFF)>)\),
-- A service per subdomain \[[FSA](<Books referenced#fsa>)\] \([*Hierarchy*](<Hierarchy>)\),
-- A service per use case \[[SAHP](<Books referenced#sahp>)\] \([*SOA*](<Service-Oriented Architecture (SOA)>)\-style\)\.
-
-
-By function:
-
-- API Composer \[[MP](<Books referenced#mp>)\] / Remote Facade \[[PEAA](<Books referenced#peaa>)\] / [Gateway Aggregation](https://learn.microsoft.com/en-us/azure/architecture/patterns/gateway-aggregation) / Composed Message Processor \[[EIP](<Books referenced#eip>)\] / [Scatter\-Gather](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/scatter-gather.html) \[[EIP](<Books referenced#eip>), [DDS](<Books referenced#dds>)\] / [MapReduce](https://en.wikipedia.org/wiki/MapReduce) \[[DDS](<Books referenced#dds>)\],
-- Process Manager \[[EIP](<Books referenced#eip>), [LDDD](<Books referenced#lddd>)\] / Orchestrator \[[FSA](<Books referenced#fsa>)\], 
-- \(Orchestrated\) Saga \[[LDDD](<Books referenced#lddd>)\] / Saga Orchestrator \[[MP](<Books referenced#mp>)\] / [Saga Execution Component](https://www.cs.cornell.edu/andru/cs711/2002fa/reading/sagas.pdf) / Transaction Script \[[PEAA](<Books referenced#peaa>), [LDDD](<Books referenced#lddd>)\] / Coordinator \[[POSA3](<Books referenced#posa3>)\],
-- [Integration \(Micro\-\)Service](https://github.com/wso2/reference-architecture/blob/master/event-driven-api-architecture.md) / Application Service,
-- \(inexact\) Front Controller \[[SAHP](<Books referenced#sahp>) [but not](<Ambiguous patterns#front-controller>) [PEAA](<Books referenced#peaa>)\]\.
-
-
-<ins>Examples</ins> of composite patterns: 
-
-- \(with a [*Gateway*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository>)\) API Gateway \[[MP](<Books referenced#mp>)\] / Microgateway, 
-- \(with a [*Middleware*](<Middleware>)\) Event Mediator \[[FSA](<Books referenced#fsa>)\], 
-- \(with a [*Middleware*](<Middleware>) and [*Adapters*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository>)\) Enterprise Service Bus \(ESB\) \[[FSA](<Books referenced#fsa>)\]\.
-
-
 <ins>Structure:</ins> A layer of high\-level business logic built on top of lower\-level services\.
 
-<ins>Type:</ins> Extension\.
+<ins>Type:</ins> Extension component\.
 
 | *Benefits* | *Drawbacks* |
 | --- | --- |
@@ -60,17 +20,17 @@ By function:
 
 <ins>References:</ins> \[[FSA](<Books referenced#fsa>)\] discusses orchestration in its chapters on *Event\-Driven Architecture*, *Service\-Oriented Architecture*, and *Microservices*\. \[[MP](<Books referenced#mp>)\] describes orchestration\-based *Sagas* and its Order Service acts as an *Application Service* without explicitly naming the pattern\. \[[POSA4](<Books referenced#posa4>)\] defines several variants of *Facade*\.
 
-An *Orchestrator* takes care of global use cases \(those involving multiple services\) thus allowing each service to specialize in its own subdomain and, ideally, forget about the existence of all the other services\. This way the entire system’s high\-level logic \(which is subject to frequent changes\) is kept \(and deployed\) together, isolated from usually more complex subdomain\-specific services\. Dedicating a [layer](<Layers>) to global scenarios makes them relatively easy to implement and debug, while the corresponding development team that communicates with clients shelters other narrow\-focused teams from disruptions\. The cost of employing an *Orchestrator* is both degraded performance when compared to basic [*Services*](<Services>) that rely on [*choreography*](<Choreography>) \[[FSA](<Books referenced#fsa>), [MP](<Books referenced#mp>)\] and some coupling of the properties of the orchestrated services as the *Orchestrator* usually treats every service in the same way\.
+An *Orchestrator*, named after the person that assigns musical parts in an orchestra, takes care of global use cases \(those involving multiple services\) thus allowing each service to specialize in its own subdomain and, ideally, forget about the existence of all the other services\. This way the entire system’s high\-level logic \(which is subject to frequent changes\) is kept \(and deployed\) together, isolated from usually more complex subdomain\-specific services\. Dedicating a [layer](<Layers>) to global scenarios makes them relatively easy to implement and debug, while the corresponding development team that communicates with clients shelters other narrow\-focused teams from disruptions\. The cost of employing an *Orchestrator* is both degraded performance when compared to basic [*Services*](<Services>) that rely on [*choreography*](<Choreography>) \[[FSA](<Books referenced#fsa>), [MP](<Books referenced#mp>)\] and some coupling of the properties of the orchestrated services as the *Orchestrator* usually treats every service in the same way\.
 
 An *Orchestrator* fulfills two closely related roles:
 
-- As a [*Mediator*](https://refactoring.guru/design-patterns/mediator) \[[GoF](<Books referenced#gof>), [SAHP](<Books referenced#sahp>)\] it keeps the states of the underlying components \(services\) consistent by propagating changes that originate in one component to the rest of the system\. This role is prominent in [*control* software](<Four kinds of software#control-real-time-hardware-input>), pervading automotive, aerospace, and IoT industries\. The *Mediator* role also emerges as [*Saga*](#orchestrated-saga-saga-orchestrator-saga-execution-component-transaction-script-coordinator) \[[MP](<Books referenced#mp>)\]\.
+- As a [*Mediator*](https://refactoring.guru/design-patterns/mediator) \[[GoF](<Books referenced#gof>), [SAHP](<Books referenced#sahp>)\] it keeps the states of the underlying components \(services\) consistent by propagating changes that originate in one component to the rest of the system\. This role is prominent in [*control* software](<Four kinds of software#control-real-time-hardware-input>), pervading automotive, aerospace, and IoT industries\. The *Mediator* role also emerges as [*Saga*](#orchestrated-saga-saga-orchestrator-saga-execution-component-transaction-script-coordinator)\.
 - As a [*Facade*](https://refactoring.guru/design-patterns/facade) \[[GoF](<Books referenced#gof>)\] it builds high\-level scenarios out of smaller steps provided by the services or modules it controls\. This role is obvious for [*processing* systems](<Four kinds of software#computational-single-run-user-input>) where clients communicate with the *Facade*, but it is also featured in *control* software, because sometimes a simple event may trigger a complex multi\-component scenario managed by the system’s *Orchestrator*\.
 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Misc/Orchestrator.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Misc/Orchestrator.png" alt="Orchestrator" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Misc/Orchestrator.png" alt="Control flows in a facade and mediator." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -88,7 +48,7 @@ When compared to [*choreography*](<Choreography>), [*orchestration*](<Orchestrat
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Orchestrator.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Orchestrator.png" alt="Orchestrator" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Orchestrator.png" alt="Caching, early response, parallel execution, and direct communication between services as optimization techniques for Orchestrated Services." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -100,7 +60,7 @@ An *Orchestrator* may depend on the *APIs* of the services it orchestrates or de
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Orchestrator.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Orchestrator.png" alt="Orchestrator" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Orchestrator.png" alt="A facade depends on every service. Contrariwise, every service depends on a mediator." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -116,7 +76,7 @@ Likewise, [control systems](<Four kinds of software#control-real-time-hardware-i
 
 *Orchestrators* <ins>shine</ins> with:
 
-- *Large projects\.* The partition of business logic into a high\-level [*application*](<Layers#application-use-cases-or-integration>) \(*Orchestrator*\) and the multiple [subdomain *Services*](<Services#whole-subdomain-sub-domain-services>) it relies on provides perfect code decoupling and team specialization\.
+- *Large projects\.* The partition of business logic into a high\-level [*application*](<Layers#application-use-cases-or-integration>) \(*Orchestrator*\) and the multiple [subdomain *Services*](<Services#whole-subdomain-sub-domain-services-macroservices>) it relies on provides perfect code decoupling and team specialization\.
 - *Specialized teams\.* As an improvement over [*Services*](<Services>), the teams which develop deep knowledge of subdomains will delegate communication with customers to the application team\.
 - *Complex and unstable requirements*\. The *integration* layer \(*Orchestrator*\) should be high\-level and simple enough to be easily extended or modified to cover most of the customer requests or marketing experiments without much help from the domain teams\.
 
@@ -132,14 +92,14 @@ Likewise, [control systems](<Four kinds of software#control-real-time-hardware-i
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Relations/Orchestrator.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Relations/Orchestrator.png" alt="Orchestrator" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Relations/Orchestrator.png" alt="Orchestrator for a monolith, layers, shards and services." loading="lazy" width=100%/>
 </a>
 </div>
 
 *Orchestrator*:
 
 - Extends [*Services*](<Services>) or, rarely, [*Monolith*](<Monolith>), [*Shards*](<Shards>), or [*Layers*](<Layers>) \(forming *Layers*\)\.
-- Can be merged with a [*Proxy*](<Proxy>) into an [*API Gateway*](<Proxy#api-gateway>), with a [*Middleware*](<Middleware>) into an [*Event Mediator*](<Middleware#event-mediator>), or with a [*Middleware*](<Middleware>) and [*Adapters*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository>) into an [*Enterprise Service Bus*](<Middleware#enterprise-service-bus-esb>)\.
+- Can be merged with a [*Proxy*](<Proxy>) into an [*API Gateway*](<Proxy#api-gateway>), with a [*Middleware*](<Middleware>) into an [*Event Mediator*](<Middleware#event-mediator>), or with a [*Middleware*](<Middleware>) and [*Adapters*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) into an [*Enterprise Service Bus*](<Middleware#enterprise-service-bus-esb>)\.
 - Is a special case \(single service\) of [*Backends for Frontends*](<Backends for Frontends (BFF)>), [*Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)>) or \(2\-layer\) [*Hierarchy*](<Hierarchy>)\.
 - Is a part of [*Sandwich*](<Sandwich>)\.
 - Can be implemented by a [*Microkernel*](<Microkernel>)\.
@@ -153,7 +113,7 @@ It seems that an *Orchestrator*, just like a [*layer*](<Layers>), which it is, [
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Orchestrator%20-%20Closed.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Orchestrator%20-%20Closed.png" alt="Orchestrator - Closed" loading="lazy" width=90%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Orchestrator%20-%20Closed.png" alt="An orchestrator mediates every request from every client." loading="lazy" width=90%/>
 </a>
 </div>
 
@@ -163,7 +123,7 @@ A *strict* or *closed Orchestrator* isolates the orchestrated services from thei
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Orchestrator%20-%20Open.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Orchestrator%20-%20Open.png" alt="Orchestrator - Open" loading="lazy" width=92%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Orchestrator%20-%20Open.png" alt="An orchestrator mediates a multi-step client request while it is transparent to simpler requests." loading="lazy" width=92%/>
 </a>
 </div>
 
@@ -183,7 +143,7 @@ The orchestration \([application](<Layers#application-use-cases-or-integration>)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Orchestrator%20-%20Monolythic.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Orchestrator%20-%20Monolythic.png" alt="Orchestrator - Monolythic" loading="lazy" width=42%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Orchestrator%20-%20Monolythic.png" alt="An orchestrator communicates with several services." loading="lazy" width=42%/>
 </a>
 </div>
 
@@ -193,7 +153,7 @@ A single *Orchestrator* is deployed\. This option fits ordinary medium\-sized pr
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Orchestrator%20-%20Scaled.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Orchestrator%20-%20Scaled.png" alt="Orchestrator - Scaled" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Orchestrator%20-%20Scaled.png" alt="Multiple instances of a stateless orchestrator are behind a load balancer and they persist their actions into a dedicated shared database." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -207,7 +167,7 @@ High load systems also require multiple instances of *Orchestrators* because a s
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Orchestrator%20-%20Layered.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Orchestrator%20-%20Layered.png" alt="Orchestrator - Layered" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Orchestrator%20-%20Layered.png" alt="A simple orchestrator calls services or a complex orchestrator, which also calls the same services." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -221,7 +181,7 @@ A similar example is using an [*API Composer*](#api-composer-remote-facade-gatew
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Orchestrator%20-%20BFF.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Orchestrator%20-%20BFF.png" alt="Orchestrator - BFF" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Orchestrator%20-%20BFF.png" alt="Each client communicates with its own orchestrator." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -233,7 +193,7 @@ This pattern is known as [*Backends for Frontends*](<Backends for Frontends (BFF
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Orchestrator%20-%20Hierarchy.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Orchestrator%20-%20Hierarchy.png" alt="Orchestrator - Hierarchy" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Orchestrator%20-%20Hierarchy.png" alt="A top-level orchestrator communicates with lower-level Orchestrators each of which manages a group of services." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -243,21 +203,35 @@ In large systems a single *Orchestrator* is very likely to become overgrown and 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Orchestrator%20-%20SOA.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Orchestrator%20-%20SOA.png" alt="Orchestrator - SOA" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Orchestrator%20-%20SOA.png" alt="There are several orchestrators which use the same set of services." loading="lazy" width=100%/>
 </a>
 </div>
 
 \[[SAHP](<Books referenced#sahp>)\] advises for single\-purpose *Orchestrators* in [*Microservices*](<Services#microservices>): each *Orchestrator* manages one use case\. This enables fine\-grained scalability but will quickly lead to integration hell as new scenarios keep getting added to the system\. Overall, such a use of *Orchestrators* resembles the [*task layer*](<Service-Oriented Architecture (SOA)#enterprise-soa>) of [*SOA*](<Service-Oriented Architecture (SOA)>)\.
 
-## Variants by function
+## Examples
 
-*Orchestrators* may function in slightly different ways:
+An *Orchestrator* may function in one of the following ways:
+
+- An [*API Composer*](#api-composer-remote-facade-gateway-aggregation-composed-message-processor-scatter-gather-mapreduce) distributes parts of a client request to multiple services for parallel execution\.
+- A [*Process Manager*](#process-manager-orchestrator) splits a request into consecutive steps and oversees their execution\.
+- A [*Saga*](#orchestrated-saga-saga-orchestrator-saga-execution-component-transaction-script-coordinator) applies a change to multiple services in an “all or nothing” way\.
+- An [*Integration Service*](#integration-micro-service-application-service) is a full\-featured service which largely relies on help from other services\.
+- [*Front Controller*](#inexact-front-controller) describes the first service in a *Pipeline* when it receives notifications from other services to know the ongoing status of every request\.
+
+
+There are also several patterns that have other functions in addition to orchestration:
+
+- An [*API Gateway*](#api-gateway) blends an *API Composer* \(orchestrating request\) and a *Gateway* \(dealing with protocols and logging\)\.
+- An [*Event Mediator*](#event-mediator) is a *Process Manager* with *Middleware* capabilities\.
+- An [*Enterprise Service Bus*](#enterprise-service-bus-esb) is an orchestrating *Message Bus* \(multi\-protocol *Middleware*\)\.
+
 
 ### API Composer, Remote Facade, Gateway Aggregation, Composed Message Processor, Scatter\-Gather, MapReduce
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/API%20Composer.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/API%20Composer.png" alt="API Composer" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/API%20Composer.png" alt="An API Composer calls services in parallel. A Scatter/Gather or MapReduce calls shards in parallel." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -275,7 +249,7 @@ Example: Microsoft has an [article](https://learn.microsoft.com/en-us/azure/arch
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Process%20Manager.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Process%20Manager.png" alt="Process Manager" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Process%20Manager.png" alt="The orchestrator calls several services one by one." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -291,11 +265,11 @@ Example: \[[FSA](<Books referenced#fsa>)\] provides several examples\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Saga.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Saga.png" alt="Saga" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Saga.png" alt="An atomically consistent saga rolls back changes after a failed write. An eventually consistent saga retries the failed write till it succeeds." loading="lazy" width=100%/>
 </a>
 </div>
 
-*\(Orchestrated* \[[SAHP](<Books referenced#sahp>)\]*\) Saga* \[[LDDD](<Books referenced#lddd>)\], *Saga Orchestrator* \[[MP](<Books referenced#mp>)\] or [*Saga Execution Component*](https://www.cs.cornell.edu/andru/cs711/2002fa/reading/sagas.pdf) is a subtype of *Process Manager* which is specialized in *distributed transactions*\.
+*\(Orchestrated* \[[SAHP](<Books referenced#sahp>)\]*\) Saga* \[[LDDD](<Books referenced#lddd>)\], *Saga Orchestrator* \[[MP](<Books referenced#mp>)\] or [*Saga Execution Component*](https://www.cs.cornell.edu/andru/cs711/2002fa/reading/sagas.pdf) is a subtype of *Process Manager* which is specialized in *distributed transactions*\. Its name comes from epic stories woven from multiple episodes\.
 
 - An *Atomically Consistent Saga* \[[SAHP](<Books referenced#sahp>)\] \(which is the default meaning of the term\) comprises a pre\-programmed sequence of \{“do”, “undo”\} action pairs\. When it is run, it iterates through the “do” sequence till it either completes \(meaning that the transaction succeeded\) or fails\. A failed *Atomically Consistent Saga* begins iterating through its “undo” sequence to roll back the changes that were already made\. 
 - In contrast, an *Eventually Consistent Saga* \[[SAHP](<Books referenced#sahp>)\] always retries its writes till all of them succeed\.
@@ -315,7 +289,7 @@ Example: \[[SAHP](<Books referenced#sahp>)\] investigates many kinds of *Sagas* 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Integration%20Service.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Integration%20Service.png" alt="Integration Service" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Integration%20Service.png" alt="An integration service is a full-featured service that stands between the client and the remaining services of the system." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -327,25 +301,21 @@ Example: Order Service in \[[MP](<Books referenced#mp>)\] seems to fit the descr
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Front%20Controller.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Front%20Controller.png" alt="Front Controller" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Front%20Controller.png" alt="A Front Controller is the first service of a pipeline which receives status notifications from every other service and responds to the client's get status query." loading="lazy" width=100%/>
 </a>
 </div>
 
 *Front Controller* \[[SAHP](<Books referenced#sahp>) [but not](<Ambiguous patterns#front-controller>) [PEAA](<Books referenced#peaa>)\] is the name for the first \(client\-facing\) service of a [*pipeline*](<Pipeline>) in [*Choreographed Event\-Driven Architecture*](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>) when that service collects information about the status of each request it has processed and forwarded down the *pipeline\.* The status is received by listening for notifications from the downstream services and is readily available for the *Front Controller*’s clients, resembling the function of [*Query Service*](<Polyglot Persistence#query-service-front-controller-data-warehouse-data-lake-aggregate-data-product-quantum-dpq-of-data-mesh>) \([*Polyglot Persistence*](<Polyglot Persistence>)\) and [*Application Service*](#integration-micro-service-application-service)\.
 
-## Examples of composite patterns
-
-Several composite patterns involve an *Orchestrator* and are dominated by its behavior:
-
 ### [API Gateway](<Proxy#api-gateway>)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/API%20Gateway.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/API%20Gateway.png" alt="API Gateway" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/API%20Gateway.png" alt="An API Gateway both translates from the client's to the system's protocol and calls services in parallel." loading="lazy" width=100%/>
 </a>
 </div>
 
-An *API Gateway* \[[MP](<Books referenced#mp>)\] is a component that processes client requests \(and encapsulates an implementation of a client protocol\(s\)\) as a [*Gateway*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository>) \(a kind of [*Proxy*](<Proxy>)\) but also splits every client request into multiple requests to internal services as an *API Composer* or *Process Manager* \(which are *Orchestrators*\)\. It is a common pattern for backend solutions as it provides all the means to isolate the stable core of the system’s implementation from its fickle clients\. Usually a third\-party framework implements and colocates both its aspects, namely *Proxy* and *Orchestrator*, thus simplifying deployment and improving latency\.
+An *API Gateway* \[[MP](<Books referenced#mp>)\] is a component that processes client requests \(and encapsulates an implementation of a client protocol\(s\)\) as a [*Gateway*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) \(a kind of [*Proxy*](<Proxy>)\) but also splits every client request into multiple requests to internal services as an *API Composer* or *Process Manager* \(which are *Orchestrators*\)\. It is a common pattern for backend solutions as it provides all the means to isolate the stable core of the system’s implementation from its fickle clients\. Usually a third\-party framework implements and colocates both its aspects, namely *Proxy* and *Orchestrator*, thus simplifying deployment and improving latency\.
 
 Example: a thorough article from [Microsoft](https://learn.microsoft.com/en-us/azure/architecture/microservices/design/gateway)\.
 
@@ -353,7 +323,7 @@ Example: a thorough article from [Microsoft](https://learn.microsoft.com/en-us/a
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Event%20Mediator.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Event%20Mediator.png" alt="Event Mediator" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Event%20Mediator.png" alt="An event mediator calls event processors one by one." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -365,11 +335,11 @@ Example: Mediator Topology in the chapter of \[[FSA](<Books referenced#fsa>)\] o
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Enterprise%20Service%20Bus.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Enterprise%20Service%20Bus.png" alt="Enterprise Service Bus" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Enterprise%20Service%20Bus.png" alt="An Enterprise Service Bus is between the fragmented task and entity layers of Service-Oriented Architecture. It mediates all calls and messages between the system components." loading="lazy" width=100%/>
 </a>
 </div>
 
-[*Enterprise Service Bus*](https://www.confluent.io/learn/enterprise-service-bus/) \(*ESB*\) \[[FSA](<Books referenced#fsa>)\] is an overgrown *Event Mediator* that incorporates lots of [*cross\-cutting concerns*](https://en.wikipedia.org/wiki/Cross-cutting_concern), including protocol translation for which it utilizes at least one [*Adapter*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository>) per service\. The combination of a central role in organizations and its complexity was among the main reasons for the demise of [*Enterprise Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)#enterprise-soa>)\.
+[*Enterprise Service Bus*](https://www.confluent.io/learn/enterprise-service-bus/) \(*ESB*\) \[[FSA](<Books referenced#fsa>)\] is an overgrown [*Event Mediator*](#event-mediator) that incorporates lots of [*cross\-cutting concerns*](https://en.wikipedia.org/wiki/Cross-cutting_concern), including protocol translation for which it utilizes at least one [*Adapter*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) per service \(as a [*Message Bus*](<Middleware#message-bus>) does\)\. The combination of a central role in organizations and its complexity was among the main reasons for the demise of [*Enterprise Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)#enterprise-soa>)\.
 
 Example: Orchestration\-Driven Service\-Oriented Architecture in \[[FSA](<Books referenced#fsa>)\], [how it is born](http://memeagora.blogspot.com/2009/01/tactics-vs-strategy-soa-tarpit-of.html) and [how it dies](http://memeagora.blogspot.com/2009/03/triumph-of-hope-over-reason-soa-tarpit.html) by Neal Ford\.
 
@@ -388,7 +358,7 @@ There is [one way to counter the first point and more than one to solve the seco
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Orchestrator%20to%20Layered%20Services.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Orchestrator%20to%20Layered%20Services.png" alt="Orchestrator to Layered Services" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Orchestrator%20to%20Layered%20Services.png" alt="An orchestrator is subdivided into subdomain components which become the application layers of respective services." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -397,7 +367,7 @@ There is [one way to counter the first point and more than one to solve the seco
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Orchestrator%20to%20Backends%20for%20Frontends.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Orchestrator%20to%20Backends%20for%20Frontends.png" alt="Orchestrator to Backends for Frontends" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Orchestrator%20to%20Backends%20for%20Frontends.png" alt="An orchestrator is subdivided into Backends for Frontends." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -406,7 +376,7 @@ There is [one way to counter the first point and more than one to solve the seco
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Orchestrator%20add%20Orchestrator.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Orchestrator%20add%20Orchestrator.png" alt="Orchestrator add Orchestrator" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Orchestrator%20add%20Orchestrator.png" alt="An orchestrator is subdivided into a pair of simple and complex orchestrators." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -415,7 +385,7 @@ There is [one way to counter the first point and more than one to solve the seco
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Orchestrator%20to%20Hierarchy.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Orchestrator%20to%20Hierarchy.png" alt="Orchestrator to Hierarchy" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Orchestrator%20to%20Hierarchy.png" alt="An orchestrator is subdivided into a hierarchy." loading="lazy" width=100%/>
 </a>
 </div>
 

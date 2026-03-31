@@ -4,7 +4,7 @@ In my practice, a product’s architecture changes over its lifetime\. For a R&D
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-1.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-1.png" alt="Lifecycle-1" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-1.png" alt="A diagram of a monolith." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -14,7 +14,7 @@ A project in an unknown domain starts humble and small, likely as a proof of con
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-2.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-2.png" alt="Lifecycle-2" loading="lazy" width=89%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-2.png" alt="Diagrams of Layers and Hexagonal Architecture." loading="lazy" width=78%/>
 </a>
 </div>
 
@@ -24,17 +24,17 @@ When you have the thing working, you may start reflecting on the rules and the c
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-3.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-3.png" alt="Lifecycle-3" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-3.png" alt="Diagrams of Layered Services, Orchestrated Services, and Top-Down Hierarchy." loading="lazy" width=100%/>
 </a>
 </div>
 
-As you acquire domain experience, you start discerning subdomains \(or *bounded contexts* \[[DDD](<Books referenced#ddd>)\]\) and isolating them to reduce the [complexity](<Modules and complexity>) of your code\. The layered structure turns into a system of subdomain\-dedicated components: [modules](<Services#synchronous-modules-modular-monolith-modulith>), [services](<Services#distributed-services-service-based-architecture-space-based-architecture-microservices>), [device drivers](<Services#inexact-device-drivers>) – whatever you used to name them throughout your career\. The actual architecture follows the structure of the domain, with [*Layered Services*](<Layered Services>), [*Orchestrated Services*](<Orchestrator>), and [*Top\-Down Hierarchy*](<Hierarchy#top-down-hierarchy-orchestrator-of-orchestrators-presentation-abstraction-control-pac-hierarchical-model-view-controller-hmvc>) among common examples\. The fragmentation of the system enables development by multiple teams with diverse technologies and styles, reduces ripple effect of changes, and helps testability\. However, use cases for the system as a whole become harder to understand and fix – if only because they traverse the parts of the code owned by multiple teams – which is not extremely bad given you have enough humanpower to do the work\.
+As you acquire domain experience, you start discerning subdomains \(or *bounded contexts* \[[DDD](<Books referenced#ddd>)\]\) and isolating them to reduce the [complexity](<Modules and complexity>) of your code\. The layered structure turns into a system of subdomain\-dedicated components: [modules](<Services#synchronous-modules-modular-monolith-modulith>), [services](<Services#distributed-services-service-based-architecture-space-based-architecture-microservices>), [device drivers](<Services#inexact-device-drivers-pedestal>) – whatever you used to name them throughout your career\. The actual architecture follows the structure of the domain, with [*Layered Services*](<Layered Services>), [*Orchestrated Services*](<Orchestrator>), and [*Top\-Down Hierarchy*](<Hierarchy#top-down-hierarchy-orchestrator-of-orchestrators-presentation-abstraction-control-pac-hierarchical-model-view-controller-hmvc>) among common examples\. The fragmentation of the system enables development by multiple teams with diverse technologies and styles, reduces ripple effect of changes, and helps testability\. However, use cases for the system as a whole become harder to understand and fix – if only because they traverse the parts of the code owned by multiple teams – which is not extremely bad given you have enough humanpower to do the work\.
 
 ### Adulthood \(production\) – ad\-hoc composition
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-4.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-4.png" alt="Lifecycle-4" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-4.png" alt="Layered Services evolve into a pragmatic architecture where the application layers of some services are merged while the domain layer of another service is subdivided." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -44,7 +44,7 @@ As the product enters the market, its development tends to slow down with more a
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-5.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-5.png" alt="Lifecycle-5" loading="lazy" width=54%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-5.png" alt="A diagram of Layers with multiple databases." loading="lazy" width=54%/>
 </a>
 </div>
 
@@ -54,7 +54,7 @@ When active development ceases, you lose even more people and funding as you dri
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-6.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-6.png" alt="Lifecycle-6" loading="lazy" width=55%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-6.png" alt="A diagram of a monolith with multiple databases." loading="lazy" width=55%/>
 </a>
 </div>
 

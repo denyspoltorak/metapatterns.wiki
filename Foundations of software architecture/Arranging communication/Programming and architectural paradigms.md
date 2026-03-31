@@ -29,7 +29,7 @@ Adding *control* to the blend is more subtle, but no less crucial than the encap
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Paradigms%20-%20Object-oriented.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Paradigms%20-%20Object-oriented.png" alt="Paradigms - Object-oriented" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Paradigms%20-%20Object-oriented.png" alt="A diagram of an object-oriented system built through composition." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -37,7 +37,7 @@ The ability to address complex domains by reducing the whole to self\-contained 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Paradigms%20-%20Object-oriented%20-%20Variants.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Paradigms%20-%20Object-oriented%20-%20Variants.png" alt="Paradigms - Object-oriented - Variants" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Paradigms%20-%20Object-oriented%20-%20Variants.png" alt="Diagrams of: Microservices, Orchestrated Services, and Service-Oriented Architecture." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -47,7 +47,7 @@ Sometimes you don’t need that level of fine\-tuning for the behavior of the sy
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Paradigms%20-%20Functional.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Paradigms%20-%20Functional.png" alt="Paradigms - Functional" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Paradigms%20-%20Functional.png" alt="A diagram of a pipeline with components implementing steps of data processing." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -57,7 +57,7 @@ In distributed systems the functional paradigm is disguised as [*Choreographed E
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Paradigms%20-%20Functional%20-%20Variants.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Paradigms%20-%20Functional%20-%20Variants.png" alt="Paradigms - Functional - Variants" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Paradigms%20-%20Functional%20-%20Variants.png" alt="Diagrams of Event-Driven Architecture and Data Mesh." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -67,7 +67,7 @@ The final approach is integration through data\. There are cases where the domai
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Paradigms%20-%20Data-centric.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Paradigms%20-%20Data-centric.png" alt="Paradigms - Data-centric" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Paradigms%20-%20Data-centric.png" alt="A diagram of a procedural system where logic and data make independent hierarchies." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -75,7 +75,7 @@ In the data\-centric paradigm *logic* and *data* are structured independently\. 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Paradigms%20-%20Data-centric%20-%20Notifications.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Paradigms%20-%20Data-centric%20-%20Notifications.png" alt="Paradigms - Data-centric - Notifications" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Paradigms%20-%20Data-centric%20-%20Notifications.png" alt="Components of a data-centric system rely on data change notifications." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -83,7 +83,7 @@ The data\-centric approach works well for moderately\-sized projects with a stab
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Paradigms%20-%20Data-centric%20-%20Variants.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Paradigms%20-%20Data-centric%20-%20Variants.png" alt="Paradigms - Data-centric - Variants" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Paradigms%20-%20Data-centric%20-%20Variants.png" alt="Diagrams for Services with a shared database and Space-Based Architecture." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -92,7 +92,7 @@ The data\-centric approach works well for moderately\-sized projects with a stab
 The three programming paradigms tend to collaborate:
 
 - An ordinary class is object\-oriented on the outside but procedural inside: each of its methods can access any of its private data members\. Moreover, code inside methods may chain function calls, locally applying the functional paradigm\.
-- [*Cell\-Based Architecture*](<Hierarchy#in-depth-hierarchy-cell-based-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services>) tends to use [*choreography*](<Choreography>) \(pub/sub\) between [*Cells*](<Hexagonal Architecture#examples--cell>) and [*orchestration*](<Orchestration>) or communication via a [*shared database*](<Shared data>) inside them \[[DEDS](<Books referenced#deds>)\]\.
+- [*Cell\-Based Architecture*](<Hierarchy#in-depth-hierarchy-cell-based-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services>) tends to use [*choreography*](<Choreography>) \(pub/sub\) between [*Cells*](<Hexagonal Architecture#cell-cluster-domain>) and [*orchestration*](<Orchestration>) or communication via a [*shared database*](<Shared data>) inside them \[[DEDS](<Books referenced#deds>)\]\.
 - A system of [*Services*](<Services>) \(or [*Space\-Based Architecture*](<Sandwich#space-based-architecture>)\) may be integrated through both [*Orchestrator*](<Orchestrator>) and [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) \(or *processing grid* and [*data grid*](<Shared Repository#data-grid-of-space-based-architecture-sba-replicated-cache-distributed-cache>), respectively\), see [*Sandwich*](<Sandwich>)\.
 
 
@@ -115,9 +115,9 @@ Some of the combinations look impossible or impractical, others are narrowly spe
 
 We have deconstructed the most common programming paradigms into their driving forces and shown how those forces shape distributed architectures:
 
-- An object\-oriented system relies on hierarchical decomposition of a complex domain, just like *SOA* and *Orchestrated \(Micro\-\)Services* do\.
-- Functional programming streams data through a sequence of transformations, which is the idea behind *Choreographed Event\-Driven Architecture* and *Data Mesh*\.
-- Procedural style lets any piece of logic access the entire project’s data, resembling *Space\-Based Architecture* and *Services with a Shared Database*\.
+- An object\-oriented system relies on hierarchical decomposition of a complex domain, just like [*SOA*](<Service-Oriented Architecture (SOA)>) and [*Orchestrated*](<Orchestrator>) *\(*[*Micro*](<Services#microservices>)*\-\)*[*Services*](<Services>) do\.
+- Functional programming streams data through a sequence of transformations, which is the idea behind [*Choreographed Event\-Driven Architecture*](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>) and [*Data Mesh*](<Pipeline#data-mesh>)\.
+- Procedural style lets any piece of logic access the entire project’s data, resembling [*Space\-Based Architecture*](<Sandwich#space-based-architecture>) and [*Services*](<Services>) *with a* [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>)\.
 
 
 Now let’s examine each of these approaches in depth:
