@@ -159,7 +159,7 @@ First you separate the high\-level logic from low\-level implementation details\
 
 | *Benefits* | *Drawbacks* |
 | --- | --- |
-| Structured code | Lost opportunities for optimization |
+| Structured code | Lost opportunities for interlayer optimization |
 | Two or three teams |  |
 
 ### Asynchronous layers
@@ -168,7 +168,7 @@ For the next step you may decide to take will be to isolate the layers’ execut
 
 | *Benefits* | *Drawbacks* |
 | --- | --- |
-| Structured code | No opportunities for optimization |
+| Structured code | No opportunities for interlayer optimization |
 | Two or three teams | Some troubles with debugging |
 | The layers may differ in latency |  |
 
@@ -178,7 +178,7 @@ Next, you may run each layer in a separate process\. You have to devise an effic
 
 | *Benefits* | *Drawbacks* |
 | --- | --- |
-| Structured code | No opportunities for optimization |
+| Structured code | No opportunities for interlayer optimization |
 | Two or three teams | Troublesome debugging |
 | The layers may differ in latency | Some performance penalty |
 | The layers may differ in technologies | Error recovery must be addressed |
@@ -193,7 +193,7 @@ Finally, you may separate the hardware which the processes run on – going all 
 
 | *Benefits* | *Drawbacks* |
 | --- | --- |
-| Structured code | No opportunities for optimization |
+| Structured code | No opportunities for interlayer optimization |
 | Two or three teams | Even worse debugging |
 | The layers may differ in latency | Definite performance penalty |
 | The layers may differ in technologies | Error recovery must be addressed |
@@ -231,7 +231,7 @@ As an *interface* represents the system to its clients, it is a kind of [*Proxy*
 
 When a system interacts with a human, it exposes another kind of *interface* – [*Human\-Machine Interface* \(*HMI*\) or *User Interface* \(*UI*\)](<Proxy#user-interface-presentation-layer-separated-presentation-command-line-interface-cli-graphical-user-interface-gui-frontend-human-machine-interface-hmi-man-machine-interface-mmi-operator-interface>)\. The basics of its action are similar to the case of software\-to\-software interaction described above save that humans prefer visual or textual information instead of a highly structured Internet protocol\.
 
-Another, less common kind of interface is called *Service Provider Interface* \(*SPI*\)\. It is declared by a system that relies on an external component and is implemented by that component’s authors to make it pluggable into the system\. *SPI*s are in use by [*Plugins*](<Plugins>) and [*Microkernel*](<Microkernel>) topologies, with device drivers being the best known example of pluggable components\.
+Another, less common kind of interface is called *Service Provider Interface* \(*SPI*\)\. It is declared by a system that relies on an external component and is implemented by that component’s authors to make it pluggable into the system\. *SPI*s are in use by [*Plugins*](<Plugins>) and [*Microkernel*](<Microkernel>) architectures, with device drivers being the best known example of pluggable components\.
 
 Other kinds of *Proxies* adapt a system to foreign interfaces:
 

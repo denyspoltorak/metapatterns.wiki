@@ -20,5 +20,5 @@ Please feel free to skip \(through\) it as you probably know most of them quite 
   - [Shared data](<Shared data>)
   - [Comparison of communication styles](<Comparison of communication styles>)
 
-| \<\< [Metapatterns](<Metapatterns>) | ^ [Home](<Home>) ^ | [Modules and complexity](<Modules and complexity>) \>\> |
+| \<\< [System topologies](<System topologies>) | ^ [Home](<Home>) ^ | [Modules and complexity](<Modules and complexity>) \>\> |
 | --- | --- | --- |

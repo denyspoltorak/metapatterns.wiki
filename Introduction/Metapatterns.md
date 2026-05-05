@@ -22,7 +22,7 @@ Architectural patterns are important by [definition](https://martinfowler.com/ar
 
 Any given system has an internal structure\. When its developers talk about *architectural style* \[[POSA1](<Books referenced#posa1>)\] or draw structural diagrams that usually boils down to a composition of two or three well\-known architectural patterns\. Choosing architectural patterns as the subject of our study lets us feed on a large body of books and articles that describe similar designs over and over again\. Moreover, as soon as a system no longer follows the latest fashions, it is widely advertised as a novelty \(or its designers are labeled as old\-fashioned and shortsighted\), thus we may expect to have heard of nearly all of the architectures which are used in practice\. Point 3 \(*completeness*\) – we have more than enough examples to analyze\.
 
-To organize a set of patterns we rely on the concept of
+To organize a set of patterns we rely on the concept of design space\.
 
 ## Design space
 
@@ -42,12 +42,12 @@ Our set of architectural patterns is still not known to be complete, is not smal
 
 Inventing a generic coordinate system to fit any pattern’s representation, from [*Iterator*](https://refactoring.guru/design-patterns/iterator) to [*Half\-Sync/Half\-Async*](<Monolith#inexact-half-synchalf-async-coroutines-or-fibers>), may be too hard, but we surely can find something for architectural patterns, as all of them share the scope, namely the system as a whole\. Which dimensions an implementation of a system would usually be plotted along?
 
-1.  *Abstractness* – there are high\-level [use cases](<Layers#application-use-cases-or-integration>) and low\-level details\. A single highly abstract operation unrolls into many lower\-level ones: Python scripts run on top of a C runtime and assembly drivers; orchestrators call API methods of services, which themselves run SQL queries towards their databases which are full of low\-level computations and disk operations\.
+1.  *Abstractness* – there are high\-level use cases and low\-level details\. A single highly abstract operation unrolls into many lower\-level ones: Python scripts run on top of a C runtime and assembly drivers; orchestrators call API methods of services, which themselves run SQL queries towards their databases which are full of low\-level computations and disk operations\.
 2.  *Subdomain* – any complex system manages multiple subdomains\. An OS needs to deal with a variety of peripheral devices and protocols: a video card driver has very little resemblance to an HDD driver or to the TCP/IP stack\. An enterprise has multiple departments, each operating a software that fits its needs\.
 3.  *Sharding* – if several instances of a module are deployed, and that fact is an integral part of the architecture, we should represent the multiple instances on our structural diagram\.
 
 
-We’ll draw the abstractness axis vertically with higher\-level modules positioned towards the upper side of the diagram, the subdomain axis horizontally, and sharding diagonally\. Here is an \(arbitrary\) example of such a diagram:
+We’ll draw the abstractness axis vertically with higher\-level components positioned towards the upper side of the diagram, the subdomain axis horizontally, and sharding diagonally\. Here is an \(arbitrary\) example of such a diagram:
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/CQRS%20with%20notes.png">
@@ -61,9 +61,9 @@ We’ll draw the abstractness axis vertically with higher\-level modules positio
 
 ## Map and reduce
 
-Now that we have the generic coordinates which seem to fit any architectural pattern, we can start mapping our set of architectural patterns into that coordinate system – the process of reducing the multidimensional design space to the few dimensions of structural diagrams which we were looking for\. Then, after filtering out minor details, our hundred or so of published patterns should yield a score of clusters of geometrically equivalent diagrams – just because there are very few simple systems that one can draw on a plane before repeating oneself\. Each of the clusters will represent an *architectural metapattern* – a generalization of architectural patterns of similar structure and function\.
+Now that we have the generic coordinates which seem to fit any architectural pattern, we can start mapping our set of architectural patterns into that coordinate system – the process of reducing the multidimensional design space to the few dimensions of structural diagrams which we were looking for\. Then, after filtering out minor details, our hundred or so of published patterns should yield a score of [*topologies*](<System topologies>) – clusters of geometrically equivalent diagrams – just because there are very few simple systems that one can draw on a plane before repeating oneself\. Each topology will represent an *architectural metapattern* – a generalization of architectural patterns of similar structure and function\.
 
-Let’s return for a second to our requirements for classifying a set of patterns\. The importance \(point 1\) of architectural patterns was proved before\. The reasonable size of the resulting classification \(point 2\) is granted by the existence of only a few simple 2D or 3D shapes \(metapatterns\)\. The completeness of the analysis \(point 3\) comes from, on one hand, the geometrical approach which makes any blank spaces \(possible geometries with no known patterns\) obvious, and on the other – from the large sample of architectural patterns which we are classifying\.
+Let’s return for a second to our requirements for classifying a set of patterns\. The importance \(point 1\) of architectural patterns was proved before\. The reasonable size of the resulting classification \(point 2\) is granted by the existence of only a few simple 2D or 3D shapes \(topologies\)\. The completeness of the analysis \(point 3\) comes from, on one hand, the geometrical approach which makes any blank spaces \(possible geometries with no known patterns\) obvious, and on the other – from the large sample of architectural patterns which we are classifying\.
 
 Godspeed\!
 
@@ -94,16 +94,16 @@ My idea of grouping patterns by structure seems to have backfired – we got thr
 
 Notwithstanding, each of the patterns we found is a part of a distinct cluster:
 
-- [*Middleware*](<Middleware>) is also known as *\(Message\) Broker* \[[POSA1](<Books referenced#posa1>), [POSA4](<Books referenced#posa4>), [EIP](<Books referenced#eip>), [MP](<Books referenced#mp>)\] and is an integral part of [*Message Bus*](<Middleware#message-bus>) \[[EIP](<Books referenced#eip>)\], [*Service Mesh*](<Middleware#service-mesh>) \[[FSA](<Books referenced#fsa>)\], [*Event Mediator*](<Middleware#event-mediator>) \[[FSA](<Books referenced#fsa>)\], [*Enterprise Service Bus*](<Middleware#enterprise-service-bus-esb>) \[[FSA](<Books referenced#fsa>)\] and [*Space\-Based Architecture*](<Sandwich#space-based-architecture>) \[[SAP](<Books referenced#sap>), [FSA](<Books referenced#fsa>)\]\.
+- [*Middleware*](<Middleware>) is also known as *\(Message\) Broker* \[[POSA1](<Books referenced#posa1>), [POSA4](<Books referenced#posa4>), [EIP](<Books referenced#eip>), [MP](<Books referenced#mp>)\] and is an integral part of [*Message Bus*](<Middleware#message-bus>) \[[EIP](<Books referenced#eip>)\], [*Service Mesh*](<Middleware#service-mesh>) \[[FSA](<Books referenced#fsa>)\], [*Event Mediator*](<Middleware#event-mediator>) \[[FSA](<Books referenced#fsa>)\], [*Enterprise Service Bus*](<Middleware#enterprise-service-bus-esb>) \[[FSA](<Books referenced#fsa>)\], and [*Space\-Based Architecture*](<Sandwich#space-based-architecture>) \[[SAP](<Books referenced#sap>), [FSA](<Books referenced#fsa>)\]\.
 - *Shared Database* is a kind of [*Shared Repository*](<Shared Repository>) \[[POSA4](<Books referenced#posa4>)\] \([*Shared Memory*](<Shared Repository#shared-memory>), [*Shared File System*](<Shared Repository#shared-file-system>)\), and the foundation for [*Blackboard*](<Shared Repository#blackboard>) \[[POSA1](<Books referenced#posa1>), [POSA4](<Books referenced#posa4>)\], [*Space\-Based Architecture*](<Sandwich#space-based-architecture>) \[[SAP](<Books referenced#sap>), [FSA](<Books referenced#fsa>)\], and [*Service\-Based Architecture*](<Sandwich#service-based-architecture>) \[[FSA](<Books referenced#fsa>)\]\.
 - *Model\-View\-Controller* \[[POSA1](<Books referenced#posa1>), [POSA4](<Books referenced#posa4>)\] is a special kind of [*Hexagonal Architecture*](<Hexagonal Architecture>) \(aka [*Ports and Adapters*](<Hexagonal Architecture#ports-and-adapters-hexagonal-architecture>), [*Onion Architecture* and *Clean Architecture*](<Hexagonal Architecture#ddd-style-hexagonal-architecture-onion-architecture-clean-architecture>)\) which itself is derived from [*Plugins*](<Plugins>) \[[PEAA](<Books referenced#peaa>)\] \(*Addons*, *Plug\-In Architecture* \[[FSA](<Books referenced#fsa>)\], or the [misnomer](<Ambiguous patterns#microkernel>) *Microkernel Architecture* \[[SAP](<Books referenced#sap>), [FSA](<Books referenced#fsa>)\]\)\.
 
 
-Our touching on a single geometry of structural diagrams revealed a web of 20 or so pattern names that spreads all around\. With such a pace there is a hope of exploring the whole fabric which is known as *pattern language* \[[GoF](<Books referenced#gof>), [POSA1](<Books referenced#posa1>), [POSA2](<Books referenced#posa2>), [POSA5](<Books referenced#posa5>)\]\.
+Our touching on a single topology revealed a web of 20 or so pattern names that spreads all around\. With such a pace there is a hope of exploring the whole fabric which is known as *pattern language* \[[GoF](<Books referenced#gof>), [POSA1](<Books referenced#posa1>), [POSA2](<Books referenced#posa2>), [POSA5](<Books referenced#posa5>)\]\.
 
 There are three lessons to learn:
 
-- The distribution of business logic is a crucial aspect of structural diagrams\.
+- The distribution of business logic is a crucial aspect of topologies\.
 - Metapatterns are interrelated in multiple ways, forming a pattern language\.
 - Each metapattern includes several well\-established patterns\.
 
@@ -112,5 +112,5 @@ There are three lessons to learn:
 
 Chemistry has the [periodic table](https://en.wikipedia.org/wiki/Periodic_table)\. Biology has the [tree of life](https://en.wikipedia.org/wiki/Tree_of_life_(biology))\. This book strives towards building something of that kind for software and systems architecture\. You can say “That makes no sense\! Chemistry and biology are empirical sciences while software architecture isn’t\!” Is it?
 
-| \<\< [About this book](<About this book>) | ^ [Introduction](<Introduction>) ^ | [Foundations of software architecture](<Foundations of software architecture>) \>\> |
+| \<\< [About this book](<About this book>) | ^ [Introduction](<Introduction>) ^ | [System topologies](<System topologies>) \>\> |
 | --- | --- | --- |
