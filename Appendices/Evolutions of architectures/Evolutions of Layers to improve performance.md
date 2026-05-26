@@ -1,6 +1,6 @@
 There are several ways to improve the performance of a [*layered system*](<Layers>)\. One we have [already discussed](<Evolutions of Shards that share data#use-space-based-architecture>) for [*Shards*](<Shards>):
 
-- [*Space\-Based Architecture*](<Mesh#space-based-architecture>) co\-locates the database and business logic and scales both dynamically\.
+- [*Space\-Based Architecture*](<Mesh#space-based-architecture>) co\-locates the data store and business logic and scales both dynamically\.
 
 
 <div align="center">
@@ -9,11 +9,11 @@ There are several ways to improve the performance of a [*layered system*](<Layer
 </a>
 </div>
 
-Others are new here and thus deserve more attention:
+Others are new and thus deserve more attention:
 
 - Merging several layers improves latency by eliminating the communication overhead\.
 - Scaling some of the layers may improve throughput but degrade latency\.
-- [*Polyglot Persistence*](<Polyglot Persistence>) is the name for using multiple specialized databases\.
+- [*Polyglot Persistence*](<Polyglot Persistence>) is the name for using multiple specialized data stores\.
 
 
 ## Merge several layers
@@ -24,11 +24,11 @@ Others are new here and thus deserve more attention:
 </a>
 </div>
 
-<ins>Patterns</ins>: [Layers](<Layers>) or [Monolith](<Monolith>)
+<ins>Patterns</ins>: [Layers](<Layers>) or [Monolith](<Monolith>)\.
 
 <ins>Goal</ins>: improve performance\.
 
-<ins>Prerequisite</ins>: the layers share programming language, hardware setup and qualities\.
+<ins>Prerequisite</ins>: the layers share programming language, hardware setup, and qualities\.
 
 If your system’s development [is finished](<Architecture and product life cycle#death-the-ultimate-release--monolith>) \(no changes are expected\) and you really need that extra 5% performance improvement, then you can try merging everything back into a *Monolith* or a [*3\-Tier*](<Layers#three-tier-architecture>) system \(front, back, data\)\.
 
@@ -99,7 +99,7 @@ Multiple instances or layers can be created, with their number and deployment [v
 
 If you have separated *commands* \(write requests\) from *queries* \(read requests\), you can serve the queries with [read\-only replicas](<Polyglot Persistence#read-only-replicas>) of the database while the main database is reserved for the commands\.
 
-If your types of data or data processing algorithms vary, you may deploy several [specialized databases](<Polyglot Persistence#specialized-databases>), each matching a subset of your needs\. That lets you achieve the best performance in widely diverging cases\.
+If your types of data or data processing algorithms vary, you may deploy several [specialized databases](<Polyglot Persistence#specialized-databases>), each matching some of your needs\. That lets you achieve the best performance in a wide range of cases\.
 
 <ins>Pros</ins>: 
 
@@ -111,12 +111,12 @@ If your types of data or data processing algorithms vary, you may deploy several
 <ins>Cons</ins>: 
 
 - Someone will need to learn and administer all those databases\.
-- Keeping the databases consistent takes effort and the replication delay may negatively affect UX\.
+- Keeping the databases consistent takes effort and the replication delay may negatively affect the UX\.
 
 
 <ins>Further steps</ins>:
 
-- Serve read and write requests with different backends according to [*Command\-Query Responsibility Segregation \(CQRS\)*](<Layered Services#command-query-responsibility-segregation-cqrs>)\.
+- Serve the read and write requests with different backends in accordance with [*Command\-Query Responsibility Segregation \(CQRS\)*](<Layered Services#command-query-responsibility-segregation-cqrs>)\.
 - Separate the backend into [*services*](<Services>) which match the already separated databases\.
 
 

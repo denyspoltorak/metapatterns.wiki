@@ -68,7 +68,7 @@
 
 [Blackboard System](<Sandwich#blackboard-system>)
 
-[Bottom\-Up Hierarchy](<Hierarchy#bottom-up-hierarchy-bus-of-buses-network-of-networks>)
+[Bottom\-Up Hierarchy](<Hierarchy#bottom-up-hierarchy-bus-of-buses-network-of-networks-hierarchical-middleware>)
 
 [Boundary\-Control\-Entity](<Layers#entity-control-boundary-ecb-entity-boundary-control-ebc-boundary-control-entity-bce>) \(BCE\)
 
@@ -76,7 +76,7 @@
 
 [Broker Topology Event\-Driven Architecture](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>)
 
-[Bus of Buses](<Hierarchy#bottom-up-hierarchy-bus-of-buses-network-of-networks>)
+[Bus of Buses](<Hierarchy#bottom-up-hierarchy-bus-of-buses-network-of-networks-hierarchical-middleware>)
 
 [Cache](<Proxy#response-cache-read-through-cache-write-through-cache-write-behind-cache-cache-caching-layer-distributed-cache-replicated-cache>) \(read\-through\) 
 
@@ -382,7 +382,7 @@
 
 [Nearline System](<Pipeline#stream-processing-nearline-system>)
 
-[Network of Networks](<Hierarchy#bottom-up-hierarchy-bus-of-buses-network-of-networks>)
+[Network of Networks](<Hierarchy#bottom-up-hierarchy-bus-of-buses-network-of-networks-hierarchical-middleware>)
 
 [N\-Tier Architecture](<Layers>)
 

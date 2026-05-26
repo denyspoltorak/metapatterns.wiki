@@ -1,12 +1,12 @@
-As architectural patterns are usually technology\-independent, they must mostly be shaped by the foundational principles of software engineering\. And because the same principles are likely at work at every level of a software system, we may expect similar structures to appear on many levels of software, given similar circumstances – which is not always attainable, for the system\-wide scope \(which means that there are multiple clients and libraries\) and distributed nature \(which deals with faults of individual components\) of many patterns of system architecture don’t have direct counterparts in smaller single\-process software\. Thus we expect to observe a fractal nature for the more generic patterns while narrowly specialized ones are present at only one or two scopes of software design\.
+As architectural patterns are generally technology\-independent, they must mostly be shaped by the foundational principles of software engineering\. And because the same principles are likely at work at every level of a software system, we may expect similar structures to appear on many levels of software, given similar circumstances – which are not always attainable, for the system\-wide scope \(which means that there are multiple clients and libraries\) and distributed nature \(which deals with faults of individual components\) of many patterns of systems architecture don’t have direct counterparts in smaller single\-process software\. Thus we expect to observe the fractal nature for the more generic patterns while narrowly specialized ones are present at only one or two scopes of software design\.
 
-Another thought to consider is that it’s not in human nature to invent something new – we are much more adept in imitating and combining whatever we see around us\. That is why it’s so hard to find a genuine xenopsychology in literature or movies – to the extent that the eponymous Alien is just an overgrown [parasitoid wasp](https://en.wikipedia.org/wiki/Parasitoid_wasp)\. Hence there is another pathway to pursue – identifying the patterns which we know from software engineering in the world around us, as the authors of \[[POSA2](<Books referenced#posa2>)\] did decades ago\.
+Another thought to consider is that it’s not in human nature to invent something entirely new – we are much more adept in imitating and combining whatever we see around us\. That is why it’s so hard to find a genuine xenopsychology in literature or movies – to the extent that the eponymous Alien is just an overgrown [parasitoid wasp](https://en.wikipedia.org/wiki/Parasitoid_wasp)\. Hence there is another pathway to pursue – identifying the patterns which we know from software engineering in the world around us, as the authors of \[[POSA2](<Books referenced#posa2>)\] did decades ago\.
 
 Let’s go\!
 
 ## [Basic metapatterns](<Basic metapatterns>)
 
-The [basic patterns](<Basic metapatterns>) lay the foundation for any system by paving ways to *divide* it into components to *conquer* its [complexity](<Modules and complexity>)\. We are going to observe them all around:
+The [basic topologies](<Basic metapatterns>) lay the foundation for any system by paving ways to *divide* it into components to *conquer* its [complexity](<Modules and complexity>)\. We are going to observe them everywhere around us:
 
 ### [Monolith](<Monolith>)
 
@@ -16,14 +16,14 @@ The [basic patterns](<Basic metapatterns>) lay the foundation for any system by 
 </a>
 </div>
 
-[*Monolith*](<Monolith>) means encapsulation – we use the thing without looking inside:
+[*Monolith*](<Monolith>) stands for encapsulation – we use the thing without looking inside:
 
 - You interact with your dog \(or your smartphone\) through their interface without thinking of their internals\.
 - A function exposes its name, arguments and, probably, some comments\. The implementation is hidden from its users\.
-- An object has a list of public methods\.
+- An object has a set of public methods\.
 - A module or a library exports several functions for use by its clients\.
 - A program is configured through its command line parameters and managed through its [CLI](https://en.wikipedia.org/wiki/Command-line_interface)\. We don’t care how the Linux utilities \(e\.g\. *top* or *cat*\) work – we just run them\.
-- A whole distributed system may be hidden behind a web page in your browser – and you never imagine its complexity unless you have worked on something of a kind\.
+- A whole distributed system may be [hidden behind](https://comic.browserling.com/full-stack.png) a web page in your browser – and you never imagine its complexity unless you have worked on something of a kind\.
 
 
 ### [Shards](<Shards>)
@@ -38,10 +38,10 @@ The [basic patterns](<Basic metapatterns>) lay the foundation for any system by 
 
 - A company employs many programmers to accelerate development of its projects\.
 - Carrying two mobile phones from different operators fits this pattern as well\.
-- This is how they make modern processors more powerful: by adding more cores, not by running them faster\.
+- This is how they make modern processors more powerful: by adding more cores, not by clocking them faster\.
 - Objects in OOP are the perfect example of having multiple instances that vary in their data\.
 - Running several shells in Linux is a kind of sharding\.
-- A client application of a multi\-user online game is a shard\.
+- A client application of a multi\-user online game is a shard as well\.
 
 
 ### [Layers](<Layers>)
@@ -70,12 +70,12 @@ The [basic patterns](<Basic metapatterns>) lay the foundation for any system by 
 
 [*Services*](<Services>) boil down to composition and [separation of concerns](https://en.wikipedia.org/wiki/Separation_of_concerns):
 
-- We have legs, arms, and other specialized members\.
-- A gadget contains specialized chips for activities it supports\.
-- \[[GoF](<Books referenced#gof>)\] advocates for an object to incorporate smaller objects \(composition over inheritance\)\.
+- We have legs, arms, and other narrowly specialized members\.
+- A gadget contains specialized chips for the activities which it supports\.
+- \[[GoF](<Books referenced#gof>)\] advocates for an object to incorporate smaller, specialized objects \(*composition over inheritance*\)\.
 - Applications often delegate parts of their logic to specialized modules or libraries\.
 - An OS dedicates a driver for each piece of hardware installed\. Moreover, it provides many tools to its users – instead of tackling all the user needs within the kernel\.
-- \[[DDD](<Books referenced#ddd>)\] describes the way to subdivide a large system into loosely coupled components\.
+- \[[DDD](<Books referenced#ddd>)\] describes the way to subdivide a large system into \(hopefully\) loosely coupled components\.
 
 
 ### [Pipeline](<Pipeline>)
@@ -90,15 +90,15 @@ The [basic patterns](<Basic metapatterns>) lay the foundation for any system by 
 
 - The pattern got its name from real\-world plumbing\.
 - You’ll see similar arrangements in [cellular metabolism](https://en.wikipedia.org/wiki/Metabolism)\.
-- It is the basis for [functional programming](<Programming and architectural paradigms#functional-decentralized-streaming-paradigm--choreography>)\.
-- Linux command line tools are often skillfully composed into pipelines\.
+- It is the foundation of [functional programming](<Programming and architectural paradigms#functional-decentralized-streaming-paradigm--choreography>)\.
+- Linux command line tools are often skillfully chained into pipelines\.
 - Hardware is full of pipelines: from [CPU](https://en.wikipedia.org/wiki/Instruction_pipelining) and [GPU](https://en.wikipedia.org/wiki/Graphics_pipeline) to audio and video processing\.
 - Finally, a UI wizard passes its users through a series of screens\.
 
 
 ## [Extension metapatterns](<Extension metapatterns>)
 
-An [extension pattern](<Extension metapatterns>) encapsulates one or two aspects of the system’s implementation\. It may appear only on design levels which have those particular aspects:
+An [extension pattern](<Extension metapatterns>) encapsulates one or two aspects of the system’s implementation\. It may appear only at the design levels which have those particular aspects:
 
 ### [Middleware](<Middleware>)
 
@@ -110,7 +110,7 @@ An [extension pattern](<Extension metapatterns>) encapsulates one or two aspects
 
 A [*Middleware*](<Middleware>) abstracts scaling and/or intercommunication:
 
-- The network of post offices is a middleware – you push the letter into a mailbox and it automagically appears at its destination’s door\.
+- The network of post offices is a middleware – you push a letter into a mailbox and it automagically appears at its destination’s door\.
 - A [bus depot](https://en.wikipedia.org/wiki/Bus_depot) may mean a bus garage which deploys as many buses as needed to service the traffic or a bus station where people come to have a ride, regardless of the exact vehicle model they’ll take\.
 - Hardware is full of another kind of [buses](https://en.wikipedia.org/wiki/Bus_(computing)) that unify means of communication\.
 - TCP and UDP sockets hide the details of the underlying network\.
@@ -142,12 +142,12 @@ A [*Shared Repository*](<Shared Repository>) provides data storage and/or data c
 </a>
 </div>
 
-A [*Proxy*](<Proxy>) isolates a system from its environment by translating between internal and external protocols and/or implementing generic aspects of communication:
+A [*Proxy*](<Proxy>) isolates a system from its environment by translating between the internal and external protocols and/or implementing generic aspects of communication:
 
 - You may need a translator to understand foreign people or have a secretary to deal with routine tasks\. A local guide combines both roles\.
-- An adapter makes several hardware plugs \(or software frameworks\) compatible\.
+- An adapter makes several hardware plugs \(or software frameworks\) mutually interoperable\.
 - Your Wi\-Fi router is a proxy between your laptop and the Internet\.
-- A compiler is a kind of proxy between source code and bytecode\.
+- A compiler is a kind of a proxy between source code and bytecode\.
 
 
 ### [Orchestrator](<Orchestrator>)
@@ -158,10 +158,10 @@ A [*Proxy*](<Proxy>) isolates a system from its environment by translating betwe
 </a>
 </div>
 
-An [*Orchestrator*](<Orchestrator>) integrates several components by implementing high\-level use cases and/or keeping them in sync:
+An [*Orchestrator*](<Orchestrator>) integrates several components by implementing high\-level use cases and/or keeping the components in sync:
 
-- A taxi driver orchestrates his car’s internals\.
-- A [*Facade*](https://refactoring.guru/design-patterns/facade) \[[GoF](<Books referenced#gof>)\] provides a high\-level interface for a system while a [*Mediator*](https://refactoring.guru/design-patterns/mediator) \[[GoF](<Books referenced#gof>)\] integrates a system by spreading changes initiated by the system’s components\.
+- A taxi driver orchestrates their car’s internals\.
+- A [*Facade*](https://refactoring.guru/design-patterns/facade) \[[GoF](<Books referenced#gof>)\] provides a high\-level interface for a system while a [*Mediator*](https://refactoring.guru/design-patterns/mediator) \[[GoF](<Books referenced#gof>)\] integrates a system by spreading the changes initiated by the system’s components\.
 - A linker composes a working program out of disjunct modules\.
 
 
@@ -177,12 +177,12 @@ In [*Sandwich*](<Sandwich>) a varied and segmented layer with the most valuable 
 
 - A sandwich is an obvious example\.  
 - This is how we make down jackets and thermal insulation in general\.
-- A [cell membrane](https://en.wikipedia.org/wiki/Cell_membrane) which includes many transporters and receptors looks like that\.
+- A [cell membrane](https://en.wikipedia.org/wiki/Cell_membrane) which includes many transporters and receptors looks exactly like that\.
 
 
 ## [Fragmented metapatterns](<Fragmented metapatterns>)
 
-A [fragmented pattern](<Fragmented metapatterns>) uses small specialized components to approach a case which is hard to resolve with more generic means\. The high degree of specialization leads to even fewer examples:
+A [fragmented topology](<Fragmented metapatterns>) uses small specialized components to approach a case which is hard to resolve with more generic means\. The high degree of specialization limits the number of available examples:
 
 ### [Polyglot Persistence](<Polyglot Persistence>)
 
@@ -194,9 +194,9 @@ A [fragmented pattern](<Fragmented metapatterns>) uses small specialized compone
 
 [*Polyglot Persistence*](<Polyglot Persistence>) is about having multiple containers for data:
 
-- A warehouse or a cargo ship has dedicated storage areas with extra facilities for combustible, toxic, and frozen goods\.
+- A warehouse or a cargo ship has dedicated storage areas with separate facilities for combustible, toxic, and frozen goods\.
 - A computer has CPU caches, RAM, flash, and hard drives for temporary or permanent data storage\.
-- There are map, list, and array – each with its pros and cons\. A large class would often use two or three kinds of containers and not without reason\.
+- There are map, list, and array – each with its pros and cons\. A large class would often use two or three kinds of containers, and not without reason\.
 
 
 ### [Backends for Frontends](<Backends for Frontends (BFF)>)
@@ -211,7 +211,7 @@ A [fragmented pattern](<Fragmented metapatterns>) uses small specialized compone
 
 - A bank is likely to reserve a couple of employees to serve rich clients\.
 - A Wi\-Fi router has many management interfaces: web, mobile application, CLI, and probably [TR\-069](https://en.wikipedia.org/wiki/TR-069)\.
-- A multiplayer game may provide desktop and mobile client applications\.
+- A multiplayer game may provide both desktop and mobile client applications\.
 
 
 ### [Service\-Oriented Architecture](<Service-Oriented Architecture (SOA)>)
@@ -245,7 +245,7 @@ A [fragmented pattern](<Fragmented metapatterns>) uses small specialized compone
 
 ## [Implementation metapatterns](<Implementation metapatterns>)
 
-An [implementation pattern](<Implementation metapatterns>) highlights the peculiar internal arrangements of a component\. Such patterns are deeply specialized:
+An [implementation metapattern](<Implementation metapatterns>) highlights the peculiar internal arrangements of a component\. Such patterns are deeply specialized:
 
 ### [Plugins](<Plugins>)
 
@@ -274,7 +274,7 @@ An [implementation pattern](<Implementation metapatterns>) highlights the peculi
 - A drill or a screwdriver has replaceable bits\.
 - A living cell is encapsulated by its [membrane](https://en.wikipedia.org/wiki/Cell_membrane) and relies on [protein adapters](https://en.wikipedia.org/wiki/Membrane_protein) for interactions with its environment\. [A kind of *Hexagonal Architecture*](<Hexagonal Architecture#cell-cluster-domain>) was named after it\.
 - [*OS Abstraction Layer* and *Hardware Abstraction Layer*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) in embedded systems or [*Anti\-Corruption Layer*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) in \[[DDD](<Books referenced#ddd>)\] are all about that\.
-- The [*impure/pure/impure sandwich*](https://blog.ploeh.dk/2020/03/02/impureim-sandwich/) of functional programming is closely related\. In both cases the core of the system cannot change anything outside of itself directly \(any external communication relies on *adapters*\) and it is [deterministic if single\-threaded](http://ithare.com/chapter-vc-modular-architecture-client-side-on-debugging-distributed-systems-deterministic-logic-and-finite-state-machines/)\.
+- The [*impure/pure/impure sandwich*](https://blog.ploeh.dk/2020/03/02/impureim-sandwich/) of functional programming is closely related\. Here also, the core of the system cannot change anything outside of itself directly \(any external communication relies on *adapters*\) and it is [deterministic if single\-threaded](http://ithare.com/chapter-vc-modular-architecture-client-side-on-debugging-distributed-systems-deterministic-logic-and-finite-state-machines/)\.
 
 
 ### [Microkernel](<Microkernel>)
@@ -289,7 +289,7 @@ An [implementation pattern](<Implementation metapatterns>) highlights the peculi
 
 - It’s like a bank that takes money from the rich to distribute them among the poor\.
 - This is what an OS is for\. Its scheduler shares the CPU, the memory subsystem shares RAM, while the device drivers provide access to the peripherals\.
-- Cloud services are based on sharing computation resources among clients\.
+- Cloud services are based on sharing computational resources among clients\.
 
 
 ### [Mesh](<Mesh>)
@@ -300,7 +300,7 @@ An [implementation pattern](<Implementation metapatterns>) highlights the peculi
 </a>
 </div>
 
-[*Mesh*](<Mesh>) is like grassroots movements – self\-organizing and survival through redundancy:
+[*Mesh*](<Mesh>) resembles grassroots movements – self\-organization and survival through redundancy:
 
 - Ants and bees are small, autonomous, and efficient\. Their strength comes from their numbers\.
 - Road networks and power grids don’t collapse if some of their components are damaged as they are highly redundant\.
@@ -309,7 +309,7 @@ An [implementation pattern](<Implementation metapatterns>) highlights the peculi
 
 ## Summary
 
-Architectural patterns have parallels in the natural world, our society and/or different levels of computer hardware and software\. Learning about them helps us feel the driving forces behind patterns and be more flexible and creative in using the patterns we know and devising new ones\.
+Architectural patterns have parallels in the natural world, our society and/or different levels of computer hardware and software\. Learning about them helps us feel the driving forces behind the patterns and be more flexible and creative in both using the patterns which we already know and in devising new ones\.
 
 | \<\< [Architecture and product life cycle](<Architecture and product life cycle>) | ^ [Analytics](<Analytics>) ^ | [The heart of software architecture](<The heart of software architecture>) \>\> |
 | --- | --- | --- |

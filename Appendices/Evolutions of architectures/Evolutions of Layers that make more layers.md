@@ -1,8 +1,8 @@
-Not all the layered architectures are equally layered\. A [*Monolith*](<Monolith>) with a [*Proxy*](<Proxy>) or database has already stepped into the realm of [*Layers*](<Layers>) but is far from reaping all of its benefits\. It may continue its journey in a few ways that [were earlier discussed](<Evolutions of a Monolith that result in Layers>) for *Monolith*:
+Not all the layered architectures are equally layered\. A [*Monolith*](<Monolith>) with a [*Proxy*](<Proxy>) or [database](<Layers#data-persistence>) has already stepped into the realm of [*Layers*](<Layers>) but is still far from reaping all of its benefits\. It may continue its journey in a few ways that [were earlier discussed](<Evolutions of a Monolith that result in Layers>) for *Monolith*:
 
-- Employing a *database* \(if you don’t use one\) lets you rely on a thoroughly optimized state\-of\-the\-art subsystem for data processing and storage\.
-- [*Proxies*](<Proxy>) are similarly reusable generic modules to be added at will\.
-- Implementing an [*Orchestrator*](<Orchestrator>) on top of your system may improve programming experience and runtime performance for your clients\.
+- Employing a [*database*](<Layers#data-persistence>) \(if you don’t use one\) lets you rely on a thoroughly optimized state\-of\-the\-art subsystem for data processing and storage\.
+- [*Proxies*](<Proxy>) are similarly reusable generic components to be added at will\.
+- Implementing an [*Orchestrator*](<Orchestrator>) on top of your system may improve the programming experience and runtime performance for your clients\.
 
 
 <div align="center">
@@ -26,16 +26,16 @@ It is also common to:
 
 <ins>Patterns</ins>: [Layers](<Layers>)\.
 
-<ins>Goal</ins>: let parts of the business logic vary in qualities, improve the structure of the code\.
+<ins>Goal</ins>: let parts of the business logic vary in their qualities, improve the structure of the code\.
 
-<ins>Prerequisite</ins>: the high\-level and low\-level logic are loosely coupled\.
+<ins>Prerequisite</ins>: the high\-level and low\-level parts of the business logic are loosely coupled\.
 
 It is often possible to split a backend into [integration](<Layers#application-use-cases-or-integration>) \([orchestration](<Orchestration>)\) and [domain](<Layers#domain-business-rules-or-model>) layers\. That allows for one team to specialize in customer use cases while the other one delves deep into the domain knowledge and infrastructure\.
 
 <ins>Pros</ins>: 
 
 - You get an extra development team\.
-- High\-level use cases may be deployed separately from business rules\.
+- The high\-level use cases may be deployed separately from business rules\.
 - The layers may diverge in technologies and styles\.
 - The code may [become less complex](<Modules and complexity>)\.
 

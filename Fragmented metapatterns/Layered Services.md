@@ -8,9 +8,9 @@
 
 <ins>Structure:</ins> Subdomain services divided into layers\.
 
-<ins>Type:</ins> Implementation of [*Services*](<Services>), [*Pipeline*](<Pipeline>) or [*Monolith*](<Monolith>)\.
+<ins>Type:</ins> Implementation of [*Services*](<Services>), [*Pipeline*](<Pipeline>), or [*Monolith*](<Monolith>)\.
 
-*Layered Services* is an umbrella architecture for common implementations of systems of [*Services*](<Services>)\. It does not introduce any special features as layers are completely encapsulated by the service which they belong to\. Still, as the services may communicate at different layers, there are a couple of things to learn by exploring the subject matter\.
+*Layered Services* is an umbrella architecture for common implementations of systems of [*Services*](<Services>)\. It does not introduce any special features as the layers are completely encapsulated by the service which they belong to\. Still, as the services may communicate at different layers, there are a couple of things to learn by exploring the subject matter\.
 
 ### Performance
 
@@ -18,7 +18,7 @@
 
 Remarkable features of *Layered Services* include:
 
-- Independent scaling of layers of the services\. It is common to have multiple [instances](<Shards#stateless-pool-instances-replicated-load-balanced-services-work-queue-lambdas>) \(with the number varying from service to service and changing dynamically under load\) of the layers that contain business logic while the corresponding data layers \(databases\) are limited to a single instance\.
+- Independent scaling of the layers inside the services\. It is common to have multiple [instances](<Shards#stateless-pool-instances-replicated-load-balanced-services-work-queue-lambdas>) \(with the number varying from service to service and changing dynamically under load\) of the layers that contain business logic while the corresponding [data layers](<Layers#data-persistence>) \(databases\) are limited to a single instance\.
 
 
 <div align="center">
@@ -27,7 +27,7 @@ Remarkable features of *Layered Services* include:
 </a>
 </div>
 
-- The option to establish additional communication channels between lower layers in order to drive [*CQRS*](#command-query-responsibility-segregation-cqrs) databases \([read/write replicas](<Polyglot Persistence#read-only-replicas>) of the same database\) or [*CQRS Views*](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>) \(cached subsets of data from other services\) \[[MP](<Books referenced#mp>)\]\.
+- The option to establish additional communication channels between the lower layers in order to drive [*CQRS*](#command-query-responsibility-segregation-cqrs) databases \([read/write replicas](<Polyglot Persistence#read-only-replicas>) of the same database\) or [*CQRS Views*](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>) \(cached subsets of data from other services\) \[[MP](<Books referenced#mp>)\]\.
 
 
 <div align="center">
@@ -53,9 +53,9 @@ Remarkable features of *Layered Services* include:
 </a>
 </div>
 
-Probably the most common backend architecture has [three layers](<Layers#domain-driven-design-ddd-layers>): [*application*](<Layers#application-use-cases-or-integration>), [*domain*](<Layers#domain-business-rules-or-model>), and *infrastructure* \[[DDD](<Books referenced#ddd>)\]\. The application layer [*orchestrates*](<Orchestration>) the domain layer\.
+Likely the most common backend architecture has [three layers](<Layers#domain-driven-design-ddd-layers>): [*application*](<Layers#application-use-cases-or-integration>), [*domain*](<Layers#domain-business-rules-or-model>), and *infrastructure* \[[DDD](<Books referenced#ddd>)\]\. The application layer [*orchestrates*](<Orchestration>) the domain layer\.
 
-If such an architecture is divided into [services](<Services>), each of them receives a part of every layer, including application, which means that now there are as many *Orchestrators* as services\. Each *Orchestrator* implements the API of its service by integrating \(calling or messaging into\) the domain layer of its service and APIs of other services, which makes all the *Orchestrators* interdependent:
+If such an architecture is divided into [services](<Services>), each of them receives a part of every layer, including application, which means that now there are as many *Orchestrators* as services\. Each *Orchestrator* implements the API of its service by integrating \(calling or messaging into\) the domain layer of its service and the APIs of other services, which makes all the *Orchestrators* interdependent:
 
 ### Dependencies
 
@@ -67,7 +67,7 @@ The upper \([*application*](<Layers#application-use-cases-or-integration>)\) lay
 </a>
 </div>
 
-The good thing is that the majority of the code belongs to the domain layer which depends only on its databases\. The bad thing is that changes in the application of one service may affect the application layers of all of the other services\.
+The good thing is that the majority of the code belongs to the domain layer which depends only on its service’s database\. The bad thing is that changes in the application of one service may affect the application layers of all of the other services\.
 
 ### Relations
 
@@ -95,7 +95,7 @@ The good thing is that the majority of the code belongs to the domain layer whic
 
 or by building derived datasets:
 
-- A [*CQRS View*](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>) inside a service aggregates any events from other services which its owner is interested in\.
+- A [*CQRS View*](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>) inside a service aggregates any events from other services which its host is interested in\.
 - A dedicated [*Query Service*](<Polyglot Persistence#query-service-front-controller-data-warehouse-data-lake-aggregate-data-product-quantum-dpq-of-data-mesh>) captures the whole system’s state by subscribing to events from all the services\.
 
 
@@ -105,9 +105,9 @@ or by building derived datasets:
 </a>
 </div>
 
-If the services become too large:
+If a service becomes too large:
 
-- The middle layer can be split into [*Sandwiches*](<Sandwich>) or [*Cells*](<Hexagonal Architecture#cell-cluster-domain>)\.
+- Its middle layer can be split, resulting in a [*Sandwich*](<Sandwich>) or [*Cell*](<Hexagonal Architecture#cell-cluster-domain>)\.
 
 
 <div align="center">
@@ -124,7 +124,7 @@ If the services become too large:
 </a>
 </div>
 
-If there is no [*orchestration*](<Orchestration>), there is no role for the [*application* layer](<Layers#application-use-cases-or-integration>)\. [*Choreographed*](<Choreography>) systems are made up of services that implement individual steps of request processing\. The sequence of actions \(*integration logic*\) which three\-layered systems put in the [*Orchestrators*](<Orchestrator>) now moves to the graph of *event channels* between the services\. This means that with choreography the high\-level part of the business logic \(use cases\) exists outside of the code of the constituent services\.
+If there is no [*orchestration*](<Orchestration>), there is no role for the [*application* layer](<Layers#application-use-cases-or-integration>)\. [*Choreographed*](<Choreography>) systems are made up of services that implement individual steps of request processing\. The sequence of actions \(*integration logic*\) which three\-layered systems put in the [*Orchestrators*](<Orchestrator>) now moves to the graph of *event channels* between the services\. This means that with choreography the high\-level part of the business logic \(use cases\) exists outside of the code for the system’s constituent services\.
 
 ### Dependencies
 
@@ -152,7 +152,7 @@ If *Choreographed Layered Services* become coupled:
 </a>
 </div>
 
-[*CQRS Views*](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>) or [*Query Services*](<Polyglot Persistence#query-service-front-controller-data-warehouse-data-lake-aggregate-data-product-quantum-dpq-of-data-mesh>) are also an option:
+[*CQRS Views*](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>) or a [*Query Service*](<Polyglot Persistence#query-service-front-controller-data-warehouse-data-lake-aggregate-data-product-quantum-dpq-of-data-mesh>) are also an option:
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/Two-Layered%20Services%20-%202.png">
@@ -179,7 +179,7 @@ An overgrown service can be:
 </a>
 </div>
 
-*Command Query Responsibility Segregation* \(*CQRS*\) \[[MP](<Books referenced#mp>), [LDDD](<Books referenced#lddd>)\] is, essentially, the division of a [layered](<Layers>) application or a service into two \(rarely more\) [services](<Services>), one of which is responsible for write access \(handling *commands*\) to the domain data while the other\(s\) deal with read access \(*queries*\), thus [creating](<Pipelines in architectural patterns>) a data [*pipeline*](<Pipeline>) \(see the diagram below\)\. Such an architecture makes sense when the write and read operations don’t rely on a common vision \(*model*\) of the domain, for example, writes are individual changes \([*OLTP*](https://en.wikipedia.org/wiki/Online_transaction_processing)\) that require cross\-checks and validation of input while reads show aggregated data \([*OLAP*](https://en.wikipedia.org/wiki/Online_analytical_processing)\) and may take long time to complete \(meaning that [*forces*](<Forces, asynchronicity, and distribution>) for the read and write paths differ\)\. If there is nothing to share in the code, why not separate the implementations?
+*Command Query Responsibility Segregation* \(*CQRS*\) \[[MP](<Books referenced#mp>), [LDDD](<Books referenced#lddd>)\] is, essentially, the division of a [layered](<Layers>) application or a service into two \(rarely more\) [services](<Services>), one of which is responsible for write access \(handling *commands*\) to the domain data while the other\(s\) deal with read access \(*queries*\), thus [creating](<Pipelines in architectural patterns>) a data [*pipeline*](<Pipeline>) \(see the diagram below\)\. Such an architecture makes sense when the write and read operations don’t rely on a common vision \(*model*\) of the domain, for example, writes are individual changes \([*OLTP*](https://en.wikipedia.org/wiki/Online_transaction_processing)\) that require cross\-checks and validation of input while reads show aggregated data \([*OLAP*](https://en.wikipedia.org/wiki/Online_analytical_processing)\) and may take long time to complete \(meaning that the [*forces*](<Forces, asynchronicity, and distribution>) for the read and write paths differ\)\. If there is nothing to share in the code, why not separate the implementations?
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/CQRS%20-%20pipeline%20view.png">
@@ -187,9 +187,9 @@ An overgrown service can be:
 </a>
 </div>
 
-This separation brings in the pros and cons of [*Services*](<Services>): commands and queries may differ in technologies \(including database schemas or even types\), forces, and teams at the expense of [consistency](https://en.wikipedia.org/wiki/Eventual_consistency) \(database replication delay\) and increasing the system’s complexity\. In addition, for read\-heavy applications the read database\(s\) is easy to scale\.
+This separation brings in the pros and cons of [*Services*](<Services>): commands and queries may differ in technologies \(including schemas or even kinds of the databases\) and forces, and even be developed by separate teams, at the expense of [consistency](https://en.wikipedia.org/wiki/Eventual_consistency) \(database replication delay\) and increasing the system’s complexity\. In addition, for read\-heavy applications the read database\(s\) is easy to scale\.
 
-*CQRS* has several variations:
+*CQRS* has the following variations:
 
 - The database may be shared, commands and queries may use dedicated databases, or the read service may maintain a [*Memory Image*](https://martinfowler.com/bliki/MemoryImage.html) / [*Materialized View*](<Polyglot Persistence#memory-image-materialized-view>) fed by events from the write service \(as in other kinds of *Layered Services*\)\.
 - Data [replication](<Shards#persistent-copy-replica>) may be implemented as a [*pipeline*](<Pipeline>) between the databases \(based on nightly snapshots or [log\-based replication](https://www.dremio.com/wiki/log-based-replication/)\) or a [direct event feed](https://martinfowler.com/bliki/EagerReadDerivation.html) from the OLTP code to the OLAP database\.
@@ -201,13 +201,13 @@ This separation brings in the pros and cons of [*Services*](<Services>): command
 </a>
 </div>
 
-It is noteworthy that while ordinary *Layered Services* usually communicate through their upper\-level components that drive use cases, a *CQRS* system is held together by spreading data changes through its lowest layer\.
+It is noteworthy that while ordinary *Layered Services* usually communicate through their upper\-level components that drive the use cases, a *CQRS* system is held together by spreading data changes through its lowest layer\.
 
 Examples: Martin Fowler has a [short article](https://martinfowler.com/bliki/CQRS.html) and Microsoft a [longer one](https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs)\.
 
 ### Dependencies
 
-Each backend depends on its database \(its technology and schema\)\. The OLTP to OLAP data replication requires an additional dependency that corresponds to the way the replication is implemented:
+Each backend depends on its database \(its technology and schema\)\. The OLTP to OLAP data replication requires an additional dependency that comes from the way the replication is implemented:
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/CQRS.png">
@@ -220,7 +220,7 @@ Each backend depends on its database \(its technology and schema\)\. The OLTP to
 *CQRS*:
 
 - Implements [*Monolith*](<Monolith>) \(a whole *system* or a single [*service*](<Services>)\)\.
-- Is derived from [*Layers*](<Layers>) and [*Pipeline*](<Pipeline>)\.
+- Is derived from both [*Layers*](<Layers>) and [*Pipeline*](<Pipeline>)\.
 - Is a development of [*Polyglot Persistence*](<Polyglot Persistence>)\.
 
 
@@ -245,7 +245,7 @@ Each backend depends on its database \(its technology and schema\)\. The OLTP to
 
 - *Three\-Layered Services* where each service [*orchestrates*](<Orchestration>) other services\.
 - *Two\-Layered Services* that form a [*Pipeline*](<Pipeline>)\.
-- *CQRS* that separates read and write request processing paths\.
+- *CQRS* that separates the read and write request processing paths\.
 
 
 | \<\< [Fragmented metapatterns](<Fragmented metapatterns>) | ^ [Fragmented metapatterns](<Fragmented metapatterns>) ^ | [Polyglot Persistence](<Polyglot Persistence>) \>\> |

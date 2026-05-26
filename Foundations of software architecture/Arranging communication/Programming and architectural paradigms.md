@@ -1,10 +1,10 @@
-Sharing a database is the greatest sin when you architect [*Microservices*](<Services#microservices>) yet [*Space\-Based Architecture*](<Sandwich#space-based-architecture>) is built around shared data\. How do these approaches coexist? Do *Microservices* make any sense if blatantly violating their rules still results in successful projects?
+Sharing a database is the greatest sin when you architect [*Microservices*](<Services#microservices>) yet [*Space\-Based Architecture*](<Sandwich#space-based-architecture>) is built around shared data\. How do these approaches coexist? Does *Microservice Architecture* make any sense if blatantly violating its principles still results in successful projects?
 
 Another programming paradox holds a clue\. There was C\. Then there came C\+\+ to kill C\. Then we’ve got Rust to kill C\+\+\. Now we have C, C\+\+, and Rust, all of them alive and kickin’\.
 
 ## Technologies are specialized
 
-When a new technology emerges, it must show its superiority over existing mature methods\. In most cases that is achieved by specialization\. Is a car superior to a donkey? It depends\. Probably yes, when there are good roads, plenty of gas and spare parts\. A car is narrowly specialized, thus some areas have successfully adopted cars, while others still rely on donkeys\.
+When a new technology emerges, it must show its superiority over existing mature methods\. In most cases that is achieved by specialization\. Is a car superior to a donkey? It depends\. Probably yes, when there are good roads, plenty of gas, and spare parts\. A car is narrowly specialized, thus some areas have successfully adopted cars, while others still rely on donkeys\.
 
 The same holds true for programming languages and architectures\. C is good when you work close to hardware and need complete control over whatever happens in the system\. C\+\+ is great at partitioning business logic, but it lost the simplicity of its predecessor\. Rust will likely shine in communication libraries, which are often targeted by hackers, though we have yet to see its wide adoption\. Hence the usefulness \(and choice\) of a tool or programming language depends on the circumstances\.
 
@@ -21,9 +21,9 @@ Each [programming paradigm](https://en.wikipedia.org/wiki/Programming_paradigm) 
 
 Almost every software project is too complex for a programmer to keep all the details of its requirements and implementation in their mind\. Notwithstanding, those details must be written down and run as code\.
 
-The good old way out of the trouble is called [*divide and conquer*](https://en.wikipedia.org/wiki/Divide-and-conquer_algorithm)\. The global task is divided into several subtasks, and each subtask is subdivided again and again – till the resulting pieces are either simple enough to solve directly or [too messy](<Modules and complexity>) to allow for further subdivision\. Basically, we need to split our domain’s *control*, *logic*, and *data* into a single hierarchy of moderately sized components\.
+The good old way out of the trouble is called [*divide and conquer*](https://en.wikipedia.org/wiki/Divide-and-conquer_algorithm)\. The global task is divided into several subtasks, and each subtask is subdivided again and again – till the resulting pieces are either simple enough to solve directly or [too messy](<Modules and complexity>) to allow for further subdivision\. Essentially, we need to split our domain’s *control*, *logic*, and *data* into a single hierarchy of moderately sized components\.
 
-We have heard a lot about keeping *logic and data* together: an object \(or actor, or module, or service – no matter what you call it\) must own its data to assure its consistency and hide the complexity of the component’s internals from its users\. If the encapsulation of an object's data is violated, the object’s code can neither trust nor restructure it\. On the other hand, if the data is bound to the logic that deals with it, the entire thing becomes a useful black box one does not need to look into to operate\.
+We have heard a lot about keeping *logic and data* together: an object \(or [actor](<Services#class-like-actors>), or [module](<Services#synchronous-modules-modular-monolith-modulith>), or [service](<Services#distributed-services-service-based-architecture-space-based-architecture-microservices>) – no matter what you call it\) must own its data to assure its consistency and hide the complexity of the component’s internals from its users\. If the encapsulation of an object's data is violated, the object’s code can neither trust nor ever restructure it\. On the other hand, if the data is bound to the logic that deals with it, the entire thing becomes a useful black box which one does not need to look into to operate\.
 
 Adding *control* to the blend is more subtle, but no less crucial than the encapsulation discussed above\. If an object commands another thing to do something, it must receive the result of the delegated action to know how to proceed with its own task\. Returning control after the action is conducted enables separation of high\-level supervising \(orchestration, integration\) logic from low\-level algorithms which it drives, adding depth to the structure\.
 
@@ -43,7 +43,7 @@ The ability to address complex domains by reducing the whole to self\-contained 
 
 ## Functional \(decentralized, streaming\) paradigm – choreography
 
-Sometimes you don’t need that level of fine\-tuning for the behavior of the system you build – it operates as an [assembly line](https://en.wikipedia.org/wiki/Assembly_line) with high throughput and little variance: its logic is made of steps that resemble work stations along a [conveyor belt](https://en.wikipedia.org/wiki/Conveyor_belt) through which identically structured pieces of data flow, just like goods on the belt\. In that case there is very little to control: if an item is good, it goes further, otherwise it just falls off the line\. Here the *control* resides in the graph of connections*,* the [domain *logic*](<Layers#domain-business-rules-or-model>) is subdivided, while the *data* is copied between the components\.
+Sometimes you don’t need that level of fine\-tuning for the behavior of the system you build – it operates as an [assembly line](https://en.wikipedia.org/wiki/Assembly_line) with high throughput and little variance: its logic is made of steps that resemble work stations along a [conveyor belt](https://en.wikipedia.org/wiki/Conveyor_belt) through which identically structured pieces of data flow\. In that case there is very little to control: if an item is good, it goes further, otherwise it just falls off the line\. Here the *control* resides in the graph of connections*,* the [domain *logic*](<Layers#domain-business-rules-or-model>) is subdivided, while the *data* is copied \(or, more rarely, moved\) between the components\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Paradigms%20-%20Functional.png">
@@ -71,7 +71,11 @@ The final approach is integration through data\. There are cases where the domai
 </a>
 </div>
 
-In the data\-centric paradigm *logic* and *data* are structured independently\. In procedural programming, like in object\-oriented paradigm, *control* is implemented inside the logic, making the logic layer hierarchical \([*orchestrated*](<Orchestration>)\)\. Another, much less common, option relies on [*Observer*](https://refactoring.guru/design-patterns/observer) \[[GoF](<Books referenced#gof>)\] to provide data change notifications, resulting in decentralized \([*choreographed*](<Choreography>)\) application logic:
+In the data\-centric paradigm *logic* and *data* are orthogonal\. There are two ways to deal with the control:
+
+- In procedural programming, like in object\-oriented paradigm, *control* is implemented inside the logic, making the logic layer hierarchical \([*orchestrated*](<Orchestration>)\), as on the diagram above\. 
+- Another, much less common, option relies on [*Observer*](https://refactoring.guru/design-patterns/observer) \[[GoF](<Books referenced#gof>)\] to provide data change notifications, resulting in decentralized \([*choreographed*](<Choreography>)\) application logic, as shown below\.
+
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Paradigms%20-%20Data-centric%20-%20Notifications.png">
@@ -79,7 +83,7 @@ In the data\-centric paradigm *logic* and *data* are structured independently\. 
 </a>
 </div>
 
-The data\-centric approach works well for moderately\-sized projects with a stable data model \(like reservation of seats in trains or game of chess\)\. The best\-known distributed data\-centric architectures include [*Services with a Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) and [*Space\-Based Architecture*](<Sandwich#space-based-architecture>)\.
+The data\-centric approach works well for moderately\-sized projects with a stable data model \(like reservation of seats in trains or the game of chess\)\. The best\-known distributed data\-centric architectures include [*Services with a Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) and [*Space\-Based Architecture*](<Sandwich#space-based-architecture>)\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Paradigms%20-%20Data-centric%20-%20Variants.png">
@@ -91,9 +95,9 @@ The data\-centric approach works well for moderately\-sized projects with a stab
 
 The three programming paradigms tend to collaborate:
 
-- An ordinary class is object\-oriented on the outside but procedural inside: each of its methods can access any of its private data members\. Moreover, code inside methods may chain function calls, locally applying the functional paradigm\.
+- An ordinary class is object\-oriented on the outside but procedural inside: each of its methods can access any of its private data members\. Moreover, a class  method may chain function calls, applying the functional paradigm to two or three lines of its code\.
 - [*Cell\-Based Architecture*](<Hierarchy#in-depth-hierarchy-cell-based-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services>) tends to use [*choreography*](<Choreography>) \(pub/sub\) between [*Cells*](<Hexagonal Architecture#cell-cluster-domain>) and [*orchestration*](<Orchestration>) or communication via a [*shared database*](<Shared data>) inside them \[[DEDS](<Books referenced#deds>)\]\.
-- A system of [*Services*](<Services>) \(or [*Space\-Based Architecture*](<Sandwich#space-based-architecture>)\) may be integrated through both [*Orchestrator*](<Orchestrator>) and [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) \(or *processing grid* and [*data grid*](<Shared Repository#data-grid-of-space-based-architecture-sba-replicated-cache-distributed-cache>), respectively\), see [*Sandwich*](<Sandwich>)\.
+- A system of [*Services*](<Services>) \(or [*Space\-Based Architecture*](<Sandwich#space-based-architecture>)\) may be integrated through both [*Orchestrator*](<Orchestrator>) and [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) \(or [*processing grid*](<Orchestrator>) and [*data grid*](<Shared Repository#data-grid-of-space-based-architecture-sba-replicated-cache-distributed-cache>), respectively\), see [*Sandwich*](<Sandwich>)\.
 
 
 ## Reality is more complex
@@ -109,15 +113,15 @@ We have reviewed a few cases directly supported by common programming languages\
 - One\-to\-one \(channels\) vs many\-to\-one \(mailboxes\) vs one\-to\-many \(multicast\) vs many\-to\-many \(gossip\) communication\.
 
 
-Some of the combinations look impossible or impractical, others are narrowly specialized thus uncommon, while many more are commonplace\. Discussing all of them would require insights from people who have used them in practice and that would take a dedicated book\.
+Some of the combinations look impossible or impractical, others are narrowly specialized thus uncommon, while many more are commonplace\. Discussing all of them would require insights from people who have used them in practice and would likely take a dedicated book\.
 
 ## Summary
 
 We have deconstructed the most common programming paradigms into their driving forces and shown how those forces shape distributed architectures:
 
-- An object\-oriented system relies on hierarchical decomposition of a complex domain, just like [*SOA*](<Service-Oriented Architecture (SOA)>) and [*Orchestrated*](<Orchestrator>) *\(*[*Micro*](<Services#microservices>)*\-\)*[*Services*](<Services>) do\.
+- An object\-oriented system relies on hierarchical decomposition of a complex domain, just like [*SOA*](<Service-Oriented Architecture (SOA)>) and [*Orchestrated \(Micro\-\)Services*](<Orchestrator>) do\.
 - Functional programming streams data through a sequence of transformations, which is the idea behind [*Choreographed Event\-Driven Architecture*](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>) and [*Data Mesh*](<Pipeline#data-mesh>)\.
-- Procedural style lets any piece of logic access the entire project’s data, resembling [*Space\-Based Architecture*](<Sandwich#space-based-architecture>) and [*Services*](<Services>) *with a* [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>)\.
+- Procedural style lets any piece of logic access the entire project’s data, resembling [*Space\-Based Architecture*](<Sandwich#space-based-architecture>) and [*Services with a Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>)\.
 
 
 Now let’s examine each of these approaches in depth:

@@ -1,4 +1,4 @@
-This chapter is a compilation of small sections each of which examines one aspect of the [architectural patterns included in this book](<Index of patterns>)\. It shows the value of having a list of metapatterns to iterate over and analyze\.
+This chapter is a compilation of small sections, each of which examines one aspect of the [architectural patterns included in this book](<Index of patterns>)\. It shows the value of having the list of metapatterns to iterate over and analyze\.
 
 ## Contents:
 

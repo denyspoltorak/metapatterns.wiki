@@ -1,8 +1,8 @@
-Another drawback of [*Monolith*](<Monolith>) is its … er … monolithism\. The entire application exposes a single set of qualities and all its parts \(if they ever emerge\) are deployed together\. However, life awards flexibility: parts of a system may benefit from being written in varying languages and styles, deployed with different frequency and amount of testing, sometimes to specific hardware or end users’ devices\. They may need to [vary in security and scalability](<Forces, asynchronicity, and distribution#distribution>) as well\. Enter [*Layers*](<Layers>) – a subdivision by the *level of abstractness*:
+Another drawback of [*Monolith*](<Monolith>) is its … er … monolithism\. The entire application exposes a single set of qualities and all its parts \(if they ever emerge\) are deployed together\. However, life awards flexibility: parts of a system may benefit from being written in varying languages and styles, and deployed with different frequency and amount of testing, sometimes to specific hardware or end users’ devices\. They may need to [vary in security and scalability](<Forces, asynchronicity, and distribution#distribution>) as well\. Enter [*Layers*](<Layers>) – the subdivision by the *level of abstractness*:
 
 - Most *Monoliths* can be divided into three or four [*layers*](<Layers>)\.
 - It is common to see the database separated from the main application\.
-- [*Proxies*](<Proxy>) \(e\.g\. [*Firewall*](<Proxy#firewall-api-rate-limiter-api-throttling>), [*Cache*](<Proxy#response-cache-read-through-cache-write-through-cache-write-behind-cache-cache-caching-layer-distributed-cache-replicated-cache>), [*Reverse Proxy*](<Proxy#dispatcher-reverse-proxy-ingress-controller-edge-service-microgateway>)\) are common additions to the system\.
+- [*Proxies*](<Proxy>) \(e\.g\. [*Firewall*](<Proxy#firewall-api-rate-limiter-api-throttling>), [*Cache*](<Proxy#response-cache-read-through-cache-write-through-cache-write-behind-cache-cache-caching-layer-distributed-cache-replicated-cache>), and [*Reverse Proxy*](<Proxy#dispatcher-reverse-proxy-ingress-controller-edge-service-microgateway>)\) are common additions to the system\.
 - An [*Orchestrator*](<Orchestrator>) adds a layer of indirection to simplify the system’s API for its clients\.
 
 
@@ -20,7 +20,7 @@ Another drawback of [*Monolith*](<Monolith>) is its … er … monolithism\. The
 
 <ins>Prerequisite</ins>: there is a natural way to separate the high\-level logic from the low level implementation details and dependencies\.
 
-Most systems apply *layering* by default as it grants a lot of flexibility at very little cost\. [Common sets of layers](<Layers#examples>) are: [UI](<Layers#interface-api-or-ui>), [tasks](<Layers#application-use-cases-or-integration>) \(orchestration\), [domain](<Layers#domain-business-rules-or-model>) \(detailed business rules\) and infrastructure \(database and libraries\) or frontend, backend and data\.
+Most systems apply *layering* by default as it grants a lot of flexibility at very little cost\. [Common sets of layers](<Layers#examples>) are: [UI](<Layers#interface-api-or-ui>), [tasks](<Layers#application-use-cases-or-integration>) \(orchestration\), [domain](<Layers#domain-business-rules-or-model>) \(detailed business rules\) and infrastructure \(database and libraries\) or [frontend, backend and data](<Layers#three-tier-architecture>)\.
 
 <ins>Pros</ins>:
 
@@ -28,7 +28,7 @@ Most systems apply *layering* by default as it grants a lot of flexibility at ve
 - The layers may vary in virtually any quality:
   - They are deployed and scaled independently\.
   - They may run on different hardware, including client devices\.
-  - They may vary in programming language, paradigm and release cycle\.
+  - They may vary in programming language, paradigm, and release cycle\.
 - Most changes are isolated to a single layer\.
 - Layering opens a way to many evolutions of the system\.
 - The code [becomes easier to read](<Modules and complexity>)\.
@@ -50,17 +50,17 @@ Most systems apply *layering* by default as it grants a lot of flexibility at ve
 
 <ins>Patterns</ins>: [Layers](<Layers>), [Shared Database](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) \([Shared Repository](<Shared Repository>)\)\.
 
-<ins>Goal</ins>: avoid implementing a datastore\.
+<ins>Goal</ins>: avoid implementing a database\.
 
-<ins>Prerequisite</ins>: the system needs to query \(maybe also persist\) a large amount of data\.
+<ins>Prerequisite</ins>: the system needs to query \(and maybe also edit\) a large amount of data\.
 
-A datastore is non\-trivial to implement\. While ordinary files are good for small volumes of data, as your needs grow so needs to grow your technology\. Deploy a database\.
+A database is non\-trivial to implement\. While ordinary files are good for small volumes of data, as your needs grow so needs to grow your technology\. Deploy a database\.
 
 <ins>Pros</ins>: 
 
 - A well\-known database is sure to be more reliable than any in\-house implementation\.
 - Many databases provide heavily optimized algorithms for querying data\.
-- You can choose other hardware to deploy the database to\.
+- You can choose specific hardware to deploy the database to\.
 - Your \(now stateless\) application will be easy to scale\.
 
 
@@ -77,8 +77,8 @@ A datastore is non\-trivial to implement\. While ordinary files are good for sma
 - Deploy multiple [*instances*](<Shards#stateless-pool-instances-replicated-load-balanced-services-work-queue-lambdas>) of your application behind a [*Load Balancer*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>)\.
 - Continue the transition to [*Layers*](<Layers>) by separating the high\-level and low\-level business logic\.
 - [*Polyglot Persistence*](<Polyglot Persistence>) improves performance of the data layer\.
-- [*CQRS*](<Layered Services#command-query-responsibility-segregation-cqrs>) passes read and write requests through dedicated services\. 
-- [*Space\-Based Architecture*](<Shared Repository#data-grid-of-space-based-architecture-sba-replicated-cache-distributed-cache>) is low latency and allows for dynamic scalability of the whole system, including the data layer\.
+- [*CQRS*](<Layered Services#command-query-responsibility-segregation-cqrs>) handles read and write requests in separate services\. 
+- [*Space\-Based Architecture*](<Shared Repository#data-grid-of-space-based-architecture-sba-replicated-cache-distributed-cache>) has low latency and allows for dynamic scalability of the whole system, including the data layer\.
 - [*Hexagonal Architecture*](<Hexagonal Architecture>) will allow you to switch to another database in the future\.
 
 
@@ -102,13 +102,13 @@ A *Proxy* is placed between your system and its clients to provide generic funct
 
 - You save some time \(and money\) on development\.
 - A well\-known *Proxy* is likely to be more secure and reliable than an in\-house implementation\.
-- You can select hardware to deploy the *Proxy* to\.
+- You can choose the hardware to deploy the *Proxy* to\.
 
 
 <ins>Cons</ins>: 
 
-- Latency degrades, except for [*Response Cache*](<Proxy#response-cache-read-through-cache-write-through-cache-write-behind-cache-cache-caching-layer-distributed-cache-replicated-cache>) where it depends on frequency of requests\.
-- The *Proxy* may fail, which increases the chance of failure of your system\.
+- Latency degrades, except for [*Response Cache*](<Proxy#response-cache-read-through-cache-write-through-cache-write-behind-cache-cache-caching-layer-distributed-cache-replicated-cache>) where it depends on frequency of identical requests\.
+- The *Proxy* may fail, which increases the chance of total failure of your system\.
 - Beware of [vendor lock\-in](https://en.wikipedia.org/wiki/Vendor_lock-in)\.
 
 
@@ -128,11 +128,11 @@ A *Proxy* is placed between your system and its clients to provide generic funct
 
 <ins>Patterns</ins>: [Layers](<Layers>), [Orchestrator](<Orchestrator>)\.
 
-<ins>Goal</ins>: provide a high\-level API for clients to improve their developer experience and performance\.
+<ins>Goal</ins>: provide a high\-level public API with improved developer experience and performance\.
 
-<ins>Prerequisite</ins>: the API of your system is fine\-grained and there are common use cases which repeat certain sequences of calls to your API\.
+<ins>Prerequisite</ins>: the API of your system is fine\-grained and there are common [use cases](<Layers#application-use-cases-or-integration>) which repeat certain sequences of calls to your API\.
 
-A well\-designed *Orchestrator* should provide a high\-level API which is intuitive, easy to use, and coarse\-grained to minimize the number of interactions between the system and its clients\. An old way to access the original system’s API may still be maintained for rare use cases or legacy client applications \([*open* orchestration](<Orchestrator#open-or-relaxed>)\)\. As a matter of fact, you program common logic on behalf of your clients\.
+A well\-designed *Orchestrator* should provide a high\-level API which is intuitive, easy to use, and coarse\-grained to minimize the number of interactions between the system and its clients\. An old way to access the original system’s API may still be maintained for uncommon use cases or legacy client applications \([*open* orchestration](<Orchestrator#open-or-relaxed>)\)\. As a matter of fact, you program the common application logic on behalf of your clients\.
 
 <ins>Pros</ins>: 
 
@@ -142,7 +142,7 @@ A well\-designed *Orchestrator* should provide a high\-level API which is intuit
 
 <ins>Cons</ins>: 
 
-- You get yet another moving part to design, test, deploy, and observe; and lots of meetings between development teams for a bonus\.
+- You get yet another moving part to design, test, deploy, and observe; and lots of design meetings between the development teams for a bonus\.
 - The new coarse\-grained interface will likely be less powerful than the original one\.
 
 
@@ -155,7 +155,7 @@ A well\-designed *Orchestrator* should provide a high\-level API which is intuit
 
 Applying one of the evolutions discussed above does not prevent you from following another one of them, or even the same one for a second time:
 
-- A layer can be split into two layers\.
+- A layer can sometimes be split into two layers\.
 - A database can be added\.
 - Multiple kinds of *Proxies* are OK\.
 - If you don’t have an *orchestration layer* yet, you may add one\.
@@ -166,8 +166,8 @@ Those were evolutions from *Layers* to [*Layers*](<Layers>)\.
 Another set of evolutions stems from splitting one or more *layers* into [*Services*](<Services>):
 
 - Splitting a [*Proxy*](<Proxy>) and/or [*Orchestrator*](<Orchestrator>) yields [*Backends for Frontends*](<Backends for Frontends (BFF)>) where requests from each kind of client are processed by a dedicated component\.
-- Splitting the layer with the main business logic results in [*Services*](<Services>), possibly augmented with layers of [*Middleware*](<Middleware>), [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>), [*Proxies*](<Proxy>) and/or [*Orchestrator*](<Orchestrator>)\. If all the other layers remain monolithic, it is a [*Sandwich*](<Sandwich>)\.
-- Splitting the *database layer* leads to [*Polyglot Persistence*](<Polyglot Persistence>) with specialized storages\.
+- Splitting the layer with the main business logic results in [*Services*](<Services>), possibly augmented with layers of [*Middleware*](<Middleware>), [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>), [*Proxies*](<Proxy>) and/or [*Orchestrator*](<Orchestrator>)\. If all the other layers beside the business logic layer remain monolithic, it is a [*Sandwich*](<Sandwich>)\.
+- Splitting the [*database layer*](<Layers#data-persistence>) leads to [*Polyglot Persistence*](<Polyglot Persistence>) with specialized storages\.
 - If all the layers share the domain dimension and are split along it, [*Layered Services*](<Layered Services>) \(or its subtype [*CQRS*](<Layered Services#command-query-responsibility-segregation-cqrs>)\) emerge\.
 - If each layer is split along its own domain, the system follows [*Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)>) that is built around component reuse\.
 - Finally, some domains support [*Hierarchy*](<Hierarchy>) – a tree\-like architecture where each layer takes a share of the system’s functionality\.

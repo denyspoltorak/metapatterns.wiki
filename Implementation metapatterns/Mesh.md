@@ -16,24 +16,24 @@
 | --- | --- |
 | No single point of failure | Overhead in administration and security |
 | The system is able to self\-heal | Performance is likely to suffer |
-| Great scalability | The *Mesh* itself is very hard to debug |
+| Great scalability | The *Mesh* engine is very hard to debug |
 | Available off the shelf | Unreliable communication must be accounted for in the code |
 
 <ins>References:</ins> [Wikipedia](https://en.wikipedia.org/wiki/Network_topology#Classification) and \[[DDIA](<Books referenced#ddia>)\] on topology and protocols\. \[[FSA](<Books referenced#fsa>)\] on *Service Mesh* and *Space\-Based Architecture*\. A [long](https://buoyant.io/service-mesh-manifesto) and [short](https://www.oracle.com/cloud/cloud-native/service-mesh/what-is-a-service-mesh/) article on *Service Mesh*\.
 
-If a system is required to survive faults, all of its components must be both [*sharded*](<Shards>) and interconnected, which makes a *Mesh* – a network of interacting instances \(*nodes*\)\. In most cases the lower layer of a *shard* implements connectivity while the business logic resides in its upper layer\(s\)\. Whilst the connectivity component tends to be identical in every node of a system, the upper components may be identical – forming [*Shards*](<Shards>), or different – forming [*Services*](<Services>)\.
+If a system is required to survive faults, all of its components must be both [*sharded*](<Shards>) and interconnected, which is the definition of a *Mesh* – a network of interacting instances \(*nodes*\)\. In most cases the lower layer of a *shard* implements connectivity while the business logic resides in its upper layer\(s\)\. Whilst the connectivity component tends to be identical in every node of a system, the upper components may be identical – forming [*Shards*](<Shards>), or different – forming [*Services*](<Services>)\.
 
 Most *Meshes* support adding and removing parts of their networks dynamically, which allows for scaling up, scaling down, and fault recovery\. That is achieved through a flexible network topology, which has the chance of missing or duplicating requests, which may lead to a single action being executed by two instances of a service in parallel or by the same instance twice\. Moreover, *Mesh*\-mediated communication is likely to be slower than direct one\.
 
 ### Performance
 
-In most \(all?\) implementations the user *application* is colocated with a *node* of the *Mesh*, thus communicating through the *Mesh* does not add an extra network hop \(which would strongly degrade performance\)\. However, that holds true only when the *Mesh node* knows the destination of the message it should send – when it has already established a communication channel towards it\. Finding a new destination may not always be easy and would often require consulting registries and sometimes waiting for the network topology to stabilize, which may involve timeouts \(like the ones you could have experienced with torrents\)\. On the other hand, no other architecture is known to seamlessly support huge networks\.
+In most \(all?\) implementations the user *application* is colocated with a *node* of the *Mesh*, thus communicating through the *Mesh* does not add an extra network hop \(which would strongly degrade performance\)\. However, that holds true only when the *Mesh node* knows the destination of the message it should send – when it has already established a communication channel towards it\. Finding a new destination may not always be easy and would often require consulting registries, and sometimes waiting for the network topology to stabilize, which may involve timeouts \(like the ones you could have experienced with torrents\)\. On the other hand, no other architecture is known to seamlessly support huge networks\.
 
 ### Dependencies
 
 *Mesh*, being a *sharded Middleware*, inherits dependencies from both of its parent metapatterns:
 
-- As with [*Middleware*](<Middleware>), the services that run over a *Mesh* depend both on the *Mesh’s API* and on each other \(or on a shared message format, aka [*Stamp Coupling*](<Shared Repository#inexact-stamp-coupling>), or a [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) if they [use one for communication](<Shared data>)\)\.
+- As with [*Middleware*](<Middleware>), the services that run over a *Mesh* depend both on the *Mesh’s API* and on each other \(or on a shared message format, aka [*Stamp Coupling*](<Shared Repository#inexact-stamp-coupling>), or a [*Shared Repository*](<Shared Repository>) if they [use one for communication](<Shared data>)\)\.
 - As with [*Shards*](<Shards>), the nodes of the *Mesh* should communicate through a backward\- and forward\-compatible protocol as there will likely be periods of time when multiple versions of the *Mesh* nodes coexist\.
 
 
@@ -58,7 +58,7 @@ In most \(all?\) implementations the user *application* is colocated with a *nod
 
 - Misuses [*Shards*](<Shards>)\.
 - Uses [*Layers*](<Layers>)\.
-- Is the base for running multiple instances of a [*Monolith*](<Monolith>), [*Layers*](<Layers>), or [*Services*](<Services>)\.
+- Is the base for running multiple instances of a [*Monolith*](<Monolith>), [*layers*](<Layers>), or [*services*](<Services>)\.
 - Implements a distributed [*Middleware*](<Middleware>), [*Shared Repository*](<Shared Repository>), or [*Microkernel*](<Microkernel>)\.
 
 
@@ -68,10 +68,10 @@ In most \(all?\) implementations the user *application* is colocated with a *nod
 
 ### By structure
 
-The connections in a *Mesh* may be:
+The connections in a *Mesh* can be:
 
 - *Structured* or *pre\-defined* – the *Mesh* is pre\-designed and hard\-wired\. This kind of topology provides redundancy but not scalability\.
-- *Unstructured* or *ad\-hoc* – *nodes* can be added and removed at runtime, causing restructuring of the *Mesh*\.
+- *Unstructured* or *ad\-hoc* – *nodes* can be added or removed at runtime, restructuring the *Mesh*\.
 
 
 ### By connectivity
@@ -79,7 +79,7 @@ The connections in a *Mesh* may be:
 Each *node* is:
 
 - Connected to all other nodes – a *fully connected Mesh*\. Such *Meshes* are limited in size because the number of interconnections grows as a square of the number of nodes\. Notwithstanding, they offer the best communication speed and delivery guarantees\.
-- Connected to some other nodes\. There are many possible [*topologies*](https://en.wikipedia.org/wiki/Network_topology#Classification) with the correct choice for any given task better left to experts\.
+- Connected to some other nodes\. There are many possible [*topologies*](https://en.wikipedia.org/wiki/Network_topology#Classification) with the choice for any given task better left to experts\.
 
 
 ### By the number of mesh layers
@@ -98,7 +98,7 @@ The diversity of *Meshes* can be seen in the following examples:
 - [*Leaf\-Spine Architecture*](#leaf-spine-architecture-spine-leaf-architecture) found in datacenters\.
 - [*Actors*](#actors) – class\-like software entities that communicate through messaging\.
 - [*Service Mesh*](#service-mesh) which hosts *Microservices*\.
-- [*Space\-Based Architecture*](#space-based-architecture) co\-locates services instances with nodes of a distributed in\-memory database\.
+- [*Space\-Based Architecture*](#space-based-architecture) which co\-locates service instances and nodes of a distributed in\-memory data store\.
 
 
 ### Peer\-to\-Peer Networks
@@ -109,7 +109,7 @@ The diversity of *Meshes* can be seen in the following examples:
 </a>
 </div>
 
-[*Peer to Peer*](https://en.wikipedia.org/wiki/Peer-to-peer) \(*P2P*\) networks are intended for massive resource sharing over unstable connections\. The *resource* in question may be data \(torrents, blockchain, [P2PTV](https://en.wikipedia.org/wiki/P2PTV)\), CPU time \([volunteer computing](https://en.wikipedia.org/wiki/Volunteer_computing), [distributed compilation](https://en.wikipedia.org/wiki/Distcc)\), or Internet access \([Tor](https://en.wikipedia.org/wiki/Tor_(network)), [I2P](https://en.wikipedia.org/wiki/I2P)\)\. In most cases it is shared over an *unstructured* \(as participants join and leave\) *2\-layer* \(there are dedicated servers that register and coordinate users\) network which is [*overlaid*](https://en.wikipedia.org/wiki/Overlay_network) on top of the Internet\. All the leaf nodes run identical narrowly specialized software \(i\.e\. either file sharing or blockchain but not both at once\) which provides the clients with access to resources of other nodes, making a kind of distributed [*Middleware*](<Middleware>) or [*Shared Repository*](<Shared Repository>)\.
+[*Peer to Peer*](https://en.wikipedia.org/wiki/Peer-to-peer) \(*P2P*\) networks are intended for massive resource sharing over unstable connections\. The *resource* in question may be data \(torrents, blockchain, [P2PTV](https://en.wikipedia.org/wiki/P2PTV)\), CPU time \([volunteer computing](https://en.wikipedia.org/wiki/Volunteer_computing), [distributed compilation](https://en.wikipedia.org/wiki/Distcc)\), or Internet access \([Tor](https://en.wikipedia.org/wiki/Tor_(network)), [I2P](https://en.wikipedia.org/wiki/I2P)\)\. In most cases it is shared over an *unstructured* \(as participants join and leave\) *2\-layer* \(there are dedicated servers that register and coordinate users\) network which is [*overlaid*](https://en.wikipedia.org/wiki/Overlay_network) on top of the Internet\. All the leaf nodes run identical narrowly specialized software \(i\.e\. either file sharing or blockchain, but not both at once\) which provides the clients with access to resources of other nodes, making a kind of distributed [*Middleware*](<Middleware>) or [*Shared Repository*](<Shared Repository>)\.
 
 Examples: torrent, onion routing \(Tor\), blockchain\.
 
@@ -121,7 +121,7 @@ Examples: torrent, onion routing \(Tor\), blockchain\.
 </a>
 </div>
 
-This [datacenter network architecture](https://www.geeksforgeeks.org/spine-leaf-architecture/) is a rare example of a *structured fully connected Mesh*\. It consists of client\-facing \(*leaf*\) and internal \(*spine*\) switches\. Each *leaf* is connected to every *spine*, allowing for very high bandwidth \(by distributing the traffic over multiple routes\) that is almost insensitive to failures of individual hardware as there are always many parallel connections\.
+This [datacenter network architecture](https://www.geeksforgeeks.org/spine-leaf-architecture/) is a rare example of a *structured fully connected Mesh*\. It consists of client\-facing \(*leaf*\) and internal \(*spine*\) network switches\. Each *leaf* is connected to every *spine*, allowing for very high bandwidth \(by distributing the traffic over multiple routes\) that is almost insensitive to failures of individual hardware as there are always many parallel connections\.
 
 ### [Actors](<Shards#temporary-state-create-on-demand-actors>)
 
@@ -131,7 +131,7 @@ This [datacenter network architecture](https://www.geeksforgeeks.org/spine-leaf-
 </a>
 </div>
 
-A system of *Actors* may be classified as a *fully connected Mesh* with the actors’ message queues being the nodes of the *Mesh*\. Any actor can post messages to the queue of any other actor it knows about, as all the actors share a virtual namespace or physical address space\.
+A system of *Actors* may be classified as a *fully connected Mesh* with the actors’ message queues being the nodes of the *Mesh*\. Any actor can post messages to the queue of any other actor which it knows about, as all the actors share a virtual namespace or physical address space\.
 
 ### [Service Mesh](<Middleware#service-mesh>)
 
@@ -141,10 +141,10 @@ A system of *Actors* may be classified as a *fully connected Mesh* with the acto
 </a>
 </div>
 
-A [*Service Mesh*](https://buoyant.io/service-mesh-manifesto) \[[FSA](<Books referenced#fsa>), [MP](<Books referenced#mp>)\] is a distributed [*Middleware*](<Middleware>) for running [*Microservices*](<Services#microservices>)\. It is a 2\-layer *Mesh* which contains one or few management nodes \(*control plane*\) and many user nodes \(*data plane*\)\. Each data plane node colocates:
+A [*Service Mesh*](https://buoyant.io/service-mesh-manifesto) \[[FSA](<Books referenced#fsa>), [MP](<Books referenced#mp>)\] is a distributed [*Middleware*](<Middleware>) for running [*Microservices*](<Services#microservices>)\. It is a 2\-layer *Mesh* which contains one or a few management nodes \(*control plane*\) and many user nodes \(*data plane*\)\. Each data plane node colocates:
 
 - A *mesh engine node* that deals with connectivity,
-- One or more [*Sidecars*](<Proxy#on-the-system-side-sidecar>) \([*Proxies*](<Proxy>) where the support of *cross\-cutting concerns* – the identical code for use by every service, e\.g\. logging or encryption – resides\),
+- One or more [*Sidecars*](<Proxy#on-the-system-side-sidecar>) \([*Proxies*](<Proxy>) where the support of *cross\-cutting concerns* – the identical code in use by every service, e\.g\. logging or encryption – resides\),
 - A user *application* \(*microservice*\) that differs from node to node\.
 
 
@@ -152,7 +152,7 @@ The control plane \(re\-\)starts, updates, scales, and collects statistics from 
 
 *Service Mesh* addresses some of the weaknesses of naive [*Services*](<Services>): it provides tools for centralized management and allows for virtual [sharing](<Sharing functionality or data among services>) \(through creating physical copies\) of libraries to be accessed by all the service instances\. It also takes care of scaling and load balancing\. 
 
-Ready\-to\-use *Service Mesh* frameworks are popular with the *Microservices* architecture\.
+Ready\-to\-use *Service Mesh* frameworks are popular with the [*Microservices*](<Services#microservices>) architecture\.
 
 ### [Space\-Based Architecture](<Sandwich#space-based-architecture>)
 
@@ -164,24 +164,24 @@ Ready\-to\-use *Service Mesh* frameworks are popular with the *Microservices* ar
 
 [*Space\-Based Architecture*](https://en.wikipedia.org/wiki/Space-based_architecture) \[[SAP](<Books referenced#sap>), [FSA](<Books referenced#fsa>)\] is a kind of [*Service Mesh*](#service-mesh) with an integrated [*Shared Repository*](<Shared Repository>) \(a [*tuple space*](https://en.wikipedia.org/wiki/Tuple_space) – shared dictionary – called [*Data Grid*](<Shared Repository#data-grid-of-space-based-architecture-sba-replicated-cache-distributed-cache>)\) and an [*Orchestrator*](<Orchestrator>) \(called *Processing Grid*\)\. The user services are called *Processing Units*\. They may be identical \(making [*Shards*](<Shards>)\) or different \(resulting in [*Services*](<Services>)\)\. This architecture is used for:
 
-- Highly scalable systems with relatively small datasets in which case the entire database contents are replicated in the memory of each node\. This works around the throughput and latency limits of a normal database\.
-- Huge datasets, with each node owning a part of the total data\. This hacks around the storage capacity and latency limits of a database which may even be kept out of the loop, leaving the *Mesh* as the only data storage\.
+- Highly scalable systems with relatively small datasets, in which case the entire database contents are replicated in the memory of each node\. This works around the throughput and latency limits of an ordinary database\.
+- Huge datasets, with each node owning a part of the total data\. This hacks around the storage capacity and latency limits of a database, which may even be kept out of the loop, leaving the *Mesh* as the only data storage\.
 
 
 There are multiple instances of the same data in *Processing Units*\. Any change to the data in one unit must propagate to other units\. That can be done in several ways:
 
-- Asynchronously, causing conflicts if the same data is changed elsewhere simultaneously\. 
+- Asynchronously, causing conflicts if the same data is changed elsewhere at the same time\. 
 - Synchronously, waiting for the propagation results and conflict resolution – a kind of distributed transaction which has poor latency\.
 - The unit takes write ownership of the data before the write\. That is not good for latency as well, but it may be a good choice for an evenly distributed load if the *Mesh* engine provides temporary locality of requests, i\.e\. it forwards requests that touch the same data to the same node\.
 
 
 The choice of the strategy depends on your domain\.
 
-The in\-memory data in the nodes is usually loaded from a *Persistent Database* on initialization of the system and any change to the data is replicated asynchronously back to the *Persistent Database*, which serves as a means of fault recovery in the unlikely case the entire *Mesh* goes down\.
+The in\-memory data in the nodes is usually loaded from a *Persistent Database* on initialization of the system, and any change to the data is replicated asynchronously back to the *Persistent Database*, which serves as a means of fault recovery in the unlikely case the entire *Mesh* goes down\.
 
 ## Summary
 
-*Mesh* is a layer of intercommunicating instances of an infrastructure component that makes a foundation for running custom services in a distributed environment\. This architecture is famous for its scalability and fault tolerance but is too complex to implement in\-house and may incur performance, administration and development overhead\.
+*Mesh* is a layer of intercommunicating instances of an infrastructure component that makes a foundation for running custom services in a distributed environment\. This architecture is famous for its scalability and fault tolerance but is too complex to implement in\-house, and may incur performance, administration and development overhead\.
 
 | \<\< [Microkernel](<Microkernel>) | ^ [Implementation metapatterns](<Implementation metapatterns>) ^ | [Analytics](<Analytics>) \>\> |
 | --- | --- | --- |

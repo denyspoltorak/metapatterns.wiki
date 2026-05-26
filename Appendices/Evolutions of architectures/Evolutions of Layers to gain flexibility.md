@@ -1,7 +1,7 @@
 The last group of evolutions to consider is about making the system more adaptable\. We have [already discussed](<Evolutions of a Monolith that rely on Plugins>) the following evolutions for [*Monolith*](<Monolith>):
 
 - The behavior of the system may be modified through [*Plugins*](<Plugins>)\.
-- [*Hexagonal Architecture*](<Hexagonal Architecture>) protects the business logic from dependencies on libraries and databases\.
+- [*Hexagonal Architecture*](<Hexagonal Architecture>) protects the business logic from dependencies on libraries and data stores\.
 - [*Scripts*](<Microkernel#interpreter-script-domain-specific-language-dsl>) allow for customization of the system’s logic on a per client basis\.
 
 
@@ -13,7 +13,7 @@ The last group of evolutions to consider is about making the system more adaptab
 
 There is also a new evolution that modifies the upper \(orchestration\) layer:
 
-- The *orchestration layer* may be split into [*Backends for Frontends*](<Backends for Frontends (BFF)>) to match the needs of several kinds of clients\.
+- The [*orchestration layer*](<Layers#application-use-cases-or-integration>) may be split into [*Backends for Frontends*](<Backends for Frontends (BFF)>) to match the needs of several kinds of clients\.
 
 
 ## Divide the orchestration layer into Backends for Frontends
@@ -30,7 +30,7 @@ There is also a new evolution that modifies the upper \(orchestration\) layer:
 
 <ins>Prerequisite</ins>: no high\-level logic is shared between client types\.
 
-It is possible that your system has different kinds of users, e\.g\. buyers, sellers, and admins; or web and mobile applications\. It may be easier to support a separate integration module per kind of client than to keep all the unrelated code together in a single integration layer\.
+It is possible that your system has different kinds of users, e\.g\. buyers, sellers, and admins; or web and mobile applications\. It may be easier to support a separate integration module for each kind of client than to keep all the unrelated code together in a single integration layer\.
 
 <ins>Pros</ins>:
 
@@ -40,13 +40,13 @@ It is possible that your system has different kinds of users, e\.g\. buyers, sel
 
 <ins>Cons</ins>: 
 
-- There is no good way to share code between the *BFFs* \(in [naive implementation](<Orchestrator#monolithic>)\)\.
+- There is no good way to share code between the *BFFs* \(in the [naive implementation](<Orchestrator#monolithic>)\)\.
 - There are new components to administer\.
 
 
 <ins>Further steps</ins>:
 
-- [Evolve the *BFFs*](<Backends for Frontends (BFF)#evolutions>) through adding a shared *layer* or [*Sidecars*](<Proxy#on-the-system-side-sidecar>) for common functionality\.
+- [Evolve the *BFFs*](<Backends for Frontends (BFF)#evolutions>) through adding a shared *layer* or [*Sidecars*](<Proxy#on-the-system-side-sidecar>) for the common functionality\.
 
 
 | \<\< [Evolutions of Layers to improve performance](<Evolutions of Layers to improve performance>) | ^ [Evolutions of architectures](<Evolutions of architectures>) ^ | [Evolutions of Services that restructure services](<Evolutions of Services that restructure services>) \>\> |

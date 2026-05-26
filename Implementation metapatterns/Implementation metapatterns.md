@@ -1,4 +1,4 @@
-A few system topologies relate to the implementation of components:
+A few architectures focus on implementation of components:
 
 ### [Plugins](<Plugins>)
 
@@ -8,7 +8,7 @@ A few system topologies relate to the implementation of components:
 </a>
 </div>
 
-The [*Plugins*](<Plugins>) pattern is about separating a system’s main logic from the customizable details of its behavior\. That allows for the same codebase to be used for multiple flavors or customers\.
+The [*Plugins*](<Plugins>) family of patterns is about separating a system’s main logic from the customizable details of its behavior\. That allows for the same codebase to be used for multiple flavors or customers\.
 
 *<ins>Includes</ins>*: Plug\-In Architecture, Addons, Strategy, Hooks\.
 
@@ -22,7 +22,7 @@ The [*Plugins*](<Plugins>) pattern is about separating a system’s main logic f
 
 [*Hexagonal Architecture*](<Hexagonal Architecture>) is a specialization of [*Plugins*](<Plugins>) where every external dependency is isolated behind an [*Adapter*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>), making it easy to update or replace third\-party components\.
 
-*<ins>Includes</ins>*: Ports and Adapters, Onion Architecture, Clean Architecture; Model\-View\-Presenter \(MVP\), Model\-View\-ViewModel \(MVVM\), Model\-View\-Controller \(MVC\), Action\-Domain\-Responder \(ADR\), Pedestal, and Cell \(Cluster or Domain\)\.
+*<ins>Includes</ins>*: Ports and Adapters, Onion Architecture, and Clean Architecture; Model\-View\-Presenter \(MVP\), Model\-View\-ViewModel \(MVVM\), Model\-View\-Controller \(MVC\), and Action\-Domain\-Responder \(ADR\); Pedestal and Cell \(Cluster or Domain\)\.
 
 ### [Microkernel](<Microkernel>)
 
@@ -32,9 +32,9 @@ The [*Plugins*](<Plugins>) pattern is about separating a system’s main logic f
 </a>
 </div>
 
-[*Microkernel*](<Microkernel>) is another derivation of [*Plugins*](<Plugins>), with a rudimentary *core* component which mediates between resource *consumers* \(*applications*\) and resource *providers*\. The microkernel is a [*Middleware*](<Middleware>) to the *applications* and an [*Orchestrator*](<Orchestrator>) to the *providers*\.
+[*Microkernel*](<Microkernel>) is another derivation of [*Plugins*](<Plugins>), featuring a rudimentary *core* component which mediates between resource *consumers* \(*applications*\) and resource *providers*\. The *microkernel* is a [*Middleware*](<Middleware>) to the *applications* and an [*Orchestrator*](<Orchestrator>) to the *providers*\.
 
-*<ins>Includes</ins>*: operating system, software framework, virtualizer, distributed runtime, interpreter, configuration file, Saga Engine, AUTOSAR Classic Platform\.
+*<ins>Includes</ins>*: operating system, software framework, virtualizer, distributed runtime, interpreter, configuration file, Saga Engine, and AUTOSAR Classic Platform\.
 
 ### [Mesh](<Mesh>)
 
@@ -46,7 +46,7 @@ The [*Plugins*](<Plugins>) pattern is about separating a system’s main logic f
 
 A [*Mesh*](<Mesh>) consists of intercommunicating shards, each of which may host an application\. The shards coalesce into a fault\-tolerant distributed [*Middleware*](<Middleware>)\.
 
-*<ins>Includes</ins>*: grid; peer\-to\-peer networks, Leaf\-Spine Architecture, Actors, Service Mesh, Space\-Based Architecture\.
+*<ins>Includes</ins>*: peer\-to\-peer networks, Leaf\-Spine Architecture, Actors, Service Mesh, and Space\-Based Architecture\.
 
 | \<\< [Hierarchy](<Hierarchy>) | ^ [Home](<Home>) ^ | [Plugins](<Plugins>) \>\> |
 | --- | --- | --- |
