@@ -14,21 +14,21 @@
 
 | *Benefits* | *Drawbacks* |
 | --- | --- |
-| Clients become independent in protocols, workflows, and, to an extent, forces | No single place for cross\-cutting concerns |
+| Clients become independent in their protocols, workflows and, to an extent, qualities | No single place for cross\-cutting concerns |
 | A specialized team and technology per client may be employed | More work for the DevOps team |
-| The multiple *Orchestrators* are smaller and more cohesive than the original universal one |  |
+| The multiple *Orchestrators* are smaller and more cohesive than a universal one would be |  |
 
-<ins>References:</ins> The [original article](https://samnewman.io/patterns/architectural/bff/), a [smaller one](https://learn.microsoft.com/en-us/azure/architecture/patterns/backends-for-frontends) from Microsoft and an [excerpt](https://microservices.io/patterns/apigateway.html) from \[[MP](<Books referenced#mp>)\]\. Here are [reference diagrams](https://github.com/wso2/reference-architecture/blob/master/api-driven-microservice-architecture.md) from WSO2 \(notice multiple *Microgateway* \+ *Integration Microservice* pairs\)\.
+<ins>References:</ins> The [original article](https://samnewman.io/patterns/architectural/bff/), a [smaller one](https://learn.microsoft.com/en-us/azure/architecture/patterns/backends-for-frontends) from Microsoft, and an [excerpt](https://microservices.io/patterns/apigateway.html) from \[[MP](<Books referenced#mp>)\]\. Here are the [reference diagrams](https://github.com/wso2/reference-architecture/blob/master/api-driven-microservice-architecture.md) from WSO2 \(notice multiple *Microgateway* \+ *Integration Microservice* pairs\)\.
 
-If some aspect\(s\) of serving our system’s clients strongly vary by client type \(e\.g\. OLAP vs OLTP, user vs admin, buyer vs seller vs customer support\), it makes sense to use a dedicated component \(the titular *Backend for Frontend* or *BFF*\) per client type to encapsulate the variation\. Protocol variations call for multiple [*Proxies*](<Proxy>), workflow variations – for several [*Orchestrators*](<Orchestrator>), both coming together – for [*API Gateways*](<Orchestrator#api-gateway>) or *Proxy \+ Orchestrator* pairs\. It is even possible to vary the *BFF*’s programming language on a per client basis\. The drawback is that once the clients get their dedicated *BFFs* it becomes hard to share a common functionality between them, unless you are willing to add yet another new utility [*service*](<Services>) or [*layer*](<Layers>) that can be used by each of them \(and that will strongly smell of [*SOA*](<Service-Oriented Architecture (SOA)>)\)\.
+If some aspect\(s\) of serving our system’s clients strongly vary by client type \(e\.g\. OLAP vs OLTP requests, user vs admin privileges, buyer vs seller vs customer support roles\), it makes sense to use a dedicated component \(the titular *Backend for Frontend* or *BFF*\) per client type to encapsulate that variation\. Protocol variations call for multiple [*Proxies*](<Proxy>), workflow variations – for several [*Orchestrators*](<Orchestrator>), both coming together – for [*API Gateways*](<Orchestrator#api-gateway>) or *Proxy \+ Orchestrator* pairs\. It is even possible to vary the *BFF*’s programming language on a per client basis\. The drawback is that once the clients get their dedicated *BFFs* it becomes hard to share a common functionality between them, unless you are willing to add yet another new utility [*service*](<Services>) \(that will strongly smell of [*SOA*](<Service-Oriented Architecture (SOA)>)\) or a [*layer*](<Layers>) that can be used by each of them\.
 
 ### Performance
 
-As the multiple *Orchestrators* of *BFF* don’t intercommunicate, the pattern’s performance is identical to that of an [*Orchestrator*](<Orchestrator>): it also slows down request processing in the general case but allows for several [specific optimizations](<Orchestrator#performance>), including direct communication channels between orchestrated [services](<Services>)\.
+As the multiple *Orchestrators* of *BFF* don’t intercommunicate, the pattern’s performance is identical to that of an [*Orchestrator*](<Orchestrator>): it also slows down request processing in the general case but allows for several [specific optimizations](<Orchestrator#performance>), including direct communication channels between the orchestrated [services](<Services>)\.
 
 ### Dependencies
 
-Each *BFF* depends on all the services it uses \(usually every service in the system\)\. The services themselves are likely to be independent, as is common in [*orchestrated* systems](<Orchestration>)\.
+Each *BFF* depends on all the services which it uses \(usually every service in the system\)\. The services themselves are likely to be independent, as is common in [*orchestrated* systems](<Orchestration>)\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Backends%20for%20Frontends.png">
@@ -47,7 +47,7 @@ Each *BFF* depends on all the services it uses \(usually every service in the sy
 
 *Backends for Frontends* <ins>should be avoided</ins> when:
 
-- *The clients are mostly similar\.* It is hard to share code and functionality between *BFF*s\. If the clients have much in common, the shared aspects either find their place in a shared monolithic layer \(e\.g\. multiple client protocols call for multiple [*Gateways*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) but a shared [*Orchestrator*](<Orchestrator>)\) or are duplicated\. *BFF* may not be the best choice – use OOD \(conditions, factories, strategies, inheritance\) instead to handle the clients’ differences within a single codebase\.
+- *The clients are mostly similar\.* It is hard to share code and functionality between *BFF*s\. If the clients have much in common, the shared aspects either find their place in a shared monolithic layer \(e\.g\. multiple client protocols call for multiple [*Gateways*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) but a shared [*Orchestrator*](<Orchestrator>)\) or are duplicated\. *BFF* may not be the best choice – use OOD \(conditions, factories, strategies, and inheritance\) instead to handle the clients’ differences within a single codebase\.
 
 
 ### Relations
@@ -61,16 +61,16 @@ Each *BFF* depends on all the services it uses \(usually every service in the sy
 *Backends for Frontends*:
 
 - Extends [*Services*](<Services>) or rarely [*Monolith*](<Monolith>), [*Layers*](<Layers>), or [*Shards*](<Shards>)\.
-- Is derived from a client\-facing extension metapattern: [*Gateway*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>), [*Orchestrator*](<Orchestrator>), [*API Gateway*](<Orchestrator#api-gateway>), or [*Event Mediator*](<Orchestrator#event-mediator>)\.
+- Is derived from a client\-facing extension pattern: [*Gateway*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>), [*Orchestrator*](<Orchestrator>), [*API Gateway*](<Orchestrator#api-gateway>), or [*Event Mediator*](<Orchestrator#event-mediator>)\.
 
 
 ## Variants
 
-*Backends for Frontends* vary in the kind of component that gets dedicated to each client:
+*Backends for Frontends* vary according to the kind of component that gets dedicated to each client:
 
 - A [*Proxy*](#proxies) per client when clients differ in protocols\.
 - An [*Orchestrator*](#orchestrators) or [*Event Mediator*](#event-mediators) per client for different client roles and use cases\.
-- A [*Proxy \+ Orchestrator* pair](#proxy--orchestrator-pairs) or an [*API Gateway*](#api-gateways) when clients differ in both protocol and role\.
+- A [*Proxy \+ Orchestrator* pair](#proxy--orchestrator-pairs) or an [*API Gateway*](#api-gateways) when clients differ in both protocols and roles\.
 
 
 ### [Proxies](<Proxy>)
@@ -101,7 +101,7 @@ An [*Orchestrator*](<Orchestrator>) per client makes sense if the clients use th
 </a>
 </div>
 
-Clients vary in both access mode \(protocol\) and workflow\. [*Orchestrators*](<Orchestrator>) or [*Proxies*](<Proxy>) may be reused if some kinds of clients share only protocol or [*application logic*](<Layers#application-use-cases-or-integration>)\.
+Clients vary in both access mode \(protocol\) and workflow\. [*Orchestrators*](<Orchestrator>) or [*Proxies*](<Proxy>) may be reused if some kinds of clients share only the protocol or [*application logic*](<Layers#application-use-cases-or-integration>)\.
 
 ### [API Gateways](<Orchestrator#api-gateway>)
 
@@ -143,7 +143,7 @@ Multiple *API Gateways* match the literal meaning of *Backends for Frontends* �
 
 ## Summary
 
-*Backends for Frontends* assigns a [*Proxy*](<Proxy>) and/or an [*Orchestrator*](<Orchestrator>) per each kind of a system’s client to encapsulate client\-specific use cases and protocols\. The drawback is that there is no decent way for sharing functionality between the *BFF*s\.
+*Backends for Frontends* assigns a [*Proxy*](<Proxy>) and/or an [*Orchestrator*](<Orchestrator>) per each kind of a system’s client to encapsulate client\-specific use cases and protocols\. The drawback is that there is no good way for sharing functionality between the *BFF*s\.
 
 | \<\< [Polyglot Persistence](<Polyglot Persistence>) | ^ [Fragmented metapatterns](<Fragmented metapatterns>) ^ | [Service\-Oriented Architecture \(SOA\)](<Service-Oriented Architecture (SOA)>) \>\> |
 | --- | --- | --- |

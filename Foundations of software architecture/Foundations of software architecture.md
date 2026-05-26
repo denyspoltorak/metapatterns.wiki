@@ -1,7 +1,7 @@
 This part defines some ideas which are used throughout the book:
 
 - [Complexity](<Modules and complexity>) and its relation to modules, coupling and cohesion\.
-- [Forces](<Forces, asynchronicity, and distribution>) \(non\-functional requirements\), their conflicts, and how those are resolved through asynchronous communication and distribution of system components\.
+- [Forces](<Forces, asynchronicity, and distribution>) \(including non\-functional requirements\), their conflicts, and how those are resolved through asynchronous communication and distribution of system components\.
 - Different [kinds of software systems](<Four kinds of software>): [control](<Four kinds of software#control-real-time-hardware-input>), [interactive](<Four kinds of software#interactive-soft-real-time-user-input>), [streaming](<Four kinds of software#streaming-continuous-raw-data-input>), and [computational](<Four kinds of software#computational-single-run-user-input>)\.
 - [Communication paradigms](<Arranging communication>): [orchestration](<Orchestration>), [choreography](<Choreography>) and [shared data](<Shared data>)\.
 

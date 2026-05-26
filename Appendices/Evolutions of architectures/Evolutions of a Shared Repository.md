@@ -20,7 +20,7 @@ Once a database appears, it is unlikely to go away\. I see the following evoluti
 
 <ins>Prerequisite</ins>: the data is shardable \(consists of independent records\)\.
 
-If your database is overloaded and the data which it contains describes independent entities \(users, companies, sales\) you can deploy multiple instances of the database with subsets of the data distributed among them\. You will need to deploy a *Sharding Proxy* or the services will have to find out which database *shard* to access by themselves, likely through hashing the record’s *primary key* \[[DDIA](<Books referenced#ddia>)\]\. There is also a good chance that several smaller tables will have to be replicated to all the shards or moved to a [dedicated *Shared Database*](<Polyglot Persistence#private-and-shared-databases>) \(resulting in [*Polyglot Persistence*](<Polyglot Persistence>)\)\.
+If your database is overloaded and the data which it contains describes independent entities \(users, companies, or sales\) you can deploy multiple instances of the database with subsets of the data distributed among them\. You will need to deploy a *Sharding Proxy* or the services will have to find out which database *shard* to access by themselves, likely through hashing the record’s *primary key* \[[DDIA](<Books referenced#ddia>)\] or with the help of an [*Ambassador*](<Proxy#on-the-client-side-ambassador>)\. There is also a good chance that several smaller tables will have to be replicated to all the shards or moved to a [dedicated *Shared Database*](<Polyglot Persistence#private-and-shared-databases>) \(resulting in [*Polyglot Persistence*](<Polyglot Persistence>)\)\.
 
 Modern distributed databases support sharding out of the box, but an overgrown table may still impact the performance of the database\.
 
@@ -33,14 +33,14 @@ Modern distributed databases support sharding out of the box, but an overgrown t
 
 <ins>Cons</ins>: 
 
-- You need to manage many instances of the database\.
+- You will need to manage many instances of the database\.
 - The application or a custom script may have to synchronize shared tables among the instances\.
 - There is no way to do joins or run aggregate functions \(such as *sum* or *count*\) over multiple shards – all that logic moves to the services that use the database\.
 
 
 <ins>Further steps</ins>:
 
-- [*Replicate*](<Shards#persistent-copy-replica>) each shard to improve fault tolerance and possibly read throughput\.
+- [*Replicate*](<Shards#persistent-copy-replica>) each shard to improve fault tolerance and, possibly, read throughput\.
 - [*Polyglot Persistence*](<Polyglot Persistence>) or [*CQRS*](<Layered Services#command-query-responsibility-segregation-cqrs>) describe pre\-calculating aggregates into another analytical database \([*Reporting Database*](https://martinfowler.com/bliki/ReportingDatabase.html)\)\.
 - [*Space\-Based Architecture*](<Mesh#space-based-architecture>) may be cheaper as it scales dynamically\. However, in its default and highly performant configuration it is prone to write collisions\.
 
@@ -55,11 +55,11 @@ Modern distributed databases support sharding out of the box, but an overgrown t
 
 <ins>Patterns</ins>: [Space\-Based Architecture](<Mesh#space-based-architecture>) \([Mesh](<Mesh>), [Shared Repository](<Shared Repository>)\)\.
 
-<ins>Goal</ins>: scale throughput of the database dynamically\.
+<ins>Goal</ins>: dynamically scale throughput of the database\.
 
 <ins>Prerequisite</ins>: data collisions are acceptable\.
 
-*Space\-Based Architecture* \(SBA\) duplicates contents of a persistent database to a distributed in\-memory *cache* co\-located with the services managed by the *SBA*’s *Middleware*\. That makes most database access operations very fast unless one needs to avoid write collisions\. The [*Mesh Middleware*](<Mesh#space-based-architecture>) autoscales both the services and the associated data cache under load, granting nearly perfect scalability\. However, this architecture is costly because of the amount of traffic and CPU time spent on replicating data between the *Mesh nodes*\.
+*Space\-Based Architecture* \(SBA\) duplicates the contents of a persistent database to a distributed in\-memory *cache* co\-located with the services managed by the *SBA*’s *Middleware*\. That makes most data access operations very fast unless one needs to avoid write collisions\. The [*Mesh Middleware*](<Mesh#space-based-architecture>) autoscales both the services and the associated data cache under load, granting nearly perfect scalability\. However, this architecture is costly because of the amount of traffic and CPU time spent on replicating the data between the *Mesh nodes*\.
 
 <ins>Pros</ins>: 
 
@@ -70,7 +70,7 @@ Modern distributed databases support sharding out of the box, but an overgrown t
 
 <ins>Cons</ins>: 
 
-- Choose one: data collisions or poor performance\.
+- Choose one: data collisions or mediocre performance\.
 - Low latency is guaranteed only when the entire dataset fits in the memory of a node\.
 - High operational cost because the nodes will send each other lots of data\.
 - No support for analytical queries\.
@@ -84,9 +84,9 @@ Modern distributed databases support sharding out of the box, but an overgrown t
 </a>
 </div>
 
-<ins>Patterns</ins>: [Services](<Services>) or [Shards](<Shards>), [Layers](<Layers>)\.
+<ins>Patterns</ins>: [Services](<Services>), [Layers](<Layers>)\.
 
-<ins>Goal</ins>: decouple the services or shards, remove the performance bottleneck \(*Shared Database*\)\.
+<ins>Goal</ins>: decouple the services, remove the performance bottleneck \(*Shared Database*\)\.
 
 <ins>Prerequisite</ins>: the domain data is weakly coupled\.
 
@@ -95,7 +95,7 @@ If the data clearly follows subdomains, it may be possible to subdivide it accor
 <ins>Pros</ins>: 
 
 - The services become independent in their persistence and data processing technologies\.
-- Performance of the *data layer*, which tends to limit the scalability of the system, will likely improve thanks to the use of smaller specialized databases\.
+- Performance of the [*data layer*](<Layers#data-persistence>), which tends to limit the scalability of the system, will likely improve thanks to the use of smaller specialized databases\.
 
 
 <ins>Cons</ins>: 

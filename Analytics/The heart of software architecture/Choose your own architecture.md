@@ -4,7 +4,7 @@ Now that we’ve seen patterns decomposed into decoupling and cohesion, we can t
 
 The project’s expected size is among the main determinants of the project’s architecture as both overgrown components and excessive fragmentation handicap development and maintenance\. A moderate number of components of moderate size is the desired zone of comfort\.
 
-Therefore, a one day task will likely be [*monolithic*](<Monolith>), a man\-month of work needs [*layering*](<Layers>) while anything larger calls for at least partial separation into *subdomain* [*modules*](<Services#synchronous-modules-modular-monolith-modulith>) or [*services*](<Services#distributed-services-service-based-architecture-space-based-architecture-microservices>)\. Very large projects may require further subdivision into [*Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)>) \(*SOA*\) or [*Cell\-Based Architecture*](<Hierarchy#in-depth-hierarchy-cell-based-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services>) \(a kind of [*Hierarchy*](<Hierarchy>)\)\.
+Therefore, a one day task will likely be [*monolithic*](<Monolith>), a man\-month of work needs [*layering*](<Layers>), while anything larger than that calls for at least partial separation into *subdomain* [*modules*](<Services#synchronous-modules-modular-monolith-modulith>) or [*services*](<Services#distributed-services-service-based-architecture-space-based-architecture-microservices>)\. Very large projects may require further subdivision into [*Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)>) or [*Cell\-Based Architecture*](<Hierarchy#in-depth-hierarchy-cell-based-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services>)\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Size-1.png">
@@ -12,7 +12,7 @@ Therefore, a one day task will likely be [*monolithic*](<Monolith>), a man\-mont
 </a>
 </div>
 
-Any inherent decoupling within your domain is another factor to consider in the initial design\. For example, the layer with [*domain* logic](<Layers#domain-business-rules-or-model>) is very likely to contain independent subdomains which naturally make modules or services at next to no development or runtime cost \(see [*Sandwich*](<Sandwich>)\)\. Likewise, [*Top\-Down Hierarchy*](<Hierarchy#top-down-hierarchy-orchestrator-of-orchestrators-presentation-abstraction-control-pac-hierarchical-model-view-controller-hmvc>) is a good fit for a hierarchical domain\. A domain that builds around stepwise processing of data or events may be modeled as a [*Pipeline*](<Pipeline>), which is a very flexible architectural style\.
+Any inherent decoupling within your domain is another factor to consider in the initial design\. For example, the layer with [*domain* logic](<Layers#domain-business-rules-or-model>) is very likely to comprise independent subdomains which naturally make modules or services at next to no development or runtime cost \(see [*Sandwich*](<Sandwich>)\)\. Likewise, [*Top\-Down Hierarchy*](<Hierarchy#top-down-hierarchy-orchestrator-of-orchestrators-presentation-abstraction-control-pac-hierarchical-model-view-controller-hmvc>) is a good fit for a hierarchical domain\. A domain that builds around stepwise processing of data or events may be modeled as a [*Pipeline*](<Pipeline>), which is a very flexible architectural style\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Size-2.png">
@@ -22,11 +22,11 @@ Any inherent decoupling within your domain is another factor to consider in the 
 
 The number of teams you start the project with is also important\. For the teams to be as efficient as possible you want them to be almost independent\. As every team gets ownership of one or two components, you must assure that the architecture has enough modules or services for the teams to specialize, because anything shared will likely become a bottleneck\. For example, you can hardly employ more than 3 teams with a [*layered architecture*](<Layers>) as there are only so many layers in any system\. Thus, having a large number of teams strongly hints at [*Services*](<Services>), [*Pipeline*](<Pipeline>), [*SOA*](<Service-Oriented Architecture (SOA)>), or [*Hierarchy*](<Hierarchy>)\.
 
-If not all the teams are available from day one, it is still preferable to initially set up component boundaries for the prospective number of teams because subdividing an already implemented component is a terrible experience\. However, it may be [easier and safer](https://martinfowler.com/bliki/MonolithFirst.html) for now to leave all the components running within a single process \(as [*modules*](<Services#asynchronous-modules-modular-monolith-modulith-embedded-actors>)\) to avoid the overhead of going distributed and have less trouble moving pieces of code around as needed \(as new requirements often make a joke of your original design\)\. You should be able to make *modules* into [*services*](<Services#distributed-services-service-based-architecture-space-based-architecture-microservices>) through moderate effort once that becomes an imperative\.
+If not all the teams are available from day one, it is still preferable to initially set up component boundaries for the prospective number of teams because subdividing an already implemented component is a terrible experience\. However, it may be [easier and safer](https://martinfowler.com/bliki/MonolithFirst.html) for now to leave all the components running within a single process \(as [*modules*](<Services#asynchronous-modules-modular-monolith-modulith-embedded-actors>)\) to avoid the overhead of going distributed and have less trouble moving pieces of code around as needed \(as new requirements often make a joke of your original design\)\. You should be able to turn *modules* into [*services*](<Services#distributed-services-service-based-architecture-space-based-architecture-microservices>) through moderate effort once that becomes an imperative\.
 
 ## Domain features
 
-We’ve already seen above that hierarchical or pipelined domains enable the use of corresponding architectures\. There is more to it\.
+We have already seen above that hierarchical or pipelined domains enable the use of corresponding architectures\. There is more to it\.
 
 Sometimes you expect to have many complex use cases which cannot be matched to your subdomains because every scenario involves multiple components, thus spreading over the entire system\. You would usually collect the global use cases into a dedicated component – an [*Orchestrator*](<Orchestrator>)\. And if the *Orchestrator* grows out of control, it is [subdivided](<Orchestrator#variants-by-structure-can-be-combined>) into layers or services\.
 
@@ -36,7 +36,7 @@ Sometimes you expect to have many complex use cases which cannot be matched to y
 </a>
 </div>
 
-Other systems are built around data\. You cannot split it into private databases because almost every service needs access to the whole which necessitates a [*Shared Repository*](<Shared Repository>), or the highly performant [*Space\-Based Architecture*](<Shared Repository#data-grid-of-space-based-architecture-sba-replicated-cache-distributed-cache>)\.
+Other systems are built around data\. You cannot split it into private databases because almost every service needs access to the whole, which necessitates a [*Shared Repository*](<Shared Repository>), or the highly performant [*Space\-Based Architecture*](<Shared Repository#data-grid-of-space-based-architecture-sba-replicated-cache-distributed-cache>)\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Features-2.png">
@@ -44,7 +44,7 @@ Other systems are built around data\. You cannot split it into private databases
 </a>
 </div>
 
-Once you go distributed, you will likely employ a [*Middleware*](<Middleware>) to centralize communication between your services\. And you will have various [*Proxies*](<Proxy>), such as a [*Firewall*](<Proxy#firewall-api-rate-limiter-api-throttling>), a [*Reverse Proxy*](<Proxy#dispatcher-reverse-proxy-ingress-controller-edge-service-microgateway>), and a [*Response Cache*](<Proxy#response-cache-read-through-cache-write-through-cache-write-behind-cache-cache-caching-layer-distributed-cache-replicated-cache>)\. You may even deploy a *Proxy* per kind of client if the clients vary in protocols, resulting in [*Backends for Frontends*](<Backends for Frontends (BFF)>) \(*BFF*\)\.
+Once you go distributed, you will likely employ a [*Middleware*](<Middleware>) to centralize the communication between your services\. And you will have various [*Proxies*](<Proxy>), such as a [*Firewall*](<Proxy#firewall-api-rate-limiter-api-throttling>), a [*Reverse Proxy*](<Proxy#dispatcher-reverse-proxy-ingress-controller-edge-service-microgateway>), and a [*Response Cache*](<Proxy#response-cache-read-through-cache-write-through-cache-write-behind-cache-cache-caching-layer-distributed-cache-replicated-cache>)\. You may even deploy a *Proxy* per kind of client if the clients vary in their protocols, resulting in [*Backends for Frontends*](<Backends for Frontends (BFF)>) \(*BFF*\)\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Features-3.png">

@@ -2,7 +2,7 @@ Though I don’t think that you should be reading this, this book contains a few
 
 - The [list of books referenced](<Books referenced>) in the text\. Many of them are actually good to read\.
 - The [list of evolutions](<Evolutions of architectures>) of architectures\. It is very boring to read and should rather be consulted as need arises\.
-- A short [description of the structure of metapattern chapters](<Format of a metapattern>)\.
+- A short [description of the structure of the metapattern chapters](<Format of a metapattern>)\.
 - The [glossary](<Glossary>), probably redundant\.
 - The [history of changes](<History of changes>) \(revisions\)\.
 - The [index of patterns](<Index of patterns>) described in the book\. This one may be handy\.

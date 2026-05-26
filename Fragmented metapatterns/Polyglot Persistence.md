@@ -4,7 +4,7 @@
 </a>
 </div>
 
-*Unbind your data\.* Use multiple specialized databases\.
+*Unbind your data\.* Use multiple specialized data stores\.
 
 <ins>Known as:</ins> Polyglot Persistence\.
 
@@ -14,14 +14,16 @@
 
 | *Benefits* | *Drawbacks* |
 | --- | --- |
-| Performance is fine\-tuned for various data types and use cases | The peculiarities of each database need to be learned |
-| Less load on each database | Muсh more work for the DevOps team |
-| The databases may satisfy conflicting forces | More points of failure in the system |
+| Performance is fine\-tuned for various data types and use cases | The peculiarities of each data store need to be learned |
+| Less load on each data store | Muсh more work for the DevOps team |
+| The data stores may satisfy conflicting forces | More points of failure in the system |
 |  | Consistency is hard or slow to achieve |
 
 <ins>References:</ins> The [original](https://martinfowler.com/bliki/PolyglotPersistence.html) and closely related [CQRS](https://martinfowler.com/bliki/CQRS.html) articles from Martin Fowler, chapter 7 of \[[MP](<Books referenced#mp>)\], chapter 11 of \[[DDIA](<Books referenced#ddia>)\] and much information dispersed all over the Web\.
 
-You can choose a dedicated technology for each kind of data or pattern of data access in your system\. That improves performance \(as each database engine is optimized for a few use cases\), distributes load between the databases, and may solve conflicts between forces \(like when you need both low latency and large storage\)\. However, you’ll likely have to hire several experts to get the best use of and to support the multiple databases\. Moreover, having your data spread over multiple databases makes it the application’s responsibility to keep the data in sync \(by implementing some kind of distributed transactions or making sure that the clients don’t get stale data\)\.
+You can choose a dedicated technology for each kind of data or pattern of data access in your system\. That improves performance \(as each data store engine is optimized for a few use cases\), distributes load between the data stores, and may solve conflicts between forces \(like when you need both low latency and large storage\)\. However, you may need to hire several experts to get the best use of and to support the multiple data stores, especially if those are full\-featured databases\. Moreover, having your data spread over multiple data stores makes it the application’s responsibility to keep the data in sync \(by implementing some kind of distributed transactions or making sure that the clients don’t get stale data\)\.
+
+> A *database* is a complex service which provides both data storage and such high\-level functionality as transactions and analytical queries\. A [*data store*](https://en.wikipedia.org/wiki/Data_store) is anything where data can be placed and retrieved: a shared memory, file system, cloud storage, or a database\. Though this chapter mostly deals with databases, several patterns which it discusses pertain to non\-database storage\. 
 
 ### Performance
 
@@ -29,18 +31,18 @@ You can choose a dedicated technology for each kind of data or pattern of data a
 
 - Optimize for [specific data use cases](#specialized-databases)\. It is impossible for a single database to be good at everything\.
 - Redirect read traffic to [read\-only database *replicas*](#read-only-replicas)\. The write\-enabled *leader* database then processes only the write requests\.
-- [*Cache* any frequently used data](#database-cache-cache-aside) in a fast in\-memory database to let the majority of client requests be served without hitting the slower persistent storage\.
+- [*Cache* any frequently used data](#database-cache-cache-aside) in a fast in\-memory data store to let the majority of client requests be served without hitting the slower persistent storage\.
 - Build a [*view* of the states of other services](#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh) in the system to avoid querying them\.
 - Maintain an external [*index*](#external-search-index) or [*Memory Image*](#memory-image-materialized-view) for use with tasks that don’t need the history of changes\.
 - [Purge old data](#historical-data-data-archiving) to a slower storage\.
 - Store read\-only sequential [data as files](#data-file-content-delivery-network-cdn), often close to the end users who download them\.
 
 
-Read\-write separation introduces a [replication lag](https://medium.com/@Ian_carson/replication-lag-82c736081e32) which is a pain when data consistency is important for the system’s clients\.
+Beware that the read\-write separation introduces a replication lag \[[MP](<Books referenced#mp>)\] which is a headache when both data consistency and responsiveness are important for the system’s clients\.
 
 ### Dependencies
 
-In general, each service depends on all of the databases which it uses\. There may also be an additional dependency between the databases if they share a dataset \(one or more databases are derived\)\.
+In general, each service depends on all of the data stores which it uses\. There may also be an additional dependency between the data stores if they share a dataset \(one or more data stores are derived\)\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/PolyglotPersistence.png">
@@ -52,15 +54,15 @@ In general, each service depends on all of the databases which it uses\. There m
 
 *Polyglot Persistence* <ins>helps</ins>:
 
-- *High load and low latency projects\.* [*Specialized Databases*](#specialized-databases) shine when given fitting tasks\. [*Caching*](#database-cache-cache-aside) and [*Read\-Only Replicas*](#read-only-replicas) take the load off the main database\. [*External Search Indices*](#external-search-index) save the day\.
-- *Event sourcing\.* [*Materialized Views*](#memory-image-materialized-view) maintain the current states of the system’s components\.
-- *Conflicting forces*\. An instance of a stateless service inherits many of the qualities of the database which it accesses for any given request it is processing\. When there are several databases, the qualities of a service instance may vary from request to request,depending on which database is involved\.
+- *High load and low latency projects\.* [*Specialized Databases*](#specialized-databases) shine when given fitting tasks\. [*Caching*](#database-cache-cache-aside) and [*Read\-Only Replicas*](#read-only-replicas) take the load off the main database\. [*External Search Indices*](#external-search-index) may occasionally save the day as well\.
+- [*Event sourcing*](https://martinfowler.com/eaaDev/EventSourcing.html) *and* [*event collaboration*](https://martinfowler.com/eaaDev/EventCollaboration.html)*\.* A [*Memory Image*](#memory-image-materialized-view) maintains the current state of an event\-sourced component\. A [*CQRS View*](#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh) aggregates domain events to provide its host service with whatever data from other subdomains it may need to use\.
+- *Conflicting forces*\. An instance of a stateless service inherits many of the qualities of the data store which it accesses for any given request it is processing\. When there are several data stores, the qualities \(e\.g\. latency\) of a service instance may vary from request to request, depending on which data store is involved\.
 
 
 *Polyglot Persistence* may <ins>harm</ins>:
 
 - *Small projects\.* Properly setting up and maintaining multiple databases is not that easy\.
-- *High availability*\. Each database which your system uses will tend to fail in its own crazy way\.
+- *High availability*\. Each data store which your system uses will tend to fail in its own crazy way\.
 - *User experience*\. For systems with read\-write database separation the replication lag between the databases will make you [choose](https://medium.com/@Ian_carson/replication-lag-82c736081e32) between reading changes from the *leader* \(write database\), adding synchronization code to your application to wait for the read database to be updated, and risking returning outdated results to the users\.
 
 
@@ -75,15 +77,15 @@ In general, each service depends on all of the databases which it uses\. There m
 *Polyglot Persistence*:
 
 - Extends [*Monolith*](<Monolith>), [*Shards*](<Shards>), [*Layers*](<Layers>), or [*Services*](<Services>)\.
-- Is derived from [*Layers*](<Layers>) \(persistence layer\) or [*Shared Repository*](<Shared Repository>)\.
+- Is derived from [*Layers*](<Layers>) \(the persistence layer\) or [*Shared Repository*](<Shared Repository>)\.
 - Variants with derived databases have an aspect of [*Pipeline*](<Pipeline>) and are closely related to [*CQRS*](<Layered Services#command-query-responsibility-segregation-cqrs>)\.
 
 
 ## Examples with independent storage
 
-Many cases of *Polyglot Persistence* use multiple datastores just because there is no single technology that matches all the application’s needs\. The databases used are filled with different subsets of the system’s data:
+Many cases of *Polyglot Persistence* use multiple data stores just because there is no single technology that matches all the application’s needs\. The data stores used are filled with different subsets of the system’s data:
 
-- Each service may have its own private data when [another dataset is shared](#private-and-shared-databases)\.
+- Each service may have its own private data while [another dataset is shared](#private-and-shared-databases)\.
 - [Specialized databases](#specialized-databases) that differ in storage and analytical technologies may be used\.
 - Many kinds of data can be [stored as files](#data-file-content-delivery-network-cdn)\. 
 
@@ -120,14 +122,14 @@ Some data is happy to stay in files\. Web frameworks load web page templates fro
 
 ## Examples with derived storage
 
-In other cases there is a single writable database \(*system of record* \[[DDIA](<Books referenced#ddia>)\]\) which is the main *source of truth* from which the other databases are derived\. The primary reason to use several databases is to [relieve the main database of read requests](#read-only-replicas) and maybe support some additional qualities: special kinds of queries, aggregation for [*materialized*](#memory-image-materialized-view) and [*CQRS views*](#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh), full text search for [*text indices*](#external-search-index), huge dataset size for [*historical data*](#historical-data-data-archiving) or low latency for an [*in\-memory cache*](#database-cache-cache-aside)\.
+In other cases there is a single writable data store \(called *system of record* \[[DDIA](<Books referenced#ddia>)\]\) which is the main *source of truth* from which the other data stores are derived\. The primary reason to use several data stores is to [relieve the main database of read requests](#read-only-replicas) and maybe support some additional qualities: special kinds of queries, aggregation for [*materialized*](#memory-image-materialized-view) and [*CQRS views*](#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh), full text search for [*text indices*](#external-search-index), huge dataset size for [*historical data*](#historical-data-data-archiving), or high performance for an [*in\-memory cache*](#database-cache-cache-aside)\.
 
-The updates to the derived databases may come from:
+The updates to the derived data stores may come from:
 
 - the main database as [*Change Data Capture*](https://www.dremio.com/wiki/change-data-capture/) \(*CDC*\) \[[DDIA](<Books referenced#ddia>)\] \(a log of changes\),
-- the application after it changes the main database \(see caching strategies below\),
-- another service as *event stream* \[[DDIA](<Books referenced#ddia>), [MP](<Books referenced#mp>)\],
-- a dedicated *indexer* that periodically crawls the main database or web site\.
+- the application after it changes the main data store \(see caching strategies [below](#database-cache-cache-aside)\),
+- another service as an *event stream* \[[DDIA](<Books referenced#ddia>), [MP](<Books referenced#mp>)\],
+- a dedicated *indexer* that periodically crawls the main data store or web site\.
 
 
 <div align="center">
@@ -154,7 +156,7 @@ Multiple instances of the database are deployed and one of them is the *leader* 
 </a>
 </div>
 
-Database queries are resource\-heavy while databases scale only to a limited extent\. That means that a highly loaded system benefits from bypassing its main database with as many queries as possible, that is usually achieved by storing recent queries and their results in an in\-memory database \([*Cache\-Aside*](https://www.enjoyalgorithms.com/blog/cache-aside-caching-strategy)\)\. Each incoming query is first looked for in the fast cache, and if it is found then you are lucky to get the result immediately without having to consult the main database\.
+Database queries are resource\-heavy while databases scale only to a limited extent\. That means that a highly loaded system benefits from bypassing its main database in as many queries as possible, which is usually achieved by storing recent queries and their results in an in\-memory data store \([*Cache\-Aside*](https://www.enjoyalgorithms.com/blog/cache-aside-caching-strategy)\)\. Each incoming query is first looked for in the fast cache, and if it is found then you are lucky to get the result immediately without having to consult the main database\.
 
 Keeping the cache consistent with the main database is the hard part\. There are quite a few strategies \(some of them treat the [cache as a *Proxy*](<Proxy#response-cache-read-through-cache-write-through-cache-write-behind-cache-cache-caching-layer-distributed-cache-replicated-cache>) for the database\): [write\-through](https://www.enjoyalgorithms.com/blog/write-through-caching-strategy), [write\-behind](https://www.enjoyalgorithms.com/blog/write-behind-caching-pattern), [write\-around](https://www.enjoyalgorithms.com/blog/write-around-caching-pattern) and [refresh\-ahead](https://www.enjoyalgorithms.com/blog/refresh-ahead-caching-pattern)\.
 
@@ -166,7 +168,7 @@ Keeping the cache consistent with the main database is the hard part\. There are
 </a>
 </div>
 
-*Event sourcing* \(of [*Event\-Driven Architecture*](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>) or [*Microservices*](<Services#microservices>)\) is all about changes\. A service persists only *changes* to its data instead of the *current* data\. As a result, the service needs to aggregate its history into a [*Memory Image*](https://martinfowler.com/bliki/MemoryImage.html) \(*Materialized View* \[[DDIA](<Books referenced#ddia>)\]\) by loading a snapshot and replaying any further events to rebuild its current state \(which other architectural styles store in databases\) and start operating\.
+[*Event sourcing*](https://martinfowler.com/eaaDev/EventSourcing.html) \(of [*Event\-Driven Architecture*](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>) or [*Microservices*](<Services#microservices>)\) is all about changes\. A service persists only *changes* to its data instead of its *current* data\. As a result, the service needs to aggregate its history into a [*Memory Image*](https://martinfowler.com/bliki/MemoryImage.html) \(*Materialized View* \[[DDIA](<Books referenced#ddia>)\]\) by loading a snapshot and replaying any further events to rebuild its current state \(which other architectural styles store in databases\) to start operating\.
 
 ### Reporting Database, CQRS View Database, Event\-Sourced View, Source\-Aligned \(Native\) Data Product Quantum \(DPQ\) of [Data Mesh](<Pipeline#data-mesh>)
 
@@ -176,9 +178,9 @@ Keeping the cache consistent with the main database is the hard part\. There are
 </a>
 </div>
 
-It is common wisdom that a database is good for either *OLTP* \(transactions\) or *OLAP* \(queries\)\. Here we have two databases: one optimized for commands \(write traffic protected with transactions\) and another one for complex analytical queries\. The databases differ at least in schema \(OLAP schema is optimized for queries\) and often vary in type \(e\.g\. SQL vs NoSQL\)\.
+It is common wisdom that a database is good for either *OLTP* \(transactions\) or *OLAP* \(queries\)\. Here we have two databases: one optimized for commands \(write traffic protected with transactions\) and another one for complex analytical queries\. The databases differ at least in their schemas \(the OLAP schema is optimized for queries\) and often vary in type \(e\.g\. SQL vs NoSQL\)\.
 
-A [*Reporting Database*](https://martinfowler.com/bliki/ReportingDatabase.html) \(or *Source\-Aligned \(Native\) Data Product Quantum* of [*Data Mesh*](<Pipeline#data-mesh>) \[[SAHP](<Books referenced#sahp>)\]\) derives its data from a write\-enabled database in the same subsystem \(service\) while a *CQRS View* \[[MP](<Books referenced#mp>)\] or *Event\-Sourced View* \[[DEDS](<Books referenced#deds>)\] is fed a stream of events from another service from which it filters the data relevant to its owner\. This way a *CQRS View* lets its owner service query \(its replica of\) the data that originally belonged to other services\.
+A [*Reporting Database*](https://martinfowler.com/bliki/ReportingDatabase.html) \(or *Source\-Aligned \(Native\) Data Product Quantum* of [*Data Mesh*](<Pipeline#data-mesh>) \[[SAHP](<Books referenced#sahp>)\]\) derives its data from a write\-enabled database in the same subsystem \(service\) while a *CQRS View* \[[MP](<Books referenced#mp>)\] or *Event\-Sourced View* \[[DEDS](<Books referenced#deds>)\] is fed a stream of events from another service from which it filters the data relevant to its owner\. This way a *CQRS View* lets its host service query \(its replica of\) the data that originally belonged to other services\.
 
 ### Query Service, [Front Controller](<Orchestrator#inexact-front-controller>), Data Warehouse, Data Lake, Aggregate Data Product Quantum \(DPQ\) of [Data Mesh](<Pipeline#data-mesh>)
 
@@ -188,11 +190,11 @@ A [*Reporting Database*](https://martinfowler.com/bliki/ReportingDatabase.html) 
 </a>
 </div>
 
-A *Query Service* \[[MP](<Books referenced#mp>)\] \(or *Aggregate Data Product Quantum* of [*Data Mesh*](<Pipeline#data-mesh>) \[[SAHP](<Books referenced#sahp>)\]\) subscribes to events from several full\-featured services and aggregates them into its database, making it a [*CQRS View*](#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh) of several services or even the whole system\. If any other service or a data analyst needs to process data which belongs to multiple services, it retrieves it from the *Query Service* which has already joined the data streams and represents the join in a convenient way\.
+A *Query Service* \[[MP](<Books referenced#mp>)\] \(or *Aggregate Data Product Quantum* of [*Data Mesh*](<Pipeline#data-mesh>) \[[SAHP](<Books referenced#sahp>)\]\) subscribes to events from several full\-featured services and aggregates them into its data store, making it a [*CQRS View*](#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh) of several services or even the whole system\. If any other service or a data analyst needs to process data which belongs to multiple services, it retrieves it from the *Query Service* which has already joined the data streams and represents the join in a convenient way\.
 
-A [*Front Controller*](<Orchestrator#inexact-front-controller>) \[[SAHP](<Books referenced#sahp>) [but not](<Ambiguous patterns#front-controller>) [PEAA](<Books referenced#peaa>)\] is a *Query Service* embedded in the first \(user\-facing\) service of a [*Pipeline*](<Pipeline>)\. It collects status updates from downstream components of the *Pipeline* to track the state of every request being processed by the *Pipeline*\.
+A [*Front Controller*](<Orchestrator#inexact-front-controller>) \[[SAHP](<Books referenced#sahp>) [but not](<Ambiguous patterns#front-controller>) [PEAA](<Books referenced#peaa>)\] is a *Query Service* embedded in the first \(user\-facing\) service of a [*Pipeline*](<Pipeline>)\. It collects status updates from the downstream components of the *Pipeline* to track the state of every request being processed by the *Pipeline*\.
 
-*Data Warehouse* \[[SAHP](<Books referenced#sahp>)\] and *Data Lake* \[[SAHP](<Books referenced#sahp>)\] are *analytical* databases that connect directly to and import all the data from the *operational* \(main\) databases of all the system’s services\. A *Data Warehouse* translates the imported data into its own unified schema while a *Data Lake* stores the imported data in its original formats\.
+*Data Warehouse* \[[SAHP](<Books referenced#sahp>)\] and *Data Lake* \[[SAHP](<Books referenced#sahp>)\] are *analytical* data stores that connect directly to and import all the data from the *operational* \(main\) databases of all the system’s services\. A *Data Warehouse* transforms the imported data into its own unified schema while a *Data Lake* stores the imported data in its original format\(s\)\.
 
 ### External Search Index
 
@@ -202,7 +204,9 @@ A [*Front Controller*](<Orchestrator#inexact-front-controller>) \[[SAHP](<Books 
 </a>
 </div>
 
-Some domains require a kind of search which is not naturally supported by ordinary database engines\. Full text search, especially [NLP](https://en.wikipedia.org/wiki/Natural_language_processing)\-enabled, is one such case\. Geospatial data may be another\. If you are comfortable with your main database\(s\), you can set up an *External Search Index* by deploying a product dedicated to the special kind of search that you need and feeding it updates from your main database\.
+Some domains require a kind of search which is not naturally supported by ordinary database engines\. Full text search, especially [NLP](https://en.wikipedia.org/wiki/Natural_language_processing)\-enabled, is one such case\. Geospatial data may be another\. If you are comfortable with your main data store\(s\), you can set up an *External Search Index* by deploying a product dedicated to the special kind of search that you need and feeding it updates from your main data store\.
+
+Alternatively, you may just need a way to quickly search through text documents or videos stored in a file system or in a cloud, which requires some kind of index\.
 
 ### Historical Data, Data Archiving
 
@@ -212,7 +216,7 @@ Some domains require a kind of search which is not naturally supported by ordina
 </a>
 </div>
 
-It is common to store the history of sales in a database\. However, once a month or two has passed, it is very unlikely that the historical records will ever be edited\. And though they are queried on very rare occasions, like audits, they still slow down your database\. Some businesses offload any data older than a couple of months to a cheaper [*archive storage*](https://www.datacore.com/glossary/what-is-data-archiving/) which does not allow changes to the data and has limited query capabilities in order to keep the main datasets small and fast\.
+It is common to store the history of sales in a database\. However, once a month or two has passed, it is very unlikely that the historical records will ever be edited\. And though they are queried on very rare occasions, like audits, they still slow down your database\. Some businesses offload any data older than a couple of months to a cheaper [*archive storage*](https://www.datacore.com/glossary/what-is-data-archiving/) which does not allow for changing the data and has limited query capabilities\. That helps keep the main datasets small and fast\.
 
 ## Evolutions
 
@@ -229,7 +233,7 @@ It is common to store the history of sales in a database\. However, once a month
 
 ## Summary
 
-*Polyglot Persistence* employs several specialized databases to improve performance, often at the cost of eventual data consistency or implementing transactions in the application\.
+*Polyglot Persistence* employs several specialized data stores to improve performance, often at the cost of eventual data consistency or implementing transactions in the application\.
 
 | \<\< [Layered Services](<Layered Services>) | ^ [Fragmented metapatterns](<Fragmented metapatterns>) ^ | [Backends for Frontends \(BFF\)](<Backends for Frontends (BFF)>) \>\> |
 | --- | --- | --- |

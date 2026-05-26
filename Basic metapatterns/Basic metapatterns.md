@@ -1,4 +1,4 @@
-Basic [metapatterns](<Metapatterns>) are both common stand\-alone architectures and building blocks for more complex systems\. They include the single\-component *Monolithic* architecture and the results of its division along each of the [coordinate axes](<Metapatterns#the-system-of-coordinates>), namely *abstractness*, *subdomain*, and *sharding*:
+Basic [metapatterns](<Metapatterns>) are both common stand\-alone architectures and building blocks for more complex systems\. They include the single\-component *Monolithic Architecture* and the results of its division along each of the [coordinate axes](<Metapatterns#the-system-of-coordinates>), namely *abstractness*, *subdomain*, and *sharding*:
 
 ### [Monolith](<Monolith>)
 
@@ -8,7 +8,7 @@ Basic [metapatterns](<Metapatterns>) are both common stand\-alone architectures 
 </a>
 </div>
 
-[*Monolith*](<Monolith>) is a single\-component system, the simplest possible architecture\. It is easy to write but hard to evolve and maintain\.
+A [*Monolith*](<Monolith>) is a single\-component system, the simplest possible architecture\. It is easy to write but hard to evolve and maintain\.
 
 *<ins>Includes</ins>*: Reactor, Proactor, and Half\-Sync/Half\-Async\.
 
@@ -32,7 +32,7 @@ Basic [metapatterns](<Metapatterns>) are both common stand\-alone architectures 
 </a>
 </div>
 
-[*Layers*](<Layers>) contain one component per level of abstraction\. The layers may vary in technologies and forces and scale individually\.
+[*Layers*](<Layers>) contain one component per level of abstraction\. The layers may vary in technologies and qualities and scale individually\.
 
 *<ins>Includes</ins>*: Layers and Tiers\.
 
@@ -44,7 +44,7 @@ Basic [metapatterns](<Metapatterns>) are both common stand\-alone architectures 
 </a>
 </div>
 
-[*Services*](<Services>) divide a system into subdomains, often resulting in parts of comparable size assignable to dedicated teams\. However, a system of *Services* is hard to synchronize or debug\.
+[*Services*](<Services>) organize a system into subdomains, often resulting in parts of comparable size which can be assigned to dedicated teams\. However, a system of *Services* is hard to synchronize or debug\.
 
 *<ins>Includes</ins>*: Service\-Based Architecture, Modular Monolith \(Modulith\), Microservices, Device Drivers, and Actors\.
 

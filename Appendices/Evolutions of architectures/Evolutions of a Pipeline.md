@@ -1,9 +1,9 @@
-[*Pipeline*](<Pipeline>) [inherits its set of evolutions from *Services*](<Services#evolutions>)\. Components can be added, split in two, merged or replaced\. Many systems employ a [*Middleware*](<Middleware>) \(pub/sub or pipeline framework\), [*Shared Repository*](<Shared Repository>) \(which may be a database or file system\) or [*Proxies*](<Proxy>)\.
+[*Pipeline*](<Pipeline>) [inherits its set of evolutions from *Services*](<Services#evolutions>)\. Components can be added, split in two, merged or replaced\. Many systems employ a [*Middleware*](<Middleware>) \(pub/sub or pipeline framework\), [*Shared Repository*](<Shared Repository>) \(which may be a database or file system\), or [*Proxies*](<Proxy>)\.
 
 There are a couple of *Pipeline*\-specific evolutions:
 
 - The first service of the *Pipeline* can be promoted to [*Front Controller*](<Orchestrator#inexact-front-controller>) which tracks status updates for every request it handles\.
-- Adding an [*Orchestrator*](<Orchestrator>) turns a [*Pipeline*](<Pipeline>) into [*Services*](<Services>)\. As the high\-level business logic moves to the orchestration layer, the services don’t need to interact directly, the interservice communication channels disappear and the system becomes identical to [*Orchestrated Services*](<Orchestrator>)\.
+- Adding an [*Orchestrator*](<Orchestrator>) turns a [*Pipeline*](<Pipeline>) into [*Services*](<Services>)\. As the high\-level business logic moves to the [orchestration layer](<Layers#application-use-cases-or-integration>), the services don’t need to interact directly anymore, the interservice communication channels disappear, and the system turns into ordinary [*Orchestrated Services*](<Orchestrator>)\.
 
 
 ## Promote a service to Front Controller
@@ -20,7 +20,7 @@ There are a couple of *Pipeline*\-specific evolutions:
 
 <ins>Prerequisite</ins>: request processing steps are slow \(may depend on human action\)\.
 
-If request processing steps require heavy calculations or manual action, clients may want to query the status of their requests and analysts may want to see bottlenecks in the *Pipeline*\. Let the first service in the *Pipeline* track the state of all the running requests by subscribing to status notifications from other services\.
+If the request processing steps require heavy calculations or manual action, then clients may want to query the status of their requests, and analysts may want to see bottlenecks in the *Pipeline*\. Let the first service in the *Pipeline* track the state of all the running requests by subscribing to status notifications from other services\.
 
 <ins>Pros</ins>: 
 
@@ -29,7 +29,7 @@ If request processing steps require heavy calculations or manual action, clients
 
 <ins>Cons</ins>: 
 
-- The first service in the pipeline depends on every other service\.
+- The first service in the pipeline becomes more complex and starts depending on every other service\.
 
 
 <ins>Further steps</ins>:
@@ -51,12 +51,13 @@ If request processing steps require heavy calculations or manual action, clients
 
 <ins>Prerequisite</ins>: performance degradation is acceptable\.
 
-When a [*choreographed*](<Choreography>) system is extended with more and more use cases, it is very likely to fall into integration hell where nobody understands how its components interrelate\. Extract the workflow logic into a dedicated service\.
+When a [*choreographed*](<Choreography>) system is gradually extended with more and more use cases, it is very likely to fall into integration hell where nobody understands how its components interrelate\. Extract the [workflow logic](<Layers#application-use-cases-or-integration>) into a dedicated service\.
 
 <ins>Pros</ins>: 
 
 - New use cases are easy to add\.
 - Complex scenarios are supported\.
+- Error handling becomes trivial\.
 - The services don’t depend on each other\.
 - There is a single client\-facing team, other teams are not under pressure from the business\.
 - It is easier to run actions in parallel\.
@@ -67,13 +68,13 @@ When a [*choreographed*](<Choreography>) system is extended with more and more u
 <ins>Cons</ins>: 
 
 - The number of messages in the system doubles, thus its performance may degrade\.
-- The *Orchestrator* may become a development and performance bottleneck or a single point of failure\.
+- The *Orchestrator* may become a development and performance bottleneck, or a single point of failure\.
 
 
 <ins>Further steps</ins>:
 
-- If there are several clients that strongly vary in workflows, you can apply [*Backends for Frontends*](<Backends for Frontends (BFF)>) with an *Orchestrator* per client\.
-- If the *Orchestrator* grows too large, it can be [divided](<Orchestrator#variants-by-structure-can-be-combined>) into layers, services or both, the latter option resulting in a [*Top\-Down Hierarchy*](<Hierarchy#top-down-hierarchy-orchestrator-of-orchestrators-presentation-abstraction-control-pac-hierarchical-model-view-controller-hmvc>)\.
+- If there are several clients that strongly vary in their workflows, you can apply [*Backends for Frontends*](<Backends for Frontends (BFF)>) with an *Orchestrator* per client\.
+- If the *Orchestrator* grows too large, it can be [divided](<Orchestrator#variants-by-structure-can-be-combined>) into layers, services, or both, with the latter option resulting in a [*Top\-Down Hierarchy*](<Hierarchy#top-down-hierarchy-orchestrator-of-orchestrators-presentation-abstraction-control-pac-hierarchical-model-view-controller-hmvc>)\.
 - The *Orchestrator* can be [scaled](<Orchestrator#scaled>) and can have its own database\.
 
 

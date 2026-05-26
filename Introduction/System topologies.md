@@ -4,11 +4,10 @@ In the [previous chapter](<Metapatterns>) we started with architectural patterns
 
 We will rely on our finding that any system has a characteristic representation in the [abstractness\-subdomain\-sharding space](<Metapatterns#the-system-of-coordinates>)\. The amounts of a system’s partitioning along each of the three dimensions can be used as its coordinates on a map of system topologies:
 
-*Abstractness* corresponds to the *technical partitioning* \[[FSA](<Books referenced#fsa>)\] – subdivision of a system into [*layers*](<Layers>) with different roles and technologies\. Any use case will likely involve all the layers\.
+- *Abstractness* corresponds to the *technical partitioning* \[[FSA](<Books referenced#fsa>)\] – subdivision of a system into [*layers*](<Layers>) with different roles and technologies\. Any use case will likely involve all the layers\.
+- *Subdomain* represents the *domain partitioning* \[[FSA](<Books referenced#fsa>)\] – segregation of a system into [*modules* or *services*](<Services>) that encapsulate distinct parts of the business knowledge\. A use case is often localized in one or two subdomains\.
+- *Sharding* is about running multiple instances \([*shards*](<Shards#persistent-slice-sharding-shards-partitions-multitenancy-cells-amazon-definition>) or [*replicas*](<Shards#persistent-copy-replica>)\) of a component\.
 
-*Subdomain* represents the *domain partitioning* \[[FSA](<Books referenced#fsa>)\] – segregation of a system into [*modules* or *services*](<Services>) that encapsulate distinct parts of the business knowledge\. A use case is often localized in one or two subdomains\.
-
-*Sharding* is about running multiple instances \([*shards*](<Shards#persistent-slice-sharding-shards-partitions-multitenancy-cells-amazon-definition>) or [*replicas*](<Shards#persistent-copy-replica>)\) of a component\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Topologies/Partitioning.png">
@@ -23,11 +22,11 @@ Having a distribution of architectures in a 3D space sounds great, but how do we
 There are at least the following issues:
 
 - Many system topologies feature similar levels of segregation into layers and services, meaning that they belong to the same neighborhood on the map\.
-- It makes a difference if a system’s business logic or its infrastructure is subdivided because business logic comprises the bulk of the code\. Therefore we cannot estimate a system’s coordinates only from the number of layers or services it contains, which means that we are limited to something like “major layering” and “minor layering” instead of numeric values\.
+- It makes a difference whether a system’s business logic or its infrastructure is subdivided because business logic comprises the bulk of the code\. Therefore we cannot estimate a system’s coordinates only from the number of layers or services it contains, which means that we are limited to something like “major layering” and “minor layering” instead of numeric values\.
 - Sharding of many architectures varies widely and is hard to represent on a flat drawing\.
 
 
-As a result, the following adjustments were necessary to make the map of system topologies comprehendable:
+As a result, the following adjustments were necessary to make the map of system topologies comprehensible:
 
 - Sharding is omitted, transforming 3D coordinates into a flat map\. Yes, much information is lost, but *too much information is no information*\. Now the map is easier to read\.
 - I took the liberty of shifting topologies from their real positions to resolve overlaps\.
@@ -48,7 +47,7 @@ The map contains only basic architectures which are easy to apprehend and name\.
 I somewhat arbitrarily divided the map of system topologies into five partially overlapping regions:
 
 - [*Monolithic*](#monolithic-systems), where the bulk of the system is kept in a single component\.
-- [*Layered*](#layered-architectures), with mostly technical partitioning, where architectural components are specialized \(drawn in few colors which correspond to different kinds of code\)\.
+- [*Layered*](#layered-architectures), with mostly technical partitioning and specialized components \(drawn in one or two colors which correspond to different kinds of code\)\.
 - [*Services*](#services-area) with domain partitioning, meaning that each of the main components includes several kinds of code\.
 - [*Fragmented*](#fragmented-patterns) *systems* built of many smaller parts\.
 - [*Plugins*](#plugins-family) that usually have a cohesive core and external modular layers\.
@@ -72,8 +71,8 @@ Few system topologies are truly monolithic with one kind of system components:
 
 - [*Monolith*](<Monolith>) keeps everything together in a single cohesive application which makes sense for small, one\-off projects\. A long\-running *Monolith* may need to handle inputs and events, for which there are several options:
   - [*Reactor*](<Monolith#multi-threaded-reactor-a-thread-per-task>) uses a thread for each request and blocks on calls to the OS or other components\. This is the simplest server\-side implementation\.
-  - [*Proactor*](<Monolith#proactor-one-thread-many-tasks>) relies on callbacks that run in a single thread to achieve real\-time latency and avoid locks\. It is widely used in embedded programming\.
-  - [*Half\-Sync/Half\-Async*](<Monolith#inexact-half-synchalf-async-coroutines-or-fibers>) is an internally layered approach that allocates a coroutine or fiber to each task\. It is more resource\-efficient than [*Reactor*](<Monolith#multi-threaded-reactor-a-thread-per-task>) but lacks the real\-time responsiveness of [*Proactor*](<Monolith#proactor-one-thread-many-tasks>)\.
+  - [*Proactor*](<Monolith#proactor-one-thread-many-tasks>) relies on callbacks that all run in a single thread to achieve real\-time latency and avoid locks\. It is widely used in embedded programming\.
+  - [*Half\-Sync/Half\-Async*](<Monolith#inexact-half-synchalf-async-coroutines-or-fibers>) is an internally layered approach that allocates a coroutine or fiber to each task\. It is more resource\-efficient than [*Reactor*](<Monolith#multi-threaded-reactor-a-thread-per-task>) but lacks the real\-time responsiveness and flexibility of [*Proactor*](<Monolith#proactor-one-thread-many-tasks>)\.
 - [*Shards*](<Shards#persistent-slice-sharding-shards-partitions-multitenancy-cells-amazon-definition>) are multiple instances of a [*Monolith*](<Monolith>), each owning a slice of the system’s data\. A client must know which shard to access either through storing its address or by querying an [*Ambassador Proxy*](<Proxy#on-the-client-side-ambassador>) library written by the team that deploys the shards\. This is the architecture of choice when clients are independent from each other but the entire dataset is too large to fit in a single server\.
 - [*Replicas*](<Shards#persistent-copy-replica>) are instances of a [*Monolith*](<Monolith>) with identical data used to achieve fault tolerance and high throughput\. Any writes to one replica must be propagated to the other replicas:
   - With [semi\-specialized replicas](<Polyglot Persistence#read-only-replicas>) all write requests go to a single *leader* instance which publishes the changes for the other replicas, called *followers*, to apply to their datasets\. Read requests usually go to the followers, and the more read traffic there is, the more followers are deployed\.
@@ -108,7 +107,7 @@ In other kinds of systems, common in server\-side programming, some functionalit
 A monolithic core can be extended with disposable additions:
 
 - [*Plugins*](<Plugins>) allow for parts of the core’s workflow to be supplied by internal or external teams, customizing the experience of the system’s users without modifications to its main code\.
-- [*Model\-View\-Controller* and related patterns](<Hexagonal Architecture#model-view-controller-mvc-action-domain-responder-adr-resource-method-representation-rmr-model-2-mvc2-game-development-engine>) provide a *presentation layer* that isolates the main code from dependencies on the UI framework or network protocol, thus minimizing the effort of porting the software to another platform\.
+- [*Model\-View\-Controller* and related patterns](<Hexagonal Architecture#model-view-controller-mvc-action-domain-responder-adr-resource-method-representation-rmr-model-2-mvc2-game-development-engine>) provide a [*presentation layer*](<Proxy#user-interface-presentation-layer-separated-presentation-command-line-interface-cli-graphical-user-interface-gui-frontend-human-machine-interface-hmi-man-machine-interface-mmi-operator-interface>) that isolates the main code from dependencies on the UI framework or network protocol, thus minimizing the effort of porting the software to another platform\.
 - [*Hexagonal Architecture*](<Hexagonal Architecture>) keeps the entire business logic self\-sufficient by wrapping every dependency with a dedicated [*Adapter*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>), which not only improves portability but also helps with testing and allows for changing vendors late in the development cycle\.
 
 
@@ -205,7 +204,7 @@ Some architectures specialize in separating complex core logic from miscellaneou
 
 [*Separated Presentation*](<Hexagonal Architecture#upper-half-separated-presentation-open-host-service>) extracts the [user or network interface](<Layers#interface-api-or-ui>) functionality into a dedicated layer which is often further subdivided\. This makes the main codebase reusable in different environments:
 
-- The [*Model\-View\-Controller* family of patterns](<Hexagonal Architecture#model-view-controller-mvc-action-domain-responder-adr-resource-method-representation-rmr-model-2-mvc2-game-development-engine>) has separate modules for platform\-specific input and display output which is beneficial when there is no web or GUI framework that can provide a unified high\-level user interface\.
+- The [*Model\-View\-Controller* family of patterns](<Hexagonal Architecture#model-view-controller-mvc-action-domain-responder-adr-resource-method-representation-rmr-model-2-mvc2-game-development-engine>) has separate modules for platform\-specific input and for output which is beneficial when there is no web or GUI framework that can provide a unified high\-level user interface\.
 - The [*Model\-View\-Presenter* family](<Hexagonal Architecture#model-view-presenter-mvp-model-view-adapter-mva-model-view-viewmodel-mvvm-model-1-mvc1-document-view>) builds on top of a pre\-existing platform\-specific [presentation layer](<Layers#interface-api-or-ui>)\. Most of these patterns add an intermediate [*Adapter*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) between the platform\-dependent code and the core application\.
 
 
@@ -219,7 +218,7 @@ Some architectures specialize in separating complex core logic from miscellaneou
 
 A couple of topologies originate with embedded or systems programming where it is important to abstract the business logic from the hardware components which tend to quickly go out of production and thus need to be replaced with incompatible models:
 
-- [*Pedestal*](<Hexagonal Architecture#pedestal>) wraps each hardware component in a system with a dedicated driver to reduce the dependency of the business logic on hardware specifications thus allowing for the software to be reused for different hardware setups\.
+- [*Pedestal*](<Hexagonal Architecture#pedestal>) wraps each hardware component in a system with a dedicated driver to reduce the dependency of the business logic on hardware specifications thus allowing for the software to be reused with different hardware setups\.
 - [*Microkernel Architecture*](<Microkernel>) relies on an eponymous layer to mediate between resource consumers and resource producers which implement generic interfaces and thus are replaceable\. This approach is surprisingly ubiquitous:
   - [*Operating systems*](<Microkernel#operating-system>) are the origin of [*Microkernel*](<Microkernel>), with user space applications competing for system resources owned by the device drivers\.
   - [*Interpreters*](<Microkernel#interpreter-script-domain-specific-language-dsl>) run user scripts in a sandbox and provide them access to installed libraries\.
@@ -277,7 +276,7 @@ A few architectures are completely segmented into subdomains:
   - [*Pipes and Filters*](<Pipeline#pipes-and-filters-workflow-system>) is a local and usually linear [*Pipeline*](<Pipeline>) that processes a data stream\. It is the architecture of choice for systems with customizable workflows and polymorphic algorithms such as video capture or replay\.
   - [*Choreographed Event\-Driven Architecture*](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>) runs multiple branched [*Pipelines*](<Pipeline>), each implementing a single use case, over a shared set of services\. It is an easily extendable alternative to [*Microservices*](<Services#microservices>) for domains with a few highly loaded yet simple scenarios\.
   - [*Data Mesh*](<Pipeline#data-mesh>) collects, transforms, and processes analytical data from a system of services\.
-- [*Two\-Layered Services*](<Layered Services#choreographed-two-layered-services>) split each component of a [*Pipeline*](<Pipeline>) \(usually a [*Choreographed Event\-Driven Architecture*](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>)\) into [*domain logic*](<Layers#domain-business-rules-or-model>) and [*persistence*](<Layers#data-persistence>) layers, emphasizing the use of databases private to their services\. Noticeably, the [*use case logic*](<Layers#application-use-cases-or-integration>) is present only as the connections between the services\.
+- [*Two\-Layered Services*](<Layered Services#choreographed-two-layered-services>) split each component of a [*Pipeline*](<Pipeline>) \(usually a [*Choreographed Event\-Driven Architecture*](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>)\) into [*domain logic*](<Layers#domain-business-rules-or-model>) and [*persistence*](<Layers#data-persistence>) layers, emphasizing the use of databases private to their services\. Noticeably, the [*use case logic*](<Layers#application-use-cases-or-integration>) is present only through the connections between the services\.
 
 
 ### Services with extensions
@@ -288,7 +287,7 @@ A few architectures are completely segmented into subdomains:
 </a>
 </div>
 
-[Services](<Services>) become simpler when common aspects are extracted to a dedicated layer:
+[*Services*](<Services>) become simpler when common aspects are extracted to a dedicated layer:
 
 - [*Services*](<Services>) *with a* [*Middleware*](<Middleware>) rely on an external [transport and deployment layer](<Layers#communication-middleware>) which is usually a framework available off\-the\-shelf:
   - [*Service Mesh*](<Middleware#service-mesh>) is a distributed [*Middleware*](<Middleware>) for highly scalable systems\.
@@ -296,14 +295,14 @@ A few architectures are completely segmented into subdomains:
   - [*Event Mediator*](<Middleware#event-mediator>) drives communication in [*Event\-Driven Architectures*](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>)\.
   - [*Enterprise Service Bus*](<Middleware#enterprise-service-bus-esb>) is an [*orchestrating*](<Orchestration>) [*Middleware*](<Middleware>) that unites several historically separate subsystems into an [*Enterprise Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)#enterprise-soa>)\.
 - [*Services*](<Services>) *with a* [*Shared Repository*](<Shared Repository>) share a [data storage or exchange layer](<Layers#data-persistence>) and are eligible to implement [data\-centric](<Programming and architectural paradigms#procedural-data-centric-paradigm--shared-data>) domains:
-  - [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) simplifies architectural design and data synchronization \(see [*Service\-Based Architecture*](<Sandwich#service-based-architecture>)\)\.
+  - [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) simplifies architectural design and makes data synchronization trivial \(see [*Service\-Based Architecture*](<Sandwich#service-based-architecture>)\)\.
   - [*Shared File System*](<Shared Repository#shared-file-system>) is among the simplest methods of organizing [*Pipelines*](<Pipeline>) for processing large volumes of data records\.
   - [*Shared Memory*](<Shared Repository#shared-memory>) is the fastest method of data exchange especially suitable for low latency software\.
-  - [*Data Grid*](<Shared Repository#data-grid-of-space-based-architecture-sba-replicated-cache-distributed-cache>) is a highly scalable, distributed in\-memory datastore of [*Space\-Based Architecture*](<Sandwich#space-based-architecture>)\.
-- [*Services*](<Services>) *with* [*Polyglot Persistence*](<Polyglot Persistence>) employ several databases, usually to improve performance by using each database in the role it is optimized for\.
+  - [*Data Grid*](<Shared Repository#data-grid-of-space-based-architecture-sba-replicated-cache-distributed-cache>) is a highly scalable, distributed in\-memory data store of [*Space\-Based Architecture*](<Sandwich#space-based-architecture>)\.
+- [*Services*](<Services>) *with* [*Polyglot Persistence*](<Polyglot Persistence>) employ several data stores, usually to improve performance by using each data store in the role it is optimized for\.
 - [*Services*](<Services>) *with a* [*Gateway*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) rely on a shared [*Proxy*](<Proxy>) layer to handle [communication with clients](<Layers#interface-api-or-ui>)\. Third\-party *Proxies* reliably cover security and networking concerns with very little effort from the programmers’ side\.
 - In [*Orchestrated Services*](<Orchestrator>) it is the [*use cases*](<Layers#application-use-cases-or-integration>) which are extracted into a system\-wide layer\. Such subdivision of business logic saves the day when there are many complex system\-wide scenarios while the business rules are specific to particular subdomains\.
-- [*Services*](<Services>) *with an* [*API Gateway*](<Proxy#api-gateway>) implement public\-API\-related tasks – both [protocol support](<Layers#interface-api-or-ui>) and [basic orchestration](<Layers#application-use-cases-or-integration>) – in a single component which calls underlying services containing the [domain logic](<Layers#domain-business-rules-or-model>)\. This is a simplified architecture for ordinary server\-side systems\.
+- [*Services*](<Services>) *with an* [*API Gateway*](<Proxy#api-gateway>) implement public\-API\-related tasks – both [protocol support](<Layers#interface-api-or-ui>) and [basic orchestration](<Layers#application-use-cases-or-integration>) – in a single component which calls underlying services with the [domain logic](<Layers#domain-business-rules-or-model>)\. This is a simplified architecture for ordinary server\-side systems\.
 - [*Services*](<Services>) *with* [*Backends for Frontends*](<Backends for Frontends (BFF)>) have a layer of client\-specific components that encapsulate clients’ [protocols](<Layers#interface-api-or-ui>) and/or [scenarios](<Layers#application-use-cases-or-integration>) and are useful when a system serves drastically different kinds of clients\.
 
 
@@ -318,7 +317,7 @@ A few architectures are completely segmented into subdomains:
 Services are building blocks for a couple of hierarchical architectures used in huge projects:
 
 - [*Cell\-Based Architecture*](<Hierarchy#in-depth-hierarchy-cell-based-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services>) is a system of clusters of \(often co\-deployed\) services called [*Cells*](<Hexagonal Architecture#cell-cluster-domain>)\. Recursive decomposition lowers the top\-level system complexity and decouples the subdomains by making their interdependencies explicit\.
-- [*Hierarchical Middleware*](<Hierarchy#bottom-up-hierarchy-bus-of-buses-network-of-networks>) interconnects several subsystems of services which belong to different organizations or physical networks\.
+- [*Hierarchical Middleware*](<Hierarchy#bottom-up-hierarchy-bus-of-buses-network-of-networks-hierarchical-middleware>) interconnects several subsystems of services which belong to different organizations or physical networks\.
 
 
 ### Partially merged services
@@ -332,7 +331,7 @@ Services are building blocks for a couple of hierarchical architectures used in 
 There are systems in\-between [*Services*](<Services>) and [*Monolith*](<Monolith>) or [*Layers*](<Layers>):
 
 - In [*Modulith*](<Services#synchronous-modules-modular-monolith-modulith>) *with shared code* the business logic is split into subdomains but still relies on a shared codebase\. It is a transitional architecture often seen in growing projects that [explore subdomain boundaries](https://martinfowler.com/bliki/MonolithFirst.html)\.
-- In [*Sandwich*](<Sandwich>) only the [*domain logic* layer](<Layers#domain-business-rules-or-model>), which is usually the largest part of the codebase, is segmented into subdomains\. This is the most natural subdivision for many real\-world systems and which inspires multiple architectures:
+- In [*Sandwich*](<Sandwich>) only the [*domain logic* layer](<Layers#domain-business-rules-or-model>), which is usually the largest part of the codebase, is segmented into subdomains\. This is the most natural subdivision for many real\-world systems, which inspires multiple architectures:
   - [*Service\-Based Architecture*](<Sandwich#service-based-architecture>) – the pragmatic approach to server\-side development – often uses a [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) and an [*API Gateway*](<Orchestrator#api-gateway>)\.
   - [*Space\-Based Architecture*](<Sandwich#space-based-architecture>) provides unparalleled elasticity and scalability for data\-centric domains with its *replicated cache* called [*Data Grid*](<Shared Repository#data-grid-of-space-based-architecture-sba-replicated-cache-distributed-cache>)\.
   - [*Blackboard Architecture*](<Sandwich#blackboard-system>) schedules specialized algorithms to solve ill\-structured problems\. 
@@ -353,7 +352,7 @@ Finally, some architectures are subdivided into both layers of abstraction and s
 
 A few topologies are made of layers, each of which is subdivided into services:
 
-- In [*Services*](<Services>) *with* [*Polyglot Persistence*](<Polyglot Persistence>) there are several specialized databases with shared access\. This topology may emerge from [performance optimization](<Evolutions of a Shared Repository#deploy-specialized-databases>) of [*Services*](<Services>) *with a* [*Shared Repository*](<Shared Repository>)\.
+- In [*Services*](<Services>) *with* [*Polyglot Persistence*](<Polyglot Persistence>) there are several specialized data stores with shared access\. This topology may emerge from a [performance optimization](<Evolutions of a Shared Repository#deploy-specialized-databases>) of [*Services*](<Services>) *with a* [*Shared Repository*](<Shared Repository>)\.
 - [*Services*](<Services>) *with* [*Backends for Frontends*](<Backends for Frontends (BFF)>) employ a dedicated [*Proxy*](<Proxy>), [*Orchestrator*](<Orchestrator>), or [*API Gateway*](<Orchestrator#api-gateway>) for each kind of client\. This makes sense when the system's clients have very little in common\.
 - [*Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)>) features fragmented application, domain, and utility layers, with each component of a higher level calling multiple components from a layer below it\. It enables code reuse, for better or worse, and has reasonably small services even in huge projects but suffers from slow development caused by extensive interdependencies between teams\.
 
@@ -383,7 +382,7 @@ More often than not, services are layered internally:
 Finally, there are [hierarchical](<Hierarchy>) topologies with recursive partitioning:
 
 - [*Top\-Down Hierarchy*](<Hierarchy#top-down-hierarchy-orchestrator-of-orchestrators-presentation-abstraction-control-pac-hierarchical-model-view-controller-hmvc>) is arguably the best way to implement a system that involves many kinds of somewhat related entities\. It emerges in domains as diverse as compilers, industrial automation, graphical user interfaces, and online marketplaces\.
-- [*Hierarchical Middleware*](<Hierarchy#bottom-up-hierarchy-bus-of-buses-network-of-networks>) interconnects subsystems that differ in their communication protocols\.
+- [*Hierarchical Middleware*](<Hierarchy#bottom-up-hierarchy-bus-of-buses-network-of-networks-hierarchical-middleware>) interconnects subsystems that differ in their communication protocols\.
 - [*Cell\-Based Architecture*](<Hierarchy#in-depth-hierarchy-cell-based-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services>) splits every large subdomain service into a group of subservices encapsulated with a [*Cell Gateway*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>)\. This keeps individual services small without spreading hundreds of them into the system level\.
 
 
@@ -398,7 +397,7 @@ Every area of the topologies map highlights certain design principles:
 - Huge systems require recursive decomposition as found in [*Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)>) and [*Hierarchy*](<Hierarchy>)\.
 
 
-Other motifs are harder to notice as they apply to both scaled monolithic or layered systems and those subdivided into services:
+Other motifs are harder to notice as they apply to both scaled layered systems and those subdivided into services:
 
 - There is often a *managing layer* that makes use of underlying components:
   - A [*Proxy*](<Proxy>) is an [*interface*](<Layers#interface-api-or-ui>) that receives and pre\-processes client input, then forwards the resulting request to whatever is behind it\.
@@ -412,7 +411,7 @@ Other motifs are harder to notice as they apply to both scaled monolithic or lay
 - A [*Mesh*](<Mesh>) interconnects any components that use it\.
 
 
-Obviously, [metapatterns](<Metapatterns#structure-determines-architecture>) emerge as archetypes shared among system topologies\.
+As we see, [metapatterns](<Metapatterns#structure-determines-architecture>) emerge as archetypes shared among system topologies\.
 
 ## Summary
 
