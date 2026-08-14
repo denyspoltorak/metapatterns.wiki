@@ -90,9 +90,9 @@
 
 [Cell Router](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) \(Amazon Cell\-Based Architecture\)
 
-[Cell\-Based Architecture](<Hierarchy#in-depth-hierarchy-cell-based-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services>) \(WSO2 version\)
+[Cell\-Based Architecture](<Hierarchy#in-depth-hierarchy-cell-based-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services-vertical-slice-architecture-vsa>) \(WSO2 version\)
 
-[Cell\-Based Microservice Architecture](<Hierarchy#in-depth-hierarchy-cell-based-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services>) \(WSO2 version\)
+[Cell\-Based Microservice Architecture](<Hierarchy#in-depth-hierarchy-cell-based-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services-vertical-slice-architecture-vsa>) \(WSO2 version\)
 
 [Cells](<Shards#persistent-slice-sharding-shards-partitions-multitenancy-cells-amazon-definition>) \(Amazon definition\)
 
@@ -174,7 +174,7 @@
 
 [Domain\-Oriented Microservice Architecture](<Service-Oriented Architecture (SOA)#domain-oriented-microservice-architecture-doma>) \(DOMA\)
 
-[Domain Services](<Services#whole-subdomain-sub-domain-services-macroservices>) \(scope\)
+[Domain Services](<Services#whole-subdomain-subdomain-services-macroservices>) \(scope\)
 
 [Domain\-Specific Language](<Microkernel#interpreter-script-domain-specific-language-dsl>) \(DSL\)
 
@@ -260,7 +260,7 @@
 
 [Hypervisor](<Microkernel#virtualizer-hypervisor-container-orchestrator-distributed-runtime>)
 
-[In\-Depth Hierarchy](<Hierarchy#in-depth-hierarchy-cell-based-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services>)
+[In\-Depth Hierarchy](<Hierarchy#in-depth-hierarchy-cell-based-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services-vertical-slice-architecture-vsa>)
 
 [Ingress Controller](<Proxy#dispatcher-reverse-proxy-ingress-controller-edge-service-microgateway>)
 
@@ -506,7 +506,7 @@
 
 [Script](<Microkernel#interpreter-script-domain-specific-language-dsl>)
 
-[Segmented Microservice Architecture](<Hierarchy#in-depth-hierarchy-cell-based-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services>)
+[Segmented Microservice Architecture](<Hierarchy#in-depth-hierarchy-cell-based-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services-vertical-slice-architecture-vsa>)
 
 [Separated Presentation](<Hexagonal Architecture#upper-half-separated-presentation-open-host-service>)
 
@@ -526,7 +526,7 @@
 
 [Services](<Services>)
 
-[Services of Services](<Hierarchy#in-depth-hierarchy-cell-based-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services>)
+[Services of Services](<Hierarchy#in-depth-hierarchy-cell-based-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services-vertical-slice-architecture-vsa>)
 
 [Sharding](<Shards#persistent-slice-sharding-shards-partitions-multitenancy-cells-amazon-definition>) \(persistent slices of data\)
 
@@ -577,6 +577,8 @@
 [Transaction Script](<Orchestrator#orchestrated-saga-saga-orchestrator-saga-execution-component-transaction-script-coordinator>)
 
 [User Interface](<Proxy#user-interface-presentation-layer-separated-presentation-command-line-interface-cli-graphical-user-interface-gui-frontend-human-machine-interface-hmi-man-machine-interface-mmi-operator-interface>)
+
+[Vertical Slice Architecture](<Sandwich#vertical-slice-architecture-vsa>) \(VSA\)
 
 [Virtualizer](<Microkernel#virtualizer-hypervisor-container-orchestrator-distributed-runtime>)
 

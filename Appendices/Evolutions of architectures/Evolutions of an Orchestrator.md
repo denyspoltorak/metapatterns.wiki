@@ -113,7 +113,7 @@ You may use two or three *orchestration frameworks* \(engines\) which differ in 
 
 <ins>Further steps</ins>:
 
-- Subdivide one or more of the resulting *orchestration layers* to form [*Layered Services*](<Layered Services>), [*Backends for Frontends*](<Backends for Frontends (BFF)>), [*Hierarchy*](<Hierarchy>), or [*Cell\-Based Architecture*](<Hierarchy#in-depth-hierarchy-cell-based-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services>)\.
+- Subdivide one or more of the resulting *orchestration layers* to form [*Layered Services*](<Layered Services>), [*Backends for Frontends*](<Backends for Frontends (BFF)>), [*Hierarchy*](<Hierarchy>), or [*Cell\-Based Architecture*](<Hierarchy#in-depth-hierarchy-cell-based-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services-vertical-slice-architecture-vsa>)\.
 
 
 ## Form a Hierarchy

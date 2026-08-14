@@ -57,7 +57,7 @@ Thus, here we have two architectural patterns of arguably similar structure \([*
 </a>
 </div>
 
-I was told that [*Domain Services*](<Services#whole-subdomain-sub-domain-services-macroservices>) of \[[FSA](<Books referenced#fsa>)\] are an incorrect term – because a *domain service* is always limited to the [*domain* layer](<Layers#domain-driven-design-ddd-layers>) of \[[DDD](<Books referenced#ddd>)\] while those of \[[FSA](<Books referenced#fsa>)\] also cover the [*application*](<Layers#application-use-cases-or-integration>) and, maybe, *infrastructure*\.
+I was told that [*Domain Services*](<Services#whole-subdomain-subdomain-services-macroservices>) of \[[FSA](<Books referenced#fsa>)\] are an incorrect term – because a *domain service* is always limited to the [*domain* layer](<Layers#domain-driven-design-ddd-layers>) of \[[DDD](<Books referenced#ddd>)\] while those of \[[FSA](<Books referenced#fsa>)\] also cover the [*application*](<Layers#application-use-cases-or-integration>) and, maybe, *infrastructure*\.
 
 I believe that both definitions are technically correct, if the difference in the meaning of *domain* is accounted for\. In \[[FSA](<Books referenced#fsa>)\] *domain* is almost synonymous with a *bounded context* of \[[DDD](<Books referenced#ddd>)\], while \[[DDD](<Books referenced#ddd>)\] more often uses that word for the name of its [middle layer](<Layers#domain-business-rules-or-model>) which contains *business rules*\.
 
@@ -71,7 +71,7 @@ I believe that both definitions are technically correct, if the difference in th
 
 \[[DEDS](<Books referenced#deds>)\] calls anything made of services a *service\-based architecture*\.
 
-\[[FSA](<Books referenced#fsa>)\] differentiates [*Microservices*](<Services#microservices>) and [*Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)>), leaving whatever remains \(large [subdomain\-scale services](<Services#whole-subdomain-sub-domain-services-macroservices>)\) under the name of [*Service\-Based Architecture*](<Services#service-based-architecture-sba-macroservices>)\.
+\[[FSA](<Books referenced#fsa>)\] differentiates [*Microservices*](<Services#microservices>) and [*Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)>), leaving whatever remains \(large [subdomain\-scale services](<Services#whole-subdomain-subdomain-services-macroservices>)\) under the name of [*Service\-Based Architecture*](<Services#service-based-architecture-sba-macroservices>)\.
 
 Both definitions are technically correct\. One is wider than the other\.
 
@@ -130,5 +130,5 @@ In my opinion, the disarray happened because the notion of *making smaller micro
 
 Several names of architectural patterns cause confusion as the meaning of each of them changes from source to source\. This book aims at identifying such issues and building a cohesive understanding of software and systems architecture, similar to the *ubiquitous language* of \[[DDD](<Books referenced#ddd>)\]\.
 
-| \<\< [Indirection in commands and queries](<Indirection in commands and queries>) | ^ [Analytics](<Analytics>) ^ | [Architecture and product life cycle](<Architecture and product life cycle>) \>\> |
+| \<\< [The multiform read\-write separation](<The multiform read-write separation>) | ^ [Analytics](<Analytics>) ^ | [Architecture and product life cycle](<Architecture and product life cycle>) \>\> |
 | --- | --- | --- |

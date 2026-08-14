@@ -315,7 +315,7 @@ As *Hexagonal Architecture* built upon the [*Domain\-Driven Design*](https://en.
 
 A [*Cell*](https://github.com/wso2/reference-architecture/blob/master/reference-architecture-cell-based.md) \(WSO2 name\), *Cluster* \[[DEDS](<Books referenced#deds>)\], or [*Domain*](https://www.uber.com/en-UA/blog/microservice-architecture/) \(Uber’s name\) is an encapsulated cluster of [*services*](<Services>) which implements a subdomain and is usually deployed as a single unit\. It is modeled after a living cell whose contents are isolated with a membrane\. [As a rule of thumb](https://learn.microsoft.com/en-us/azure/architecture/patterns/choreography) \[[DEDS](<Books referenced#deds>)\], the communication inside a *Cell* is synchronous, allowing for complex [*orchestrated*](<Orchestration>) use cases that involve the tightly coupled *Cell* components\. Contrariwise, *Cells* are usually loosely coupled among themselves and the communications between them tend to be asynchronous \([*choreography*](<Choreography>)\)\.
 
- A *Cell* may naturally emerge when a [*subdomain service*](<Services#whole-subdomain-sub-domain-services-macroservices>) becomes too large for comfortable development, which usually means that at least its [*domain* layer](<Layers#domain-business-rules-or-model>) \(already limited to a single subdomain\) is to be subdivided into sub\-subdomain components\. If other layers remain intact, this leads to a [*Sandwich*](<Sandwich>), otherwise the result is a subsystem of [*Services*](<Services>) or a [*Pipeline*](<Pipeline>)\. 
+ A *Cell* may naturally emerge when a [*subdomain service*](<Services#whole-subdomain-subdomain-services-macroservices>) becomes too large for comfortable development, which usually means that at least its [*domain* layer](<Layers#domain-business-rules-or-model>) \(already limited to a single subdomain\) is to be subdivided into sub\-subdomain components\. If other layers remain intact, this leads to a [*Sandwich*](<Sandwich>), otherwise the result is a subsystem of [*Services*](<Services>) or a [*Pipeline*](<Pipeline>)\. 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Cell%20-%20Basic%20-%20Subtypes.png">
@@ -354,7 +354,7 @@ Another improvement, popularized by Uber’s [*Domains*](https://www.uber.com/en
 
 *Cells* facilitate recursive decomposition by subdomain\. They are the building blocks for the following patterns:
 
-- [*Cell\-Based Architecture*](<Hierarchy#in-depth-hierarchy-cell-based-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services>) which is [*hierarchical*](<Hierarchy>) [*Services*](<Services>)\.
+- [*Cell\-Based Architecture*](<Hierarchy#in-depth-hierarchy-cell-based-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services-vertical-slice-architecture-vsa>) which is [*hierarchical*](<Hierarchy>) [*Services*](<Services>)\.
 - [*Domain\-Oriented Microservice Architecture*](<Service-Oriented Architecture (SOA)#domain-oriented-microservice-architecture-doma>) which is a [*SOA*](<Service-Oriented Architecture (SOA)>) boosted by [*Ambassador Plugins*](<Plugins#ambassador-plugin-logic-extension>)\.
 
 
