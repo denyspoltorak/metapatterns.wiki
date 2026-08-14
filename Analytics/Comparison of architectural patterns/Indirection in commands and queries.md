@@ -65,5 +65,5 @@ We see that though command\-dominated \(*operational* or *transactional*\) and q
 
 Which shows that the principles of software architecture are deeper than the [CQRS](https://en.wikipedia.org/wiki/Command_Query_Responsibility_Segregation) dichotomy itself\.
 
-| \<\< [Dependency inversion in architectural patterns](<Dependency inversion in architectural patterns>) | ^ [Comparison of architectural patterns](<Comparison of architectural patterns>) ^ | [Ambiguous patterns](<Ambiguous patterns>) \>\> |
+| \<\< [Dependency inversion in architectural patterns](<Dependency inversion in architectural patterns>) | ^ [Comparison of architectural patterns](<Comparison of architectural patterns>) ^ | [The multiform read\-write separation](<The multiform read-write separation>) \>\> |
 | --- | --- | --- |

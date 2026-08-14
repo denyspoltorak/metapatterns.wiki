@@ -75,6 +75,7 @@
   - [Pipelines in architectural patterns](<Pipelines in architectural patterns>)
   - [Dependency inversion in architectural patterns](<Dependency inversion in architectural patterns>)
   - [Indirection in commands and queries](<Indirection in commands and queries>)
+  - [The multiform read-write separation](<The multiform read-write separation>)
 - [Ambiguous patterns](<Ambiguous patterns>)
 - [Architecture and product life cycle](<Architecture and product life cycle>)
 - [Real-world inspirations for architectural patterns](<Real-world inspirations for architectural patterns>)

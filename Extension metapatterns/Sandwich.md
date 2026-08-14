@@ -101,8 +101,9 @@ Though most real\-world *Sandwiches* stay beneath the radar as non\-standard arc
 - [*Blackboard System*](#blackboard-system) describes how specialized algorithms cooperate to try solving a non\-deterministic problem\.
 - [*Space\-Based Architecture*](#space-based-architecture) runs multiple instances of services co\-located with a distributed in\-memory data store\.
 - [*Service\-Based Architecture*](#service-based-architecture) comprises large services that often share a database\.
-- [*Nanoservices*](#nanoservices) is a system of functions deployed to a cloud\.
 - [*Command Query Responsibility Segregation*](#command-query-responsibility-segregation-cqrs) uses different models for read\-write and read\-only scenarios\. 
+- [*Vertical Slice Architecture*](#vertical-slice-architecture-vsa) dedicates a component to each use case\.
+- [*Nanoservices*](#nanoservices) are a system of single\-purpose functions deployed to a cloud\.
 - [*Replicated Load\-Balanced Services*](#inexact-replicated-load-balanced-services-lambdas) are identical instances of a stateless service that access a shared database\.
 
 
@@ -160,29 +161,13 @@ As *Space\-Based Architecture* runs every component in a [*Mesh*](<Mesh>), it av
 </a>
 </div>
 
-*Service\-Based Architecture* \[[FSA](<Books referenced#fsa>) [but not](<Ambiguous patterns#service-based-architecture>) [DEDS](<Books referenced#deds>)\] is the most pragmatic and loosely defined of topologies based on *Services* \(hence the name\)\. In a basic *Service\-Based Architecture* the [*subdomain services*](<Services#whole-subdomain-sub-domain-services-macroservices>) are integrated by a [*User Interface*](<Proxy#user-interface-presentation-layer-separated-presentation-command-line-interface-cli-graphical-user-interface-gui-frontend-human-machine-interface-hmi-man-machine-interface-mmi-operator-interface>) layer, usually a *Frontend*, and there is a single [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>)\. However, as there are no written rules for *Service\-Based Architecture*, multiple databases or finer\-grained *GUI*s may be used for programmers’ convenience, disintegrating the *Sandwich* topology for the sake of less coupled [*Layered Service*s](<Layered Services>)\.
+*Service\-Based Architecture* \[[FSA](<Books referenced#fsa>) [but not](<Ambiguous patterns#service-based-architecture>) [DEDS](<Books referenced#deds>)\] is the most pragmatic and loosely defined of topologies based on *Services* \(hence the name\)\. In a basic *Service\-Based Architecture* the [*subdomain services*](<Services#whole-subdomain-subdomain-services-macroservices>) are integrated by a [*User Interface*](<Proxy#user-interface-presentation-layer-separated-presentation-command-line-interface-cli-graphical-user-interface-gui-frontend-human-machine-interface-hmi-man-machine-interface-mmi-operator-interface>) layer, usually a *Frontend*, and there is a single [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>)\. However, as there are no written rules for *Service\-Based Architecture*, multiple databases or finer\-grained *GUI*s may be used for programmers’ convenience, disintegrating the *Sandwich* topology for the sake of less coupled [*Layered Service*s](<Layered Services>)\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Service-Based%20to%20Layered%20Services.png">
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Service-Based%20to%20Layered%20Services.png" alt="A Sandwich-like topology with shared user interface and database is gradually transformed into layered services." loading="lazy" width=100%/>
 </a>
 </div>
-
-### [Nanoservices](<Services#inexact-nanoservices-api-layer>)
-
-<div align="center">
-<a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Nanoservices.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Nanoservices.png" alt="Nanoservices form a Sandwich-shaped architecture. The upper layer is an API Gateway for an orchestrated system or a gateway for pipelined Nanoservices. The lower layer is a shared datastore." loading="lazy" width=100%/>
-</a>
-</div>
-
-*Nanoservices* is another loosely defined architecture built of single\-purpose *functions* \([FaaS](https://en.wikipedia.org/wiki/Function_as_a_service)\) individually deployed to the cloud\. It is highly elastic and relies on a cloud provider for operational support, saving costs for small businesses\.
-
-As a single *nanoservice* is too small to implement a use case, there must be an [*integration layer*](<Layers#application-use-cases-or-integration>) that receives client or user requests, runs several *nasoservices* to execute it, and returns a response\. The integration layer may be a [*Frontend*](<Proxy#user-interface-presentation-layer-separated-presentation-command-line-interface-cli-graphical-user-interface-gui-frontend-human-machine-interface-hmi-man-machine-interface-mmi-operator-interface>), [*API Gateway*](<Orchestrator#api-gateway>), an [*Event Mediator*](<Orchestrator#event-mediator>) for [*orchestrated Nanoservices*](<Services#inexact-nanoservices-api-layer>), or an ordinary [*Gateway*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) that initiates a [*pipelined*](<Pipeline>) scenario and receives its response from a [*choreographed* system](<Pipeline#function-as-a-service-faas-nanoservices-pipelined>)\.
-
-As each *nanoservice* is stateless, for the system to be stateful there must be a *data store*\. And as each *nanoservice* can do only one thing \(either read, write, or search\), the *data store* must be [*shared*](<Shared Repository>) to be of any use\.
-
-Please note how a fine\-grained decomposition of business logic necessarily results in a *Sandwich* architecture\.
 
 ### [Command Query Responsibility Segregation](<Layered Services#command-query-responsibility-segregation-cqrs>) \(CQRS\)
 
@@ -201,6 +186,48 @@ Please note how a fine\-grained decomposition of business logic necessarily resu
 <img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/CQRS%20to%20Layered%20Services.png" alt="The single database of a Sandwich-like CQRS with a shared database is subdivided into OLTP and OLAP databases, forming Layered Services." loading="lazy" width=100%/>
 </a>
 </div>
+
+### Vertical Slice Architecture \(VSA\)
+
+<div align="center">
+<a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Vertical%20Slice%20Architecture%20-%20Basic.png">
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Vertical%20Slice%20Architecture%20-%20Basic.png" alt="Each screen is connected to several backend slices, all of which share a database." loading="lazy" width=100%/>
+</a>
+</div>
+
+[*Vertical Slice Architecture*](https://www.architecture-weekly.com/p/my-thoughts-on-vertical-slices-cqrs) \(*VSA*\) dedicates a component \(*slice*\) to each use case\. These components usually comprise two layers:
+
+- An [*Application*](<Layers#application-use-cases-or-integration>) layer which checks permissions, pre\-processes input, and accesses the database, calls the domain layer, and handles possible errors\.
+- A [*Domain*](<Layers#domain-business-rules-or-model>) layer which implements business rules, typically in pure functional style\.
+
+
+The slices are co\-located and can be grouped into *features*, which are further grouped into *modules*, resulting in a kind of [*In\-Depth Hierarchy*](<Hierarchy#in-depth-hierarchy-cell-based-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services-vertical-slice-architecture-vsa>)\.
+
+Ideally, the slices, though co\-located, [should be independent of each other](https://www.jimmybogard.com/vertical-slice-architecture/) so that they may diverge in code style and database access techniques\. That [is said](https://www.reddit.com/r/dotnet/comments/1o155gd/comment/nif69qh/) to allow for a new programmer to quickly become productive because there is very little to learn about the project – to add a new feature you merely copy\-paste an existing slice and edit its code until it implements the new use case\.
+
+While this works well with loosely coupled domains, in most cases we cannot will the domain\-level coupling out of existence\. That coupling causes the slices to send domain events to each other and call or inherit shared code\. Another common sense restriction is that any cohesive data, such as a database table, [should be written or edited by a single feature](https://www.reddit.com/r/dotnet/comments/1o155gd/comment/nigkmd0/) to avoid inconsistencies which are prone to occur because *VSA* lacks the *entities* of \[[DDD](<Books referenced#ddd>)\] which encapsulate data access and preserve invariants\.
+
+<div align="center">
+<a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Vertical%20Slice%20Architecture%20-%20Real.png">
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Vertical%20Slice%20Architecture%20-%20Real.png" alt="In complex systems slices are grouped into features which are further composed into services. Each feature or service is encapsulated with an API. There are shared components." loading="lazy" width=100%/>
+</a>
+</div>
+
+### [Nanoservices](<Services#inexact-nanoservices-api-layer>)
+
+<div align="center">
+<a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Nanoservices.png">
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Nanoservices.png" alt="Nanoservices form a Sandwich-shaped architecture. The upper layer is an API Gateway for an orchestrated system or a gateway for pipelined Nanoservices. The lower layer is a shared datastore." loading="lazy" width=100%/>
+</a>
+</div>
+
+*Nanoservices* is another loosely defined architecture built of single\-purpose *functions* \([FaaS](https://en.wikipedia.org/wiki/Function_as_a_service)\) individually deployed to the cloud\. It is highly elastic and relies on a cloud provider for operational support, saving costs for small businesses\.
+
+As a single *nanoservice* is too small to implement a use case, there must be an [*integration layer*](<Layers#application-use-cases-or-integration>) that receives client or user requests, runs several *nasoservices* to execute it, and returns a response\. The integration layer may be a [*Frontend*](<Proxy#user-interface-presentation-layer-separated-presentation-command-line-interface-cli-graphical-user-interface-gui-frontend-human-machine-interface-hmi-man-machine-interface-mmi-operator-interface>), [*API Gateway*](<Orchestrator#api-gateway>), an [*Event Mediator*](<Orchestrator#event-mediator>) for [*orchestrated Nanoservices*](<Services#inexact-nanoservices-api-layer>) \(which resemble the [*Vertical Slice Architecture*](#vertical-slice-architecture-vsa)\), or an ordinary [*Gateway*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) that initiates a [*pipelined*](<Pipeline>) scenario and receives its response from a [*choreographed* system](<Pipeline#function-as-a-service-faas-nanoservices-pipelined>)\.
+
+As each *nanoservice* is stateless, for the system to be stateful there must be a *data store*\. And as each *nanoservice* can do only one thing \(either read, write, or search\), the *data store* must be [*shared*](<Shared Repository>) to be of any use\.
+
+Please note how a fine\-grained decomposition of business logic necessarily results in a *Sandwich* architecture\.
 
 ### \(inexact\) [Replicated Load\-Balanced Services](<Shards#stateless-pool-instances-replicated-load-balanced-services-work-queue-lambdas>), Lambdas
 
