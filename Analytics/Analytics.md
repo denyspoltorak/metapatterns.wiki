@@ -12,7 +12,7 @@ I had no time to research every idea collected while the book was being written 
 
 Other smaller topics that I was able to look into made the following chapters:
 
-- [Comparison](<Comparison of architectural patterns>) of the ways different architectures [share functionality or data](<Sharing functionality or data among services>), [build pipelines](<Pipelines in architectural patterns>), use [dependency inversion](<Dependency inversion in architectural patterns>) and [indirection](<Indirection in commands and queries>), and [separate processing of read and write requests](<The multiform read-write separation>)\.
+- [Comparison](<Comparison of architectural patterns>) of the ways different architectures [share functionality or data](<Sharing functionality or data among services>), [build pipelines](<Pipelines in architectural patterns>), use [dependency inversion](<Dependency inversion in architectural patterns>) and [indirection](<Indirection in commands and queries>), [separate processing of read and write requests](<The multiform read-write separation>), and [are optimized for latency](<Latency optimizations on the system level>)\.
 - [Ambiguous patterns](<Ambiguous patterns>) whose meaning differs from author to author\.
 - [Evolution of the software architecture](<Architecture and product life cycle>) during a product’s life cycle\.
 - [Real\-world examples](<Real-world inspirations for architectural patterns>) that inspire metapatterns\.
@@ -27,6 +27,7 @@ Other smaller topics that I was able to look into made the following chapters:
   - [Dependency inversion in architectural patterns](<Dependency inversion in architectural patterns>)
   - [Indirection in commands and queries](<Indirection in commands and queries>)
   - [The multiform read-write separation](<The multiform read-write separation>)
+  - [Latency optimizations on the system level](<Latency optimizations on the system level>)
 - [Ambiguous patterns](<Ambiguous patterns>)
 - [Architecture and product life cycle](<Architecture and product life cycle>)
 - [Real-world inspirations for architectural patterns](<Real-world inspirations for architectural patterns>)

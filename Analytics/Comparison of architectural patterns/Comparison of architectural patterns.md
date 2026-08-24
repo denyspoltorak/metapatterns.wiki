@@ -7,6 +7,7 @@ This chapter is a compilation of small sections, each of which examines one aspe
 - [Dependency inversion in architectural patterns](<Dependency inversion in architectural patterns>)
 - [Indirection in commands and queries](<Indirection in commands and queries>)
 - [The multiform read-write separation](<The multiform read-write separation>)
+- [Latency optimizations on the system level](<Latency optimizations on the system level>)
 
 | \<\< [Analytics](<Analytics>) | ^ [Analytics](<Analytics>) ^ | [Sharing functionality or data among services](<Sharing functionality or data among services>) \>\> |
 | --- | --- | --- |

@@ -130,5 +130,5 @@ In my opinion, the disarray happened because the notion of *making smaller micro
 
 Several names of architectural patterns cause confusion as the meaning of each of them changes from source to source\. This book aims at identifying such issues and building a cohesive understanding of software and systems architecture, similar to the *ubiquitous language* of \[[DDD](<Books referenced#ddd>)\]\.
 
-| \<\< [The multiform read\-write separation](<The multiform read-write separation>) | ^ [Analytics](<Analytics>) ^ | [Architecture and product life cycle](<Architecture and product life cycle>) \>\> |
+| \<\< [Latency optimizations on the system level](<Latency optimizations on the system level>) | ^ [Analytics](<Analytics>) ^ | [Architecture and product life cycle](<Architecture and product life cycle>) \>\> |
 | --- | --- | --- |
