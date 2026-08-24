@@ -38,7 +38,7 @@ Most kinds of proxies trade latency \(the extra network hop\) for some other qua
 - An [*Adapter*](#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver) adds *compatibility* but its latency cost is higher than with other *Proxies* as it not only forwards the original message but also changes its payload – an activity which involves data processing and serialization\.
 
 
-A [*Cache*](#response-cache-read-through-cache-write-through-cache-write-behind-cache-cache-caching-layer-distributed-cache-replicated-cache) is a bit weird in that respect\. It improves latency and throughput for repeated requests but degrades latency for unique ones\. Furthermore, it is often colocated with some other kind of *Proxy* to avoid the extra network hop between the *Proxies*, which makes caching almost free in terms of latency\.
+A [*Cache*](#response-cache-read-through-cache-write-through-cache-write-behind-cache-cache-caching-layer-distributed-cache-replicated-cache) is a bit weird in that respect\. It improves latency and throughput for repeated requests but degrades latency for unique ones\. Furthermore, it is often co\-located with some other kind of *Proxy* to avoid the extra network hop between the *Proxies*, which makes caching almost free in terms of latency\.
 
 ### Dependencies
 
@@ -116,7 +116,7 @@ As a *Proxy* stands between a \(sub\)system and its client\(s\), we can imagine 
 
 We can deploy a *Proxy* as a separate system component\. This has the downside of an extra network hop \(higher latency\) in the way of every client request to the system and back but that is unavoidable in the following cases:
 
-- The *Proxy* uses a lot of system resources, thus it cannot be colocated with another component\. This mostly affects [*Firewall*](#firewall-api-rate-limiter-api-throttling) and [*Cache*](#response-cache-read-through-cache-write-through-cache-write-behind-cache-cache-caching-layer-distributed-cache-replicated-cache)\.
+- The *Proxy* uses a lot of system resources, thus it cannot be co\-located with another component\. This mostly affects [*Firewall*](#firewall-api-rate-limiter-api-throttling) and [*Cache*](#response-cache-read-through-cache-write-through-cache-write-behind-cache-cache-caching-layer-distributed-cache-replicated-cache)\.
 - The *Proxy* is stateful and deals with multiple services, which is true for a [*Load Balancer*](#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler), [*Reverse Proxy*](#dispatcher-reverse-proxy-ingress-controller-edge-service-microgateway), or [*API Gateway*](#api-gateway)\.
 
 
@@ -130,7 +130,7 @@ We can deploy a *Proxy* as a separate system component\. This has the downside o
 
 We can often co\-locate a *Proxy* with our system when the latter is not distributed\. That avoids the extra network delay, traffic, and operational complexity and does not add any new hardware which can fail at the most untimely moments\. Such a placement is called *Sidecar* \[[DDS](<Books referenced#dds>)\] \(after the motorcycle add\-on\) and it is mostly applicable to [*Adapters*](#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver)\.
 
-It should be noted that *Sidecar* – co\-locating a generic component and business logic – is more of a DevOps approach than an architectural pattern, thus we can see it used in a variety of ways \[[DDS](<Books referenced#dds>)\]:
+It should be noted that *Sidecar* – colocating a generic component and business logic – is more of a DevOps approach than an architectural pattern, thus we can see it used in a variety of ways \[[DDS](<Books referenced#dds>)\]:
 
 - As a *Proxy* between a component and its clients\.
 - As an extra [*service*](<Services>) that provides observability or configures the main service\.
@@ -144,7 +144,7 @@ It should be noted that *Sidecar* – co\-locating a generic component and busin
 </a>
 </div>
 
-[*Service Mesh*](<Mesh#service-mesh>) \(the [*Middleware*](<Middleware>) for [*Microservices*](<Services#microservices>)\) makes heavy use of *Sidecars* for co\-locating any kind of generic code with every instance of a *Microservice*\.
+[*Service Mesh*](<Mesh#service-mesh>) \(the [*Middleware*](<Middleware>) for [*Microservices*](<Services#microservices>)\) makes heavy use of *Sidecars* for colocating any kind of generic code with every instance of a *Microservice*\.
 
 ### On the client side: Ambassador
 
@@ -189,7 +189,7 @@ As *Proxies* are used for many purposes, there are a variety of their specializa
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Firewall.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Firewall.png" alt="A firewall lets a request from a good client pass through while requests from a malicious client are blocked." loading="lazy" width=92%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Firewall.png" alt="A firewall lets a request from a good client pass through while requests from a malicious client are blocked." loading="lazy" width=100%/>
 </a>
 </div>
 

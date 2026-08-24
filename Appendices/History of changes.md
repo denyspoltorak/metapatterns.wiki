@@ -22,7 +22,7 @@
 
 1\.2 \(05\-2026\) – New chapters: [System topologies](<System topologies>) and [*Sandwich*](<Sandwich>) \(replaced the boring *Combined Component*\)\. Added [*Cell*](<Hexagonal Architecture#cell-cluster-domain>), [*ECB*](<Layers#entity-control-boundary-ecb-entity-boundary-control-ebc-boundary-control-entity-bce>), [*User Interface*](<Proxy#user-interface-presentation-layer-separated-presentation-command-line-interface-cli-graphical-user-interface-gui-frontend-human-machine-interface-hmi-man-machine-interface-mmi-operator-interface>), [*Pedestal*](<Hexagonal Architecture#pedestal>), [examples of *Plugins*](<Plugins#examples>), and [descriptions of layer roles](<Layers#variants-of-layer-roles>)\. Changed the diagram for [*Hexagonal Architecture*](<Hexagonal Architecture>)\. Made many minor alterations\. The book passed another cycle of editing\.
 
-1\.2\.1 \(xx\-2026\) – Added sections on [read\-write separation](<The multiform read-write separation>) and [*Vertical Slice Architecture*](<Sandwich#vertical-slice-architecture-vsa>)\.
+1\.2\.1 \(xx\-2026\) – Added sections on [read\-write separation](<The multiform read-write separation>) and [latency optimizations](<Latency optimizations on the system level>), and [*Vertical Slice Architecture*](<Sandwich#vertical-slice-architecture-vsa>)\.
 
 | \<\< [Glossary](<Glossary>) | ^ [Appendices](<Appendices>) ^ | [Index of patterns](<Index of patterns>) \>\> |
 | --- | --- | --- |

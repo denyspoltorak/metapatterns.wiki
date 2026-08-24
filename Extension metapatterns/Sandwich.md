@@ -31,7 +31,7 @@ A *Sandwich*, named after the shape of its diagram, includes the following compo
 
 ### Performance
 
-As [*domain*\-level](<Layers#domain-business-rules-or-model>) services rarely interact among themselves, the performance of a *Sandwich* is similar to that of [*Layers*](<Layers>) with the same kind of deployment \(components of a *Sandwich* may or may not be colocated\)\.
+As [*domain*\-level](<Layers#domain-business-rules-or-model>) services rarely interact among themselves, the performance of a *Sandwich* is similar to that of [*Layers*](<Layers>) with the same kind of deployment \(components of a *Sandwich* may or may not be co\-located\)\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Sandwich.png">

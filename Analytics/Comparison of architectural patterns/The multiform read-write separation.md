@@ -36,7 +36,7 @@ A [*Response Cache*](<Proxy#response-cache-read-through-cache-write-through-cach
 
 One or two of the system’s layers may serve commands and queries with functionally different components\.
 
-[*Command Query Response Segregation*](<Sandwich#command-query-responsibility-segregation-cqrs>) \(*CQRS*\) processes the commands and queries in separate modules or services\. That can be beneficial because one of the main concerns with commands is keeping the edited record’s data self\-consistent while queries often focus on aggregating multiple records\. These two activities have very little in common and even differ in the optimal representation of the data they process, therefore they are easy to separate\.
+[*Command Query Responsibility Segregation*](<Sandwich#command-query-responsibility-segregation-cqrs>) \(*CQRS*\) processes the commands and queries in separate modules or services\. That can be beneficial because one of the main concerns with commands is keeping the edited record’s data self\-consistent while queries often focus on aggregating multiple records\. These two activities have very little in common and even differ in the optimal representation of the data they process, therefore they are easy to separate\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/CQRS.png">
@@ -94,5 +94,5 @@ A [*Data Mesh*](<Pipeline#data-mesh>) builds a graph of analytical datastores, c
 
 [*CQRS*](<Layered Services#command-query-responsibility-segregation-cqrs>) is far from being the only way to separate read and write requests at the system level\. Many other architectural patterns, from the ubiquitous [*Response Cache*](<Proxy#response-cache-read-through-cache-write-through-cache-write-behind-cache-cache-caching-layer-distributed-cache-replicated-cache>) to much less well known [*\(Re\)Actor\-with\-Extractors*](<Monolith#inexact-reactor-with-extractors-phased-processing>) and [*Data Mesh*](<Pipeline#data-mesh>), apply the same principle in ingenious ways\.
 
-| \<\< [Indirection in commands and queries](<Indirection in commands and queries>) | ^ [Comparison of architectural patterns](<Comparison of architectural patterns>) ^ | [Ambiguous patterns](<Ambiguous patterns>) \>\> |
+| \<\< [Indirection in commands and queries](<Indirection in commands and queries>) | ^ [Comparison of architectural patterns](<Comparison of architectural patterns>) ^ | [Latency optimizations on the system level](<Latency optimizations on the system level>) \>\> |
 | --- | --- | --- |
