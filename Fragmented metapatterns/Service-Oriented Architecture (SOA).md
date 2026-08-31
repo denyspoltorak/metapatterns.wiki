@@ -1,6 +1,6 @@
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Service-Oriented%20Architecture.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Service-Oriented%20Architecture.png" alt="A diagram for Service-Oriented Architecture, in abstractness-subdomain-sharding coordinates." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Service-Oriented%20Architecture.png" alt="Service-Oriented Architecture." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -22,7 +22,7 @@
 
 <ins>References:</ins> \[[FSA](<Books referenced#fsa>)\] has a chapter on Orchestration\-Driven \(Enterprise\) Service\-Oriented Architecture\. \[[MP](<Books referenced#mp>)\] mentions Distributed Monolith\. There is also much \(though somewhat conflicting\) content over the Web\.
 
-*Service\-Oriented Architecture* looks like the [application of modular or object\-oriented design](https://www.uber.com/en-UA/blog/microservice-architecture/) followed by distribution of the resulting components over a network\. The system usually contains three \(rarely four\) [*layers*](<Layers>) of [*services*](<Services>) where every service has access to all the services below it \(and sometimes some within its own layer\)\. The services stay small, but as their number grows it becomes hard for programmers to keep in mind all the API methods and contracts available for use by their component\. Another issue originates from the idea of reusable components – multiple applications, written for different clients with varied workflows, require the same service to behave in \(subtly\) different ways, either causing its API to bloat or else impairing its usability \(which means that a new customized duplicate service will likely be added to the system\)\. On top of that, request processing is slow because there is much interservice communication\. Teams are interdependent as any use case involves many services, each owned by a dedicated team\. Testability is poor because there are too many moving \(and being independently updated\!\) parts\. The OOP’s foundational idea of reuse [failed in practice](https://softwareengineering.stackexchange.com/questions/7618/does-oop-fulfill-the-promise-of-code-reuse-what-alternatives-are-there-to-achie), but its child architecture, namely *SOA*, still survives in historical environments\.
+*Service\-Oriented Architecture* \(*SOA*\) looks like the [application of modular or object\-oriented design](https://www.uber.com/en-UA/blog/microservice-architecture/) followed by distribution of the resulting components over a network\. The system usually contains three \(rarely four\) [*layers*](<Layers>) of [*services*](<Services>) where every service has access to all the services below it \(and sometimes some within its own layer\)\. The services stay small, but as their number grows it becomes hard for programmers to keep in mind all the API methods and contracts available for use by their component\. Another issue originates from the idea of reusable components – multiple applications, written for different clients with varied workflows, require the same service to behave in \(subtly\) different ways, either causing its API to bloat or else impairing its usability \(which means that a new customized duplicate service will likely be added to the system\)\. On top of that, request processing is slow because there is much interservice communication\. Teams are interdependent as any use case involves many services, each owned by a dedicated team\. Testability is poor because there are too many moving \(and being independently updated\!\) parts\. The OOP’s foundational idea of reuse [failed in practice](https://softwareengineering.stackexchange.com/questions/7618/does-oop-fulfill-the-promise-of-code-reuse-what-alternatives-are-there-to-achie), but its child architecture, namely *SOA*, still survives in historical environments\.
 
 Even though *SOA* fell from grace and is rarely seen in modern projects, it may soon be resurrected by low\-code and no\-code frameworks for serverless systems \(e\.g\. [*Nanoservices*](<Services#single-function-faas-nanoservices>)\) – it has everything ready: code reuse, granular deployment, and elastic scaling\.
 
@@ -38,7 +38,7 @@ Each service of each layer depends on everything it uses\. As a result, developm
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Service-Oriented%20Architecture.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Service-Oriented%20Architecture.png" alt="Tasks depend on entities. Entities depend on utilities and libraries. The many dependencies make it hard to change almost any component." loading="lazy" width=88%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Service-Oriented%20Architecture.png" alt="Tasks depend on entities. Entities depend on utilities and libraries." loading="lazy" width=88%/>
 </a>
 </div>
 
@@ -73,7 +73,7 @@ This architecture was hyped at the time when enterprises were expanding by acqui
 - [*Distributed Monolith*](#distributed-monolith) with synchronous interactions\.
 - [*Enterprise SOA*](#enterprise-soa) that features a notorious *Enterprise Service Bus*\.
 - [*Domain\-Oriented Microservice Architecture*](#domain-oriented-microservice-architecture-doma) built of *Cells*\.
-- [*Automotive SOA*](#misapplied-automotive-soa) which may actually be a *Microkernel*\.
+- [*Automotive SOA*](#misapplied-automotive-soa) which may actually be a kind of *Microkernel*\.
 - *SOA*\-topology [*Nanoservices*](#nanoservices)\.
 
 
@@ -95,7 +95,7 @@ If a [*Monolith*](<Monolith>) gets too complex and resource\-hungry, the most si
 </a>
 </div>
 
-Multiple systems of [*Services*](<Services>), each featuring an [*API Gateway*](<Orchestrator#api-gateway>) and sometimes a [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>), are integrated, resulting in new cross\-connections\. Much of the orchestration logic is removed from the *API Gateways* and reimplemented in an [*orchestrating*](<Orchestrator>) [*Middleware*](<Middleware>) called [*Enterprise Service Bus*](<Orchestrator#enterprise-service-bus-esb>) \(*ESB*\)\. This option allows for fast and only moderately intrusive integration \(as no changes to the services, which implement the mass of the domain logic, are required\), but the single [orchestrating](<Orchestration>) component \(*ESB*\) often becomes the bottleneck for future development of the system due to its size and complexity\. It is likely that if the orchestration were encapsulated in the individual *API Gateways*, the system would be easier to deal with \(making what is now [marketed by WSO2](https://github.com/wso2/reference-architecture/blob/master/reference-architecture-cell-based.md) as [*Cell\-Based Architecture*](<Hierarchy#in-depth-hierarchy-cell-based-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services-vertical-slice-architecture-vsa>)\)\.
+Multiple systems of [*Services*](<Services>), each featuring an [*API Gateway*](<Orchestrator#api-gateway>) and sometimes a [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>), are integrated, resulting in new cross\-connections\. Much of the orchestration logic is removed from the API gateways and reimplemented in an [*orchestrating*](<Orchestrator>) [*Middleware*](<Middleware>) called [*Enterprise Service Bus*](<Orchestrator#enterprise-service-bus-esb>) \(*ESB*\)\. This option allows for fast and only moderately intrusive integration \(as no changes to the services, which implement the mass of the domain logic, are required\), but the single [orchestrating](<Orchestration>) component \(ESB\) often becomes the bottleneck for future development of the system due to its size and complexity\. It is likely that if the orchestration were encapsulated in the individual API gateways, the system would be easier to deal with \(making what is now [marketed by WSO2](https://github.com/wso2/reference-architecture/blob/master/reference-architecture-cell-based.md) as [*Cell\-Based Architecture*](<Hierarchy#in-depth-hierarchy-cell-based-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services-vertical-slice-architecture-vsa>)\)\.
 
 The layers of *SOA* are:
 
@@ -119,7 +119,7 @@ A huge business may build a *SOA* of [*Cells*](<Hexagonal Architecture#cell-clus
 - development of business logic \(as programmers need to learn much fewer interfaces of components they rely on\)\.
 
 
-Uber’s *DOMA* also [makes heavy use](https://www.uber.com/blog/microservice-architecture/) of [*Ambassador Plugins*](<Plugins#ambassador-plugin-logic-extension>) which programmers from a client service team develop for the services which they rely on\. That allows for cross\-*Domain* customization \(injection of business logic from another *Cell*\) of a service’s behavior without making slow and possibly failing interservice calls\.
+Uber’s *DOMA* also [makes heavy use](https://www.uber.com/blog/microservice-architecture/) of [*Ambassador Plugins*](<Plugins#ambassador-plugin-logic-extension>) which programmers from a client service team develop for the services which they rely on\. That allows for cross\-*Domain* customization \(injection of business logic from another cell\) of a service’s behavior without making slow and possibly failing interservice calls\.
 
 ### \(misapplied\) [Automotive SOA](<Microkernel#autosar-classic-platform>)
 
@@ -157,9 +157,9 @@ It seems that some proponents of [*Nanoservices*](<Services#single-function-faas
 </a>
 </div>
 
-That removes the largest and most obvious part of the fragmentation, making the [*ESB*](<Orchestrator#enterprise-service-bus-esb>) \(if you use one\) [*orchestrate*](<Orchestration>) only the *entity* layer\.
+That removes the largest and most obvious part of the fragmentation, making the [ESB](<Orchestrator#enterprise-service-bus-esb>) \(if you use one\) [*orchestrate*](<Orchestration>) only the *entity* layer\.
 
-Afterwards you may deal with the remaining orchestration\. The idea is to move the orchestration logic from the *ESB* to an explicit *layer* of [*Orchestrators*](<Orchestrator>):
+Afterwards you may deal with the remaining orchestration\. The idea is to move the orchestration logic from the ESB to an explicit *layer* of [*Orchestrators*](<Orchestrator>):
 
 - Either a monolithic *Orchestrator* over all the services\.
 - Or [*Backends for Frontends*](<Backends for Frontends (BFF)>) with an *Orchestrator* per client type \(department of an enterprise\) if each client uses most of the services\.
@@ -169,17 +169,17 @@ Afterwards you may deal with the remaining orchestration\. The idea is to move t
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/SOA%20-%203.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/SOA%20-%203.png" alt="Diagrams for Services with an orchestrator, Backends for Frontends, and Cell-Based Architecture." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/SOA%20-%203.png" alt="Services with an orchestrator, backends for frontends, and Cell-Based Architecture." loading="lazy" width=100%/>
 </a>
 </div>
 
-Still another step is unbundling the [*Middleware*](<Middleware>), which supports multiple protocols via [*Adapters*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>):
+Still another step is unbundling the [middleware](<Middleware>), which supports multiple protocols via [*Adapters*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>):
 
-- If you have a [*Service Mesh*](<Mesh#service-mesh>), the *Adapters* may be added to [*Sidecars*](<Proxy#on-the-system-side-sidecar>)\.
+- If you have a [*Service Mesh*](<Mesh#service-mesh>), the adapters may be added to [*Sidecars*](<Proxy#on-the-system-side-sidecar>)\.
 - Otherwise there is an option of a [*hierarchical Middleware*](<Hierarchy#bottom-up-hierarchy-bus-of-buses-network-of-networks-hierarchical-middleware>) \(*Bus of Buses*\) if closely interacting components share protocols\.
 
 
-Still, these evolutions of [*Middleware*](<Middleware>) may not bring any real benefit except for removing the [*ESB*](<Orchestrator#enterprise-service-bus-esb>) altogether, which may not be that bad after all when it is not misused\.
+Still, these evolutions of [*Middleware*](<Middleware>) may not bring any real benefit except for removing the [ESB](<Orchestrator#enterprise-service-bus-esb>) altogether, which may not be that bad after all when it is not misused\.
 
 In any case, many of the evolutions will likely be very expensive, thus it makes sense to conduct some of them gradually via a kind of [strangler fig approach](https://martinfowler.com/bliki/StranglerFigApplication.html)\. Or let the architecture live and die as it is\.
 

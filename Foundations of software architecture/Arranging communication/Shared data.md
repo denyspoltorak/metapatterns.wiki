@@ -2,7 +2,7 @@ The final approach is integration through shared data \([*Shared Repository*](<S
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Services%20to%20Shared%20Data.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Services%20to%20Shared%20Data.png" alt="After a monolith is subdivided into services, a shared database is used to integrate the services." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Services%20to%20Shared%20Data.png" alt="After a monolith is subdivided into services, a shared database is used to integrate them." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -16,7 +16,7 @@ The most common case of shared data is persistent storage \(usually a database, 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Purchase%20and%20Return.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Purchase%20and%20Return.png" alt="Both purchase and refund services see and edit the entire system's data." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Purchase%20and%20Return.png" alt="Both purchase and refund services read and write the entire system's data." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -38,7 +38,7 @@ Services usually need to coordinate their actions\. Commonly, services with a sh
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Notification%20to%20Notification.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Notification%20to%20Notification.png" alt="A diagram of a ticketing service whose components use direct messaging to intercommunicate." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Notification%20to%20Notification.png" alt="A ticketing service whose components use direct messaging." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -50,15 +50,15 @@ Another case is found with data processing pipelines where an element may period
 </a>
 </div>
 
-Finally, there is the rarely used option of an external [*Scheduler*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) which selects the services which should run based on the data available\. This is known as [*Blackboard System*](<Sandwich#blackboard-system>), and [something similar](<Monolith#inexact-reactor-with-extractors-phased-processing>) happens in 3D game engines\. The *Scheduler* \(which in this case serves as an [*Orchestrator*](<Orchestrator>)\) is needed when CPU \(or GPU or RAM\) resources are much lower than what the services would consume if all of them ran in parallel, thus they must be given priorities, and the priorities change based on the context which is regularly estimated from the latest data\.
+Finally, there is the rarely used option of an external [*Scheduler*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) which selects the services which should run based on the data available\. This is known as [*Blackboard System*](<Sandwich#blackboard-system>), and [something similar](<Monolith#inexact-reactor-with-extractors-phased-processing>) happens in 3D game engines\. The scheduler \(which in this case serves as an [*Orchestrator*](<Orchestrator>)\) is needed when CPU \(or GPU or RAM\) resources are much lower than what the services would consume if all of them ran in parallel, thus they must be given priorities, and the priorities change based on the context which is regularly estimated from the latest data\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Blackboard.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Blackboard.png" alt="Components of the Blackboard Architecture." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Blackboard.png" alt="Blackboard Architecture contains a scheduler, services, and the blackboard." loading="lazy" width=100%/>
 </a>
 </div>
 
-> There is no clear distinction between [*Proxy*](<Proxy>) and [*Orchestrator*](<Orchestrator>), and between [*Middleware*](<Middleware>) and [*Shared Repository*](<Shared Repository>)\. Their [topologies](<System topologies>) are identical, and functionality is often intermixed\. Indeed, a database can be used for messaging, as we see below, and many communication frameworks store the history of messages; while the [managing layer](<System topologies#common-motifs>) can both provide protocol support and implement use cases, as seen with [*API Gateways*](<Proxy#api-gateway>)\. *Scheduler*, which is normally a *Proxy* with a simple [round\-robin](https://micrium.atlassian.net/wiki/spaces/osiiidoc/pages/131360/Round-Robin+Scheduling) or [preemption](https://micrium.atlassian.net/wiki/spaces/osiiidoc/pages/131347/Preemptive+Scheduling) algorithm, in *Blackboard* is delegated complex strategic planning, which turns it into an *Orchestrator*\.
+> There is no clear distinction between [*Proxy*](<Proxy>) and [*Orchestrator*](<Orchestrator>), and between [*Middleware*](<Middleware>) and [*Shared Repository*](<Shared Repository>)\. Their [topologies](<System topologies>) are identical, and functionality is often intermixed\. Indeed, a database can be used for messaging, as we see below, and many communication frameworks store the history of messages; while the [managing layer](<System topologies#common-motifs>) can both provide protocol support and implement use cases, as seen with [*API Gateways*](<Proxy#api-gateway>)\. A *Scheduler*, which is normally a *Proxy* with a simple [round\-robin](https://micrium.atlassian.net/wiki/spaces/osiiidoc/pages/131360/Round-Robin+Scheduling) or [preemption](https://micrium.atlassian.net/wiki/spaces/osiiidoc/pages/131347/Preemptive+Scheduling) algorithm, in *Blackboard* is delegated complex strategic planning, which turns it into an *Orchestrator*\.
 
 ## Messaging
 
@@ -66,7 +66,7 @@ The other, not as obvious, use case for shared data is messaging, which is imple
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Queues.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Queues.png" alt="Diagrams for: a queue per service, separate input and output queues, a queue per channel, and a single system queue." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Queues.png" alt="A queue per service, separate input and output queues, a queue per channel, and a single system queue." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -80,7 +80,7 @@ Finally, some \(usually distributed\) data stores implement data change notifica
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Notification%20inside%20the%20DB.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Notification%20inside%20the%20DB.png" alt="A diagram of a ticketing service whose components rely on database notifications." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Notification%20inside%20the%20DB.png" alt="A ticketing service whose components rely on database notifications." loading="lazy" width=100%/>
 </a>
 </div>
 

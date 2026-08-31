@@ -21,7 +21,7 @@ It’s hard to imagine anything that responds faster than such systems\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Latency-Bypass.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Latency-Bypass.png" alt="A hierarchical control system, Model-View-Controller, and and an OS with kernel bypass featuring early response." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Latency-Bypass.png" alt="A hierarchical control system, Model-View-Controller, and an OS with kernel bypass featuring early response." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -92,7 +92,7 @@ If your system does not allow for any one of the individual optimizations listed
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Plugins-injection.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Plugins-injection.png" alt="Business logic injection in Layers and Services." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Plugins-injection.png" alt="Business logic injection in layers and services." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -122,7 +122,7 @@ There are also several optimizations which don’t fit into wider categories:
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/API%20Composer.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/API%20Composer.png" alt="An API Composer calls services in parallel. A Scatter/Gather or MapReduce calls shards in parallel." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/API%20Composer.png" alt="An API composer calls services in parallel. A Scatter/Gather or MapReduce calls shards in parallel." loading="lazy" width=100%/>
 </a>
 </div>
 

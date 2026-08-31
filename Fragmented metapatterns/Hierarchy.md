@@ -1,6 +1,6 @@
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Hierarchy.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Hierarchy.png" alt="A diagram for Hierarchy, in abstractness-subdomain-sharding coordinates." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Hierarchy.png" alt="Top-down hierarchy." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -43,7 +43,7 @@ Maintaining high throughput usually requires deployment of multiple instances of
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Hierarchy%20-%20optimizations.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Hierarchy%20-%20optimizations.png" alt="Aggregation of data in mid-level nodes; autonomous decision-making by mid-level nodes; direct communication between low-level nodes of a hierarchy." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Hierarchy%20-%20optimizations.png" alt="Aggregation of data in mid-level nodes, autonomous decision-making by mid-level nodes, and direct communication between low-level nodes of a hierarchy." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -53,7 +53,7 @@ A parent node would usually define one \(for polymorphic children\) or more \(ot
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Hierarchy.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Hierarchy.png" alt="In Hierarchy a child component depends on an SPI of its parent component. If the children are polymorphic, their parent has a single SPI." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Hierarchy.png" alt="In a hierarchy a child component depends on an SPI of its parent component. If the children are polymorphic, their parent has a single SPI." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -78,13 +78,13 @@ A parent node would usually define one \(for polymorphic children\) or more \(ot
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Relations/Hierarchy.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Relations/Hierarchy.png" alt="Diagrams of Orchestrator of Orchestrators, Middleware of Middlewares, and Services of Services." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Relations/Hierarchy.png" alt="Orchestrator of orchestrators, middleware of middlewares, and services of services." loading="lazy" width=100%/>
 </a>
 </div>
 
 *Hierarchy*:
 
-- Can be applied to [*Orchestrator*](<Orchestrator>)*,* [*Middleware*](<Middleware>) or [*Services*](<Services>)\.
+- Can be applied to [*Orchestrator*](<Orchestrator>)*,* [*Middleware*](<Middleware>), or [*Services*](<Services>)\.
 
 
 ## Variants by structure \(may vary per node\)
@@ -147,9 +147,9 @@ Example: [Automotive networks](https://www.mdpi.com/1424-8220/21/23/7917), integ
 </a>
 </div>
 
-When several [*services*](<Services>) in a system grow large, in some cases it is possible to divide each of them into *subservices*\. Each group of the resulting subservices \(known as a [*Cell*](<Hexagonal Architecture#cell-cluster-domain>), [*Domain*](https://www.uber.com/blog/microservice-architecture/) or *Cluster* \[[DEDS](<Books referenced#deds>)\]\) usually implements a *bounded context* \[[DDD](<Books referenced#ddd>)\]\. It is hidden behind its own [*Cell Gateway*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) and may even use its own [*Middleware*](<Middleware>)\. Subservices of a *Cell* may [*share a database*](<Shared Repository>) and may be deployed as a single unit\. This keeps the system’s integration complexity \(the length of its APIs and the number of deployable units\) reasonable while still scaling development among many teams or individuals, each owning a service\. If each instance of a *Cell* owns a [*shard*](<Shards>) of its database, the system [becomes more stable](https://docs.aws.amazon.com/wellarchitected/latest/reducing-scope-of-impact-with-cell-based-architecture/what-is-a-cell-based-architecture.html) as there is no single point of failure \(except for the [*Load Balancer*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) called *Cell Router*\)\. Another benefit is that *Cells* can be deployed to regional data centers to improve locality for users of the system\. However, that will likely cause data synchronization traffic between the data centers\.
+When several [*services*](<Services>) in a system grow large, in some cases it is possible to divide each of them into *subservices*\. Each group of the resulting subservices \(known as a [*Cell*](<Hexagonal Architecture#cell-cluster-domain>), [*Domain*](https://www.uber.com/blog/microservice-architecture/) or *Cluster* \[[DEDS](<Books referenced#deds>)\]\) usually implements a *bounded context* \[[DDD](<Books referenced#ddd>)\]\. It is hidden behind its own [*Cell Gateway*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) and may even use its own [*Middleware*](<Middleware>)\. Subservices of a *Cell* may [*share a database*](<Shared Repository>) and may be deployed as a single unit\. This keeps the system’s integration complexity \(the length of its APIs and the number of deployable units\) reasonable while still scaling development among many teams or individuals, each owning a service\. If each instance of a *Cell* owns a [*shard*](<Shards>) of its database, the system [becomes more stable](https://docs.aws.amazon.com/wellarchitected/latest/reducing-scope-of-impact-with-cell-based-architecture/what-is-a-cell-based-architecture.html) as there is no single point of failure \(except for the [*Load Balancer*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) called *Cell Router*\)\. Another benefit is that the cells can be deployed to regional data centers to improve locality for users of the system\. However, that will likely cause data synchronization traffic between the data centers\.
 
-The [*Cell\-Based Architecture*](https://github.com/wso2/reference-architecture/blob/master/reference-architecture-cell-based.md) \([*Segmented Microservice Architecture*](https://github.com/wso2/reference-architecture/blob/master/api-driven-microservice-architecture.md)\) may be seen as a combination of an *Orchestrator of Orchestrators* and a *Bus of Buses* where the subservices are leaf nodes of both *hierarchies* while the [*API Gateways*](<Proxy#api-gateway>) of the *Cells* are their internal nodes\.
+[*Cell\-Based Architecture*](https://github.com/wso2/reference-architecture/blob/master/reference-architecture-cell-based.md) \([*Segmented Microservice Architecture*](https://github.com/wso2/reference-architecture/blob/master/api-driven-microservice-architecture.md)\) may be seen as a combination of an *Orchestrator of Orchestrators* and a *Bus of Buses* where the subservices are leaf nodes of both *hierarchies* while the [API gateways](<Proxy#api-gateway>) of the cells are their internal nodes\.
 
 Uber [compacted](https://www.uber.com/blog/microservice-architecture/) 2200 [*Microservices*](<Services#microservices>) into 70 *Cells* arranged in a [*SOA*](<Service-Oriented Architecture (SOA)>)\-style topology called [*Domain\-Oriented Microservice Architecture*](<Service-Oriented Architecture (SOA)#domain-oriented-microservice-architecture-doma>)\.
 
@@ -162,7 +162,7 @@ Uber [compacted](https://www.uber.com/blog/microservice-architecture/) 2200 [*Mi
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/Hierarchy%20-%201.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/Hierarchy%20-%201.png" alt="The upper layer of a top-down hierarchy is subdivided into Backends for Frontends." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/Hierarchy%20-%201.png" alt="The upper layer of a top-down hierarchy is subdivided into backends for frontends." loading="lazy" width=100%/>
 </a>
 </div>
 

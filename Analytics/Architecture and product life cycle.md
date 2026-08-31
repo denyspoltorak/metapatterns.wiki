@@ -4,7 +4,7 @@ In my practice, a product’s architecture changes over its lifetime\. For a R&D
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-1.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-1.png" alt="A diagram of a monolith." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-1.png" alt="A monolith." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -14,17 +14,17 @@ A project in an unknown domain starts humble and small, likely as a proof of con
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-2.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-2.png" alt="Diagrams of Layers and Hexagonal Architecture." loading="lazy" width=78%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-2.png" alt="Layers and Hexagonal Architecture." loading="lazy" width=78%/>
 </a>
 </div>
 
-When you have the thing working, you may start reflecting on the rules and the code which you wrote\. What belongs where, what can be subject to change, which tests will you need? At this point you clearly see the levels of abstractness: the high\-level [*application*](<Layers#application-use-cases-or-integration>) \(integration, orchestration\) logic, the lower\-level [*domain*](<Layers#domain-business-rules-or-model>) \(business\) rules, and the generic *infrastructure* \[[DDD](<Books referenced#ddd>)\]\. Now that you know better the whats and the hows, you divide the code \(either old or rewritten from scratch\) into [*Layers*](<Layers>) or [*Hexagonal Architecture*](<Hexagonal Architecture>) to make it both structured and flexible, yet still without a heavy development overhead caused by interfaces between subdomains\.
+When you have the thing working, you may start reflecting on the rules and the code which you wrote\. What belongs where, what can be subject to change, which tests will you need? At this point you clearly see the levels of abstractness: the high\-level [*application*](<Layers#application-use-cases-or-integration>) \(integration, orchestration\) logic, the lower\-level [*domain*](<Layers#domain-business-rules-or-model>) \(business\) rules, and the generic [*infrastructure*](<Layers#domain-driven-design-ddd-layers>) \[[DDD](<Books referenced#ddd>)\]\. Now that you know better the whats and the hows, you divide the code \(either old or rewritten from scratch\) into [*Layers*](<Layers>) or a [*Hexagonal Architecture*](<Hexagonal Architecture>) to make it both structured and flexible, yet still without a heavy development overhead caused by interfaces between subdomains\.
 
 ### Youth \(development of features\) – fragmented architectures
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-3.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-3.png" alt="Diagrams of Layered Services, Orchestrated Services, and Top-Down Hierarchy." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-3.png" alt="Layered services, orchestrated services, and a top-down hierarchy." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -34,7 +34,7 @@ As you acquire domain experience, you start discerning subdomains \(or *bounded 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-4.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-4.png" alt="Layered Services evolve into a pragmatic architecture where the application layers of some services are merged while the domain layer of another service is subdivided." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-4.png" alt="Layered Services evolve into a pragmatic architecture." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -44,7 +44,7 @@ As the product enters the market, its development tends to slow down with more a
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-5.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-5.png" alt="A diagram of Layers with multiple databases." loading="lazy" width=54%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-5.png" alt="Layers with multiple databases." loading="lazy" width=54%/>
 </a>
 </div>
 
@@ -54,7 +54,7 @@ When active development ceases, you lose even more people and funding as you dri
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-6.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-6.png" alt="A diagram of a monolith with multiple databases." loading="lazy" width=55%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-6.png" alt="A monolith with multiple databases." loading="lazy" width=55%/>
 </a>
 </div>
 

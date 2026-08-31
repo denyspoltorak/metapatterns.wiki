@@ -1,6 +1,6 @@
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Backends%20for%20Frontends.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Backends%20for%20Frontends.png" alt="A diagram for Services with Backends for Frontends, in abstractness-subdomain-sharding coordinates." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Backends%20for%20Frontends.png" alt="Services with backends for frontends." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -20,7 +20,7 @@
 
 <ins>References:</ins> The [original article](https://samnewman.io/patterns/architectural/bff/), a [smaller one](https://learn.microsoft.com/en-us/azure/architecture/patterns/backends-for-frontends) from Microsoft, and an [excerpt](https://microservices.io/patterns/apigateway.html) from \[[MP](<Books referenced#mp>)\]\. Here are the [reference diagrams](https://github.com/wso2/reference-architecture/blob/master/api-driven-microservice-architecture.md) from WSO2 \(notice multiple *Microgateway* \+ *Integration Microservice* pairs\)\.
 
-If some aspect\(s\) of serving our system’s clients strongly vary by client type \(e\.g\. OLAP vs OLTP requests, user vs admin privileges, buyer vs seller vs customer support roles\), it makes sense to use a dedicated component \(the titular *Backend for Frontend* or *BFF*\) per client type to encapsulate that variation\. Protocol variations call for multiple [*Proxies*](<Proxy>), workflow variations – for several [*Orchestrators*](<Orchestrator>), both coming together – for [*API Gateways*](<Orchestrator#api-gateway>) or *Proxy \+ Orchestrator* pairs\. It is even possible to vary the *BFF*’s programming language on a per client basis\. The drawback is that once the clients get their dedicated *BFFs* it becomes hard to share a common functionality between them, unless you are willing to add yet another new utility [*service*](<Services>) \(that will strongly smell of [*SOA*](<Service-Oriented Architecture (SOA)>)\) or a [*layer*](<Layers>) that can be used by each of them\.
+If some aspect\(s\) of serving our system’s clients strongly vary by client type \(e\.g\. OLAP vs OLTP requests, user vs admin privileges, buyer vs seller vs customer support roles\), it makes sense to use a dedicated component \(the titular *Backend for Frontend* or *BFF*\) per client type to encapsulate that variation\. Protocol variations call for multiple [*Proxies*](<Proxy>), workflow variations – for several [*Orchestrators*](<Orchestrator>), both coming together – for [*API Gateways*](<Orchestrator#api-gateway>) or *Proxy \+ Orchestrator* pairs\. It is even possible to vary the BFF’s programming language on a per client basis\. The drawback is that once the clients get their dedicated BFF*s* it becomes hard to share a common functionality between them, unless you are willing to add yet another new utility [*service*](<Services>) \(that will strongly smell of [*SOA*](<Service-Oriented Architecture (SOA)>)\) or a [*layer*](<Layers>) that can be used by each of them\.
 
 ### Performance
 
@@ -28,11 +28,11 @@ As the multiple *Orchestrators* of *BFF* don’t intercommunicate, the pattern�
 
 ### Dependencies
 
-Each *BFF* depends on all the services which it uses \(usually every service in the system\)\. The services themselves are likely to be independent, as is common in [*orchestrated* systems](<Orchestration>)\.
+Each BFF depends on all the services which it uses \(usually every service in the system\)\. The services themselves are likely to be independent, as is common in [*orchestrated* systems](<Orchestration>)\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Backends%20for%20Frontends.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Backends%20for%20Frontends.png" alt="Each Backend for Frontend depends on every service which it calls." loading="lazy" width=91%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Backends%20for%20Frontends.png" alt="Each backend for frontend depends on every service which it calls." loading="lazy" width=91%/>
 </a>
 </div>
 
@@ -47,14 +47,14 @@ Each *BFF* depends on all the services which it uses \(usually every service in 
 
 *Backends for Frontends* <ins>should be avoided</ins> when:
 
-- *The clients are mostly similar\.* It is hard to share code and functionality between *BFF*s\. If the clients have much in common, the shared aspects either find their place in a shared monolithic layer \(e\.g\. multiple client protocols call for multiple [*Gateways*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) but a shared [*Orchestrator*](<Orchestrator>)\) or are duplicated\. *BFF* may not be the best choice – use OOD \(conditions, factories, strategies, and inheritance\) instead to handle the clients’ differences within a single codebase\.
+- *The clients are mostly similar\.* It is hard to share code and functionality between BFFs\. If the clients have much in common, the shared aspects either find their place in a shared monolithic layer \(e\.g\. multiple client protocols call for multiple [*Gateways*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) but a shared [*Orchestrator*](<Orchestrator>)\) or are duplicated\. *BFF* may not be the best choice – use OOD \(conditions, factories, strategies, and inheritance\) instead to handle the clients’ differences within a single codebase\.
 
 
 ### Relations
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Relations/BFF.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Relations/BFF.png" alt="Diagrams of Backends for Frontends over a monolith, layers, shards, and services." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Relations/BFF.png" alt="Backends for frontends over a monolith, layers, shards, and services." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -77,7 +77,7 @@ Each *BFF* depends on all the services which it uses \(usually every service in 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/BFF%20-%20Gateways.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/BFF%20-%20Gateways.png" alt="Each gateway in the Backends for Frontends layer adapts its client's protocol and calls the services of the domain layer." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/BFF%20-%20Gateways.png" alt="Each gateway in the backends for frontends layer adapts its client's protocol and calls the services of the domain layer." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -87,7 +87,7 @@ Dedicating a [*Gateway*](<Proxy#adapter-anticorruption-layer-abstraction-layer-o
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/BFF%20-%20Orchestrators.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/BFF%20-%20Orchestrators.png" alt="Each orchestrator in the Backends for Frontends layer calls the services of the domain layer." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/BFF%20-%20Orchestrators.png" alt="Each orchestrator in the backends for frontends layer calls the services of the domain layer." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -97,7 +97,7 @@ An [*Orchestrator*](<Orchestrator>) per client makes sense if the clients use th
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/BFF%20-%20Gateways%20+%20Orchestrators.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/BFF%20-%20Gateways%20+%20Orchestrators.png" alt="In each pair in the Backends for Frontends layer the gateway adapts its client's protocol while the orchestrator calls the services of the domain layer." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/BFF%20-%20Gateways%20+%20Orchestrators.png" alt="In each pair in the backends for frontends layer the gateway adapts its client's protocol while the orchestrator calls the services of the domain layer." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -107,7 +107,7 @@ Clients vary in both access mode \(protocol\) and workflow\. [*Orchestrators*](<
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/BFF%20-%20API%20gateways.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/BFF%20-%20API%20gateways.png" alt="Each API Gateway in the Backends for Frontends layer both adapts its client's protocol and orchestrates the services of the domain layer." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/BFF%20-%20API%20gateways.png" alt="Each API gateway in the backends for frontends layer both adapts its client's protocol and orchestrates the services of the domain layer." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -119,7 +119,7 @@ Multiple *API Gateways* match the literal meaning of *Backends for Frontends* �
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/BFF%20-%20Event%20mediators.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/BFF%20-%20Event%20mediators.png" alt="Each event mediator in the Backends for Frontends layer orchestrates the services of the domain layer." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/BFF%20-%20Event%20mediators.png" alt="Each event mediator in the backends for frontends layer orchestrates the services of the domain layer." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -127,23 +127,23 @@ Multiple *API Gateways* match the literal meaning of *Backends for Frontends* �
 
 ## Evolutions
 
-*BFF*\-specific evolutions aim at sharing logic between the *BFF*s:
+*BFF*\-specific evolutions aim at sharing logic between the BFFs:
 
-- The *BFF*s can be merged into a single [*Orchestrator*](<Orchestrator>) if their functionality becomes mostly identical\.
-- A shared *orchestration* [*layer*](<Layers>) with common functionality may be added for use by the *BFF*s\.
-- A layer of *Integration Services* under the *BFF*s simplifies them by providing shared high\-level APIs for the resulting [*Cells*](<Hexagonal Architecture#cell-cluster-domain>)\.
-- [*Sidecars*](<Proxy#on-the-system-side-sidecar>) \(of [*Service Mesh*](<Mesh#service-mesh>)\) are a way to share libraries among the *BFF*s\.
+- The BFFs can be merged into a single [*Orchestrator*](<Orchestrator>) if their functionality becomes mostly identical\.
+- A shared *orchestration* [*layer*](<Layers>) with common functionality may be added for use by the BFFs\.
+- A layer of [*Integration Services*](<Orchestrator#integration-micro-service-application-service>) under the BFFs simplifies them by providing shared high\-level APIs for the resulting [*Cells*](<Hexagonal Architecture#cell-cluster-domain>)\.
+- [*Sidecars*](<Proxy#on-the-system-side-sidecar>) \(of [*Service Mesh*](<Mesh#service-mesh>)\) are a way to share libraries among the BFFs\.
 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/BFF.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/BFF.png" alt="Backends for Frontends can be merged into an Orchestrator, can share code via sidecars, or put shared functionality into a dedicated orchestration layer or into Cell gateways." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/BFF.png" alt="Backends for frontends can be merged into an orchestrator, can share code via sidecars, or put shared functionality into a dedicated orchestration layer or into cell gateways." loading="lazy" width=100%/>
 </a>
 </div>
 
 ## Summary
 
-*Backends for Frontends* assigns a [*Proxy*](<Proxy>) and/or an [*Orchestrator*](<Orchestrator>) per each kind of a system’s client to encapsulate client\-specific use cases and protocols\. The drawback is that there is no good way for sharing functionality between the *BFF*s\.
+*Backends for Frontends* assigns a [*Proxy*](<Proxy>) and/or an [*Orchestrator*](<Orchestrator>) per each kind of a system’s client to encapsulate client\-specific use cases and protocols\. The drawback is that there is no good way to share functionality between the client\-specific components\.
 
 | \<\< [Polyglot Persistence](<Polyglot Persistence>) | ^ [Fragmented metapatterns](<Fragmented metapatterns>) ^ | [Service\-Oriented Architecture \(SOA\)](<Service-Oriented Architecture (SOA)>) \>\> |
 | --- | --- | --- |

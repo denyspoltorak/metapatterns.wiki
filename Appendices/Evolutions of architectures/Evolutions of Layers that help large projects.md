@@ -1,6 +1,6 @@
 The main drawback \(and benefit\) of [*Layers*](<Layers>) is that much or all of the business logic is kept together in one or two components\. That allows for easy debugging and fast development in the initial stages of the project but slows down and complicates work as the project [grows in size](<Architecture and product life cycle#youth-development-of-features--fragmented-architectures>)\. The only way for a growing project to continue evolving at a reasonable speed is to subdivide its business logic into several smaller, thus less [complex](<Modules and complexity>), components that match subdomains \(*bounded contexts* \[[DDD](<Books referenced#ddd>)\]\)\. There are several options for such a change with their applicability depending on the domain:
 
-- In a [*Sandwich*](<Sandwich>) the middle layer with the bulk of business logic is divided into [*Services*](<Services>), leaving the upper [*Orchestrator*](<Orchestrator>) and lower [*database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) layers intact for possible future evolutions\.
+- In a [*Sandwich*](<Sandwich>) the middle layer with the bulk of business logic is divided into [*Services*](<Services>), leaving the upper [*orchestrator*](<Orchestrator>) and lower [*database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) layers intact for possible future evolutions\.
 - Sometimes the business logic can be represented as a set of directed graphs which is known as [*Event\-Driven Architecture*](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>)\.
 - If you are lucky, your domain is naturally a [*Top\-Down Hierarchy*](<Hierarchy#top-down-hierarchy-orchestrator-of-orchestrators-presentation-abstraction-control-pac-hierarchical-model-view-controller-hmvc>)\.
 
@@ -9,7 +9,7 @@ The main drawback \(and benefit\) of [*Layers*](<Layers>) is that much or all of
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20Split%20Domain%20to%20Services.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20Split%20Domain%20to%20Services.png" alt="The domain layer is split into subdomain components, making a Sandwich." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20Split%20Domain%20to%20Services.png" alt="The domain layer is split into subdomain components, making a sandwich." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -32,13 +32,13 @@ It is very common for a system’s domain to comprise weakly interacting *bounde
 
 - Future changes in the overall structure of the domain will be harder to implement\.
 - System\-wide use cases become somewhat harder to debug as they span over many components\.
-- Performance will degrade as soon as the *Services* and their *Orchestrator* become distributed\.
+- Performance will degrade as soon as the services and their orchestrator become distributed\.
 
 
 <ins>Further steps</ins>:
 
-- Continue by subdividing the *Orchestrator* and *database*, turning the system into [*Orchestrated Three\-Layered Services*](<Layered Services#orchestrated-three-layered-services>)\.
-- Divide the *Orchestrator* \(by type of client\) into [*Backends for Frontends*](<Backends for Frontends (BFF)>)\.
+- Continue by subdividing the orchestrator and database, turning the system into [*Orchestrated Three\-Layered Services*](<Layered Services#orchestrated-three-layered-services>)\.
+- Divide the orchestrator \(by type of client\) into [*Backends for Frontends*](<Backends for Frontends (BFF)>)\.
 - Use multiple databases \([*Polyglot Persistence*](<Polyglot Persistence>)\)\.
 - Scale well with [*Space\-Based Architecture*](<Mesh#space-based-architecture>)\.
 
@@ -79,7 +79,7 @@ If your system features well\-defined and simple workflows for processing every 
 <ins>Further steps</ins>:
 
 - Add a [*Middleware*](<Middleware>) that supports scaling and failure recovery\.
-- Split the *Shared Database* by subdomain, yielding [*Choreographed Two\-Layered Services*](<Layered Services#choreographed-two-layered-services>)\.
+- Split the shared database by subdomain, yielding [*Choreographed Two\-Layered Services*](<Layered Services#choreographed-two-layered-services>)\.
 - Scale with [*Space\-Based Architecture*](<Mesh#space-based-architecture>)\.
 - Extract the logic of use cases into an [*Orchestrator*](<Orchestrator>)\.
 

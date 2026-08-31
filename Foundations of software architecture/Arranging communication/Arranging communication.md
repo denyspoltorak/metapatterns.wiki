@@ -2,7 +2,7 @@ As a project grows, it tends to become subdivided into services, modules, or wha
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Monolith%20to%20Services.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Monolith%20to%20Services.png" alt="A monolithic system is subdivided into several services but it is an open question how the resulting components should be integrated." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Monolith%20to%20Services.png" alt="A monolithic system is subdivided into several services but it is an open question how the resulting components interact." loading="lazy" width=100%/>
 </a>
 </div>
 

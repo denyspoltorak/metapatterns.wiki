@@ -8,7 +8,7 @@ The final major drawback of [*Monolith*](<Monolith>) is the cohesiveness of its 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith_%20Services%20and%20Pipeline.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith_%20Services%20and%20Pipeline.png" alt="In Services a single component executes a client request while in Pipeline there is no use case owner." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith_%20Services%20and%20Pipeline.png" alt="In services a single component executes a client request while in a pipeline there is no use case owner." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -59,11 +59,11 @@ Splitting a [*Monolith*](<Monolith>) into *Services* by subdomain [is risky in t
 
 <ins>Goal</ins>: [stop digging](https://en.wikipedia.org/wiki/Law_of_holes), get some work for novices who don’t know the entire project\.
 
-<ins>Prerequisite</ins>: the new functionality you are adding or the part you are splitting is weakly coupled to the bulk of the existing *Monolith*\.
+<ins>Prerequisite</ins>: the new functionality you are adding or the part you are splitting is weakly coupled to the bulk of the existing monolith\.
 
-If your [*Monolith*](<Monolith>) is already hard to manage, but a new functionality is needed, you can try dedicating a separate service to the new feature\(s\)\. This way the *Monolith* does not become larger – it is even possible that you will move a part of its code to the newly established service\.
+If your [monolith](<Monolith>) is already hard to manage, but a new functionality is needed, you can try dedicating a separate service to the new feature\(s\)\. This way the monolith does not become larger – it is even possible that you will move a part of its code to the newly established service\.
 
-If you are not adding a new feature but need to change an old one – use the chance to make the existing *Monolith* smaller by first separating the functionality which you are going to change from its bulk\. At the very minimum this two\-step process lowers the probability of breaking something unrelated to the required changes of behavior\.
+If you are not adding a new feature but need to change an old one – use the chance to make the existing monolith smaller by first separating the functionality which you are going to change from its bulk\. At the very minimum this two\-step process lowers the probability of breaking something unrelated to the required changes of behavior\.
 
 <ins>Pros</ins>: 
 
@@ -84,14 +84,14 @@ If you are not adding a new feature but need to change an old one – use the ch
 
 <ins>Further steps</ins>:
 
-- [Continue disassembling](https://martinfowler.com/bliki/StranglerFigApplication.html) the *Monolith*\.
+- [Continue disassembling](https://martinfowler.com/bliki/StranglerFigApplication.html) the monolith\.
 
 
 ## Divide into a Pipeline
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Pipeline.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Pipeline.png" alt="A Monolith is transformed into a pipeline." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Pipeline.png" alt="A monolith is transformed into a pipeline." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -116,7 +116,7 @@ If you can treat your application as a chain of independent steps that transform
 <ins>Cons</ins>: 
 
 - Latency may skyrocket\.
-- As the number of supported scenarios grows, so does the number of components and *pipelines*\. Soon there’ll be nobody who understands the system as a whole\.
+- As the number of supported scenarios grows, so does the number of components and pipelines\. Soon there’ll be nobody who understands the system as a whole\.
 
 
 ## Further steps
@@ -133,7 +133,7 @@ Systems of [*Services*](<Services>) or [*Pipelines*](<Pipeline>) are quite often
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Services%20-%20Further%201.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Services%20-%20Further%201.png" alt="Diagrams of Services with a proxy, Services with an orchestrator, Services with a middleware, and Services with a shared database." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Services%20-%20Further%201.png" alt="Services with a proxy, orchestrator, middleware, and a shared database." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -147,7 +147,7 @@ Each service, being a smaller *Monolith*, may evolve on its own\. Most of the ev
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Services%20-%20Further%202.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Services%20-%20Further%202.png" alt="Diagrams of a scaled service, layered service, Cell, and a service that implements Hexagonal Architecture." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Services%20-%20Further%202.png" alt="A scaled service, layered service, cell, and a service that implements Hexagonal Architecture." loading="lazy" width=100%/>
 </a>
 </div>
 

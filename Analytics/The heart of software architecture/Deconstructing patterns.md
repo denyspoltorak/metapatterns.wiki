@@ -20,7 +20,7 @@ Let’s now discuss something more practical, namely the \[[GoF](<Books referenc
 
 Some patterns provide a basic decoupling:
 
-- [*Adapter*](https://refactoring.guru/design-patterns/adapter) translates between two interacting components so that they may evolve independently\.
+- An [*Adapter*](https://refactoring.guru/design-patterns/adapter) translates between two interacting components so that they may evolve independently\.
 - [*Observer*](https://refactoring.guru/design-patterns/observer) decouples an event from the reactions which it causes by registering the event handlers at runtime\.
 - [*Chain of Responsibility*](https://refactoring.guru/design-patterns/chain-of-responsibility) separates the method invocation from the method execution\. A client’s calling a method of an object runs the corresponding method of another object\.
 
@@ -38,8 +38,8 @@ Others break the functionality or data of a class into two or more parts, juggli
 
 On the other hand, several patterns gather separate components together:
 
-- [*Command*](https://refactoring.guru/design-patterns/command) collects all the data required to call a method\.
-- [*Mediator*](https://refactoring.guru/design-patterns/mediator) is a cohesive implementation of multi\-object use cases\.
+- A [*Command*](https://refactoring.guru/design-patterns/command) collects all the data required to call a method\.
+- A [*Mediator*](https://refactoring.guru/design-patterns/mediator) is a cohesive implementation of multi\-object use cases\.
 - [*Composite*](https://refactoring.guru/design-patterns/composite) and [*Facade*](https://refactoring.guru/design-patterns/facade) represent multiple objects as a cohesive entity\. A *Composite* broadcasts a call made to its interface to every object which it contains, while a *Facade* [orchestrates](<Orchestration>) the subsystem which it wraps\.
 - [*Abstract Factory*](https://refactoring.guru/design-patterns/abstract-factory) and [*Builder*](https://refactoring.guru/design-patterns/builder) encapsulate *type selection* and *initialization* for several related hierarchies, so that the client code gets objects from a consistent set of types\. On top of that, a *Builder* cross\-links the objects it creates into a cohesive subsystem, which is then returned to the *builder*’s client as a whole\.
 
@@ -62,7 +62,7 @@ Finally, let’s close the book by iterating over the metapatterns and looking i
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Basic.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Basic.png" alt="Diagrams of Monolith, Shards, Layers, Services, and Pipeline, with cohesive and decoupled components highlighted." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Basic.png" alt="Monolith, shards, layers, services, and a pipeline, with cohesive and decoupled components highlighted." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -84,7 +84,7 @@ Finally, let’s close the book by iterating over the metapatterns and looking i
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Extension.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Extension.png" alt="Diagrams of Services with a middleware, Services with a shared repository, Services with a proxy, Services with an orchestrator, and Sandwich, with cohesive and decoupled components highlighted." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Extension.png" alt="Services with a middleware, shared repository, proxy, an orchestrator, and a Sandwich Architecture, with cohesive and decoupled components highlighted." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -96,7 +96,7 @@ Finally, let’s close the book by iterating over the metapatterns and looking i
 - [*Shared Repository*](<Shared Repository>) dissociates data from code, enabling [data\-centric programming](<Shared data>):
   - *Cohesive* data is consistent and easy to handle\.
   - *Decoupled* business logic can be scaled or subdivided [independently](<Programming and architectural paradigms#procedural-data-centric-paradigm--shared-data>) of the data\.
-- [*Proxy*](<Proxy>) mediates between a system and its clients, taking care of some aspects of their communication:
+- A [*Proxy*](<Proxy>) mediates between a system and its clients, taking care of some aspects of their communication:
   - A *cohesive* edge component is easier to manage and secure\.
   - *Decoupling* generic aspects simplifies the business logic but usually increases latency\.
 - [*Orchestrator*](<Orchestrator>) collects a multitude of complex use cases into a dedicated layer:
@@ -109,7 +109,7 @@ Finally, let’s close the book by iterating over the metapatterns and looking i
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Fragmented.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Fragmented.png" alt="Diagrams of Layered Services, Services with Polyglot Persistence, Backends for Frontends, Service-Oriented Architecture, and Top-Down Hierarchy, with cohesive and decoupled components highlighted." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Fragmented.png" alt="Layered services, services with polyglot persistence, backends for frontends, Service-Oriented Architecture, and Top-Down Hierarchy, with cohesive and decoupled components highlighted." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -130,7 +130,7 @@ Finally, let’s close the book by iterating over the metapatterns and looking i
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Implementation.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Implementation.png" alt="Diagrams of Plugins, Hexagonal Architecture, Microkernel, and Mesh, with cohesive and decoupled components highlighted." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Implementation.png" alt="Plugins, Hexagonal Architecture, a microkernel, and mesh, with cohesive and decoupled components highlighted." loading="lazy" width=100%/>
 </a>
 </div>
 

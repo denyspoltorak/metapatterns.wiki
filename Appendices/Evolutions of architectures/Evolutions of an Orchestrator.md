@@ -6,8 +6,8 @@ Employing an [*Orchestrator*](<Orchestrator>) has two pitfalls:
 
 There is one way to counter the first point and more ways to solve the second one:
 
-- Subdivide the *Orchestrator* by the system’s subdomains, forming [*Layered Services*](<Layered Services>) and minimizing network communication\.
-- Subdivide the *Orchestrator* by the type of client, forming [*Backends for Frontends*](<Backends for Frontends (BFF)>)\.
+- Subdivide the orchestrator by the system’s subdomains, forming [*Layered Services*](<Layered Services>) and minimizing network communication\.
+- Subdivide the orchestrator by the type of client, forming [*Backends for Frontends*](<Backends for Frontends (BFF)>)\.
 - Add another [*layer*](<Layers>) of orchestration\.
 - Build a [*Top\-Down Hierarchy*](<Hierarchy#top-down-hierarchy-orchestrator-of-orchestrators-presentation-abstraction-control-pac-hierarchical-model-view-controller-hmvc>)\.
 
@@ -22,15 +22,15 @@ There is one way to counter the first point and more ways to solve the second on
 
 <ins>Patterns</ins>: [Orchestrated Three\-Layered Services](<Layered Services#orchestrated-three-layered-services>) \([Layered Services](<Layered Services>) \([Services](<Services>), [Layers](<Layers>)\)\)\.
 
-<ins>Goal</ins>: simplify the *Orchestrator*, let the service teams own orchestration, decouple forces for the services, and improve performance\.
+<ins>Goal</ins>: simplify the orchestrator, let the service teams own orchestration, decouple forces for the services, and improve performance\.
 
 <ins>Prerequisite</ins>: the high\-level \([orchestration](<Orchestration>)\) logic is weakly coupled between the subdomains\.
 
-If the [*orchestration* logic](<Layers#application-use-cases-or-integration>) mostly follows the subdomains, it may be possible to partition it accordingly\. Each service gets a part of the *Orchestrator* that mostly deals with its subdomain but may call other services when needed\. As a result, [each service orchestrates every other service](<Orchestration#mutual-orchestration>)\. Still, a large part of orchestration becomes internal to each service, meaning that fewer calls over the network are involved\.
+If the [*orchestration* logic](<Layers#application-use-cases-or-integration>) mostly follows the subdomains, it may be possible to partition it accordingly\. Each service gets a part of the orchestrator that mostly deals with its subdomain but may call other services when needed\. As a result, [each service orchestrates every other service](<Orchestration#mutual-orchestration>)\. Still, a large part of orchestration becomes internal to each service, meaning that fewer calls over the network are involved\.
 
 <ins>Pros</ins>:
 
-- You subdivide the large *Orchestrator* codebase\.
+- You subdivide the large orchestrator codebase\.
 - Performance is improved\.
 - The services become more independent in their quality attributes\.
 
@@ -51,13 +51,13 @@ If the [*orchestration* logic](<Layers#application-use-cases-or-integration>) mo
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Orchestrator%20to%20Backends%20for%20Frontends.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Orchestrator%20to%20Backends%20for%20Frontends.png" alt="An orchestrator is subdivided into Backends for Frontends." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Orchestrator%20to%20Backends%20for%20Frontends.png" alt="An orchestrator is subdivided into backends for brontends." loading="lazy" width=100%/>
 </a>
 </div>
 
 <ins>Patterns</ins>: [Backends for Frontends](<Backends for Frontends (BFF)>), [Orchestrator](<Orchestrator>)\.
 
-<ins>Goal</ins>: simplify the *Orchestrator*, employ a team per client type, and decouple the quality attributes for clients\.
+<ins>Goal</ins>: simplify the orchestrator, employ a team per client type, and decouple the quality attributes for clients\.
 
 <ins>Prerequisite</ins>: clients vary in workflows and forces\.
 
@@ -65,20 +65,20 @@ When use cases for clients vary, it makes sense for each kind of client to have 
 
 <ins>Pros</ins>: 
 
-- The smaller *Orchestrators* are independent in qualities, technologies, and teams\.
-- The smaller *Orchestrators* are … well, smaller\.
+- The smaller orchestrators are independent in qualities, technologies, and teams\.
+- The smaller orchestrators are … well, smaller\.
 
 
 <ins>Cons</ins>: 
 
-- There is no good way to [share code](<Sharing functionality or data among services>) between the *Orchestrators*\.
+- There is no good way to [share code](<Sharing functionality or data among services>) between the orchestrators\.
 - There are more system components\.
 
 
 <ins>Further steps</ins>:
 
-- You may want to add client\-specific [*Proxies*](<Proxy>) and, maybe, co\-locate them with the *Orchestrators* to avoid the extra network hop\.
-- Adding another shared [*Orchestrator*](<Orchestrator>) below the ones dedicated to clients creates a place for sharing functionality among the *Orchestrators*\.
+- You may want to add client\-specific [*Proxies*](<Proxy>) and, maybe, co\-locate them with the orchestrators to avoid the extra network hop\.
+- Adding another shared [*Orchestrator*](<Orchestrator>) below the ones dedicated to clients creates a place for sharing functionality among the orchestrators\.
 - If you are running [*Microservices*](<Services#microservices>) over a [*Service Mesh*](<Mesh#service-mesh>), [*Sidecars*](<Proxy#on-the-system-side-sidecar>) may help to share [generic code](<Layers#generic-code-libraries-and-utilities>)\.
 
 
@@ -126,7 +126,7 @@ You may use two or three *orchestration frameworks* \(engines\) which differ in 
 
 <ins>Patterns</ins>: [Top\-Down Hierarchy](<Hierarchy#top-down-hierarchy-orchestrator-of-orchestrators-presentation-abstraction-control-pac-hierarchical-model-view-controller-hmvc>) \([Hierarchy](<Hierarchy>)\)\.
 
-<ins>Goal</ins>: simplify the *Orchestrator* and, if possible, the services\.
+<ins>Goal</ins>: simplify the orchestrator and, if possible, the services\.
 
 <ins>Prerequisite</ins>: the domain is hierarchical\.
 

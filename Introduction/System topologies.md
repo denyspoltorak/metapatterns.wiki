@@ -11,7 +11,7 @@ We will rely on our finding that any system has a characteristic representation 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Topologies/Partitioning.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Topologies/Partitioning.png" alt="Technical partitioning into Layers, domain partitioning into Services, and multiple instances of a system." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Topologies/Partitioning.png" alt="Technical partitioning into layers, domain partitioning into services, and multiple instances of a system." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -63,7 +63,7 @@ In the simplest cases a project is too small for any internal structure to be ju
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Topologies/True%20Monoliths.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Topologies/True%20Monoliths.png" alt="Diagrams of Monolith, Shards, and Replicas." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Topologies/True%20Monoliths.png" alt="A monolith, shards, and replicas." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -83,7 +83,7 @@ Few system topologies are truly monolithic with one kind of system components:
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Topologies/Monoliths%20with%20Layers.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Topologies/Monoliths%20with%20Layers.png" alt="Diagrams of Monolith with Backends for Frontends, Managed Shards, Peer-to-Peer Mesh, Monolith with a database, and Monolith with Polyglot Persistence." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Topologies/Monoliths%20with%20Layers.png" alt="A monolith with backends for frontends, managed shards, peer-to-peer mesh, a monolith with a database, and a monolith with polyglot persistence." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -100,7 +100,7 @@ In other kinds of systems, common in server\-side programming, some functionalit
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Topologies/Monoliths%20with%20Plugins.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Topologies/Monoliths%20with%20Plugins.png" alt="Diagrams of Monolith with Plugins, Model-View-Controller, and Hexagonal Architecture." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Topologies/Monoliths%20with%20Plugins.png" alt="A monolith with plugins, Model-View-Controller, and Hexagonal Architecture." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -115,7 +115,7 @@ A monolithic core can be extended with disposable additions:
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Topologies/Underdeveloped%20Moduliths.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Topologies/Underdeveloped%20Moduliths.png" alt="Diagrams of Monolith with libraries and Modulith with shared code." loading="lazy" width=72%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Topologies/Underdeveloped%20Moduliths.png" alt="A Monolith with libraries and modulith with shared code." loading="lazy" width=72%/>
 </a>
 </div>
 
@@ -133,7 +133,7 @@ Layering enables the use of specialized technologies and third\-party components
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Topologies/Ordinary%20Layers.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Topologies/Ordinary%20Layers.png" alt="Diagrams of DDD-Style Layers, Layers with Polyglot Persistence, Layers with Backends for Frontends, and Monolith with a database." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Topologies/Ordinary%20Layers.png" alt="DDD-style layers, layers with polyglot persistence, layers with backends for frontends, and a monolith with a database." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -152,7 +152,7 @@ Typical layered architectures include:
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Topologies/Scaled%20Layers.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Topologies/Scaled%20Layers.png" alt="Diagrams of Three-Tier System, MapReduce, Managed Shards, Scaled Service, and Peer-to-Peer Mesh." loading="lazy" width=87%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Topologies/Scaled%20Layers.png" alt="A three-tier system, MapReduce, managed shards, scaled service, and a peer-to-peer mesh." loading="lazy" width=87%/>
 </a>
 </div>
 
@@ -169,13 +169,13 @@ Several layered architectures build around scalability:
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Topologies/Other%20Layered.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Topologies/Other%20Layered.png" alt="Diagrams of Model-View-Presenter, Onion Architecture, and Sandwich." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Topologies/Other%20Layered.png" alt="Model-View-Presenter, Onion Architecture, and Sandwich Architecture." loading="lazy" width=100%/>
 </a>
 </div>
 
 Besides that, there are a few peculiar layered systems:
 
-- [*Model\-View\-Presenter* family of patterns](<Hexagonal Architecture#model-view-presenter-mvp-model-view-adapter-mva-model-view-viewmodel-mvvm-model-1-mvc1-document-view>) features layered user interfaces which decouple the main system from a GUI or web framework with the goal of being able to easily switch to another framework version or vendor\.
+- The [*Model\-View\-Presenter* family of patterns](<Hexagonal Architecture#model-view-presenter-mvp-model-view-adapter-mva-model-view-viewmodel-mvvm-model-1-mvc1-document-view>) features layered user interfaces which decouple the main system from a GUI or web framework with the goal of being able to easily switch to another framework version or vendor\.
 - [*Onion Architecture* or *Clean Architecture*](<Hexagonal Architecture#ddd-style-hexagonal-architecture-onion-architecture-clean-architecture>) is a [*Hexagonal Architecture*](<Hexagonal Architecture>) \(see [below](#hexagonal-architecture)\) with a layered core structured along the ideas of [*Domain\-Driven Design*](<Layers#domain-driven-design-ddd-layers>)\.
 - [*Sandwich*](<Sandwich>) architectures are [*Layers*](<Layers>) with the [*domain logic* layer](<Layers#domain-business-rules-or-model>) split into subdomains\. It is a pragmatic low effort approach to tackle complexity in quickly evolving projects that can afford several development teams\. It also addresses [data\-centric](<Programming and architectural paradigms#procedural-data-centric-paradigm--shared-data>) domains\.
 
@@ -198,7 +198,7 @@ Some architectures specialize in separating complex core logic from miscellaneou
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Topologies/Separated%20Presentation.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Topologies/Separated%20Presentation.png" alt="Diagrams of Model-View-Presenter and Model-View-Controller." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Topologies/Separated%20Presentation.png" alt="Model-View-Presenter and Model-View-Controller." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -212,7 +212,7 @@ Some architectures specialize in separating complex core logic from miscellaneou
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Topologies/Control%20Patterns.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Topologies/Control%20Patterns.png" alt="Diagrams of Pedestal and Microkernel." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Topologies/Control%20Patterns.png" alt="A pedestal and microkernel." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -230,7 +230,7 @@ A couple of topologies originate with embedded or systems programming where it i
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Topologies/Hexagonal%20Architecture.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Topologies/Hexagonal%20Architecture.png" alt="Diagrams of Ports and Adapters and Onion Architecture." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Topologies/Hexagonal%20Architecture.png" alt="Ports and Adapters and Onion Architecture." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -248,7 +248,7 @@ A few architectures fully isolate business logic from its environment, resulting
 </a>
 </div>
 
-[*Cell*](<Hexagonal Architecture#cell-cluster-domain>) is a building block of huge systems that follow [*Domain\-Oriented Microservice Architecture*](<Service-Oriented Architecture (SOA)#domain-oriented-microservice-architecture-doma>) or [*Cell\-Based Architecture*](<Hierarchy#in-depth-hierarchy-cell-based-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services-vertical-slice-architecture-vsa>)\. It is a kind of [*Hexagonal Architecture*](<Hexagonal Architecture>) with a modular and often distributed core\. The internals of a *Cell* are hidden behind a [*Cell Gateway*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) which implements the *Cell*’s public interface\. Any outgoing communication, initiated from inside the *Cell*, goes through its [*Adapters*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) or through [*Plugins* supplied by peer *Cells*](<Plugins#ambassador-plugin-logic-extension>)\.
+[*Cell*](<Hexagonal Architecture#cell-cluster-domain>) is a building block of huge systems that follow [*Domain\-Oriented Microservice Architecture*](<Service-Oriented Architecture (SOA)#domain-oriented-microservice-architecture-doma>) or [*Cell\-Based Architecture*](<Hierarchy#in-depth-hierarchy-cell-based-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services-vertical-slice-architecture-vsa>)\. It is a kind of [*Hexagonal Architecture*](<Hexagonal Architecture>) with a modular and often distributed core\. The internals of a *Cell* are hidden behind a [*Cell Gateway*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) which implements the cell’s public interface\. Any outgoing communication, initiated from inside the cell, goes through its [adapters](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) or through [plugins supplied by peer cells](<Plugins#ambassador-plugin-logic-extension>)\.
 
 ## Services area
 
@@ -260,7 +260,7 @@ However, full domain partitioning \[[FSA](<Books referenced#fsa>)\] is [benefici
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Topologies/Barebone%20Services.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Topologies/Barebone%20Services.png" alt="Diagrams of Services, Three-Layered Services, Pipeline, and Two-Layered Services." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Topologies/Barebone%20Services.png" alt="Services, three-layered services, a pipeline, and two-layered services." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -283,7 +283,7 @@ A few architectures are completely segmented into subdomains:
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Topologies/Services%20with%20Extensions.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Topologies/Services%20with%20Extensions.png" alt="Diagrams of Services with a Gateway; Orchestrated Services; Services with: an API Gateway, Backends for Frontends, Shared Repository, Middleware, and Pplyglot Persistence; and of Service Mesh." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Topologies/Services%20with%20Extensions.png" alt="Services with a gateway; orchestrated services; services with: an API gateway, backends for frontends, a shared repository, middleware, and polyglot persistence; and of a service mesh." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -300,7 +300,7 @@ A few architectures are completely segmented into subdomains:
   - [*Shared Memory*](<Shared Repository#shared-memory>) is the fastest method of data exchange especially suitable for low latency software\.
   - [*Data Grid*](<Shared Repository#data-grid-of-space-based-architecture-sba-replicated-cache-distributed-cache>) is a highly scalable, distributed in\-memory data store of [*Space\-Based Architecture*](<Sandwich#space-based-architecture>)\.
 - [*Services*](<Services>) *with* [*Polyglot Persistence*](<Polyglot Persistence>) employ several data stores, usually to improve performance by using each data store in the role it is optimized for\.
-- [*Services*](<Services>) *with a* [*Gateway*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) rely on a shared [*Proxy*](<Proxy>) layer to handle [communication with clients](<Layers#interface-api-or-ui>)\. Third\-party *Proxies* reliably cover security and networking concerns with very little effort from the programmers’ side\.
+- [*Services*](<Services>) *with a* [*Gateway*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) rely on a shared [*Proxy*](<Proxy>) layer to handle [communication with clients](<Layers#interface-api-or-ui>)\. Third\-party proxies reliably cover security and networking concerns with very little effort from the programmers’ side\.
 - In [*Orchestrated Services*](<Orchestrator>) it is the [*use cases*](<Layers#application-use-cases-or-integration>) which are extracted into a system\-wide layer\. Such subdivision of business logic saves the day when there are many complex system\-wide scenarios while the business rules are specific to particular subdomains\.
 - [*Services*](<Services>) *with an* [*API Gateway*](<Proxy#api-gateway>) implement public\-API\-related tasks – both [protocol support](<Layers#interface-api-or-ui>) and [basic orchestration](<Layers#application-use-cases-or-integration>) – in a single component which calls underlying services with the [domain logic](<Layers#domain-business-rules-or-model>)\. This is a simplified architecture for ordinary server\-side systems\.
 - [*Services*](<Services>) *with* [*Backends for Frontends*](<Backends for Frontends (BFF)>) have a layer of client\-specific components that encapsulate clients’ [protocols](<Layers#interface-api-or-ui>) and/or [scenarios](<Layers#application-use-cases-or-integration>) and are useful when a system serves drastically different kinds of clients\.
@@ -310,7 +310,7 @@ A few architectures are completely segmented into subdomains:
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Topologies/Hierarchies%20of%20Services.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Topologies/Hierarchies%20of%20Services.png" alt="Diagrams of Cell-Based Architecture and Hierarchical Middleware." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Topologies/Hierarchies%20of%20Services.png" alt="A Cell-Based Architecture and hierarchical middleware." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -324,7 +324,7 @@ Services are building blocks for a couple of hierarchical architectures used in 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Topologies/Partially%20Merged%20Services.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Topologies/Partially%20Merged%20Services.png" alt="Diagrams of Sandwich and Modulith with shared code." loading="lazy" width=73%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Topologies/Partially%20Merged%20Services.png" alt="A sandwich and modulith with shared code." loading="lazy" width=73%/>
 </a>
 </div>
 
@@ -346,7 +346,7 @@ Finally, some architectures are subdivided into both layers of abstraction and s
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Topologies/Layers%20of%20Services.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Topologies/Layers%20of%20Services.png" alt="Diagrams of Services with Polyglot Persistence, Services with Backends for Frontends, and Service-Oriented Architecture." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Topologies/Layers%20of%20Services.png" alt="Services with polyglot persistence, services with backends for frontends, and Service-Oriented Architecture." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -361,7 +361,7 @@ A few topologies are made of layers, each of which is subdivided into services:
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Topologies/Layered%20Services.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Topologies/Layered%20Services.png" alt="Diagrams of Orchestrated Three-Layered Services and Choreographed Two-Layered Services." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Topologies/Layered%20Services.png" alt="Orchestrated three-layered services and choreographed two-layered services." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -375,7 +375,7 @@ More often than not, services are layered internally:
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Relations/Hierarchy.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Relations/Hierarchy.png" alt="Diagrams of Orchestrator of Orchestrators, Middleware of Middlewares, and Services of Services." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Relations/Hierarchy.png" alt="Orchestrator of orchestrators, middleware of middlewares, and services of services." loading="lazy" width=100%/>
 </a>
 </div>
 

@@ -1,7 +1,7 @@
 The most common modifications to a [system of *Services*](<Services>) involve supplementary system\-wide *layers* which compensate for the inability of the *services* to share anything among themselves:
 
 - A [*Middleware*](<Middleware>) knows of all the deployed service [instances](<Shards#stateless-pool-instances-replicated-load-balanced-services-work-queue-lambdas>)\. It mediates [communication](<Layers#communication-middleware>) between them and may manage their scaling and failure recovery\.
-- The [*Sidecars*](<Proxy#on-the-system-side-sidecar>) of a [*Service Mesh*](<Mesh#service-mesh>) make a virtual layer of [shared libraries](<Sharing functionality or data among services>) for the [*Microservices*](<Services#microservices>) it hosts\.
+- The [*sidecars*](<Proxy#on-the-system-side-sidecar>) of a [*Service Mesh*](<Mesh#service-mesh>) make a virtual layer of [shared libraries](<Sharing functionality or data among services>) for the [*microservices*](<Services#microservices>) it hosts\.
 - A [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) simplifies the initial phases of development and provides data consistency and [interservice communication](<Shared data>)\.
 - [*Proxies*](<Proxy>) stand between the system and its clients and take care of shared aspects that otherwise would need to be implemented by every service\.
 - An [*Orchestrator*](<Orchestrator>) is the single place for the high\-level logic of every [use case](<Layers#application-use-cases-or-integration>)\.
@@ -33,7 +33,7 @@ Distributed systems may fail in a zillion ways\. You want to ruminate neither on
 <ins>Cons</ins>: 
 
 - There may be a performance penalty which becomes worse for uncommon patterns of communication\.
-- The *Middleware* may become a single point of failure\.
+- The middleware may become a single point of failure\.
 
 
 <ins>Further steps</ins>:
@@ -55,7 +55,7 @@ Distributed systems may fail in a zillion ways\. You want to ruminate neither on
 
 <ins>Prerequisite</ins>: service instances are mostly [stateless](<Shards#stateless-pool-instances-replicated-load-balanced-services-work-queue-lambdas>)\.
 
-The [*Microservices*](<Services#microservices>) architecture boasts dynamic scaling under load thanks to its *Mesh*\-based *Middleware*\. It also allows for the services to share libraries via their *Sidecars* – additional containers co\-located with each service instance – to avoid duplication of [generic code](<Layers#generic-code-libraries-and-utilities>) among the services\.
+The [*Microservices*](<Services#microservices>) architecture boasts dynamic scaling under load thanks to its *Mesh*\-based *Middleware*\. It also allows for the services to share libraries via their *sidecars* – additional containers co\-located with each service instance – to avoid duplication of [generic code](<Layers#generic-code-libraries-and-utilities>) among the services\.
 
 <ins>Pros</ins>: 
 
@@ -131,7 +131,7 @@ Putting a generic component between the system and its clients helps the program
 <ins>Cons</ins>: 
 
 - There is a latency penalty caused by the extra network hop\.
-- Each *Proxy* may be a single point of failure, or at least needs some admin oversight\.
+- Each proxy may be a single point of failure, or at least needs some admin oversight\.
 
 
 <ins>Further steps</ins>:
@@ -170,22 +170,22 @@ Extract the [high\-level business logic](<Layers#application-use-cases-or-integr
 <ins>Cons</ins>: 
 
 - There is a performance penalty because the number of messages per use case doubles\.
-- The *Orchestrator* may become a single point of failure\.
-- Some flexibility is lost as the *Orchestrator* couples the services’ qualities\.
+- The orchestrator may become a single point of failure\.
+- Some flexibility is lost as the orchestrator couples the services’ qualities\.
 
 
 <ins>Further steps</ins>:
 
 - If there are several clients that strongly vary in workflows, you can apply [*Backends for Frontends*](<Backends for Frontends (BFF)>) with an *Orchestrator* per client\.
-- If the *Orchestrator* grows too large, it [can be divided](<Orchestrator#variants-by-structure-can-be-combined>) into layers, services, or both; the latter option resulting in a [*Top\-Down Hierarchy*](<Hierarchy#top-down-hierarchy-orchestrator-of-orchestrators-presentation-abstraction-control-pac-hierarchical-model-view-controller-hmvc>)\.
-- The *Orchestrator* can be [scaled](<Orchestrator#scaled>) and can have its own database\.
+- If the orchestrator grows too large, it [can be divided](<Orchestrator#variants-by-structure-can-be-combined>) into layers, services, or both; the latter option resulting in a [*Top\-Down Hierarchy*](<Hierarchy#top-down-hierarchy-orchestrator-of-orchestrators-presentation-abstraction-control-pac-hierarchical-model-view-controller-hmvc>)\.
+- The orchestrator can be [scaled](<Orchestrator#scaled>) and can have its own database\.
 
 
 ## Make a Sandwich
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services%20to%20Sandwich.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services%20to%20Sandwich.png" alt="The application and data parts of services are separated from the domain logic and merged into system-wide layers, resulting in a Sandwich." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services%20to%20Sandwich.png" alt="The application and data parts of services are separated from the domain logic and merged into system-wide layers, resulting in a sandwich." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -212,7 +212,7 @@ Try merging only the [*use cases*](<Layers#application-use-cases-or-integration>
 
 - The services are coupled in their properties\.
 - There are now single points of failure that leave the system totally inoperational\.
-- The *Shared Database* limits the system’s performance\.
+- The shared database limits the system’s performance\.
 
 
 <ins>Further steps</ins>:

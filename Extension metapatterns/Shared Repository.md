@@ -1,6 +1,6 @@
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Shared%20Repository.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Shared%20Repository.png" alt="A diagram for Services with a shared repository, in abstractness-subdomain-sharding coordinates." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Shared%20Repository.png" alt="Services with a shared repository." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -80,13 +80,13 @@ Still, the DAL does not remove shared dependencies and only adds some flexibilit
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Relations/Shared%20Repository.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Relations/Shared%20Repository.png" alt="A shared repository for Services, Shards, and Service-Oriented Architecture." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Relations/Shared%20Repository.png" alt="A shared repository for services, shards, and Service-Oriented Architecture." loading="lazy" width=100%/>
 </a>
 </div>
 
 *Shared Repository*:
 
-- Extends [*Services*](<Services>), [*Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)>), [*Shards*](<Shards>), or occasionally [*Layers*](<Layers>)\.
+- Extends [*Services*](<Services>), a [*Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)>), [*Shards*](<Shards>), or occasionally [*Layers*](<Layers>)\.
 - Is a part of a [*Sandwich*](<Sandwich>), [persistent *Middleware*](<Middleware#persistent-event-log-shared-event-store>), or [*Nanoservices*](<Pipeline#function-as-a-service-faas-nanoservices-pipelined>)\.
 - Is [closely related](https://itnext.io/a-practical-guide-to-modular-monoliths-with-net-59da23c01137) to [*Middleware*](<Middleware>)\.
 - May be implemented by a [*Mesh*](<Mesh>)\.
@@ -159,14 +159,14 @@ The [*Space\-Based Architecture*](https://en.wikipedia.org/wiki/Space-based_arch
 
 The main components of the architecture are:
 
-- *Processing Units* – the [*Services*](<Services>) with the business logic\. There may be one class of *Processing Units*, making *SBA* look like [*Replicated Load\-Balanced Services*](<Shards#stateless-pool-instances-replicated-load-balanced-services-work-queue-lambdas>), or multiple classes, in which case the architecture becomes similar to [*Microservices*](<Services#microservices>) with a *Shared Database*\.
-- *Data Grid* \(*Replicated Cache* \[[SAHP](<Books referenced#sahp>)\]\) – a [*Mesh*](<Mesh>)\-based in\-memory data store\. Each node of the *Data Grid* is co\-located with a single instance of a *Processing Unit*, providing the latter with very fast access to the data\. Changes to the data are replicated across the grid by its virtual *Data Replication Engine* which is usually implemented by every node of the grid\.
-- *Persistent Database* – an external database which the *Data Grid* replicates \(caches\)\. Its schema is encapsulated in the *Readers* and *Writers*\.
-- *Data Readers* – components that read any data not found in the *Data Grid* from the *Persistent Database*\. Most setups employ *Readers* upon starting the system to upload the entire contents of the database into the memory of the nodes\.
-- *Data Writers* – components that replicate the changes done in the *Data Grid* to the persistent storage to assure that no updates are lost if the system is shut down\. There can be a pair of *Reader* and *Writer* per class of *Processing Units* \(subdomain\) or a global pair that processes all read and write requests\.
+- *Processing Units* – the [*services*](<Services>) with the business logic\. There may be one class of *Processing Units*, making *SBA* look like [*Replicated Load\-Balanced Services*](<Shards#stateless-pool-instances-replicated-load-balanced-services-work-queue-lambdas>), or multiple classes, in which case the architecture becomes similar to [*Microservices*](<Services#microservices>) with a *Shared Database*\.
+- *Data Grid* \(*Replicated Cache* \[[SAHP](<Books referenced#sahp>)\]\) – a [*Mesh*](<Mesh>)\-based in\-memory data store\. Each node of the data grid is co\-located with a single instance of a *Processing Unit*, providing the latter with very fast access to the data\. Changes to the data are replicated across the grid by its virtual *data replication engine* which is usually implemented by every node of the grid\.
+- *Persistent Database* – an external database which the data grid replicates \(caches\)\. Its schema is encapsulated in the *readers* and *writers*\.
+- *Data Readers* – components that read any data not found in the data grid from the persistent database\. Most setups employ readers upon starting the system to upload the entire contents of the database into the memory of the nodes\.
+- *Data Writers* – components that replicate the changes done in the data grid to the persistent storage to assure that no updates are lost if the system is shut down\. There can be a pair of reader and writer per class of *Processing Units* \(subdomain\) or a global pair that processes all read and write requests\.
 
 
-*SBA* provides nearly perfect scalability \(high read and write throughput as all the data is [cached](<Polyglot Persistence#database-cache-cache-aside>)\) and elasticity \(new instances of *Processing Units* are created and initialized very quickly as they copy their data from already running units with no need to access the *Persistent Database*\)\. Though for smaller datasets the entire database is [replicated](<Shards#persistent-copy-replica>) to every node of the grid \(the *Replicated Cache* mode\), *Space\-Based Architecture* also allows for processing datasets that don’t fit into the memory of a single node by assigning each node a [*shard*](<Shards#persistent-slice-sharding-shards-partitions-multitenancy-cells-amazon-definition>) of the dataset \(the *Distributed Cache* mode\)\.
+*SBA* provides nearly perfect scalability \(high read and write throughput as all the data is [cached](<Polyglot Persistence#database-cache-cache-aside>)\) and elasticity \(new instances of *Processing Units* are created and initialized very quickly as they copy their data from already running units with no need to access the persistent database\)\. Though for smaller datasets the entire database is [replicated](<Shards#persistent-copy-replica>) to every node of the grid \(the *replicated cache* mode\), *Space\-Based Architecture* also allows for processing datasets that don’t fit into the memory of a single node by assigning each node a [*shard*](<Shards#persistent-slice-sharding-shards-partitions-multitenancy-cells-amazon-definition>) of the dataset \(the *distributed cache* mode\)\.
 
 The drawbacks of this architecture include:
 
@@ -184,7 +184,7 @@ The drawbacks of this architecture include:
 </a>
 </div>
 
-A data store for events \(an *event log* for interservice events or an *event store* for internal state changes\) [can be used](<Shared data#messaging>) as a [*Middleware*](<Middleware>): an event producer writes its events to a topic in the repository while the event consumers get notified as soon as a new record appears\.
+A data store for events \(an *Event Log* for interservice events or an *Event Store* for internal state changes\) [can be used](<Shared data#messaging>) as a [*Middleware*](<Middleware>): an event producer writes its events to a topic in the repository while the event consumers get notified as soon as a new record appears\.
 
 ### \(inexact\) Stamp Coupling
 
@@ -216,7 +216,7 @@ Once a database appears, it is unlikely to go away\. I see the [following evolut
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Shared%20Database%20to%20Space-Based%20Architecture.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Shared%20Database%20to%20Space-Based%20Architecture.png" alt="The shared database is migrated to a Data Grid, resulting in Space-Based Architecture" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Shared%20Database%20to%20Space-Based%20Architecture.png" alt="The shared database is migrated to a data grid, resulting in Space-Based Architecture" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -225,7 +225,7 @@ Once a database appears, it is unlikely to go away\. I see the [following evolut
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Shared%20Database%20to%20Services.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Shared%20Database%20to%20Services.png" alt="The shared database is split into databases dedicated to subdomains, resulting in Layered Services." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Shared%20Database%20to%20Services.png" alt="The shared database is split into databases dedicated to subdomains, resulting in layered services." loading="lazy" width=100%/>
 </a>
 </div>
 

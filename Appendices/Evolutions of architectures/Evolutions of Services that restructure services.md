@@ -23,7 +23,7 @@
 
 If you need to add a new functionality that does not naturally fit into one of the existing services, you may create a new service and, maybe, get a new team for it\.
 
-If one of your services has grown too large, you should look for a way to subdivide it \(likely through a [*Sandwich*](<Sandwich>) stage with a shared [*Orchestrator*](<Orchestrator>) and [*database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>)\) to decrease the size and, correspondingly, complexity of its code and get multiple teams to work on the resulting \(sub\)services\. However, that makes sense only if the old service is not highly cohesive – otherwise [the resulting subsystem may be more complex](<Modules and complexity#coupling-and-cohesion>) than the original service\.
+If one of your services has grown too large, you should look for a way to subdivide it \(likely through a [*Sandwich*](<Sandwich>) stage with a shared [*orchestrator*](<Orchestrator>) and [*database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>)\) to decrease the size and, correspondingly, complexity of its code and get multiple teams to work on the resulting \(sub\)services\. However, that makes sense only if the old service is not highly cohesive – otherwise [the resulting subsystem may be more complex](<Modules and complexity#coupling-and-cohesion>) than the original service\.
 
 <ins>Pros</ins>: 
 
@@ -80,7 +80,7 @@ Alternatively, as the domain knowledge changes \[[DDD](<Books referenced#ddd>)\]
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services_%20Cluster.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services_%20Cluster.png" alt="Services are grouped into Cells, reducing their interdependencies." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services_%20Cluster.png" alt="Services are grouped into cells, reducing their interdependencies." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -96,11 +96,11 @@ Therefore, cluster the services which share a subdomain into a co\-deployed cohe
 
 <ins>Pros</ins>: 
 
-- Managing ten *Cells* is much easier than managing a hundred services\.
+- Managing ten cells is much easier than managing a hundred services\.
 - More clear and independent subdomains as their interdependencies become explicit\.
 - Lower traffic because the closely communicating services are now co\-located\. 
-- Lower data storage requirements as the contents of the *Cell* may [share a database](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>)\.
-- No boilerplate code for versioning or [data views](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>) inside the *Cell*\.
+- Lower data storage requirements as the contents of the cell may [share a database](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>)\.
+- No boilerplate code for versioning or [data views](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>) inside the cell\.
 
 
 <ins>Cons</ins>: 
@@ -111,7 +111,7 @@ Therefore, cluster the services which share a subdomain into a co\-deployed cohe
 
 <ins>Further steps</ins>:
 
-- Complete the *Cell* encapsulation through the use of [*Adapters*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) and [*Ambassador Plugins*](<Plugins#ambassador-plugin-logic-extension>)\.
+- Complete the cell encapsulation through the use of [*Adapters*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) and [*Ambassador Plugins*](<Plugins#ambassador-plugin-logic-extension>)\.
 - Transform any strongly coupled *Cells* into [*Sandwiches*](<Sandwich>)\.
 
 

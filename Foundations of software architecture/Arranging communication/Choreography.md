@@ -6,7 +6,7 @@ Another integration option, named *choreography* after seemingly spontaneous int
 </a>
 </div>
 
-In that case there is no owner for *workflows* – each request is just a data packet which is transformed multiple times as it passes through the *Pipeline*\. Debugging is mostly limited to reading logs as there is no dedicated component to connect a debugger to for single\-step execution of a use case\. Nor is there a single piece of code to define each of the system\-wide scenarios – their logic emerges from the graph of event channels between services and from message types that each involved event handler sends\. Maintaining the consistency of the services’ states is the responsibility of the services themselves as there is none to supervise them\.
+In that case there is no owner for *workflows* – each request is just a data packet which is transformed multiple times as it passes through the pipeline\. Debugging is mostly limited to reading logs as there is no dedicated component to connect a debugger to for single\-step execution of a use case\. Nor is there a single piece of code to define each of the system\-wide scenarios – their logic emerges from the graph of event channels between services and from message types that each involved event handler sends\. Maintaining the consistency of the services’ states is the responsibility of the services themselves as there is none to supervise them\.
 
 On the bright side, there is no communication overhead caused by response messages as there are no responses – the processing cost is one message per service, half of the cost for an orchestrated architecture\. Still, messages in choreographed systems tend to be longer than those used with [orchestration](<Orchestration>) as each message needs to carry the entire request’s state – there is no [*Orchestrator*](<Orchestrator>) to own the state and distribute parts of the request’s payload among involved services\.
 
@@ -20,7 +20,7 @@ Latency may also be suboptimal as parallelizing execution of a request is easier
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Pipeline%20Not%20Parallel.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Pipeline%20Not%20Parallel.png" alt="An Orchestrator can run subrequests in parallel which is impossible for a sequential pipeline." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Pipeline%20Not%20Parallel.png" alt="An orchestrator can run subrequests in parallel which is impossible for a pipeline." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -40,7 +40,7 @@ The ordinary mode of action for a pipeline – sending the final results of proc
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Pipeline%20Gateway.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Pipeline%20Gateway.png" alt="The component that receives a client request should send back the response. It can be a dedicated Gateway or the first service of a looped pipeline." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Pipeline%20Gateway.png" alt="The very component that receives a client request must send back the response." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -48,7 +48,7 @@ The gateway, if used, may parallelize processing of [scatter\-gather](https://do
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Gateway%20to%20API%20Gateway.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Gateway%20to%20API%20Gateway.png" alt="An API Gateway runs subrequests in parallel while a pipeline runs them consecutively by passing a message through a chain of services." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Gateway%20to%20API%20Gateway.png" alt="An API Gateway runs subrequests in parallel while a pipeline runs them consecutively." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -56,7 +56,7 @@ It is possible to avoid both adding a *Gateway* and having the cyclic dependency
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Pipeline%20Early%20Response.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Pipeline%20Early%20Response.png" alt="The first service of a pipeline responds to the client immediately while forwarding the client's request to other services, which will eventually produce the result." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Pipeline%20Early%20Response.png" alt="The first service of a pipeline responds to the client immediately while forwarding the client's request to other services." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -92,7 +92,7 @@ The final option is for the entire pipeline to use a uniform message format \([*
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Add%20Remove%20with%20Shared%20Message.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Add%20Remove%20with%20Shared%20Message.png" alt="A service in a pipeline with a shared message format can be replaced with another service if the message fields which it uses are also replaced." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Add%20Remove%20with%20Shared%20Message.png" alt="Adding and removing services in a pipeline with shared message format." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -100,7 +100,7 @@ A peculiar feature of choreography is the ability to cut and cross\-link pipelin
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Cross-link%20Pipeline.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Cross-link%20Pipeline.png" alt="Cross-linking independent pipelines by establishing new data or event streams." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Cross-link%20Pipeline.png" alt="Cross-linking independent pipelines." loading="lazy" width=100%/>
 </a>
 </div>
 

@@ -1,6 +1,6 @@
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Orchestrator.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Orchestrator.png" alt="A diagram for Services with an orchestrator, in abstractness-subdomain-sharding coordinates." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Orchestrator.png" alt="Services with an orchestrator." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -20,12 +20,12 @@
 
 <ins>References:</ins> \[[FSA](<Books referenced#fsa>)\] discusses orchestration in its chapters on *Event\-Driven Architecture*, *Service\-Oriented Architecture*, and *Microservices*\. \[[MP](<Books referenced#mp>)\] describes orchestration\-based *Sagas* and its Order Service acts as an *Application Service* without explicitly naming the pattern\. \[[POSA4](<Books referenced#posa4>)\] defines several variants of *Facade*\.
 
-An *Orchestrator*, named after the person that assigns musical parts in an orchestra, takes care of global use cases \(those involving multiple services\) thus allowing each service to specialize in its own subdomain and, ideally, forget about the existence of all the other services\. This way the entire system’s high\-level logic \(which is subject to frequent changes\) is kept \(and deployed\) together, isolated from usually more complex subdomain\-specific services\. Dedicating a [layer](<Layers>) to global scenarios makes them relatively easy to implement and debug, while the corresponding development team that communicates with clients shelters the other narrowly\-focused teams from disruptions\. The cost of employing an *Orchestrator* is both degraded performance when compared to basic [*Services*](<Services>) that rely on [*choreography*](<Choreography>) \[[FSA](<Books referenced#fsa>), [MP](<Books referenced#mp>)\] and some coupling of the properties of the orchestrated services as the *Orchestrator* usually treats every service in the same way\.
+An *Orchestrator*, named after the person that assigns musical parts in an orchestra, takes care of global use cases \(those involving multiple services\) thus allowing each service to specialize in its own subdomain and, ideally, forget about the existence of all the other services\. This way the entire system’s high\-level logic \(which is subject to frequent changes\) is kept \(and deployed\) together, isolated from usually more complex subdomain\-specific services\. Dedicating a [layer](<Layers>) to global scenarios makes them relatively easy to implement and debug, while the corresponding development team that communicates with clients shelters the other narrowly\-focused teams from disruptions\. The cost of employing an *Orchestrator* is both degraded performance when compared to basic [*Services*](<Services>) that rely on [*choreography*](<Choreography>) \[[FSA](<Books referenced#fsa>), [MP](<Books referenced#mp>)\] and some coupling of the properties of the orchestrated services as the orchestrator usually treats every service in the same way\.
 
 An *Orchestrator* fulfills two closely related roles:
 
 - As a [*Mediator*](https://refactoring.guru/design-patterns/mediator) \[[GoF](<Books referenced#gof>), [SAHP](<Books referenced#sahp>)\] it keeps the states of the underlying components consistent by propagating changes that originate in one component to the rest of the system\. This role is prominent in [*control* software](<Four kinds of software#control-real-time-hardware-input>), pervading automotive, aerospace, and IoT industries\. The *Mediator* role also emerges as [*Saga*](#orchestrated-saga-saga-orchestrator-saga-execution-component-transaction-script-coordinator)\.
-- As a [*Facade*](https://refactoring.guru/design-patterns/facade) \[[GoF](<Books referenced#gof>)\] it builds high\-level scenarios out of smaller steps provided by the services or modules it controls\. This role is obvious for [*processing* systems](<Four kinds of software#computational-single-run-user-input>) where clients communicate with the *Facade*, but it is also featured in *control* software, because sometimes a simple event may trigger a complex multi\-component scenario managed by the system’s *Orchestrator*\.
+- As a [*Facade*](https://refactoring.guru/design-patterns/facade) \[[GoF](<Books referenced#gof>)\] it builds high\-level scenarios out of smaller steps provided by the services or modules it controls\. This role is obvious for [*processing* systems](<Four kinds of software#computational-single-run-user-input>) where clients communicate with the facade, but it is also featured in *control* software, because sometimes a simple event may trigger a complex multi\-component scenario managed by the system’s orchestrator\.
 
 
 <div align="center">
@@ -38,21 +38,21 @@ An *Orchestrator* fulfills two closely related roles:
 
 ### Performance
 
-When compared to [*choreography*](<Choreography>), [*orchestration*](<Orchestration>) usually worsens latency as it involves extra steps of communication between the *Orchestrator* and orchestrated components\. However, the effects should be estimated on case by case basis, as there are exceptions in at least the following cases:
+When compared to [*choreography*](<Choreography>), [*orchestration*](<Orchestration>) usually worsens latency as it involves extra steps of communication between the orchestrator and orchestrated components\. However, the effects should be estimated on case by case basis, as there are exceptions in at least the following cases:
 
 - An *Orchestrator* may cache the state of the orchestrated system, gaining the ability to immediately respond to read requests with no need to query the underlying components\. This is very common with [*control* systems](<Four kinds of software#control-real-time-hardware-input>)\.
 - An *Orchestrator* may persist a write request, respond to the client, and then start the actual processing \(similar to the [*early response* optimization](<Choreography#early-response>) in choreography\)\. Persistence grants that the request will eventually be completed as it can be restarted\.
 - An *Orchestrator* may run multiple subrequests in parallel, reducing latency compared to a chain of choreographed events\.
-- In a highly loaded or latency\-critical system, orchestrated services may establish direct data streams that bypass the *Orchestrator*\. A classic example is [VoIP](https://en.wikipedia.org/wiki/Voice_over_IP) where the call establishment logic \(SIP\) goes through an orchestrating server while the voice or video \(RTP\) streams directly between the clients\.
+- In a highly loaded or latency\-critical system, orchestrated services may establish direct data streams that bypass the orchestrator\. A classic example is [VoIP](https://en.wikipedia.org/wiki/Voice_over_IP) where the call establishment logic \(SIP\) goes through an orchestrating server while the voice or video \(RTP\) streams directly between the clients\.
 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Orchestrator.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Orchestrator.png" alt="Caching, early response, parallel execution, and direct communication between services as optimization techniques for Orchestrated Services." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Orchestrator.png" alt="Caching, early response, parallel execution, and direct communication between services as optimization techniques for orchestrated services." loading="lazy" width=100%/>
 </a>
 </div>
 
-I don’t see how orchestration can affect throughput as in most cases the *Orchestrator* can be scaled\. However, scaling weakens consistency \(or requires centralized locking, with a chance for a locked use case to hang if the *Orchestrator* instance which has locked it crashes\) as then no instance of the *Orchestrator* has exclusive control over the system’s state\.
+I don’t see how orchestration can affect throughput as in most cases the orchestrator can be scaled\. However, scaling weakens consistency \(or requires centralized locking, with a chance for a locked use case to hang if the orchestrator instance which has locked it crashes\) as then no instance of the orchestrator has exclusive control over the system’s state\.
 
 ### Dependencies
 
@@ -68,7 +68,7 @@ If an *Orchestrator* is added to integrate existing components, it will use thei
 
 In large projects, where each service gets a separate team, the APIs need to be negotiated beforehand, and will likely be owned by the orchestrated services\.
 
-Smaller \(single\-team\) systems tend to be developed top\-down, with the *Orchestrator* being the first component to implement, thus it defines the interfaces it uses\. 
+Smaller \(single\-team\) systems tend to be developed top\-down, with the orchestrator being the first component to implement, thus it defines the interfaces it uses\. 
 
 Likewise, [control systems](<Four kinds of software#control-real-time-hardware-input>) tend to reverse the dependencies, with their services depending on the orchestrator’s SPI to provide for polymorphism between the low\-level components\. See the [chapter on *orchestration*](<Orchestration>) for [more details](<Orchestration#dependencies>)\.
 
@@ -83,8 +83,8 @@ Likewise, [control systems](<Four kinds of software#control-real-time-hardware-i
 
 *Orchestrators* <ins>fail</ins> in:
 
-- *Huge projects\.* At least one aspect of complexity is going to hurt\. Either the number of the subdomain services and the size of their APIs will make it impossible for an *Orchestrator* programmer to find the correct methods to call, or the *Orchestrator* itself will become unmanageable due to the sheer number and length of its use cases\. This can be addressed by dividing the *Orchestrator* into a layer of services \(resulting in [*Backends for Frontends*](<Backends for Frontends (BFF)>) or [*Cell\-Based Architecture*](<Hierarchy#in-depth-hierarchy-cell-based-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services-vertical-slice-architecture-vsa>)\) or multiple layers \(often yielding a [*Top\-Down Hierarchy*](<Hierarchy#top-down-hierarchy-orchestrator-of-orchestrators-presentation-abstraction-control-pac-hierarchical-model-view-controller-hmvc>)\)\. It is also possible to go for the [*Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)>) as that has more fine\-grained components\.
-- *Small projects*\. The implementation overhead of defining and stabilizing service APIs and the performance penalty of the extra network hop may outweigh the extra flexibility of having the *Orchestrator* as a separate system component\.
+- *Huge projects\.* At least one aspect of complexity is going to hurt\. Either the number of the subdomain services and the size of their APIs will make it impossible for an *Orchestrator* programmer to find the correct methods to call, or the orchestrator itself will become unmanageable due to the sheer number and length of its use cases\. This can be addressed by dividing the orchestrator into a layer of services \(resulting in [*Backends for Frontends*](<Backends for Frontends (BFF)>) or [*Cell\-Based Architecture*](<Hierarchy#in-depth-hierarchy-cell-based-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services-vertical-slice-architecture-vsa>)\) or multiple layers \(often yielding a [*Top\-Down Hierarchy*](<Hierarchy#top-down-hierarchy-orchestrator-of-orchestrators-presentation-abstraction-control-pac-hierarchical-model-view-controller-hmvc>)\)\. It is also possible to go for [*Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)>) as that has more fine\-grained components\.
+- *Small projects*\. The implementation overhead of defining and stabilizing service APIs and the performance penalty of the extra network hop may outweigh the extra flexibility of having the orchestrator as a separate system component\.
 - *Low latency*\. Any system\-wide use case will make multiple calls between the application \(*Orchestrator*\) and services, with each interaction adding to the latency\.
 
 
@@ -117,13 +117,13 @@ It seems that an *Orchestrator*, just like a [*layer*](<Layers>), which it is, [
 </a>
 </div>
 
-A *strict* or *closed Orchestrator* isolates the orchestrated services from their users – all the requests go through the *Orchestrator*, and the services don’t need to intercommunicate\. 
+A *strict* or *closed Orchestrator* isolates the orchestrated services from their users – all the requests go through the orchestrator, and the services don’t need to intercommunicate\. 
 
 ### Open or relaxed
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Orchestrator%20-%20Open.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Orchestrator%20-%20Open.png" alt="An orchestrator mediates a multi-step client request while it is transparent to simpler requests." loading="lazy" width=92%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Orchestrator%20-%20Open.png" alt="An orchestrator mediates a multi-step client request while it is transparent to simpler requests." loading="lazy" width=91%/>
 </a>
 </div>
 
@@ -131,8 +131,8 @@ An *open Orchestrator* implements a subset of system\-wide scenarios that requir
 
 - The orchestrator development team, which may be overloaded or slow to respond, is not involved in implementing the majority of use cases\.
 - Most of the use cases avoid the performance penalty caused by the orchestration\.
-- Failure of the *Orchestrator* does not disable the entire system\.
-- The relaxed *Orchestrator* still allows for synchronized changes of data in multiple services, which is rather hard to achieve with choreography\.
+- Failure of the orchestrator does not disable the entire system\.
+- The relaxed orchestrator still allows for synchronized changes of data in multiple services, which is rather hard to achieve with choreography\.
 
 
 ## Variants by structure \(can be combined\)
@@ -147,7 +147,7 @@ The orchestration \([application](<Layers#application-use-cases-or-integration>)
 </a>
 </div>
 
-A single *Orchestrator* is deployed\. This option fits ordinary medium\-sized projects but fails for anything more demanding as the *Orchestrator* limits throughput, becomes a single point of failure, and may grow too complex for comfortable development\.
+A single *Orchestrator* is deployed\. This option fits ordinary medium\-sized projects but fails for anything more demanding as the orchestrator limits throughput, becomes a single point of failure, and may grow too complex for comfortable development\.
 
 ### [Scaled](<Shards>)
 
@@ -171,7 +171,7 @@ High load systems also require multiple instances of *Orchestrators* because a s
 </a>
 </div>
 
-\[[FSA](<Books referenced#fsa>)\] describes an option of a layered [*Event Mediator*](#event-mediator)\. A client’s request comes to the topmost layer of the *Orchestrator* which uses the simplest \(and least flexible\) framework\. If the request is found to be complex, it is forwarded to the second layer which is based on a more powerful technology\. And if it fails or requires a human decision then it is forwarded again to the even more complex custom\-tailored orchestration layer\.
+\[[FSA](<Books referenced#fsa>)\] describes an option of a layered [*Event Mediator*](#event-mediator)\. A client’s request comes to the topmost layer of the orchestrator which uses the simplest \(and least flexible\) framework\. If the request is found to be complex, it is forwarded to the second layer which is based on a more powerful technology\. And if it fails or requires a human decision then it is forwarded again to the even more complex custom\-tailored orchestration layer\.
 
 That allows the developers to gain the benefits of a high\-level declarative language in a vast majority of scenarios while falling back to hand\-written code for a few complicated cases\. This choice is not free as the programmers need to learn multiple technologies, interlayer debugging is anything but easy, and performance is likely to be worse than that of a monolithic *Orchestrator*\.
 
@@ -185,7 +185,7 @@ A similar example is using an [*API Composer*](#api-composer-remote-facade-gatew
 </a>
 </div>
 
-If your clients strongly differ in workflows \(e\.g\. [OLAP](https://en.wikipedia.org/wiki/Online_analytical_processing) and [OLTP](https://en.wikipedia.org/wiki/Online_transaction_processing), or user and admin interfaces\), implementing dedicated *Orchestrators* is an option to consider\. That both makes each client\-specific *Orchestrator* smaller and more cohesive than the unified implementation would be and gives more independence to the teams responsible for different kinds of clients\.
+If your clients strongly differ in workflows \(e\.g\. [OLAP](https://en.wikipedia.org/wiki/Online_analytical_processing) and [OLTP](https://en.wikipedia.org/wiki/Online_transaction_processing), or user and admin interfaces\), implementing dedicated *Orchestrators* is an option to consider\. That both makes each client\-specific orchestrator smaller and more cohesive than the unified implementation would be and gives more independence to the teams responsible for different kinds of clients\.
 
 This pattern is known as [*Backends for Frontends*](<Backends for Frontends (BFF)>) and has a chapter of its own\.
 
@@ -209,7 +209,7 @@ The top\-level component may even be a [*Reverse Proxy*](<Proxy#dispatcher-rever
 </a>
 </div>
 
-\[[SAHP](<Books referenced#sahp>)\] advises for single\-purpose *Orchestrators* in [*Microservices*](<Services#microservices>): each *Orchestrator* manages one use case\. This enables fine\-grained scalability but will quickly lead to integration hell as new scenarios keep getting added to the system\. Overall, such a use of *Orchestrators* resembles the [*task layer*](<Service-Oriented Architecture (SOA)#enterprise-soa>) of [*SOA*](<Service-Oriented Architecture (SOA)>)\.
+\[[SAHP](<Books referenced#sahp>)\] advises for single\-purpose *Orchestrators* in [*Microservices*](<Services#microservices>): each orchestrator manages one use case\. This enables fine\-grained scalability but will quickly lead to integration hell as new scenarios keep getting added to the system\. Overall, such a use of *Orchestrators* resembles the [*task layer*](<Service-Oriented Architecture (SOA)#enterprise-soa>) of [*SOA*](<Service-Oriented Architecture (SOA)>) or [*Vertical Slice Architecture*](<Sandwich#vertical-slice-architecture-vsa>)\.
 
 ## Examples
 
@@ -233,7 +233,7 @@ There are also several patterns that have other functions in addition to orchest
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/API%20Composer.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/API%20Composer.png" alt="An API Composer calls services in parallel. A Scatter/Gather or MapReduce calls shards in parallel." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/API%20Composer.png" alt="An API composer calls services in parallel. A Scatter/Gather or MapReduce calls shards in parallel." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -259,7 +259,7 @@ Example: Microsoft has an [article](https://learn.microsoft.com/en-us/azure/arch
 
 A *Process Manager* may be implemented in a general\-purpose programming language, a declarative description for a third\-party tool, or a mixture thereof\.
 
-A *Process Manager* is usually a part of an [*API Gateway*](#api-gateway), [*Event Mediator*](#event-mediator) or [*Enterprise Service Bus*](#enterprise-service-bus-esb)\.
+A *Process Manager* is usually a part of an [*API Gateway*](#api-gateway), [*Event Mediator*](#event-mediator), or [*Enterprise Service Bus*](#enterprise-service-bus-esb)\.
 
 Example: \[[FSA](<Books referenced#fsa>)\] provides several examples\.
 
@@ -271,7 +271,7 @@ Example: \[[FSA](<Books referenced#fsa>)\] provides several examples\.
 </a>
 </div>
 
-*\(Orchestrated* \[[SAHP](<Books referenced#sahp>)\]*\) Saga* \[[LDDD](<Books referenced#lddd>)\], *Saga Orchestrator* \[[MP](<Books referenced#mp>)\] or [*Saga Execution Component*](https://www.cs.cornell.edu/andru/cs711/2002fa/reading/sagas.pdf) is a subtype of *Process Manager* which is specialized in *distributed transactions*\. Its name comes from epic stories woven from multiple episodes\.
+*\(Orchestrated* \[[SAHP](<Books referenced#sahp>)\]*\) Saga* \[[LDDD](<Books referenced#lddd>)\], *Saga Orchestrator* \[[MP](<Books referenced#mp>)\], or [*Saga Execution Component*](https://www.cs.cornell.edu/andru/cs711/2002fa/reading/sagas.pdf) is a subtype of *Process Manager* which is specialized in *distributed transactions*\. Its name comes from epic stories woven from multiple episodes\.
 
 - An *Atomically Consistent Saga* \[[SAHP](<Books referenced#sahp>)\] \(which is the default meaning of the term\) comprises a pre\-programmed sequence of \{“do”, “undo”\} action pairs\. When it is run, it iterates through the “do” sequence till it either completes \(meaning that the transaction succeeded\) or fails\. A failed *Atomically Consistent Saga* begins iterating through its “undo” sequence to roll back the changes that were already made\. 
 - In contrast, an *Eventually Consistent Saga* \[[SAHP](<Books referenced#sahp>)\] always retries its writes till all of them succeed\.
@@ -295,7 +295,7 @@ Example: \[[SAHP](<Books referenced#sahp>)\] investigates many kinds of *Sagas* 
 </a>
 </div>
 
-An [*Integration Service*](https://github.com/wso2/reference-architecture/blob/master/event-driven-api-architecture.md) is a full\-scale service \(often with a dedicated database\) that runs high\-level scenarios while delegating the bulk of the work to several other services \(remarkably, delegating to a single component forms [*Layers*](<Layers>)\)\. Though an *Integration Service* usually features both functions of *Orchestrator*, in a [*control* system](<Four kinds of software#control-real-time-hardware-input>) its *Mediator* role is more prominent while in [*processing* software](<Four kinds of software#computational-single-run-user-input>) it is going to behave more like the *Facade*\. A system with an *Integration Service* often resembles a shallow [*Top\-Down Hierarchy*](<Hierarchy#top-down-hierarchy-orchestrator-of-orchestrators-presentation-abstraction-control-pac-hierarchical-model-view-controller-hmvc>)\.
+An [*Integration Service*](https://github.com/wso2/reference-architecture/blob/master/event-driven-api-architecture.md) is a full\-scale service \(often with a dedicated database\) that runs high\-level scenarios while delegating the bulk of the work to several other services \(remarkably, delegating to a single component forms [*Layers*](<Layers>)\)\. Though an *Integration Service* usually features both functions of *Orchestrator*, in a [*control* system](<Four kinds of software#control-real-time-hardware-input>) its *Mediator* role is more prominent while in [*processing* software](<Four kinds of software#computational-single-run-user-input>) it is going to behave more like *Facade*\. A system with an *Integration Service* often resembles a shallow [*Top\-Down Hierarchy*](<Hierarchy#top-down-hierarchy-orchestrator-of-orchestrators-presentation-abstraction-control-pac-hierarchical-model-view-controller-hmvc>)\.
 
 Example: Order Service in \[[MP](<Books referenced#mp>)\] seems to fit the description\.
 
@@ -303,17 +303,17 @@ Example: Order Service in \[[MP](<Books referenced#mp>)\] seems to fit the descr
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Front%20Controller.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Front%20Controller.png" alt="A Front Controller is the first service of a pipeline which receives status notifications from every other service and responds to the client's get status query." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Front%20Controller.png" alt="A front controller is the first service of a pipeline which receives status notifications from every other service and responds to the client's get status query." loading="lazy" width=100%/>
 </a>
 </div>
 
-*Front Controller* \[[SAHP](<Books referenced#sahp>) [but not](<Ambiguous patterns#front-controller>) [PEAA](<Books referenced#peaa>)\] is the name for the first \(client\-facing\) service of a [*pipeline*](<Pipeline>) in [*Choreographed Event\-Driven Architecture*](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>) when that service collects information about the status of each request it has processed and forwarded down the *pipeline\.* The status is received by listening for notifications from the downstream services and is readily available for the *Front Controller*’s clients, which makes *Front Controller* resemble [*Query Service*](<Polyglot Persistence#query-service-front-controller-data-warehouse-data-lake-aggregate-data-product-quantum-dpq-of-data-mesh>) \([*Polyglot Persistence*](<Polyglot Persistence>)\) and [*Application Service*](#integration-micro-service-application-service)\.
+*Front Controller* \[[SAHP](<Books referenced#sahp>) [but not](<Ambiguous patterns#front-controller>) [PEAA](<Books referenced#peaa>)\] is the name for the first \(client\-facing\) service of a [*Pipeline*](<Pipeline>) in [*Choreographed Event\-Driven Architecture*](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>) when that service collects information about the status of each request it has processed and forwarded down the pipeline*\.* The status is received by listening for notifications from the downstream services and is readily available for the front controller’s clients, which makes *Front Controller* resemble [*Query Service*](<Polyglot Persistence#query-service-front-controller-data-warehouse-data-lake-aggregate-data-product-quantum-dpq-of-data-mesh>) \([*Polyglot Persistence*](<Polyglot Persistence>)\) and [*Application Service*](#integration-micro-service-application-service)\.
 
 ### [API Gateway](<Proxy#api-gateway>)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/API%20Gateway.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/API%20Gateway.png" alt="An API Gateway both translates from the client's to the system's protocol and calls services in parallel." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/API%20Gateway.png" alt="An API gateway both translates from the client's to the system's protocol and calls services in parallel." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -350,12 +350,12 @@ Example: Orchestration\-Driven Service\-Oriented Architecture in \[[FSA](<Books 
 Employing an *Orchestrator* has two pitfalls:
 
 - The system becomes slower because too much communication is involved\.
-- A single *Orchestrator* may grow too large and rigid\.
+- A single orchestrator may grow too large and rigid\.
 
 
 There is [one way to counter the first point and more than one to solve the second](<Evolutions of an Orchestrator>):
 
-- Subdivide the *Orchestrator* by the system’s subdomains, forming [*Layered Services*](<Layered Services#orchestrated-three-layered-services>) and minimizing network communication\.
+- Subdivide the orchestrator by the system’s subdomains, forming [*Layered Services*](<Layered Services#orchestrated-three-layered-services>) and minimizing network communication\.
 
 
 <div align="center">
@@ -364,12 +364,12 @@ There is [one way to counter the first point and more than one to solve the seco
 </a>
 </div>
 
-- Subdivide the *Orchestrator* by the type of client, forming [*Backends for Frontends*](<Backends for Frontends (BFF)>)\.
+- Subdivide the orchestrator by the type of client, forming [*Backends for Frontends*](<Backends for Frontends (BFF)>)\.
 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Orchestrator%20to%20Backends%20for%20Frontends.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Orchestrator%20to%20Backends%20for%20Frontends.png" alt="An orchestrator is subdivided into Backends for Frontends." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Orchestrator%20to%20Backends%20for%20Frontends.png" alt="An orchestrator is subdivided into backends for brontends." loading="lazy" width=100%/>
 </a>
 </div>
 

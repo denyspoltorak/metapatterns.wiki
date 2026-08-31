@@ -1,6 +1,6 @@
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Polyglot%20Persistence.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Polyglot%20Persistence.png" alt="A diagram for Services with Polyglot Persistence, in abstractness-subdomain-sharding coordinates." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Polyglot%20Persistence.png" alt="Services with polyglot persistence." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -70,7 +70,7 @@ In general, each service depends on all of the data stores which it uses\. There
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Relations/Polyglot%20Persistence.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Relations/Polyglot%20Persistence.png" alt="Polyglot Persistence for Monolith, Layers, Shards, and Services." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Relations/Polyglot%20Persistence.png" alt="Polyglot persistence for a monolith, layers, shards, and services." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -192,7 +192,7 @@ A [*Reporting Database*](https://martinfowler.com/bliki/ReportingDatabase.html) 
 
 A *Query Service* \[[MP](<Books referenced#mp>)\] \(or *Aggregate Data Product Quantum* of [*Data Mesh*](<Pipeline#data-mesh>) \[[SAHP](<Books referenced#sahp>)\]\) subscribes to events from several full\-featured services and aggregates them into its data store, making it a [*CQRS View*](#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh) of several services or even the whole system\. If any other service or a data analyst needs to process data which belongs to multiple services, it retrieves it from the *Query Service* which has already joined the data streams and represents the join in a convenient way\.
 
-A [*Front Controller*](<Orchestrator#inexact-front-controller>) \[[SAHP](<Books referenced#sahp>) [but not](<Ambiguous patterns#front-controller>) [PEAA](<Books referenced#peaa>)\] is a *Query Service* embedded in the first \(user\-facing\) service of a [*Pipeline*](<Pipeline>)\. It collects status updates from the downstream components of the *Pipeline* to track the state of every request being processed by the *Pipeline*\.
+A [*Front Controller*](<Orchestrator#inexact-front-controller>) \[[SAHP](<Books referenced#sahp>) [but not](<Ambiguous patterns#front-controller>) [PEAA](<Books referenced#peaa>)\] is a *Query Service* embedded in the first \(user\-facing\) service of a [*Pipeline*](<Pipeline>)\. It collects status updates from the downstream components of the pipeline to track the state of every request being processed by the pipeline\.
 
 *Data Warehouse* \[[SAHP](<Books referenced#sahp>)\] and *Data Lake* \[[SAHP](<Books referenced#sahp>)\] are *analytical* data stores that connect directly to and import all the data from the *operational* \(main\) databases of all the system’s services\. A *Data Warehouse* transforms the imported data into its own unified schema while a *Data Lake* stores the imported data in its original format\(s\)\.
 
@@ -227,7 +227,7 @@ It is common to store the history of sales in a database\. However, once a month
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/Polyglor%20Persistence%20-%201.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/Polyglor%20Persistence%20-%201.png" alt="The backend layer that uses OLAP and OLTP databases is subdivided into command and query backends, resulting in full-featured Command-Query Responsibility Segregation." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/Polyglor%20Persistence%20-%201.png" alt="The backend layer that uses OLAP and OLTP databases is subdivided into a CQRS system." loading="lazy" width=100%/>
 </a>
 </div>
 

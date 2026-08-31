@@ -2,7 +2,7 @@
 
 There are a couple of *Pipeline*\-specific evolutions:
 
-- The first service of the *Pipeline* can be promoted to [*Front Controller*](<Orchestrator#inexact-front-controller>) which tracks status updates for every request it handles\.
+- The first service of the pipeline can be promoted to [*Front Controller*](<Orchestrator#inexact-front-controller>) which tracks status updates for every request it handles\.
 - Adding an [*Orchestrator*](<Orchestrator>) turns a [*Pipeline*](<Pipeline>) into [*Services*](<Services>)\. As the high\-level business logic moves to the [orchestration layer](<Layers#application-use-cases-or-integration>), the services don’t need to interact directly anymore, the interservice communication channels disappear, and the system turns into ordinary [*Orchestrated Services*](<Orchestrator>)\.
 
 
@@ -10,7 +10,7 @@ There are a couple of *Pipeline*\-specific evolutions:
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Pipeline%20promote%20Front%20Controller.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Pipeline%20promote%20Front%20Controller.png" alt="The first service of a pipeline subscribes to notifications from other services and thus becomes a Front Controller." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Pipeline%20promote%20Front%20Controller.png" alt="The first service of a pipeline subscribes to notifications from other services and thus becomes a front controller." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -20,7 +20,7 @@ There are a couple of *Pipeline*\-specific evolutions:
 
 <ins>Prerequisite</ins>: request processing steps are slow \(may depend on human action\)\.
 
-If the request processing steps require heavy calculations or manual action, then clients may want to query the status of their requests, and analysts may want to see bottlenecks in the *Pipeline*\. Let the first service in the *Pipeline* track the state of all the running requests by subscribing to status notifications from other services\.
+If the request processing steps require heavy calculations or manual action, then clients may want to query the status of their requests, and analysts may want to see bottlenecks in the pipeline\. Let the first service in the pipeline track the state of all the running requests by subscribing to status notifications from other services\.
 
 <ins>Pros</ins>: 
 
@@ -34,14 +34,14 @@ If the request processing steps require heavy calculations or manual action, the
 
 <ins>Further steps</ins>:
 
-- The *Front Controller* may be further promoted to [*Orchestrator*](<Orchestrator>) if there is a need to support many complex scenarios\.
+- The front controller may be further promoted to [*Orchestrator*](<Orchestrator>) if there is a need to support many complex scenarios\.
 
 
 ## Add an Orchestrator
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Pipeline%20use%20Orchestrator.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Pipeline%20use%20Orchestrator.png" alt="Adding an orchestrator transforms a pipeline into Orchestrated Services." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Pipeline%20use%20Orchestrator.png" alt="Adding an orchestrator transforms a pipeline into orchestrated services." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -68,14 +68,14 @@ When a [*choreographed*](<Choreography>) system is gradually extended with more 
 <ins>Cons</ins>: 
 
 - The number of messages in the system doubles, thus its performance may degrade\.
-- The *Orchestrator* may become a development and performance bottleneck, or a single point of failure\.
+- The orchestrator may become a development and performance bottleneck, or a single point of failure\.
 
 
 <ins>Further steps</ins>:
 
 - If there are several clients that strongly vary in their workflows, you can apply [*Backends for Frontends*](<Backends for Frontends (BFF)>) with an *Orchestrator* per client\.
-- If the *Orchestrator* grows too large, it can be [divided](<Orchestrator#variants-by-structure-can-be-combined>) into layers, services, or both, with the latter option resulting in a [*Top\-Down Hierarchy*](<Hierarchy#top-down-hierarchy-orchestrator-of-orchestrators-presentation-abstraction-control-pac-hierarchical-model-view-controller-hmvc>)\.
-- The *Orchestrator* can be [scaled](<Orchestrator#scaled>) and can have its own database\.
+- If the orchestrator grows too large, it can be [divided](<Orchestrator#variants-by-structure-can-be-combined>) into layers, services, or both, with the latter option resulting in a [*Top\-Down Hierarchy*](<Hierarchy#top-down-hierarchy-orchestrator-of-orchestrators-presentation-abstraction-control-pac-hierarchical-model-view-controller-hmvc>)\.
+- The orchestrator can be [scaled](<Orchestrator#scaled>) and can have its own database\.
 
 
 | \<\< [Evolutions of Services that add layers](<Evolutions of Services that add layers>) | ^ [Evolutions of architectures](<Evolutions of architectures>) ^ | [Evolutions of a Middleware](<Evolutions of a Middleware>) \>\> |
