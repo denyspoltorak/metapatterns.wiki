@@ -51,7 +51,7 @@ We’ll draw the abstractness axis vertically with higher\-level components posi
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/CQRS%20with%20notes.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/CQRS%20with%20notes.png" alt="A diagram of a CQRS system in abstractness-subdomain-sharding coordinates with a detailed legend." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/CQRS%20with%20notes.png" alt="A CQRS system in abstractness-subdomain-sharding coordinates with a detailed legend." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -86,7 +86,7 @@ It features two \(or more in real life\) high\-level modules that communicate wi
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Example-Defined.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Example-Defined.png" alt="Diagrams for Services with a Middleware, Services with a shared database and Model-View-Controller." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Example-Defined.png" alt="Services with a middleware, services with a shared database, and Model-View-Controller." loading="lazy" width=100%/>
 </a>
 </div>
 

@@ -1,6 +1,6 @@
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Layered%20Services.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Layered%20Services.png" alt="A diagram for Layered Services, in abstractness-subdomain-sharding coordinates." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Layered%20Services.png" alt="Layered services." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -23,7 +23,7 @@ Remarkable features of *Layered Services* include:
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Layered%20Services%20-%20sharding.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Layered%20Services%20-%20sharding.png" alt="The use of scaled stateless services and load balancers in Layered Services." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Layered%20Services%20-%20sharding.png" alt="The use of scaled stateless services and load balancers in layered services." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -32,7 +32,7 @@ Remarkable features of *Layered Services* include:
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Layered%20Services%20-%20channels.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Layered%20Services%20-%20channels.png" alt="Data streams in Three-Layered Services: from data layer to data layer, from domain layer to data layer, and between two domain-level components." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Layered%20Services%20-%20channels.png" alt="Data streams in three-layered services: from data layer to data layer, from domain layer to data layer, and between two domain-level components." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -55,7 +55,7 @@ Remarkable features of *Layered Services* include:
 
 Likely the most common backend architecture has [three layers](<Layers#domain-driven-design-ddd-layers>): [*application*](<Layers#application-use-cases-or-integration>), [*domain*](<Layers#domain-business-rules-or-model>), and *infrastructure* \[[DDD](<Books referenced#ddd>)\]\. The application layer [*orchestrates*](<Orchestration>) the domain layer\.
 
-If such an architecture is divided into [services](<Services>), each of them receives a part of every layer, including application, which means that now there are as many *Orchestrators* as services\. Each *Orchestrator* implements the API of its service by integrating \(calling or messaging into\) the domain layer of its service and the APIs of other services, which makes all the *Orchestrators* interdependent:
+If such an architecture is divided into [services](<Services>), each of them receives a part of every layer, including application, which means that now there are as many *Orchestrators* as services\. Each orchestrator implements the API of its service by integrating \(calling or messaging into\) the domain layer of its service and the APIs of other services, which makes all the orchestrators interdependent:
 
 ### Dependencies
 
@@ -63,7 +63,7 @@ The upper \([*application*](<Layers#application-use-cases-or-integration>)\) lay
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Mutual%20Orchestration%20-%204.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Mutual%20Orchestration%20-%204.png" alt="In Layered Services only the application layers of the services are interdependent." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Mutual%20Orchestration%20-%204.png" alt="In layered services only the application layers of the services are interdependent." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -71,7 +71,7 @@ The good thing is that the majority of the code belongs to the domain layer whic
 
 ### Relations
 
-*Three\-layered services*:
+*Three\-Layered Services*:
 
 - Implement [*Services*](<Services>)\.
 - Are derived from [*Layers*](<Layers>) and [*Services*](<Services>)\.
@@ -89,7 +89,7 @@ The good thing is that the majority of the code belongs to the domain layer whic
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/Three-Layered%20Services%20-%201.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/Three-Layered%20Services%20-%201.png" alt="Diagrams for Three-Layered Services with partially merged application layer, partially merged databases and shared databases, and a Sandwich." loading="lazy" width=84%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/Three-Layered%20Services%20-%201.png" alt="Three-layered services with partially merged application layer, partially merged databases and shared databases, and a Sandwich Architecture." loading="lazy" width=84%/>
 </a>
 </div>
 
@@ -101,7 +101,7 @@ or by building derived datasets:
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/Three-Layered%20Services%20-%202.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/Three-Layered%20Services%20-%202.png" alt="Diagrams for Three-Layered Services employing CQRS views and a Query Service." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/Three-Layered%20Services%20-%202.png" alt="Three-layered services employing CQRS views and a query service." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -112,7 +112,7 @@ If a service becomes too large:
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/Three-Layered%20Services%20-%203.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/Three-Layered%20Services%20-%203.png" alt="The domain layer of a large three-layered service is split into sub-subdomain components, resulting in a Sandwich Cell." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/Three-Layered%20Services%20-%203.png" alt="The domain layer of a large three-layered service is split into sub-subdomain components, resulting in a sandwich cell." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -124,7 +124,7 @@ If a service becomes too large:
 </a>
 </div>
 
-If there is no [*orchestration*](<Orchestration>), there is no role for the [*application* layer](<Layers#application-use-cases-or-integration>)\. [*Choreographed*](<Choreography>) systems are made up of services that implement individual steps of request processing\. The sequence of actions \(*integration logic*\) which three\-layered systems put in the [*Orchestrators*](<Orchestrator>) now moves to the graph of *event channels* between the services\. This means that with choreography the high\-level part of the business logic \(use cases\) exists outside of the code for the system’s constituent services\.
+If there is no [*orchestration*](<Orchestration>), there is no role for the [*application* layer](<Layers#application-use-cases-or-integration>)\. [*Choreographed*](<Choreography>) systems are made up of services that implement individual steps of request processing\. The sequence of actions \(*integration logic*\) which three\-layered systems put in the [orchestrators](<Orchestrator>) now moves to the graph of *event channels* between the services\. This means that with choreography the high\-level part of the business logic \(use cases\) exists outside of the code for the system’s constituent services\.
 
 ### Dependencies
 
@@ -132,7 +132,7 @@ Dependencies are identical to those of a [*Pipeline*](<Pipeline>) or [*choreogra
 
 ### Relations
 
-*Two\-layered services*:
+*Two\-Layered Services*:
 
 - Implement [*Pipeline*](<Pipeline>)\.
 - Are derived from [*Layers*](<Layers>) and [*Pipeline*](<Pipeline>)\.
@@ -148,7 +148,7 @@ If *Choreographed Layered Services* become coupled:
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/Two-Layered%20Services%20-%201.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/Two-Layered%20Services%20-%201.png" alt="Diagrams for Two-Layered Services with partially merged domain layer, partially merged databases, and shared databases." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/Two-Layered%20Services%20-%201.png" alt="Two-layered services with partially merged domain layer, partially merged databases, and shared databases." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -156,7 +156,7 @@ If *Choreographed Layered Services* become coupled:
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/Two-Layered%20Services%20-%202.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/Two-Layered%20Services%20-%202.png" alt="Diagrams for Two-Layered Services employing CQRS views and a Query Service." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/Two-Layered%20Services%20-%202.png" alt="Two-layered services employing CQRS views and a query service." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -235,7 +235,7 @@ Each backend depends on its database \(its technology and schema\)\. The OLTP to
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/CQRS.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/CQRS.png" alt="Diagrams of CQRS behind an API Gateway, with a single backend, with multiple OLAP databases, with layered backends, Cells for backends, and Data Grid for a database." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/CQRS.png" alt="CQRS behind an API Gateway, with a single backend, multiple OLAP databases, layered backends, cells for backends, and data grid for a database." loading="lazy" width=100%/>
 </a>
 </div>
 

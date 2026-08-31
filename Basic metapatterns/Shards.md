@@ -1,6 +1,6 @@
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Shards.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Shards.png" alt="A diagram for Shards, in abstractness-subdomain-sharding coordinates." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Shards.png" alt="Shards." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -22,7 +22,7 @@
 
 *Shards* are multiple and, in most cases, independent instances of a component or subsystem which the pattern is applied to\. They provide scalability, often redundancy, and sometimes locality, at the cost of slicing or duplicating the component’s state \(writable data\), which obviously does not affect inherently stateless components\. Most of this pattern’s specific evolutions look for a way to coordinate shards at the logic or data level\.
 
-> There is a sibling metapattern, namely [*Mesh*](<Mesh>), in which instances of a component closely communicate among themselves\. The difference between the patterns lies in the strength of interactions: while each *shard* exists primarily to serve its clients, a *Mesh node*’s priority is preserving the *Mesh* itself from falling prey to entropy, making the *Mesh* into a reliable distributed \(virtual\) layer\. Some systems, such as distributed databases, hold the middle ground – their shards or nodes both intercommunicate intensely and execute a variety of client requests\. 
+> There is a sibling metapattern, namely [*Mesh*](<Mesh>), in which instances of a component closely communicate among themselves\. The difference between the patterns lies in the strength of interactions: while each *shard* exists primarily to serve its clients, a *Mesh node*’s priority is preserving the mesh itself from falling prey to entropy, making the mesh into a reliable distributed \(virtual\) layer\. Some systems, such as distributed databases, hold the middle ground – their shards or nodes both intercommunicate intensely and execute a variety of client requests\. 
 
 ### Performance
 
@@ -30,7 +30,7 @@ A *shard* retains the performance of the original subsystem \(a [*Monolith*](<Mo
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Shards.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Shards.png" alt="Performance of Shards is the best when the request is limited to a single shard and the worst when the state of several shards needs to be synchronized." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Shards.png" alt="The performance of shards is the best when the request is limited to a single shard and the worst when the state of several shards needs to be synchronized." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -69,7 +69,7 @@ A *sharded* system features properties of the pattern it replicates \(a single\-
 *Shards*:
 
 - Applies to a [*Monolith*](<Monolith>) or any kind of subsystem\.
-- Can be extended with [*Middleware*](<Middleware>), [*Shared Repository*](<Shared Repository>), [*Proxies*](<Proxy>) or [*Orchestrator*](<Orchestrator>)\.
+- Can be extended with a [*Middleware*](<Middleware>), [*Shared Repository*](<Shared Repository>), [*Proxies*](<Proxy>), or an [*Orchestrator*](<Orchestrator>)\.
 - Is the foundation for [*Mesh*](<Mesh>)\.
 
 
@@ -134,13 +134,13 @@ There are several subtypes of sharding that differ in the way they handle state:
 
 Another use of *Shards* is when a service provider allocates a whole shard to each of its clients to grant them data isolation, stable performance, and security\. This approach is contrasted against a cheaper option of [*Multitenancy*](https://en.wikipedia.org/wiki/Multitenancy) where several client organizations \(tenants\) share a shard\. In that case different shards may be customized to vary in functionality, available resources, and [SLA](https://en.wikipedia.org/wiki/Service-level_agreement) to provide better service to higher\-paying tenants\.
 
-*Cells*, according to the [Amazon terminology](https://docs.aws.amazon.com/wellarchitected/latest/reducing-scope-of-impact-with-cell-based-architecture/what-is-a-cell-based-architecture.html), are copies of a whole system deployed to several data centers, each serving local users\. The locality improves latency and saves on Internet traffic while having multiple instances of the system up and running provides availability\. The downside of this approach is its complexity and the amount of global traffic needed to keep the *Cells* in sync\.
+*Cells*, according to the [Amazon terminology](https://docs.aws.amazon.com/wellarchitected/latest/reducing-scope-of-impact-with-cell-based-architecture/what-is-a-cell-based-architecture.html), are copies of a whole system deployed to several data centers, each serving local users\. The locality improves latency and saves on Internet traffic while having multiple instances of the system up and running provides availability\. The downside of this approach is its complexity and the amount of global traffic needed to keep the cells in sync\.
 
 It usually takes a stand\-alone [*Sharding Proxy*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) – a kind of *Load Balancer* – to route a client’s requests to the shard that owns its data\. However, there are other options \[[DDIA](<Books referenced#ddia>)\]:
 
-- The *Sharding Proxy* may be deployed to each client as a client\-side [*Ambassador*](<Proxy#on-the-client-side-ambassador>) to avoid the extra network hop\. This approach requires a means for keeping the *Ambassadors* up\-to\-date with your system’s code\.
+- The sharding proxy may be deployed to each client as a client\-side [*Ambassador*](<Proxy#on-the-client-side-ambassador>) to avoid the extra network hop\. This approach requires a means for keeping the ambassadors up\-to\-date with your system’s code\.
 - You can publish your *sharding function* \[[DDS](<Books referenced#dds>)\] and the number of shards in your public API to let your clients choose which shard to access without your help\. That may work for internal clients implemented by your own or a neighbor team\.
-- Finally, each shard may be able to forward client requests to any other shard – making each shard into a kind of *Sharding Proxy* and an entry point into the resulting [*Mesh*](<Mesh>)\. If your client accesses a wrong shard, the request is still served, though a little slower, through being forwarded between the shards \[[DDIA](<Books referenced#ddia>)\]\.
+- Finally, each shard may be able to forward client requests to any other shard – making each shard into a kind of *Sharding Proxy* and an entry point into the resulting [mesh](<Mesh>)\. If your client accesses a wrong shard, the request is still served, though a little slower, through being forwarded between the shards \[[DDIA](<Books referenced#ddia>)\]\.
 
 
 *Sharding* solves scaling of an application both in regard to the number of its clients and to the size of its data\. However, it works well only if each client’s data is independent from other clients\. Moreover, if one of the shards crashes, the information it owns becomes unavailable unless [*replication*](#persistent-copy-replica) \(see below\) has been set up as well\.
@@ -204,7 +204,7 @@ When *Shards* are applied to a single component, which is a [*Monolith*](<Monoli
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards%20-%20General.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards%20-%20General.png" alt="Diagrams of scaled Layers, Services with a middleware, Pipeline, Plugins, Hexagonal Architecture, and Scripts." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards%20-%20General.png" alt="Scaled layers, services with a middleware, pipeline, plugins, Hexagonal Architecture, and scripts." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -228,7 +228,7 @@ The issue peculiar to *Shards* is that of coordinating deployed instances, espec
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards%20to%20Space-Based%20Architecture.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards%20to%20Space-Based%20Architecture.png" alt="The data of the shards moves to a Data Grid, resulting in a Space-Based Architecture." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards%20to%20Space-Based%20Architecture.png" alt="The data of the shards moves to a data grid, resulting in a Space-Based Architecture." loading="lazy" width=100%/>
 </a>
 </div>
 

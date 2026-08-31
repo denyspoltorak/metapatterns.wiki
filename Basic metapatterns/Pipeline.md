@@ -1,6 +1,6 @@
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Pipeline.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Pipeline.png" alt="A diagram for Pipeline, in abstractness-subdomain-sharding coordinates." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Pipeline.png" alt="Pipeline." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -41,11 +41,11 @@ There are three ways to build communication in a pipeline, each with different d
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Pipeline.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Pipeline.png" alt="Commands cause downstream dependencies. Notifications cause upstream dependencies. If a shared message schema is used, every component depends on the shared message." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Pipeline.png" alt="Commands cause downstream dependencies. Notifications cause upstream dependencies. Every component depends on a shared message." loading="lazy" width=100%/>
 </a>
 </div>
 
-See the [*Choreography* chapter](<Choreography>) for a more detailed discussion\.
+See the [*choreography* chapter](<Choreography>) for a more detailed discussion\.
 
 ### Applicability
 
@@ -74,7 +74,7 @@ See the [*Choreography* chapter](<Choreography>) for a more detailed discussion\
 
 ## Variants by scheduling
 
-A pipeline may be either always active or run once in a while:
+A *Pipeline* may be either always active or run once in a while:
 
 ### Stream processing, Nearline system
 
@@ -149,7 +149,7 @@ Examples: high performance web services\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Data%20Mesh.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Data%20Mesh.png" alt="Data Mesh builds an extra graph of services that stream and process analytical data." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Data%20Mesh.png" alt="A data mesh builds an extra graph of services that stream and process analytical data." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -157,39 +157,39 @@ First and foremost, [*Data Mesh*](https://martinfowler.com/articles/data-mesh-pr
 
 The *operational system* is an ordinary [*Microservices*](<Services#microservices>) or [*Event\-Driven Architecture*](#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration)\. 
 
-The *analytical system* contains *Data Product Quanta* \(*DPQ*\) – services that provide convenient access \(streaming, replaying, and possibly querying\) to parts of the system’s data\. The *DPQs* are assembled into a graph akin to *Event\-Driven Architecture*\. There are three kinds of *DPQs* \[[SAHP](<Books referenced#sahp>)\]:
+The *analytical system* contains *Data Product Quanta* \(*DPQ*\) – services that provide convenient access \(streaming, replaying, and possibly querying\) to parts of the system’s data\. The DPQs are assembled into a graph akin to *Event\-Driven Architecture*\. There are three kinds of DPQs \[[SAHP](<Books referenced#sahp>)\]:
 
 - A *source\-aligned \(native\) DPQ* \(*sDPQ*\) is coupled to an operational service and streams \(or provides queries into\) its data\. It is likely to be implemented as a [*Reporting Database*](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>)\.
-- An *aggregate DPQ* \(*aDPQ*\) merges and transforms inputs from several sources \(*sDPQs* or other *aDPQs*\)\. It is similar to a [*Query Service*](<Polyglot Persistence#query-service-front-controller-data-warehouse-data-lake-aggregate-data-product-quantum-dpq-of-data-mesh>)\.
-- A *fit\-for\-purpose \(custom\-made\) DPQ* \(*fDPQ*\) is an end\-user \(leaf application\) of the *Data Mesh*’s data\. It may collect a dataset for machine learning or let a business analyst do their research\. *fDPQs* tend to be short\-lived one\-off components\.
+- An *aggregate DPQ* \(*aDPQ*\) merges and transforms inputs from several sources \(sDPQs or other aDPQs\)\. It is similar to a [*Query Service*](<Polyglot Persistence#query-service-front-controller-data-warehouse-data-lake-aggregate-data-product-quantum-dpq-of-data-mesh>)\.
+- A *fit\-for\-purpose \(custom\-made\) DPQ* \(*fDPQ*\) is an end\-user \(leaf application\) of the *Data Mesh*’s data\. It may collect a dataset for machine learning or let a business analyst do their research\. fDPQs tend to be short\-lived one\-off components\.
 
 
-There is a pragmatic option to allow an operational service to resort to the analytical system’s *DPQs* to query other services’ data instead of messaging them directly or implementing a [*CQRS View*](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>) and subscribing it to events that flow in the operational system\.
+There is a pragmatic option to allow an operational service to resort to the analytical system’s DPQs to query other services’ data instead of messaging them directly or implementing a [*CQRS View*](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>) and subscribing it to events that flow in the operational system\.
 
 ### Function as a Service \(FaaS\), [Nanoservices](<Sandwich#nanoservices>) \(pipelined\)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Nanoservices.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Nanoservices.png" alt="Many Nanoservices access a shared database to implement CRUD functionality." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Nanoservices.png" alt="Many nanoservices access a shared database to implement CRUD functionality." loading="lazy" width=100%/>
 </a>
 </div>
 
-A [*nanoservice*](<Services#single-function-faas-nanoservices>) is literally a [function as a service](https://en.wikipedia.org/wiki/Function_as_a_service) \(*FaaS*\) \[[DDS](<Books referenced#dds>)\] – a stateless \(thus perfectly scalable\) component whose API comprises a single input method\. *Nanoservices* run in proprietary cloud [*Middleware*](<Middleware>) over a [*Shared Database*](<Shared Repository>) and are [chained into pipelines](https://increment.com/software-architecture/the-rise-of-nanoservices/) dedicated to specific use cases\. The code complexity stays low, but as the project grows, the integration will quickly turn into a nightmare of hundreds or thousands of interconnected nanoservices\.
+A [*nanoservice*](<Services#single-function-faas-nanoservices>) is literally a [function as a service](https://en.wikipedia.org/wiki/Function_as_a_service) \(*FaaS*\) \[[DDS](<Books referenced#dds>)\] – a stateless \(thus perfectly scalable\) component whose API comprises a single input method\. *Nanoservices* run in a proprietary cloud [*Middleware*](<Middleware>) over a [*Shared Database*](<Shared Repository>) and are [chained into pipelines](https://increment.com/software-architecture/the-rise-of-nanoservices/) dedicated to specific use cases\. The code complexity stays low, but as the project grows, the integration will quickly turn into a nightmare of hundreds or thousands of interconnected nanoservices\.
 
-*Nanoservices* are good for rapid development of small elastic \(dynamically scalable\) applications\. The supported load is limited by the *Shared Database*, and the project evolvability is limited by the complexity of scenarios\. As any use case is going to involve many asynchronous steps, latency is not a strong side of *Nanoservices*\.
+*Nanoservices* are good for rapid development of small elastic \(dynamically scalable\) applications\. The supported load is limited by the *shared database*, and the project evolvability is limited by the complexity of scenarios\. As any use case is going to involve many asynchronous steps, latency is not a strong side of *Nanoservices*\.
 
 ## [Evolutions](<Evolutions of a Pipeline>)
 
-*Pipeline* [inherits its set of evolutions from *Services*](<Services#evolutions>)\. Filters can be added, split in two, merged, or replaced\. Many systems employ a [*Middleware*](<Middleware>) \(a pub/sub or pipeline framework\), a [*Shared Repository*](<Shared Repository>) \(which may be a database or a file system\), or [*Proxies*](<Proxy>)\.
+*Pipeline* [inherits its set of evolutions from *Services*](<Services#evolutions>)\. Its components can be added, split in two, merged, or replaced\. Many systems employ a [*Middleware*](<Middleware>) \(a pub/sub or pipeline framework\), a [*Shared Repository*](<Shared Repository>) \(which may be a database or a file system\), or [*Proxies*](<Proxy>)\.
 
 There are a couple of [pipeline\-specific evolutions](<Evolutions of a Pipeline>), with more details provided in [Appendix E](<Evolutions of architectures>):
 
-- The first service of the *Pipeline* can be promoted to a [*Front Controller*](<Orchestrator#inexact-front-controller>) which tracks the status updates for every request it handles\.
+- The first service of the pipeline can be promoted to a [*Front Controller*](<Orchestrator#inexact-front-controller>) which tracks the status updates for every request it handles\.
 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Pipeline%20promote%20Front%20Controller.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Pipeline%20promote%20Front%20Controller.png" alt="The first service of a pipeline subscribes to notifications from other services and thus becomes a Front Controller." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Pipeline%20promote%20Front%20Controller.png" alt="The first service of a pipeline subscribes to notifications from other services and thus becomes a front controller." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -198,7 +198,7 @@ There are a couple of [pipeline\-specific evolutions](<Evolutions of a Pipeline>
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Pipeline%20use%20Orchestrator.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Pipeline%20use%20Orchestrator.png" alt="Adding an orchestrator transforms a pipeline into Orchestrated Services." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Pipeline%20use%20Orchestrator.png" alt="Adding an orchestrator transforms a pipeline into orchestrated services." loading="lazy" width=100%/>
 </a>
 </div>
 

@@ -5,7 +5,7 @@ There are several ways to improve the performance of a [*layered system*](<Layer
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20to%20Space-Based%20Architecture.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20to%20Space-Based%20Architecture.png" alt="The database is migrated to a Data Grid, resulting in a scalable Space-Based Architecture." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20to%20Space-Based%20Architecture.png" alt="The database is migrated to a data grid, resulting in a scalable Space-Based Architecture." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -30,7 +30,7 @@ Others are new and thus deserve more attention:
 
 <ins>Prerequisite</ins>: the layers share programming language, hardware setup, and qualities\.
 
-If your system’s development [is finished](<Architecture and product life cycle#death-the-ultimate-release--monolith>) \(no changes are expected\) and you really need that extra 5% performance improvement, then you can try merging everything back into a *Monolith* or a [*3\-Tier*](<Layers#three-tier-architecture>) system \(front, back, data\)\.
+If your system’s development [is finished](<Architecture and product life cycle#death-the-ultimate-release--monolith>) \(no changes are expected\) and you really need that extra 5% performance improvement, then you can try merging everything back into a *Monolith* or a [*Three\-Tier*](<Layers#three-tier-architecture>) system \(frontend, backend, database\)\.
 
 <ins>Pros</ins>: 
 
@@ -87,7 +87,7 @@ Multiple instances or layers can be created, with their number and deployment [v
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20to%20Polyglot%20Persistence.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20to%20Polyglot%20Persistence.png" alt="The database layer is subdivided into specialized databases, resulting in Polyglot Persistence." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20to%20Polyglot%20Persistence.png" alt="The database layer is subdivided into specialized databases, resulting in polyglot persistence." loading="lazy" width=100%/>
 </a>
 </div>
 

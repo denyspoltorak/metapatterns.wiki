@@ -10,7 +10,7 @@ If we want for each module or service to continue with a model that fits its nee
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Indirection-Command.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Indirection-Command.png" alt="Dependency diagrams for Anticorruption Layer, Open Host Service, and Orchestrated Services." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Indirection-Command.png" alt="Dependencies for an anticorruption layer, open host service, and orchestrated services." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -27,7 +27,7 @@ In such a case we employ an [*Adapter*](<Proxy#adapter-anticorruption-layer-abst
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Indirection-Query.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Indirection-Query.png" alt="Dependency diagrams for CQRS View, Reporting Database, and Query Service." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Indirection-Query.png" alt="Dependencies for a CQRS view, reporting database, and query service." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -46,21 +46,21 @@ The solution employs an intermediate database as a translator from the provider�
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Indirection-Plugin.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Indirection-Plugin.png" alt="A service which injects a plugin into another service and streams data for use by the plugin." loading="lazy" width=93%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Indirection-Plugin.png" alt="A service injects a plugin into another service and streams data for use by the plugin." loading="lazy" width=91%/>
 </a>
 </div>
 
-[*Ambassador Plugins*](<Plugins#ambassador-plugin-logic-extension>) \([called *Extensions* by Uber](https://www.uber.com/en-UA/blog/microservice-architecture/)\) employ both logic and data indirection\. When a service needs to modify the behavior of another service, it both writes a *Plugin* for the target service and extends its domain events stream with opaque data fields which the newly created *Plugin* can operate without consulting its origin service\. The host \(*Plugin*’s target\) service passes the extra data fields to the *Plugin* which processes them and stores the data it needs in a dedicated table in its host’s database\.
+[*Ambassador Plugins*](<Plugins#ambassador-plugin-logic-extension>) \([called *Extensions* by Uber](https://www.uber.com/en-UA/blog/microservice-architecture/)\) employ both logic and data indirection\. When a service needs to modify the behavior of another service, it both writes a plugin for the target service and extends its domain events stream with opaque data fields which the newly created plugin can operate without consulting its origin service\. The host \(plugin’s target\) service passes the extra data fields to the plugin which processes them and stores the data it needs in a dedicated table in its host’s database\.
 
-When the service with *Plugins* has to make a decision, it calls every registered *Plugin* as a part of its workflow\. The *Plugin* reads the data it saved to its host’s database, processes it according to the business rules or its origin subdomain, and returns results – without any slow and failure\-prone interservice calls\!
+When the service with *Plugins* has to make a decision, it calls every registered plugin as a part of its workflow\. The plugin reads the data it saved to its host’s database, processes it according to the business rules or its origin subdomain, and returns results – without any slow and failure\-prone interservice calls\!
 
 ## Summary
 
 We see that though command\-dominated \(*operational* or *transactional*\) and query\-dominated \(*analytical*\) systems differ in their problems, the architectural solutions which they employ to decouple their component services match perfectly:
 
-- [*Anticorruption Layer*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) or [*CQRS View*](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>) is used on the consumer’s side,
-- [*Open Host Service*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) or [*Data Mesh*](<Pipeline#data-mesh>)’s [*Reporting Database*](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>) is on the provider’s side,
-- [*Orchestrator*](<Orchestrator>) or [*Query Service*](<Polyglot Persistence#query-service-front-controller-data-warehouse-data-lake-aggregate-data-product-quantum-dpq-of-data-mesh>) coordinates multiple providers\.
+- An [*Anticorruption Layer*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) or [*CQRS View*](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>) is used on the consumer’s side,
+- An [*Open Host Service*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) or [*Data Mesh*](<Pipeline#data-mesh>)’s [*Reporting Database*](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>) is on the provider’s side,
+- An [*Orchestrator*](<Orchestrator>) or [*Query Service*](<Polyglot Persistence#query-service-front-controller-data-warehouse-data-lake-aggregate-data-product-quantum-dpq-of-data-mesh>) coordinates multiple providers\.
 
 
 Which shows that the principles of software architecture are deeper than the [CQRS](https://en.wikipedia.org/wiki/Command_Query_Responsibility_Segregation) dichotomy itself\.

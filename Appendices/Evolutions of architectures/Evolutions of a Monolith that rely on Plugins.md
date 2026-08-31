@@ -1,4 +1,4 @@
-The last group of evolutions which we will review does not really change the monolithic nature of the application\. Instead, its goal is to improve the *customizability* of the [*Monolith*](<Monolith>):
+The last group of evolutions which we will review does not really change the monolithic nature of the application\. Instead, its goal is to improve the *customizability* of the [monolith](<Monolith>):
 
 - Vanilla [*Plugins*](<Plugins>) are the most direct approach which relies on tailorable bits of logic\.
 - [*Hexagonal Architecture*](<Hexagonal Architecture>) is a subtype of *Plugins* which is all about isolating the main code from any third\-party components which it uses\.

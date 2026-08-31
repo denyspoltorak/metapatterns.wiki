@@ -9,7 +9,7 @@ There is advice [from Microsoft](https://learn.microsoft.com/en-us/azure/archite
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Cell-Based%20Architecture.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Cell-Based%20Architecture.png" alt="A diagram of the Cell-Based Architecture." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Cell-Based%20Architecture.png" alt="A Cell-Based Architecture comprises clusters of services." loading="lazy" width=100%/>
 </a>
 </div>
 

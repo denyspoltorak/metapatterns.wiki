@@ -8,7 +8,7 @@ Therefore, a one day task will likely be [*monolithic*](<Monolith>), a man\-mont
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Size-1.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Size-1.png" alt="Diagrams of Monolith, Layers, Services, Service-Oriented Architecture, and Cell-Based Architecture." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Size-1.png" alt="Monolith, layers, services, Service-Oriented Architecture, and Cell-Based Architecture." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -16,7 +16,7 @@ Any inherent decoupling within your domain is another factor to consider in the 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Size-2.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Size-2.png" alt="Diagrams of Sandwich, Top-Down Hierarchy, and Pipeline." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Size-2.png" alt="A sandwich, top-down hierarchy, and pipeline." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -28,11 +28,11 @@ If not all the teams are available from day one, it is still preferable to initi
 
 We have already seen above that hierarchical or pipelined domains enable the use of corresponding architectures\. There is more to it\.
 
-Sometimes you expect to have many complex use cases which cannot be matched to your subdomains because every scenario involves multiple components, thus spreading over the entire system\. You would usually collect the global use cases into a dedicated component – an [*Orchestrator*](<Orchestrator>)\. And if the *Orchestrator* grows out of control, it is [subdivided](<Orchestrator#variants-by-structure-can-be-combined>) into layers or services\.
+Sometimes you expect to have many complex use cases which cannot be matched to your subdomains because every scenario involves multiple components, thus spreading over the entire system\. You would usually collect the global use cases into a dedicated component – an [*Orchestrator*](<Orchestrator>)\. And if the orchestrator grows out of control, it is [subdivided](<Orchestrator#variants-by-structure-can-be-combined>) into layers or services\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Features-1.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Features-1.png" alt="Diagrams of Services with: a monolithic orchestrator, Backends for Frontends, an orchestrator per use case, a hierarchical orchestrator and a layered orchestrator." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Features-1.png" alt="Services with a monolithic orchestrator, backends for frontends, an orchestrator per use case, a hierarchical orchestrator, and a layered orchestrator." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -40,7 +40,7 @@ Other systems are built around data\. You cannot split it into private databases
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Features-2.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Features-2.png" alt="Diagrams of Services with a shared database and Space-Based Architecture." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Features-2.png" alt="Services with a shared database and Space-Based Architecture." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -48,7 +48,7 @@ Once you go distributed, you will likely employ a [*Middleware*](<Middleware>) t
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Features-3.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Features-3.png" alt="Diagrams of Services with a middleware, Services with a proxy, and Backends for Frontends." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Features-3.png" alt="Services with a middleware, proxy, and backends for frontends." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -60,7 +60,7 @@ High throughput is achieved by [*sharding*](<Shards#persistent-slice-sharding-sh
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Performance-1.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Performance-1.png" alt="Diagrams of stateless instances with a load balancer and a shared database, shards behind a sharding proxy, and replicas behind a load balancer." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Performance-1.png" alt="Stateless instances with a load balancer and a shared database, shards behind a sharding proxy, and replicas behind a load balancer." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -68,7 +68,7 @@ Alternatively, you may use several specialized databases \([*Polyglot Persistenc
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Performance-2.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Performance-2.png" alt="Diagrams of Services with Polyglot Persistence and a Cell with a scaled pipeline." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Performance-2.png" alt="Services with polyglot persistence and a cell with a scaled pipeline." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -76,7 +76,7 @@ Scalability under uneven load is achieved through [*Function as a Service*](<Ser
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Performance-3.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Performance-3.png" alt="Diagrams of scaled single-layer Nanoservices, Microservices, and processing units of Space-Based Architecture." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Performance-3.png" alt="Scaled single-layer nanoservices, microservices, and processing units of Space-Based Architecture." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -84,11 +84,11 @@ Fault tolerance requires you to have [*replicas*](<Shards#persistent-copy-replic
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Performance-4.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Performance-4.png" alt="Diagrams of whole-system replicas of Services with an API Gateway, actors running in a distributed framework, and a peer-to-peer mesh." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Performance-4.png" alt="Whole-system replicas of services with an API gateway, actors running in a distributed framework, and a peer-to-peer mesh." loading="lazy" width=100%/>
 </a>
 </div>
 
-Low latency makes you place simplified first response logic close to your input, leading to:
+[Low latency](<Latency optimizations on the system level>) makes you place simplified first response logic close to your input, leading to:
 
 - [*Model\-View\-Presenter*](<Hexagonal Architecture#model-view-presenter-mvp-model-view-adapter-mva-model-view-viewmodel-mvvm-model-1-mvc1-document-view>) or [*Model\-View\-Controller*](<Hexagonal Architecture#model-view-controller-mvc-action-domain-responder-adr-resource-method-representation-rmr-model-2-mvc2-game-development-engine>) pattern families for user interaction\.
 - [*Layers*](<Layers>) with [*strategy injection*](<Layers#performance>) for single hardware input\.
@@ -97,7 +97,7 @@ Low latency makes you place simplified first response logic close to your input,
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Performance-5.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Performance-5.png" alt="Shortcuts in the control flow of Model-View-Presenter, Model-View-Controller, Layers optimized through business logic injection, and Top-Down Hierarchy in a control system." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Performance-5.png" alt="Shortcuts in the control flow of Model-View-Presenter, Model-View-Controller, layers optimized through business logic injection, and the top-down hierarchy in a control system." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -111,7 +111,7 @@ If you mediate between resource or service providers and consumers, you build a 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Flexibility-1.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Flexibility-1.png" alt="Diagrams of Plugins, Hexagonal Architecture, and Microkernel." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Flexibility-1.png" alt="Plugins, Hexagonal Architecture, and a microkernel." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -119,7 +119,7 @@ When your teams develop services and you want them to be [less interdependent](<
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Flexibility-2.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Flexibility-2.png" alt="Diagrams of Anticorruption Layer, Open Host Service, and CQRS View." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Flexibility-2.png" alt="An anticorruption layer, open host service, and a CQRS view." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -127,7 +127,7 @@ When you have built a large system and really need that thorough data analytics,
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Data%20Mesh.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Data%20Mesh.png" alt="Data Mesh builds an extra graph of services that stream and process analytical data." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Data%20Mesh.png" alt="A data mesh builds an extra graph of services that stream and process analytical data." loading="lazy" width=100%/>
 </a>
 </div>
 

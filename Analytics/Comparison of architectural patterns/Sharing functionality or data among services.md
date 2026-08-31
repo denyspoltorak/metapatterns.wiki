@@ -4,7 +4,7 @@ Architectural patterns manifest several ways of sharing functionality or data am
 
 The simplest way to use a shared functionality \(an *aspect*\) is to call the module which implements it directly\. This is possible if the users and the provider of the aspect reside in the same process, as in a [*Monolith*](<Monolith>) or module\-based \(single application\) [*Layers*](<Layers>)\.
 
-Sharing data inside a process is similar, but usually requires some kind of protection, such as an [Readers\-writer lock](https://en.wikipedia.org/wiki/Readers%E2%80%93writer_lock), around it to serialize access from multiple threads\.
+Sharing data inside a process is similar, but usually requires some kind of protection, such as a [readers\-writer lock](https://en.wikipedia.org/wiki/Readers%E2%80%93writer_lock), around it to serialize access from multiple threads\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Sharing-DirectCall.png">
@@ -14,11 +14,11 @@ Sharing data inside a process is similar, but usually requires some kind of prot
 
 ## Make a dedicated service
 
-In a distributed system you can place the functionality or data to share into a separate service to be accessed over the network, yielding [*Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)>) for shared utilities or a [*Shared Repository*](<Shared Repository>) / [*Polyglot Persistence*](<Polyglot Persistence>) for shared data\.
+In a distributed system you can place the functionality or data to share into a separate service to be accessed over the network, yielding a [*Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)>) for shared utilities or a [*Shared Repository*](<Shared Repository>) / [*Polyglot Persistence*](<Polyglot Persistence>) for shared data\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Sharing-DedicatedService.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Sharing-DedicatedService.png" alt="A shared logger deployed as a service in Service-Oriented Architecture. A shared counter deployed as a stand-alone shared database in Polyglot Persistence." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Sharing-DedicatedService.png" alt="A shared logger deployed as a service in Service-Oriented Architecture. A shared counter deployed as a stand-alone shared database in polyglot persistence." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -42,7 +42,7 @@ Another case of replication is importing the same code in multiple services, whi
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Sharing-Duplicate.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Sharing-Duplicate.png" alt="Replicated loggers in each instance of a service in Shards, in code imported by every Nanoservice, and in sidecars of Microservices. A replicated counter in a Data Grid." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Sharing-Duplicate.png" alt="Replicated loggers in each instance of a service in shards, in code imported by every nanoservice, and in sidecars of microservices. A replicated counter in a data grid." loading="lazy" width=100%/>
 </a>
 </div>
 

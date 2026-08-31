@@ -40,7 +40,7 @@ This architecture covers way more complex use cases than [*Pipes and Filters*](<
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Pipelineliness-CQRS.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Pipelineliness-CQRS.png" alt="In CQRS data passes through a pipeline formed of the command backend, OLTP database, OLAP database, and the query backend." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Pipelineliness-CQRS.png" alt="A CQRS system makes a data pipeline." loading="lazy" width=91%/>
 </a>
 </div>
 
@@ -58,7 +58,7 @@ When data from events is stored for a future use \(as with the aggregation above
 
 ## Summary
 
-There are four architectures with unidirectional data flow, which is characteristic of [*pipelines*](<Pipeline>):
+There are four architectures with unidirectional data flow, which is characteristic of [*Pipelines*](<Pipeline>):
 
 - [*Pipes and Filters*](<Pipeline#pipes-and-filters-workflow-system>),
 - [*Choreographed Event\-Driven Architecture* \(*EDA*\)](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>),
@@ -66,7 +66,7 @@ There are four architectures with unidirectional data flow, which is characteris
 - [*Model\-View\-Controller* \(*MVC*\)](<Hexagonal Architecture#model-view-controller-mvc-action-domain-responder-adr-resource-method-representation-rmr-model-2-mvc2-game-development-engine>)\.
 
 
-The first two, being true pipelines, are built around data processing and transformation, while for the others it is just an aspect of implementation – their separation of input and output yields pairs of streams\.
+The first two, being true *Pipelines*, are built around data processing and transformation, while for the others it is just an aspect of implementation – their separation of input and output yields pairs of streams\.
 
 | \<\< [Sharing functionality or data among services](<Sharing functionality or data among services>) | ^ [Comparison of architectural patterns](<Comparison of architectural patterns>) ^ | [Dependency inversion in architectural patterns](<Dependency inversion in architectural patterns>) \>\> |
 | --- | --- | --- |

@@ -1,8 +1,8 @@
 Another drawback of [*Monolith*](<Monolith>) is its … er … monolithism\. The entire application exposes a single set of qualities and all its parts \(if they ever emerge\) are deployed together\. However, life awards flexibility: parts of a system may benefit from being written in varying languages and styles, and deployed with different frequency and amount of testing, sometimes to specific hardware or end users’ devices\. They may need to [vary in security and scalability](<Forces, asynchronicity, and distribution#distribution>) as well\. Enter [*Layers*](<Layers>) – the subdivision by the *level of abstractness*:
 
-- Most *Monoliths* can be divided into three or four [*layers*](<Layers>)\.
+- Most monoliths can be divided into three or four [*layers*](<Layers>)\.
 - It is common to see the database separated from the main application\.
-- [*Proxies*](<Proxy>) \(e\.g\. [*Firewall*](<Proxy#firewall-api-rate-limiter-api-throttling>), [*Cache*](<Proxy#response-cache-read-through-cache-write-through-cache-write-behind-cache-cache-caching-layer-distributed-cache-replicated-cache>), and [*Reverse Proxy*](<Proxy#dispatcher-reverse-proxy-ingress-controller-edge-service-microgateway>)\) are common additions to the system\.
+- [*Proxies*](<Proxy>) \(e\.g\. a [*Firewall*](<Proxy#firewall-api-rate-limiter-api-throttling>), [*Cache*](<Proxy#response-cache-read-through-cache-write-through-cache-write-behind-cache-cache-caching-layer-distributed-cache-replicated-cache>), or [*Reverse Proxy*](<Proxy#dispatcher-reverse-proxy-ingress-controller-edge-service-microgateway>)\) are common additions to the system\.
 - An [*Orchestrator*](<Orchestrator>) adds a layer of indirection to simplify the system’s API for its clients\.
 
 
@@ -36,7 +36,7 @@ Most systems apply *layering* by default as it grants a lot of flexibility at ve
 
 <ins>Cons</ins>: 
 
-- Dividing an existing application into *Layers* may take some effort\.
+- Dividing an existing application into layers may take some effort\.
 - There is a small performance penalty\.
 
 
@@ -96,19 +96,19 @@ A database is non\-trivial to implement\. While ordinary files are good for smal
 
 <ins>Prerequisite</ins>: Your system serves clients \(as opposed to [controlling hardware](<Four kinds of software#control-real-time-hardware-input>)\)\.
 
-A *Proxy* is placed between your system and its clients to provide generic functionality that otherwise would have to be implemented by the system\. The kinds of *Proxy* to use with [*Monolith*](<Monolith>) are: [*Firewall*](<Proxy#firewall-api-rate-limiter-api-throttling>), [*Cache*](<Proxy#response-cache-read-through-cache-write-through-cache-write-behind-cache-cache-caching-layer-distributed-cache-replicated-cache>), [*Reverse Proxy*](<Proxy#dispatcher-reverse-proxy-ingress-controller-edge-service-microgateway>), and [*Adapter*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>)\. Multiple *Proxies* can be deployed\.
+A *Proxy* is placed between your system and its clients to provide generic functionality that otherwise would have to be implemented by the system\. The kinds of *Proxy* to use with [*Monolith*](<Monolith>) are: [*Firewall*](<Proxy#firewall-api-rate-limiter-api-throttling>), [*Cache*](<Proxy#response-cache-read-through-cache-write-through-cache-write-behind-cache-cache-caching-layer-distributed-cache-replicated-cache>), [*Reverse Proxy*](<Proxy#dispatcher-reverse-proxy-ingress-controller-edge-service-microgateway>), and [*Adapter*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>)\. Multiple proxies can be deployed\.
 
 <ins>Pros</ins>: 
 
 - You save some time \(and money\) on development\.
-- A well\-known *Proxy* is likely to be more secure and reliable than an in\-house implementation\.
-- You can choose the hardware to deploy the *Proxy* to\.
+- A well\-known proxy is likely to be more secure and reliable than an in\-house implementation\.
+- You can choose the hardware to deploy the proxy to\.
 
 
 <ins>Cons</ins>: 
 
 - Latency degrades, except for [*Response Cache*](<Proxy#response-cache-read-through-cache-write-through-cache-write-behind-cache-cache-caching-layer-distributed-cache-replicated-cache>) where it depends on frequency of identical requests\.
-- The *Proxy* may fail, which increases the chance of total failure of your system\.
+- The proxy may fail, which increases the chance of total failure of your system\.
 - Beware of [vendor lock\-in](https://en.wikipedia.org/wiki/Vendor_lock-in)\.
 
 
@@ -175,7 +175,7 @@ Another set of evolutions stems from splitting one or more *layers* into [*Servi
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Layers%20-%20Further%201.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Layers%20-%20Further%201.png" alt="Diagrams of Backends for Frontends over Layers, Service-Oriented Architecture, Sandwich, Layered Services, Hierarchy, and Layers with Polyglot Persistence." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Layers%20-%20Further%201.png" alt="Backends for frontends over layers, Service-Oriented Architecture, sandwich, layered services, hierarchy, and layers with polyglot persistence." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -189,7 +189,7 @@ In addition,
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Layers%20-%20Further%202.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Layers%20-%20Further%202.png" alt="Diagrams of Layers with plugins, Layers with scripts, and Hexagonal Architecture with a layered core." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Layers%20-%20Further%202.png" alt="Layers with plugins, layers with scripts, and Hexagonal Architecture with a layered core." loading="lazy" width=100%/>
 </a>
 </div>
 

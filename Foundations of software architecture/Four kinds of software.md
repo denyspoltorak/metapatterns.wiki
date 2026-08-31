@@ -16,7 +16,7 @@ Those dimensions make four corner cases that vary in architectural styles:
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/4Kinds/4%20Kinds.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/4Kinds/4%20Kinds.png" alt="Diagrams of control, interactive, streaming, and computational systems." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/4Kinds/4%20Kinds.png" alt="Control, interactive, streaming, and computational systems." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -24,7 +24,7 @@ Those dimensions make four corner cases that vary in architectural styles:
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/4Kinds/Control%20-%20main.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/4Kinds/Control%20-%20main.png" alt="A control system receives an event from a hardware component, processes it with a hardware driver, passes the result to a mediator, which calls another driver, which activates another hardware." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/4Kinds/Control%20-%20main.png" alt="Event processing in a control system." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -64,13 +64,13 @@ At the architectural level, control systems are [event\-driven](https://en.wikip
 
 - [*Monolith*](<Monolith>) is the simplest and fastest implementation, usually tiny enough to run everything in a single [super loop](https://blog.mbedded.ninja/programming/design-patterns/how-to-write-super-loops-in-firmware/)\.
 - Plain \([*choreographed*](<Choreography>)\) [*Actors*](<Services#actors>) fit systems of trivial logic but massive scale, like messenger backends\. Each actor models the component \(remote device or user\) it interacts with, and there is no global model except for a registry of actors\.
-- [*Pedestal*](<Hexagonal Architecture#pedestal>) is a better solution for complicated \([*cohesive*](<Modules and complexity#coupling-and-cohesion>)\) systems that need centralized management\. In it, the [*Orchestrator*](<Orchestrator>) \(called *Control* or [*Mediator*](https://refactoring.guru/design-patterns/mediator) \[[GoF](<Books referenced#gof>)\]\) contains the whole system’s model and integration logic\. Each hardware component is encapsulated with a [*driver*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) which hides its specifics from the business logic that resides in the hardware\-agnostic, thus reusable and portable, *Orchestrator*\.
-- A [*Hierarchical Orchestrator*](<Hierarchy#top-down-hierarchy-orchestrator-of-orchestrators-presentation-abstraction-control-pac-hierarchical-model-view-controller-hmvc>) can manage even more complex systems\. The *Orchestrator* may run synchronously with polymorphic specialized components or asynchronously\. In the last case each sub\-orchestrator reacts independently based on its own model but also sends a notification to the high\-level component which builds a global strategy and configures the smaller models of sub\-orchestrators\.
+- [*Pedestal*](<Hexagonal Architecture#pedestal>) is a better solution for complicated \([*cohesive*](<Modules and complexity#coupling-and-cohesion>)\) systems that need centralized management\. In it, the [*orchestrator*](<Orchestrator>) \(called *Control* or [*Mediator*](https://refactoring.guru/design-patterns/mediator) \[[GoF](<Books referenced#gof>)\]\) contains the whole system’s model and integration logic\. Each hardware component is encapsulated with a [*driver*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) which hides its specifics from the business logic that resides in the hardware\-agnostic, thus reusable and portable, orchestrator\.
+- A [*Hierarchical Orchestrator*](<Hierarchy#top-down-hierarchy-orchestrator-of-orchestrators-presentation-abstraction-control-pac-hierarchical-model-view-controller-hmvc>) can manage even more complex systems\. The orchestrator may run synchronously with polymorphic specialized components or asynchronously\. In the last case each sub\-orchestrator reacts independently based on its own model but also sends a notification to the high\-level component which builds a global strategy and configures the smaller models of sub\-orchestrators\.
 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/4Kinds/Control%20-%20variants.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/4Kinds/Control%20-%20variants.png" alt="Diagrams of control systems with the following architectures: monolithic, actors, Pedestal, hierarchical." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/4Kinds/Control%20-%20variants.png" alt="A control system can be monolithic or actor-based, or make a pedestal or hierarchy." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -121,7 +121,7 @@ Interactive systems vary in a couple of ways:
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/4Kinds/Interactive%20-%20variants%201.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/4Kinds/Interactive%20-%20variants%201.png" alt="With blocking interaction between the presentation and model layers the user interface is frozen for the duration of processing. With non-blocking it is mostly active." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/4Kinds/Interactive%20-%20variants%201.png" alt="Event processing may be blocking or non-blocking." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -130,7 +130,7 @@ Interactive systems vary in a couple of ways:
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/4Kinds/Interactive%20-%20variants%202.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/4Kinds/Interactive%20-%20variants%202.png" alt="Model-View-Controller features separate components for input and output. In Model-View-Presenter both layers above its model participate in both input and output." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/4Kinds/Interactive%20-%20variants%202.png" alt="Model-View-Controller and Model-View-Presenter." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -170,11 +170,11 @@ A *streaming* system processes a long sequence of similar events or data packets
 - Many UNIX command\-line tools process streams of lines of text, allowing for complex text processing to be done by chaining pre\-existing utilities \[[DDIA](<Books referenced#ddia>)\]\.
 
 
-Streaming usually passes data through a chain of transformations \([*pipeline*](<Pipeline>)\) which differ in functionality but stay at about the same level of abstractness – there are no managers or hierarchy\. Such a **–**\-shaped structure allows for each specialized component to process its own chunk of the stream in parallel to the other system components, which increases the system’s throughput but suffers from moderate to high latency\.
+Streaming usually passes data through a chain of transformations \([*Pipeline*](<Pipeline>)\) which differ in functionality but stay at about the same level of abstractness – there are no managers or hierarchy\. Such a **–**\-shaped structure allows for each specialized component to process its own chunk of the stream in parallel to the other system components, which increases the system’s throughput but suffers from moderate to high latency\.
 
 ### Variants
 
-As [*Pipelines*](<Pipeline>) can exploit multiple CPU cores and specialized hardware, they are found everywhere from lowest\-level firmware to large\-scale distributed systems\. \[[DDIA](<Books referenced#ddia>)\] classifies them into:
+As [pipelines](<Pipeline>) can exploit multiple CPU cores and specialized hardware, they are found everywhere from lowest\-level firmware to large\-scale distributed systems\. \[[DDIA](<Books referenced#ddia>)\] classifies them into:
 
 - [*Stream processing*](<Pipeline#stream-processing-nearline-system>), where the pipeline is always alive waiting for more input to come\.
 - [*Batch processing*](<Pipeline#batch-processing-offline-system>), where the pipeline runs till it finishes processing an input file\.
@@ -254,7 +254,7 @@ A digital camera incorporates subsystems of different kinds:
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/4Kinds/3D%20action.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/4Kinds/3D%20action.png" alt="A game framework receives data from hardware and sends an event to the business logic which updates multiple game objects. Finally, the framework sends updates to the hardware." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/4Kinds/3D%20action.png" alt="Architecture of a 3D game." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -264,7 +264,7 @@ Games with 3D graphics often bypass the host OS’ [desktop environment](https:/
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/4Kinds/Database.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/4Kinds/Database.png" alt="Internals of a database with the following groups of components: session, parser, task, metadata manager, and tables." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/4Kinds/Database.png" alt="Internals of a database with client sessions, a parser, task, metadata manager, and tables." loading="lazy" width=100%/>
 </a>
 </div>
 

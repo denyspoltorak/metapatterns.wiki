@@ -7,7 +7,7 @@ The last group of evolutions to consider is about making the system more adaptab
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Layers%20-%20Further%202.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Layers%20-%20Further%202.png" alt="Diagrams of Layers with plugins, Layers with scripts, and Hexagonal Architecture with a layered core." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Layers%20-%20Further%202.png" alt="Layers with plugins, layers with scripts, and Hexagonal Architecture with a layered core." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -20,7 +20,7 @@ There is also a new evolution that modifies the upper \(orchestration\) layer:
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20to%20Backends%20for%20Frontends.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20to%20Backends%20for%20Frontends.png" alt="The application layer is split into Backends for Frontends." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20to%20Backends%20for%20Frontends.png" alt="The application layer is split into backends for frontends." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -40,13 +40,13 @@ It is possible that your system has different kinds of users, e\.g\. buyers, sel
 
 <ins>Cons</ins>: 
 
-- There is no good way to share code between the *BFFs* \(in the [naive implementation](<Orchestrator#monolithic>)\)\.
+- There is no good way to share code between the BFFs \(in the [naive implementation](<Orchestrator#monolithic>)\)\.
 - There are new components to administer\.
 
 
 <ins>Further steps</ins>:
 
-- [Evolve the *BFFs*](<Backends for Frontends (BFF)#evolutions>) through adding a shared *layer* or [*Sidecars*](<Proxy#on-the-system-side-sidecar>) for the common functionality\.
+- [Evolve the BFFs](<Backends for Frontends (BFF)#evolutions>) through adding a shared *layer* or [*Sidecars*](<Proxy#on-the-system-side-sidecar>) for the common functionality\.
 
 
 | \<\< [Evolutions of Layers to improve performance](<Evolutions of Layers to improve performance>) | ^ [Evolutions of architectures](<Evolutions of architectures>) ^ | [Evolutions of Services that restructure services](<Evolutions of Services that restructure services>) \>\> |

@@ -6,7 +6,7 @@ We can deploy [*read\-only replicas*](<Polyglot Persistence#read-only-replicas>)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Read-only%20Replica.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Read-only%20Replica.png" alt="An instance of a backend writes to a leader database which streams updates to database replicas. Other backend instances read from the replicas." loading="lazy" width=79%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Read-only%20Replica.png" alt="An instance of a backend writes to a leader database which streams updates to database replicas. Other backend instances read from the replicas." loading="lazy" width=76%/>
 </a>
 </div>
 
@@ -28,7 +28,7 @@ A [*Response Cache*](<Proxy#response-cache-read-through-cache-write-through-cach
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/RW-Control.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/RW-Control.png" alt="The control layer repeatedly queries the model layer and finally decides to send a request which is propagated down to the hardware components." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/RW-Control.png" alt="The control layer repeatedly queries the model layer and finally decides to send a request which is propagated down to the hardware components." loading="lazy" width=92%/>
 </a>
 </div>
 
@@ -40,7 +40,7 @@ One or two of the system’s layers may serve commands and queries with function
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/CQRS.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/CQRS.png" alt="A large read and smaller write models between a user interface and database." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/CQRS.png" alt="A large read and smaller write model between a user interface and database." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -82,11 +82,11 @@ In [*\(Re\)Actor\-with\-Extractors*](<Monolith#inexact-reactor-with-extractors-p
 
 ## Interleaving subsystems
 
-A [*Data Mesh*](<Pipeline#data-mesh>) builds a graph of analytical datastores, called *Data Product Quanta* \(*DPQ*\), which exists in parallel to and is co\-located with the system it extracts data from\. That almost completely decouples the transactional and analytical data flows\.
+A [*Data Mesh*](<Pipeline#data-mesh>) builds a graph of analytical data stores, called *Data Product Quanta* \(*DPQ*\), which exists in parallel to and is co\-located with the system it extracts data from\. That almost completely decouples the transactional and analytical data flows\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Data%20Mesh.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Data%20Mesh.png" alt="Data Mesh builds an extra graph of services that stream and process analytical data." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Data%20Mesh.png" alt="A data mesh builds an extra graph of services that stream and process analytical data." loading="lazy" width=100%/>
 </a>
 </div>
 
